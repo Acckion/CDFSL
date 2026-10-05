@@ -108,6 +108,8 @@ def main():
             if image.name in images:
                 raise ValueError(f'Duplicate image basename: {image.name}')
             images[image.name] = image
+        if len(images) != 112120:
+            raise ValueError(f'Expected complete NIH pool of 112120 images, found {len(images)}')
         archives.append(csv_path)
         with csv_path.open(newline='') as stream:
             for row in csv.DictReader(stream):
