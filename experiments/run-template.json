@@ -1,0 +1,19 @@
+{
+  "status": "planned",
+  "method": "clip_coop_lora_baseline",
+  "dataset": "EuroSAT",
+  "backbone": "ViT-B/16",
+  "way": 5,
+  "shot": 5,
+  "query_per_class": 15,
+  "episodes": 600,
+  "seeds": [0, 1, 2],
+  "source_domain": null,
+  "commit": null,
+  "command": null,
+  "checkpoint_sha256": null,
+  "index_sha256": null,
+  "episode_manifest": null,
+  "environment": null,
+  "results": null
+}

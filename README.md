@@ -1,0 +1,11 @@
+# CDFSL research workspace
+
+Imported CLIP/CoOp/LoRA/SDR baseline: `clip_baseline/`. Remote: https://github.com/Acckion/CDFSL . Dataset and experiment setup does not establish baseline reproduction.
+
+Read [experiment rules](docs/EXPERIMENT_RULES.md). Data stays outside Git under `datasets/`. Use `python3 scripts/prepare_datasets.py --dataset EuroSAT` after downloading the corresponding archive. Available names: EuroSAT, ISIC, CropDiseases, ChestX. Preparation validates counts and class order and writes the baseline-compatible `novel.json` with a SHA256 audit report.
+
+Download or resume with `python3 scripts/download_datasets.py --dataset EuroSAT ISIC CropDiseases ChestX`. NIH ChestX archives total approximately 45 GB. Decode all indexed images with `python scripts/validate_images.py datasets/EuroSAT/novel.json` in an environment containing Pillow. The system Python has no pip/Pillow; the existing `miniconda3/envs/AICOMP/bin/python` can perform image validation.
+
+Freeze reproducible episodes with `python3 scripts/make_episodes.py datasets/EuroSAT/novel.json datasets/EuroSAT/episodes_5shot_seed0.json --shot 5 --seed 0`. Indices refer to the exact hashed JSON pool. The imported evaluation does not consume these manifests yet; integrating them is required before claiming paired episode comparisons.
+
+From `clip_baseline/`, pass `-data_path ../datasets -dataset EuroSAT -split novel` to the existing evaluation entry point, together with the required source checkpoint. See the documented hardcoded seed/episode limitations before running. No source dataset, model weights, or GPU experiment has been prepared by this setup.
