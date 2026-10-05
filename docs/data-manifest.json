@@ -1,0 +1,223 @@
+{
+  "CropDiseases": {
+    "dataset": "CropDiseases",
+    "images": 54305,
+    "class_counts": {
+      "0": 630,
+      "1": 621,
+      "2": 275,
+      "3": 1645,
+      "4": 1502,
+      "5": 1052,
+      "6": 854,
+      "7": 513,
+      "8": 1192,
+      "9": 985,
+      "10": 1162,
+      "11": 1180,
+      "12": 1383,
+      "13": 1076,
+      "14": 423,
+      "15": 5507,
+      "16": 2297,
+      "17": 360,
+      "18": 997,
+      "19": 1478,
+      "20": 1000,
+      "21": 1000,
+      "22": 152,
+      "23": 371,
+      "24": 5090,
+      "25": 1835,
+      "26": 1109,
+      "27": 456,
+      "28": 2127,
+      "29": 1000,
+      "30": 1909,
+      "31": 952,
+      "32": 1771,
+      "33": 1676,
+      "34": 1404,
+      "35": 5357,
+      "36": 373,
+      "37": 1591
+    },
+    "index_sha256": "4f3ebcd6f215d5ea89b58879104d45a8d31833ae7e48be097e0b71145e7cff86",
+    "sources_sha256": {
+      "PlantVillage.zip": "858df90a05ab147fa2b0a32c47053128c4ca772326c43e962856e69290012374"
+    },
+    "image_decode_verified": true,
+    "class_names": [
+      "Apple___Apple_scab",
+      "Apple___Black_rot",
+      "Apple___Cedar_apple_rust",
+      "Apple___healthy",
+      "Blueberry___healthy",
+      "Cherry_(including_sour)___Powdery_mildew",
+      "Cherry_(including_sour)___healthy",
+      "Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot",
+      "Corn_(maize)___Common_rust_",
+      "Corn_(maize)___Northern_Leaf_Blight",
+      "Corn_(maize)___healthy",
+      "Grape___Black_rot",
+      "Grape___Esca_(Black_Measles)",
+      "Grape___Leaf_blight_(Isariopsis_Leaf_Spot)",
+      "Grape___healthy",
+      "Orange___Haunglongbing_(Citrus_greening)",
+      "Peach___Bacterial_spot",
+      "Peach___healthy",
+      "Pepper,_bell___Bacterial_spot",
+      "Pepper,_bell___healthy",
+      "Potato___Early_blight",
+      "Potato___Late_blight",
+      "Potato___healthy",
+      "Raspberry___healthy",
+      "Soybean___healthy",
+      "Squash___Powdery_mildew",
+      "Strawberry___Leaf_scorch",
+      "Strawberry___healthy",
+      "Tomato___Bacterial_spot",
+      "Tomato___Early_blight",
+      "Tomato___Late_blight",
+      "Tomato___Leaf_Mold",
+      "Tomato___Septoria_leaf_spot",
+      "Tomato___Spider_mites Two-spotted_spider_mite",
+      "Tomato___Target_Spot",
+      "Tomato___Tomato_Yellow_Leaf_Curl_Virus",
+      "Tomato___Tomato_mosaic_virus",
+      "Tomato___healthy"
+    ],
+    "episode_manifests_sha256": {
+      "episodes_1shot_seed0.json": "aa709b747c0711b53acceff5e8399c1ee75609f1a2fb6106f3c8c7932a5005df",
+      "episodes_1shot_seed1.json": "f680010e9041a953c542173b439664506cd350c642a0bc725625eed23dc7c6b2",
+      "episodes_1shot_seed2.json": "dd75e40aa8a5d5ba088d5d09414305cccba8c810a7d67445853a06177ef102f0",
+      "episodes_5shot_seed0.json": "ac85bcc15bcc57320ea69dff4231e673e9d100faad847d4771590be5cb9fad78",
+      "episodes_5shot_seed1.json": "1e7bf3998149e28129c99295418405db138f9d67af3c24a81ea2c3028cf4ef2b",
+      "episodes_5shot_seed2.json": "dac4af12973ddd2f28c3aca9ffa622bcff9083968814eb3e6af912a5da3bd5e2"
+    }
+  },
+  "EuroSAT": {
+    "dataset": "EuroSAT",
+    "images": 27000,
+    "class_counts": {
+      "0": 3000,
+      "1": 3000,
+      "2": 3000,
+      "3": 2500,
+      "4": 2500,
+      "5": 2000,
+      "6": 2500,
+      "7": 3000,
+      "8": 2500,
+      "9": 3000
+    },
+    "index_sha256": "43465ed2fa420450c6324478ffac64338a0f12ebc072637d566166da58542a0c",
+    "sources_sha256": {
+      "EuroSAT_RGB.zip": "b4f5b234ecb7d7ff9c6cddb046543b4717c53fd6e9815be6c0e80cc614f51b90"
+    },
+    "image_decode_verified": true,
+    "class_names": [
+      "AnnualCrop",
+      "Forest",
+      "HerbaceousVegetation",
+      "Highway",
+      "Industrial",
+      "Pasture",
+      "PermanentCrop",
+      "Residential",
+      "River",
+      "SeaLake"
+    ],
+    "episode_manifests_sha256": {
+      "episodes_1shot_seed0.json": "4b108a01a188312c5939035d6f2b60cab825deeb6f2f6b947b480cee8a9d662b",
+      "episodes_1shot_seed1.json": "9e34c05e18a546b6781c282c5811bcd6a9ddd0166cf31224290e973ec58554a3",
+      "episodes_1shot_seed2.json": "4dc5bc6cda0fe313fa5e329ee2340a3679742c8071c10237ac67fa506054c3ab",
+      "episodes_5shot_seed0.json": "02dcbd56126b82acecb7eb826731742065423ecf34508899673f96e772c0b5a7",
+      "episodes_5shot_seed1.json": "f5877d365725ceaed77f63a890863822a6c1bacc0fd05f68cfea22f806dc1b4b",
+      "episodes_5shot_seed2.json": "31073d192eb9a844ef5317e99497d0f4ec564fd8065d14ce465ac64306cab42d"
+    }
+  },
+  "ISIC": {
+    "dataset": "ISIC",
+    "images": 10015,
+    "class_counts": {
+      "1": 6705,
+      "0": 1113,
+      "4": 1099,
+      "5": 115,
+      "3": 327,
+      "2": 514,
+      "6": 142
+    },
+    "index_sha256": "aeeac989949cc736601295626f6692b83174623916eb02696fc399754c48add0",
+    "sources_sha256": {
+      "ISIC2018_Task3_Training_Input.zip": "4151b6de5e31eb21586732d2dc0df047737501d5f5333cb52b071ad704364cc0",
+      "ISIC2018_Task3_Training_GroundTruth.zip": "33e8d4f1eac869facaaf309d2c04be0faedbe0dc0402d887c12326322cf72339"
+    },
+    "image_decode_verified": true,
+    "class_names": [
+      "MEL",
+      "NV",
+      "BCC",
+      "AKIEC",
+      "BKL",
+      "DF",
+      "VASC"
+    ],
+    "episode_manifests_sha256": {
+      "episodes_1shot_seed0.json": "eeb132ef589f13e7069111adce984a5fd7d2f633b34e90282fa5b76d1ee60f99",
+      "episodes_1shot_seed1.json": "759011524d86683252d3dd91bdd64eca72c6c9b20ab31c3acfa7acbd6b27ec5b",
+      "episodes_1shot_seed2.json": "874ce087d5480af2efdf64c7cd84908f7625f86f6eb79016597f8976d4c93052",
+      "episodes_5shot_seed0.json": "c43e006c2d99c105c50716a8cb56fd5cac69fc5ea571b3a502552e465b064e77",
+      "episodes_5shot_seed1.json": "ccfbc96278cb914a0090e3bbeaf070c7fd3c03b48e02fa8b8430e4a800fbd82c",
+      "episodes_5shot_seed2.json": "fcd404530320554c2f3ec33bfdd4a5653870c7285bf33e32a505933015e36bf4"
+    }
+  },
+  "ChestX": {
+    "dataset": "ChestX",
+    "images": 25848,
+    "class_counts": {
+      "1": 1093,
+      "3": 9547,
+      "5": 2705,
+      "2": 3955,
+      "0": 4215,
+      "4": 2139,
+      "6": 2194
+    },
+    "index_sha256": "bc9876f42c7874c44a580e09355a0f2c4cb9e5a2b85317aa187a2185fccc2e76",
+    "sources_sha256": {
+      "images_001.tar.gz": "fd8e3542db6351ae9377779033f5d5c5f32fe50eb0830b519fbf1a7e791354b1",
+      "images_002.tar.gz": "c849cfa5504b8cffb301952bf93d53d3d39d7d931bc88bb70427b4a67de0740a",
+      "images_003.tar.gz": "6a90a979850545e30ed3e9ba96de2f063db13aa2a3c22363820d3f70d8c882c8",
+      "images_004.tar.gz": "1ca953ec37fe9c132ec49743f9651b707884c6c76e6e3a33853940c13372a385",
+      "images_005.tar.gz": "a058c365478454dc7395ee2897c2b63a3bf108739b857046838859227e42e743",
+      "images_006.tar.gz": "9b00987d39e4c9e4ab18b7426db82197c043dacec5a827141446c3900d39d5dd",
+      "images_007.tar.gz": "7868b43798cf1bc9ae98d142644864b056e64edda3be12f7504f16485ac382ff",
+      "images_008.tar.gz": "823088934d0ea57b4a7384446560bcdb825e712932b69e8541a84acee10af447",
+      "images_009.tar.gz": "bdd5bfe76323b630f5f83a013a0f2f100d1b03fdaea25240844e8763c1e40a51",
+      "images_010.tar.gz": "8f18699d3baad03cdf8946220a95e8d2bab555dc8e4be99e13bc0366a72aba1c",
+      "images_011.tar.gz": "7e7d190f71b5b792c495acb2eebbbf0563a8c528adb23e9335ec3b79cb5b486f",
+      "images_012.tar.gz": "7316ce5f4d5e0154730e592cc2b45b48a2bee8457f6339d36c2ca55ed6e60b26",
+      "Data_Entry_2017_v2020.csv": "c69a6daca3549af707ca9cacbdf9f9a7b6a9188e8c61157df653520bb72d8eb1"
+    },
+    "image_decode_verified": true,
+    "class_names": [
+      "Atelectasis",
+      "Cardiomegaly",
+      "Effusion",
+      "Infiltration",
+      "Mass",
+      "Nodule",
+      "Pneumothorax"
+    ],
+    "episode_manifests_sha256": {
+      "episodes_1shot_seed0.json": "65915bc1ab35d5656b708311197e8fd8048e0570bf198f33e87b7425ccca2e8f",
+      "episodes_1shot_seed1.json": "3d04e99242c26a60ab66451afa0b5a1054f9f8db79b89a0d00541837bd239c76",
+      "episodes_1shot_seed2.json": "dbfc45aa4a5d1585c52d0b66766e64c72750eca0f74ae49046e32364b5f7124e",
+      "episodes_5shot_seed0.json": "23b1e82103bc967dec37e1a0c61a93ca94e0758beba75df0fdb70c9957ced361",
+      "episodes_5shot_seed1.json": "6ef97f3e02d90aa1a4198ada68b12034ee61035859ee01fd7fc0d0156d174c89",
+      "episodes_5shot_seed2.json": "56ae64fa9e0f466fc8621290cd161ce8ca6b48e0cbfe4b98530784070a225c2d"
+    }
+  }
+}
