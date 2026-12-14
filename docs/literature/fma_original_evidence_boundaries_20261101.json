@@ -1,0 +1,89 @@
+{
+  "date": "2026-11-01",
+  "status": "published_results_extraction_and_claim_audit_only",
+  "no_new_experiments": true,
+  "paper": "Towards Effective Foundation Model Adaptation for Extreme Cross-Domain Few-Shot Learning, ICCV2025",
+  "sources": {
+    "main": "https://openaccess.thecvf.com/content/ICCV2025/papers/Zhou_Towards_Effective_Foundation_Model_Adaptation_for_Extreme_Cross-Domain_Few-Shot_Learning_ICCV_2025_paper.pdf",
+    "supplement": "https://openaccess.thecvf.com/content/ICCV2025/supplemental/Zhou_Towards_Effective_Foundation_ICCV_2025_supplemental.pdf"
+  },
+  "provenance": "Values manually transcribed from official PDF text already downloaded; values are authors reported all-way results, not workspace reproduction, not our five-way joint CLIP baseline.",
+  "published_main_table3_5shot": [
+    {
+      "dataset": "ISIC 2018 Task 3",
+      "expert_alone": 53.68,
+      "foundation_alone": 60.95,
+      "FMA_foundation": 62.9
+    },
+    {
+      "dataset": "ChestX",
+      "expert_alone": 26.16,
+      "foundation_alone": 26.41,
+      "FMA_foundation": 28.74
+    },
+    {
+      "dataset": "EuroSAT RGB",
+      "expert_alone": 49.33,
+      "foundation_alone": 82.98,
+      "FMA_foundation": 83.94
+    },
+    {
+      "dataset": "CropDiseases",
+      "expert_alone": 55.49,
+      "foundation_alone": 86.48,
+      "FMA_foundation": 86.7
+    }
+  ],
+  "published_supplement_table8": {
+    "dataset": "ISIC 2018 Task 3",
+    "setting": "All-way K-shot",
+    "shot": [
+      1,
+      5,
+      30,
+      300
+    ],
+    "expert_alone": [
+      26.71,
+      53.68,
+      58.34,
+      75.32
+    ],
+    "expert_with_FMA": [
+      28.64,
+      56.15,
+      61.12,
+      76.43
+    ],
+    "foundation_alone": [
+      26.35,
+      60.95,
+      69.43,
+      85.56
+    ],
+    "foundation_with_FMA": [
+      37.49,
+      62.9,
+      70.56,
+      86.07
+    ]
+  },
+  "interpretation_corrections": [
+    "FMA does evaluate held-out classification, including expert branch gains. Do not say it never validated generalization to same-class new images.",
+    "Weak standalone expert does not imply harmful transfer: published EuroSAT RGB5shot expert49.33 versus foundation82.98, yet FMA83.94; CropDiseases expert55.49 versus foundation86.48, yet FMA86.70.",
+    "Authors explicitly study mutual regularization and expert improvements. It is not novel merely to observe teacher receives information from foundation.",
+    "The unresolved question is attribution and conditional failure, not whether the paper demonstrates any generalization gain.",
+    "No matched generic-regularization causal conclusion follows from ablations comparing auxiliary objectives with different supervision, scale and optimization.",
+    "Activation visualizations and overall accuracies do not directly establish which expert-dependent relations generalize across disjoint support samples.",
+    "No claim that FMA globally fails, collapses or cannot transfer task-specific information is supported by current workspace evidence."
+  ],
+  "operational_decision": {
+    "retain_one_question": "Under what conditions does sample-dependent expert guidance hurt unseen-image decisions despite successful support alignment?",
+    "do_not_add_interventions_yet": true,
+    "pilot_limits": "The32-config pilot diagnoses original FMA and can generate conditional evidence. It does not isolate a causal channel or establish a CLIP failure.",
+    "required_positive_failure_evidence": "Observe an additional held-out decision deficit relative to matched independent-CE training, linked reproducibly to sample inclusion rather than seeds, with graph-degeneration alternative accounted for.",
+    "if_FMA_helps": "Accept that result and do not relabel an ordinary support fit gap as a method failure. Investigate residual errors only under a newly fixed conditional hypothesis.",
+    "no_new_GPU_authorization": "Most recent explicit user constraint remains do not run experiments."
+  },
+  "previous_goal_turn": "progress: source-audited durable record and analytical loss decomposition; not empirical progress toward improved accuracy"
+}

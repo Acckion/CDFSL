@@ -1,0 +1,18 @@
+{
+  "purpose": "diagnose corrected versus harmed baseline changes; no new classifier",
+  "reference_run": "experiments/runs/20261006T063715_557564Z_relations",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "shots_replayed": [5], "episode_ids": [0,1,2,3,4,5,6,7,8,9],
+  "manifest_seed": 0, "support_steps": 100,
+  "stage": "adapted", "PCA_rank": 32,
+  "metrics": ["separation_over_dispersion", "loo_pair_accuracy", "deletion_direction_consistency", "query_pair_margin", "query_vote_agreement"],
+  "metric_direction": "larger values hypothesized to favor correction; native winning margin uses negative direction",
+  "representations": ["attribute", "covariance_only", "organization_only", "shuffled_only", "random_graph_only"],
+  "pair_selection": "native winner versus fused_B3 winner; select without query labels",
+  "query_labels": "posthoc corrected/harmed/both_wrong outcomes only",
+  "LOO_scope": "descriptor prototype only; backbone and PCA saw all support, not independent validation",
+  "threshold_selection": false, "classifier_training": false,
+  "one_shot": "existing score diagnostics only; no within-class stability estimate",
+  "gpu_index": 4, "memory_cap_gib": 6, "timeout_seconds": 3600,
+  "smoke_timeout_seconds": 300
+}

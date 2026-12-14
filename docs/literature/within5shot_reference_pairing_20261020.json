@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-20",
+  "question": "Does removing reference membership in encoder fitting help when the total support-label inventory is fixed?",
+  "papers": [
+    {
+      "title": "On the Unreasonable Effectiveness of Last-layer Retraining",
+      "venue": "TMLR May 2026; venue verification retained from the prior reading ledger",
+      "primary": "https://arxiv.org/html/2512.01766v2",
+      "reading_this_turn": "Reopened the full HTML; focused rereading of Sections3.1-3.2,4 and4.1. Earlier focused Sections2-4.2 and selected4.3 reading retained; not a claim of full-paper reading.",
+      "relevance": "Observed training-versus-held-out feature geometry is insufficient to explain a classifier gain. Their controlled group-balance result motivates checking data quantity and composition before a causal interpretation.",
+      "boundary": "Their group-robustness setting does not establish our five-shot mechanism, and class balance does not imply latent subgroup balance. No theorem about our fixed readout is imported."
+    },
+    {
+      "title": "Improved Group Robustness via Classifier Retraining on Independent Splits",
+      "venue": "TMLR2023; historical prior art",
+      "primary": "https://arxiv.org/html/2204.09583v3",
+      "reading_this_turn": "Focused rereading of Section4.2, including the representation-versus-classifier data-allocation trade-off; Section4.3 opening and table descriptions. Prior focused Sections3.1-3.2 reading retained.",
+      "relevance": "Independent-split classifier retraining and the allocation trade-off between representation fitting and classifier fitting already exist. Reducing the classifier-reference count can change the outcome even if independence is beneficial in a larger-data setting.",
+      "boundary": "They use group information and validation selection absent in our target protocol. This is motivation for a competing explanation, not evidence that reference variance caused our ISIC result."
+    }
+  ],
+  "novelty_boundary": "Cross-fitting, independent classifier retraining, centroids, reference pooling and bias-variance reasoning are established. This diagnosis alone is not a publishable method. A prospective contribution requires a specific, independently checked failure mechanism and a targeted improvement under the original supervised label budget."
+}

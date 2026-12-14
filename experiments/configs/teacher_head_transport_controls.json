@@ -1,0 +1,27 @@
+{
+  "study": "Matched support-only controls for the teacher-head transport witness",
+  "date": "2026-10-22",
+  "status": "post_main_outcome_controls_fixed_before_new_control_fits",
+  "parent": "experiments/runs/20261022T095228_270970Z_teacher_head_transport",
+  "reason": "S-only native-feature transport gives93/140 versus native89 and native-score transport90. Determine whether this reflects ordinary supervised linear readout or teacher-specific non-target class structure before attributing a benefit to transferred knowledge.",
+  "feature_families": ["frozen_CLIP_F", "native_CLIP_F", "native_centered_logits", "teacher_Qwen_V"],
+  "target_conditions": ["hard_support_labels", "GT_confidence_flat_wrong", "GT_confidence_deranged_wrong"],
+  "constraints": "S25 only, for all four fixed ep04 development tasks",
+  "target_definitions": {
+    "hard_support_labels": "For each support image,repeat4*(onehot(true_class)-.2) over all five teacher-fold outputs. The final unit-logit fusion removes its common positive scale. No extra teacher information is used in this control target.",
+    "GT_confidence_flat_wrong": "For each actual teacher fold/support image,keep the true-class logit and replace the four wrong-class logits by logsumexp(wrong logits)-log4,then class-center. This preserves the exact per-fold true-class probability and its arithmetic mean,but removes wrong-class identities and their relative variation.",
+    "GT_confidence_deranged_wrong": "Keep the true-class logit fixed and cyclically rotate the other four logits by one position in canonical ascending class order. Preserve every per-fold full logit/probability multiset,entropy,true-class probability,and centered-logit row norm;no random-seed or permutation selection."
+  },
+  "mapping_and_readout": "Exactly reuse parent row normalization,minimum-slope-norm affine SVD solver,S25 constraints,teacher five-softmax arithmetic averaging and half unit-logit native fusion. No hyperparameter changes or family selection.",
+  "classification": "Freeze all12control targets,48fits and predictions before new accuracy accounting. Compare every family to its actual-target parent and hard-label control. All data remain development;support labels are allowed and E labels are evaluation only.",
+  "falsifiers": [
+    "If hard support labels attain comparable accuracy,the total improvement cannot be uniquely attributed to teacher knowledge.",
+    "If deranged or flattened wrong-class structure attains comparable accuracy,actual non-target identities are not established as the source of benefit.",
+    "Differences on four tasks do not establish equivalence or four-domain efficacy;no method promotion or broad rejection from these controls.",
+    "Matching logit multisets does not match targets' image-to-class geometry or optimization difficulty. The controls address attribution,not every possible cause."
+  ],
+  "budget": {"CPU_seconds": 60, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_fits": 48, "parent_replay_fits": 16, "new_model_forwards": 0, "new_neural_training": 0},
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

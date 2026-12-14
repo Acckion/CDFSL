@@ -1,0 +1,22 @@
+{
+  "study": "class_stratified_support_gradient_uncertainty_and_heldout_descent",
+  "date": "2026-10-19",
+  "parent": "experiments/runs/20261019T002551_481714Z_source_donor_influence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "model": "Reuse exact100step jointCoOp+LoRA,SDRoff, officialCLIPViTB16. Same parent controlledFP32 unmerged visualencoder, fixedcurrent5classtext, dropout/trainingflagsdisabled,72visualLoRAparameters only. No SGDfit or originalqueries.",
+  "measurement": "25individualsupportA gradients, same5wayCE on each. Mean gradient must agree within0.001relativeL2 with parent25imagegradient. Reuse parentindependent25imageB/Cgradients after exact model andclassifier lineage checks.",
+  "primary": "Positivepart coordinate shrinkage using withinclass samplegradientvariance: mu=mean25gradients; v=sum_c Var_i(g_ci,ddof1)/125; w=max(0,1-v/(mu^2+1e-30)), setw=0 whenmu=0; primary=mu*w.5classes,5images/class fixed. No claims of unbiasedpopulationvariance after fitting on A.",
+  "conditions": ["stratified", "raw", "pooled", "magnitude", "permuted"],
+  "pooled": "Same shrinkage formula with Var_overall25gradients(ddof1)/25, deliberately does not distinguish class differences from withinclass sampling variability.",
+  "magnitude": "For each of72parameter tensors, keep k largestabsolute rawmean entries, where k equals nonzero primary entries in thattensor. Matchedsparsity control, not selected usingheldoutdata.",
+  "permuted": "Independently permute primaryweights within eachparameter tensor using default_rng2160; sameweight distribution andlayerallocation, wrongcoordinate assignment.",
+  "comparison": "Unit-normalize everygradient direction. Primarymetric=averagecosinewithBgradient andCgradient, same asparent. Equalnorm prevents smallersteps by themselves from countingtowardgates. Report perclass/parameterretention asdescriptiveonly.",
+  "gates_all_required": {"primary_minus_each_control_min_cosine": 0.03, "all_paired_bootstrap_lower_strictly_positive": true, "minimum_positive_domains_vs_raw": 2, "worst_domain_delta_vs_raw_min": -0.02, "primary_mean_heldout_descent_positive": true},
+  "statistics": {"seed": 2161, "bootstrap_resamples": 4000, "unit": "Taskpaired resamplingwithineachdomain,equalmacro;8reuseddevelopmenttasks, not independentconfirmation"},
+  "budget": {"GPU_count": 1, "GPU_total_seconds_including_smoke": 600, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_max_seconds": 90, "CPU_audit_max_seconds": 180, "new_neural_fits": 0, "new_downloads": 0},
+  "smoke": "FirstCropDiseases task, first5images ofclass0 only, verify5way perimagegradient API, perimage-versus-batchmean agreement, finite outputs andunchangedparameters. Scientificgate computedonlyafter8fulltasks.",
+  "original_query_observations_used": false,
+  "target_unlabeled_adaptation": false,
+  "limits": ["Gradientshrinkage,sparsity andvariance-basedoptimization alreadyexist; not a novel broadprinciple orformalStein-rule estimator.", "High withinclassgradientvariance canrepresent meaningfulsubmodes orrareclass evidence, so itis notautomaticallynuisance. IndependentB/Cperformance is necessary.", "FittedparametersdependonA:25gradientsarenotindependentofmodelstate. ClassicalGaussian/isotropicvariance dominance guarantees do notapply.", "Classstratification avoids oneobviousconfound butdoesnotcertifystablecoordinatesare semanticattributes.", "One-shot hasno withinclass image variance estimator; no1shotmethod oraugmentation-as-independentimages claim.", "Thisis fixed-textdeterministicvisualpartial withEuclideanstepgeometry, not fulljointAdamW/SGD orfinite-stepaccuracy.", "Failedfixedgate stopsvariance-shrinkagecandidate; no threshold/coordinatebasis/strength/time-state sweep orcontrolwinner promotion."]
+}

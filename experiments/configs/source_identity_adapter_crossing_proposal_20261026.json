@@ -1,0 +1,108 @@
+{
+  "date": "2026-10-26",
+  "status": "reviewable_proposal_not_authorized_not_launched",
+  "purpose": "Distinguish finite compatibility of source states and learned target adapters after the completed X/P/N comparison. This is an inference-only diagnostic,not a new method or additional training.",
+  "inherited_user_constraint": "先不要急着跑新实验。 Await an explicit answer before any new model inference.",
+  "prior_evidence": {
+    "completed_run": "experiments/runs/20261025T102347_297957Z_source_identity_target_transfer_continuation",
+    "result": "experiments/results/source_identity_target_transfer_20261025.json",
+    "result_sha256": "7af5376669c05ca853ab97016cf0e323765d6c2fd60bd943bde7faaf6edae5e3",
+    "accounting": "experiments/results/source_target_prediction_accounting_20261026.json",
+    "accounting_sha256": "92997cfdfb184b044ea7d0e2ecf30121badf0a09e4debb0747709c3264884c66",
+    "older_crossing": "experiments/results/source_target_bundle_crossing_interpretation_20261024.json",
+    "older_crossing_scope": "A different earlier shared-label teacher source state;not current X/P/N. Native-adapter preservation lost useful corrections,and removing finite score interaction cost1.05pp. Thus the earlier result doesnot support blanket freezing or interaction suppression."
+  },
+  "four_part_card": {
+    "failure_condition": "Current X improves frozen visual ridge over native,but not an established final joint gain. Initial relative successes are replaced extensively in all X/P/N programs;X-N gains arithmetically mostly fewer regressions. These endpoints do not locate whether source state or its learned adapter response limits final utility.",
+    "competing_mechanisms": [
+      "A source state is unfavorable under the original target adapter;its own learned target adapter partly compensates.",
+      "The target adapter learned from that source state contributes to a deficit;the native-trained adapter can recover some utility at the same frozen source state.",
+      "Source-by-adapter compatibility is important and differs for real class correspondence versus retained anonymous teacher confidence/shape or label training.",
+      "Observed decision interactions arise partly from argmax thresholds or normalization/readout changes,without corresponding score-level interaction. No unique gradient/encoder mechanism follows."
+    ],
+    "targeted_intervention": "For each M in X,P,N,cross fixed source states S0 and SM with the complete archived target bundles A0 and AM from the same episode. Restore every unmerged tensor,do not interpolate LoRA factors and do not train.",
+    "falsifiers": [
+      "If replacing AM with A0 is not beneficial at useful precision,this weakens that finite adapter-preservation repair;it doesnot reject all optimization explanations.",
+      "If own AM improves over A0 at SM,adaptation cannot be described as uniformly harmful in this comparison. It may be compensating for a source-state mismatch.",
+      "If real-X interaction doesnot differ meaningfully from both P and N at adequate precision,teacher-class-assignment-specific coupling is unsupported for these fixed models.",
+      "If score-level changes are additive while accuracy is not,do not interpret accuracy interaction alone as nonlinear feature interference.",
+      "Intervals crossing zero remain inconclusive;no automatic expansion,training schedule change or method selection follows."
+    ]
+  },
+  "design": {
+    "datasets": [
+      "CropDiseases",
+      "EuroSAT RGB",
+      "ISIC 2018 Task 3",
+      "ChestX"
+    ],
+    "tasks": "Same80development episodes,20per dataset;original5way5shot15query,manifests,images,class order,preprocessing and seeds.",
+    "corners_per_method": [
+      "S0_A0",
+      "SM_A0",
+      "S0_AM",
+      "SM_AM"
+    ],
+    "reused_diagonal_outputs": 320,
+    "new_off_diagonal_outputs": 480,
+    "diagonal_replay_outputs": 16,
+    "new_inference_outputs_cap": 496,
+    "smoke": "Before any crossed forward,replay all4diagonals on episode0 in all4datasets;require logits and visual features bitexact to the archived outputs. Also verify complete adapter keys,initialization records and full frozen tensors.",
+    "heads": {
+      "primary": "joint_text",
+      "secondary": "support-only fixed ridge over crossed final visual features,unchanged lambda1/preprocessing/balanced prior"
+    },
+    "source_states": "Original canonical CLIP plus already fixed1024step canonical X,P,N checkpoints.",
+    "adapters": "Complete archived episode CoOp plus visual/textLoRA bundles. SDRoff;no teacher at target query.",
+    "labels": "No query labels enter construction or model forward. Freeze all scores before joining query truth for the declared diagnosis. Support labels only fit the existing fixed ridge readout.",
+    "outputs": "All10unique corners per episode,all4domains,both heads,paired corrected/harmed counts and per-episode records. Never select a corner as a method."
+  },
+  "analysis": {
+    "definitions": {
+      "B_M": "accuracy(SM,A0)-accuracy(S0,A0)",
+      "T_M": "accuracy(SM,AM)-accuracy(SM,A0)",
+      "I_M": "accuracy(SM,AM)-accuracy(S0,AM)-accuracy(SM,A0)+accuracy(S0,A0)"
+    },
+    "primary_contrasts": [
+      "B_X",
+      "T_X",
+      "I_X-I_P",
+      "I_X-I_N"
+    ],
+    "bootstrap": {
+      "draws": 4000,
+      "seed": 20261218,
+      "unit": "paired episodes stratified by dataset",
+      "primary_individual_level": 0.9875,
+      "secondary_level": 0.95
+    },
+    "practical_band_pp": 0.5,
+    "score_accounting": "For each M also calculate fixed Zadd=Z(SM,A0)+Z(S0,AM)-Z(S0,A0),coefficients all1. Compare with actual Z(SM,AM) descriptively to separate decision-threshold and finite score interaction. No coefficient search or learned gate.",
+    "scope": "Finite frozen-weight functional interventions on previously exposed development tasks;not natural training counterfactuals,causal mediation,unique neural mechanisms,seed robustness or independent confirmation."
+  },
+  "proposed_budget": {
+    "GPU_count": 1,
+    "GPU_physical_index": 5,
+    "GPU_total_seconds": 2100,
+    "GPU_allocator_GiB": 2.75,
+    "GPU_process_upper_bound_GiB": 5,
+    "minimum_initial_free_GiB": 3.5,
+    "host_RSS_GiB": 8,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 120,
+    "CPU_analysis_seconds": 180,
+    "CPU_audit_seconds": 180,
+    "source_training_fits": 0,
+    "target_training_fits": 0,
+    "automatic_extensions": false,
+    "budget_basis": "Older320corner diagnostic took1055.17GPUseconds.496planned forwards scale to about27.3minutes before overhead;35minutes is a separate proposed cap,not unused time from the completed30minute extension.",
+    "incomplete_run": "Stop and preserve outputs at the cap;do not interpret a prefix or restart without an explicit amendment."
+  },
+  "implementation_status": "Not implemented or registered for execution. Existing older crossing code is reference only and hardcodes a different source model;it must not be run on this proposal unchanged.",
+  "new_model_inference_launched": false,
+  "new_training_launched": false,
+  "new_method_selected": false,
+  "major_progress_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

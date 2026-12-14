@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-19",
+  "scope": "Focused primary-method reading and overlap review before cache-only observer readout matching. Not a complete literature review or full-proof reproduction.",
+  "papers": [
+    {
+      "title": "Your Dissimilarities Define You: Complementary Learning Exploiting Class Diversities",
+      "venue": "CVPR 2026 main, official accepted PDF",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Katsikas_Your_Dissimilarities_Define_You_Complementary_Learning_Exploiting_Class_Diversities_CVPR_2026_paper.pdf",
+      "pdf_sha256": "6749044ffac16c5652de0bf0b3bd6ee40e6015b3168bf420fa0c58b12228adea",
+      "focused_read": "Introduction, RelatedWork, Sections3.1-3.4 including Eq8-19, opening supervised benchmarks and Section4 few-shot/domain-generalization paragraphs; not appendix proofs or full training details.",
+      "method": "Applies one-cold cross-entropy to negated logits, in addition to ordinaryCE; uniform or self-distilled opposite-class priors directly shape non-target activations. UniformCDL equalizes non-target logits and strengthens neural collapse; selfKD preserves asymmetric class relationships.",
+      "transfer": "Studying wrong-class relationships is already explicit prior art. Distinguish stronger support separation from transferable criteria before introducing an extra dissimilarity loss.",
+      "boundary": "Its FSL source/base training and supervised classification do not prove an extra25target-support loss will help jointCoOp+LoRA, whose supportlabel alignment isalready0.9968. Not implementingCDL or claimingneuralcollapse necessarilycausesourerrors."
+    },
+    {
+      "title": "Seeing Clearly, Reasoning Confidently: Plug-and-Play Remedies for Vision Language Model Blindness",
+      "venue": "CVPR 2026 main, official index/repository verified; method read in arXivv1",
+      "url": "https://arxiv.org/html/2602.19615v1",
+      "html_sha256": "3fe07383f64d359dcb2354f0e075caa445ffa669806d87ea624187265dbf3e10",
+      "focused_read": "Sections1-3.5 and4.1 training/evaluation setup, not all benchmark results or appendices.",
+      "method": "Learns class embeddings from boundingboxcropped frozenVFM features and synonym-augmentedtext, then trains a cross-attention visualtoken residual adapter with reconstruction andautoregressiveQA loss. Patchmax classsimilarity supplies topk textual objecthints.",
+      "transfer": "Local representation and external visual evidence can matter, but reliableobject supervision and learnedinput alignmentareseparatecapabilities fromhavingapretrainedMLLM.",
+      "boundary": "Training uses10727CODALMQApairs or361GeoBenchVLMpairs plusobjectcrops, not just5classlabelspercategory. FrozenVLM doesnotmeantrainingfree. Genericclassguidedcrossattention andexternalVFM enhancementalreadyexist; ourmedicalrolemeasurementlimitationsremain."
+    }
+  ],
+  "evidence_driven_action": "Before attributing Qwenrawvisualfusiongain to itsuniqueprior, correct the earlier DINOearlyconcat versus Qwenlatefusionscoring mismatch using fixedmatchedreadouts on eightcacheddevelopmenttasks. DINOdefaultpatchmean isfixedprimary;CLS isdescriptive,withoutbestvariantselection.",
+  "novelty_status": "Necessary observer/control diagnosis, not a newfusionmethod. Size,architecture,pretrainingandprecision remainconfounded;no language-reasoning explanationfromrawvisualfeatures.",
+  "previous_goal_turn": "Progress: completed independentlyaudited72taskreadoutfactorial, rejectedadaptationspecificreadoutsuppression, preservedpositiveobserverresult and recordedPage80. No live job or externalblocker."
+}

@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn": "progress: honest support observability, receiver-relative opportunity and candidate coverage were measured and independently audited on existing development tasks; Page258 verified. No live job.",
+  "paper": {
+    "title": "Improving Knowledge Distillation Under Unknown Covariate Shift Through Confidence-Guided Data Augmentation",
+    "method": "ConfiG",
+    "venue": "ECCV2026, title/authors verified in official accepted-paper listing",
+    "primary": "https://arxiv.org/html/2506.02294v3",
+    "official": "https://eccv.ecva.net/Conferences/2026/AcceptedPapers",
+    "read_scope": "Full3.1-3.2,4.1,AppendixA including Proposition1 and proof; AppendixL5shot setup and weaker-teacher discussion. Not complete experiments, code, all appendix tables or reproduction.",
+    "mechanism": "Missing training groups can prevent teacher knowledge transfer. Diffusion editing plus confidence guidance seeks teacher-confident/student-unconfident examples. Teacher accuracy on generated and shifted data is a substantive assumption.",
+    "theory_scope": "The fixed-function generalization-gap bound is not a guarantee that a subsequently optimized student improves test accuracy. AppendixA explicitly bounds teacher KL and requires teacher advantage on augmentations. Weak-teacher ablations exist; do not claim the paper ignores imperfect teachers.",
+    "transfer": "Investigate coverage of teacher/receiver error states before another loss. Our episode teacher is refitted from5shot and can be much weaker in medical domains; the paper's robust-teacher assumption is not established here. No diffusion generation or ConfiG reproduction."
+  },
+  "prior_art_boundary": "Hard task sampling, confidence-guided example generation and relative competence are existing ideas. This is an actual-Qwen scope check on already fixed paired source tasks, not revival of the failed DINO curriculum, a new task sampler, student training or novelty claim.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

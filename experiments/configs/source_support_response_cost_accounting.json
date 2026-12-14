@@ -1,0 +1,34 @@
+{
+  "study": "Posthoc accounting of support-response acquisition and classification costs",
+  "date": "2026-10-25",
+  "parent_run": "experiments/runs/20261025T004714_366436Z_source_support_target_binding",
+  "question": "Where does the matched-versus-crossed accuracy cost occur when the teacher reference inventory changes but query truth stays fixed?",
+  "status": "cache_only_posthoc_diagnostic_after_parent_outcomes",
+  "already_observed": "Matched-minus-crossed uniform focal accuracy -0.281343pp with97.5%conditional interval belowzero;matched student has greater source and novel support-response coupling. Joint A/B teacher-correctness cells have not been inspected for this diagnosis.",
+  "competing_explanations": [
+    "Costs concentrate around teacher answer changes under support resampling and increased copying of teacher errors.",
+    "Costs remain when both reference teachers answer correctly,so teacher answer errors alone are insufficient.",
+    "Acquired context coupling is largely true-class confidence or conditional-weight coupling,not only non-target class relationships.",
+    "Crossing changes finite regularization around a probability-mean target. This cache diagnostic cannot establish the outcome of training on that mean or a budget-matched label-only baseline."
+  ],
+  "fixed_cells": ["both_correct", "A_only_correct", "B_only_correct", "both_wrong_same_answer", "both_wrong_different_answers"],
+  "additional_partitions": ["all", "teacher_answers_agree", "teacher_answers_disagree", "each_teacher_cell_by_M_X_student_correctness_for_each_view"],
+  "measurements": [
+    "All group sizes and within-group unique image counts;these image counts overlap between contexts and are not additive.",
+    "Teacher A,B and probability-mean classification and true-label log loss;teacher probability-mean quality is not evidence for a trained mean-target student's utility.",
+    "Every student's A/B correctness,wrong-teacher copying and other errors. Mean_AB_accuracy averages two view accuracies;it is not prediction ensembling.",
+    "Matched-minus-crossed wins/losses,netcounts and rates in every fixed group. No new subgroup significance tests,thresholds or fitted selectors.",
+    "Exact full response coupling split into binary true-class confidence,non-target relation,and conditional-weight terms. This source-truth partition is explanatory only,not a query-truth deployment gate.",
+    "Replay the registered full and image-centered coupling arrays. Do not identify the non-target relation term with the image-centered coupling or assign accuracy loss causally to one component."
+  ],
+  "boundaries": [
+    "All analyses use frozen source/new-image development arrays after the main outcome was observed. Not independent confirmation or a preregistered primary comparison.",
+    "Descriptive concentration,teacher correctness and response/accuracy associations do not establish that the acquired response caused the errors.",
+    "No new student training,teacher forward,readout fit,projection,mean-target control,target adaptation,query-label fitting,checkpoint choice or hyperparameter selection.",
+    "The parent changed reference exemplars while keeping true classes fixed. Do not call the intervention an answer-changing semantic counterfactual or an annotated attribute-rule test.",
+    "A narrow diagnostic negative does not reject all support-based class comparison or all teacher distillation."
+  ],
+  "budget": {"GPU_seconds": 0, "new_fits": 0, "CPU_compute_seconds": 30, "CPU_audit_seconds": 30, "CPU_threads": 2, "host_RSS_GiB": 2},
+  "new_method_claim": false,
+  "goal_complete": false
+}

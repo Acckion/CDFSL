@@ -1,0 +1,89 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Distinguish final-readout rescue, predictive regression and source-only coordinate repair in the completed actual source-KD chain. No new neural training or GPU use.",
+  "papers": [
+    {
+      "title": "Mitigating Negative Flips via Margin Preserving Training",
+      "venue": "AAAI 2026",
+      "primary": "https://arxiv.org/html/2511.08322",
+      "official": "https://ojs.aaai.org/index.php/AAAI/article/download/37825/41787",
+      "read_scope": "Introduction,problem formulation,complete MPT method including margin-calibrated CE and double-source focal distillation,experimental setup and comparison tables. Not full appendix or code reproduction. Official PDF direct open failed;primary arXiv HTML method accessible.",
+      "method": "Training-only positive logit bias on newly added classes makes old classes require larger margins. Distill from an old model and an independently trained all-class model,with ground-truth correctness weighting,to balance old/new performance.",
+      "transfer_boundary": "Our80episodes keep the five classes unchanged across baseline/KD arms. Their class-set-expansion margin-contraction mechanism is not established here. Protecting correct old predictions or using two reference teachers is already prior art;their ground-truth correctness masks cannot be assumed available on target query images."
+    },
+    {
+      "title": "Positive-Congruent Training: Towards Regression-Free Model Updates",
+      "venue": "CVPR 2021",
+      "primary": "https://arxiv.org/html/2011.09161",
+      "read_scope": "Sections3-4 including negative flip definition and full focal-distillation objective,relative NFR and discussion limitations.",
+      "method": "CE plus distillation weighted alpha+beta times old-model correctness. Separately measures corrected errors and broken successes;ensembles also reduce predictive churn.",
+      "transfer_boundary": "Negative flips and selective preservation are established. Generic closeness to the old model can suppress useful positive flips;this is not a new CDFSL idea or a support-only correctness oracle."
+    },
+    {
+      "title": "Monitored Distillation for Positive Congruent Depth Completion",
+      "venue": "CVPR 2022",
+      "primary": "https://arxiv.org/html/2203.16034",
+      "read_scope": "Complete section3 through equations1-12 and opening experimental setup.",
+      "method": "Use photometric reprojection and observed sparse depth residuals to select teacher predictions per pixel,downweight all teachers when the reconstructed observation is inconsistent,and fall back to geometric supervision.",
+      "transfer_boundary": "An external observation-consistency test supplies evidence beyond teacher agreement. Our still-image classification datasets have no corresponding multiview calibrated geometry or sparse query labels. Arbitrary augmentation agreement is not the same physical verification signal."
+    },
+    {
+      "title": "Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution",
+      "venue": "ICLR 2022",
+      "primary": "https://arxiv.org/html/2202.10054",
+      "read_scope": "Abstract/introduction,section2,section3 intuition and assumptions,section3.4 LP-FT argument. Full long appendix proofs not audited.",
+      "method": "A poorly aligned initial head coupled to feature updates can distort pretrained features outside the training span. Fit the head before full fine-tuning.",
+      "transfer_boundary": "Final visual-head rescue and early head/feature coupling are different questions. The theorem concerns overparameterized linear models and distributional assumptions;it is not a theorem about nonlinear CoOp/LoRA on our target episodes. Warmup or staging alone is established."
+    },
+    {
+      "title": "CLIP-RD: Relational Distillation for Efficient CLIP Knowledge Distillation",
+      "venue": "2026 preprint;no conference acceptance verified",
+      "primary": "https://arxiv.org/html/2603.25383v4",
+      "version": "v4,10September2026",
+      "read_scope": "Introduction,sections3.1-3.6 including VRD/XRD objectives and orthogonal-transformation equation17,training-data setup and relevant ablation tables. Supplement proofs not audited.",
+      "method": "Add teacher-student within-modality and mixed cross-modality relation constraints to CLIP feature/contrastive distillation. Their orthogonal argument jointly rotates student image and text embeddings,leaving within-student image-text scores invariant while changing mixed teacher-student scores.",
+      "transfer_boundary": "Coordinate freedom and cross-modal relation preservation are explicit prior art. Their joint image/text rotation is not the same as rotating our student visual descriptors alone against fixed original text. It would be incorrect to claim their joint-rotation identity itself proves degraded standalone student classification. They use aligned CLIP image/text teachers and millions of paired captions;our external teacher is visual-only in this control."
+    },
+    {
+      "title": "CLIP-KD: An Empirical Study of CLIP Model Distillation",
+      "venue": "CVPR 2024",
+      "primary": "https://arxiv.org/html/2307.12732",
+      "read_scope": "Introduction and sections3.1-3.2.5 including cross-modal relation,feature and interactive contrastive losses;official indexed section3.2.6-3.2.7 and training setup.",
+      "coverage": "Feature matching and mixed teacher-student image/text objectives already constrain relevant interfaces. Adding an alignment term generically is not novelty."
+    },
+    {
+      "title": "TinyCLIP: CLIP Distillation via Affinity Mimicking and Weight Inheritance",
+      "venue": "ICCV 2023",
+      "primary": "https://arxiv.org/html/2309.12314",
+      "read_scope": "Official abstract and primary introduction;full method not newly reviewed.",
+      "coverage": "Cross-modal affinity preservation is established motivation. Large paired-image/text distillation is not our support-only protocol."
+    }
+  ],
+  "new_local_evidence": {
+    "fixed_readout_damage": "experiments/results/source_kd_readout_damage_20261023.json",
+    "source_frame_diagnostic": "experiments/results/source_kd_frame_alignment_20261023.json",
+    "source_frame_audit": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd/frame_alignment_audit.json",
+    "interpretation": [
+      "Only11of411realKDnegativeflips are correct under the tested final visual ridge. Of411,398were correct under both native text and native visual ridge;387ofthese fail both realKDfinalreadouts. This limits a final-text-only explanation,not all readout or information-loss explanations.",
+      "RealKDrescues324andbreaks411;shuffle rescues426andbreaks456. Relative toshuffle,realKDhas45fewernegativeflips but102fewerpositiveflips. This descriptive decomposition does not establish statistical significance or causal teacher-specific interference.",
+      "Source-only Procrustes removes39.65percent of heldout source squared coordinate discrepancy forrealKD,while preserving teacher relation loss and alltargetvisualGrams. Source coordinate closeness is not target task utility.",
+      "ApproximateCPUinitialtext changes31.03to29.75percent after source-only real rotation. This specific map does not restore the initial text deficit;it does not test postrotation joint training or refute cross-modal incompatibility generally.",
+      "Only EuroSAT RGB has a clear reduction in real-KD coordinate discrepancy under the global map; CropDiseases, ISIC 2018 Task 3 and ChestX move farther from native coordinates. Do not present pooled coordinate recovery as uniform four-domain repair."
+    ]
+  },
+  "scientific_position": {
+    "single_chain": "Which teacher changes add corrections beyond the jointly adapted receiver,and which costs offset them?",
+    "new_method_selected": false,
+    "not_justified": [
+      "Automatic confidence gates or margin preservation inferred from negative-flip counts alone.",
+      "Calling a global orthogonal rotation a novel CLIP distillation method.",
+      "Launching postrotation joint training as though initial-interface repair had succeeded.",
+      "Rejecting all teacher learning,readout compatibility or head/feature coupling from this single source map."
+    ],
+    "remaining": "Explain the failure to obtain incremental adapted-student corrections,including source task coverage and decision-relevant teacher signal,before selecting another intervention. Preserving old behavior alone does not explain the real-versus-shuffle contrast."
+  },
+  "new_GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_orthogonal_source_fits": 2,
+  "goal_complete": false
+}

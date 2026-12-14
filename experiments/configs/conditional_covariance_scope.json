@@ -1,0 +1,83 @@
+{
+  "study": "nonparticipant_within_class_covariance_and_pairwise_comparison",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261018T210624_336457Z_class_scope",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episodes_per_dataset": 20,
+  "scope": "CPU-only80task mechanism diagnosis with existing class-pair methods, not a novelLDA formulation, a neuralCLIPcausalintervention or an automatic revival of the failed class-scope classifier.",
+  "question": "With focalA/Bmeans,features,regularizationandpriors fixed, does adding within-class residual variation from the other3classes systematically harm A/Bclassification after jointCoOp+LoRA?",
+  "feature_banks": {
+    "adapted": "Native joint100stepCoOp+bothencoderLoRA,SDRoff,512D cachedglobalF.",
+    "frozen": "Matched initial originalCLIPglobalF, secondary only."
+  },
+  "processing": "Float64 cast of the original cachedunitFP32features, no second renormalization; exactly the original class-scope input. No new features, images, model fitting or query-dependent preprocessing.",
+  "fixed_statistics": "Classmeans from5support/class. ResidualR_i=x_i-mu_label. Focal10rowsR_f, nonparticipant15rowsR_o. One shared ridgefloor lambda=trace(RTR)/(25-1) per episode/bank, publicHECsharedcovariance regularizer1. Use this SAMElambda in all10pairs and every local/global/rotated control. Uniform5way/binarypriors from benchmark design.",
+  "margins": {
+    "global": "(x-(mu_a+mu_b)/2) dot (R_fTR_f+R_oTR_o+lambdaI)^-1(mu_a-mu_b)",
+    "local": "Same means/center/lambda, omit only R_oTR_o. Each pair remains linear.",
+    "rotated": "Replace R_o by signed-coordinate-permutedR_oQ; preserve its Gram matrix, within-class residual norms and spectrum. R_f,means,lambdaunchanged. Five individual classifiers; mean accuracies, never bestseed or score ensemble.",
+    "local_ridge_equivalent": "For k=5, multiply localmargin by k/(1+(k/2)*deltaTP_localdelta). Exactly equals focal-centered10sample ridge at the SAMElambda by ShermanMorrison. Binary decisions identical, but fiveway aggregation can differ in pair scaling.",
+    "legacy_lambda1": "Archived localpairridge and multiclassridge lambda1; also keep native joint logits."
+  },
+  "mechanical_checks": [
+    "Atlambda1, derived focalLDA scaledmargin equals every archived localpairridge margin on all100images.",
+    "Aggregating all10GLOBALpairmargins by signed sum/5 equals centered sharedGDAclass logits.",
+    "Signed coordinate permutation preserves nonparticipantGram exactly within1e-12 relative/absolute tolerances.",
+    "Independent thinSVDprecision replay; new score comparisons relative maxerror<=1e-8, archivedlambda1 identity absolute maxerror<=1e-9."
+  ],
+  "evaluation": "Fit only25support;6000querydecisions. TrueA/Bquerymembership used only in conditional binary diagnostics (300binarydecisions/episode), never to choose an inference rule. Fiveway predictions use all10pairs and uniform signed aggregation/5.",
+  "random_seeds": [
+    83471,
+    83472,
+    83473,
+    83474,
+    83475
+  ],
+  "random_seed_rule": "SeedSequence([seed,task_index,bank_index,pair_index]); no outcome-based choice.",
+  "gates": {
+    "mechanism": {
+      "local_minus_global_binary_min_pp": 0.5,
+      "rotated_mean_minus_global_binary_min_pp": 0.5,
+      "both_paired_CI95_lowers_positive": true,
+      "positive_domains_local_minus_global_min": 3
+    },
+    "utility": {
+      "local_minus_native_and_multiclass_ridge_and_global_min_pp": 1.0,
+      "local_minus_rotated_mean_and_legacy_local_and_scaled_local_min_pp": 0.5,
+      "all_paired_CI95_lowers_positive": true,
+      "positive_domains_vs_native_min": 3,
+      "worst_domain_vs_native_min_pp": -1.0
+    },
+    "continue": "Both mechanism and utility pass onadaptedfeatures. Frozen/controlresultsneverpromoted. A passedprobe still needs distinctnovelmechanism andnewtasks;pcLDA/OVOareknown."
+  },
+  "statistics": {
+    "bootstrap_draws": 4000,
+    "seed": 83476,
+    "unit": "Paired episode resampling within eachdomain,20episodes/domain,equal-domainmacro. Randommeans use five-scaled integer counts. Binarydenominator300,5waydenominator75."
+  },
+  "budget": {
+    "GPU_seconds": 0,
+    "CPU_threads": 2,
+    "CPU_total_seconds_including_prepare_diagnosis_and_audit": 300,
+    "CPU_prepare_max_seconds": 30,
+    "CPU_diagnosis_max_seconds": 120,
+    "CPU_audit_max_seconds": 140,
+    "new_neural_fits": 0,
+    "new_model_downloads": 0
+  },
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limits": [
+    "Existing80developmenttasks, not independent confirmation.",
+    "Pairwise covariance and regularizedLDA/ridgeequivalence are established; no methodnoveltyclaim.",
+    "Other-class means are excluded from the intervention; distinguishes this test from earlier zero-target nonparticipant ridgeconstraints.",
+    "Shared-GDAclasspriorisuniform; no supportLOOornewvalidationpriorartifact.",
+    "Stopthisfixedcandidateifanyrequiredgatefails; nofloor,marginaggregation,shrinkage,bankorencodersearch."
+  ],
+  "support_diagnostics": "For each pair record cosine between local/global boundary vectors, deltaTP_globaldelta/deltaTP_localdelta (must lie in[0,1]), and alignment of nonparticipant residuals with the local boundary. These are support geometry, not proof of query harm; no query-based choice."
+}

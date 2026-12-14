@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-22",
+  "paper": {
+    "title": "VOLD: Reasoning Transfer from LLMs to Vision-Language Models via On-Policy Distillation",
+    "venue": "CVPR 2026",
+    "official": "https://openaccess.thecvf.com/content/CVPR2026/html/Bousselham_VOLD_Reasoning_Transfer_from_LLMs_to_Vision-Language_Models_via_On-Policy_CVPR_2026_paper.html",
+    "primary": "https://arxiv.org/html/2510.23497v3",
+    "version": "v3,3 June2026;firstpreprint27October2025",
+    "PDF": "/tmp/cdfsl_vold_reading_20261022/main_v3.pdf",
+    "PDF_sha256": "959bc79f6359ef2ed60d7875c4d795add46f335c718f211636d464e27cc79086",
+    "access": "Officialabstractindexed;directHTMLfetch403. ReadprimaryarXivv3HTMLandPDF. Initiallyopenedv2,thenverifiedlatestv3beforeinterpretation."
+  },
+  "read_scope": [
+    "Introduction",
+    "Section3.1-3.2",
+    "Section4.1,4.3-4.5",
+    "PDFTables2,3,4",
+    "SupplementSections6,7.1,7.3"
+  ],
+  "actual_design": "Teacher-specific SFT precedes joint GRPO/on-policy token distillation. Teacher targets are evaluated at student-generated prefixes. Visual encoder stays frozen. Reward-guided masking exempts correct generated answers from imitation.",
+  "checked_example": {
+    "benchmark": "MMMU-Pro",
+    "original_MoT_SFT_then_RL": 31.0,
+    "original_MoT_SFT_then_RL_and_KD": 30.8,
+    "teacher_MoT_SFT_only": 25.8,
+    "teacher_MoT_SFT_then_RL": 29.7,
+    "teacher_MoT_SFT_then_RL_and_KD": 32.0,
+    "interpretation": "Intermediate task accuracy alone does not rank subsequent benefit from guidance in this study."
+  },
+  "causal_limits": [
+    "SFT trace source also changes correctness filtering and content;the alignment interpretation is not uniquely isolated.",
+    "Cold-start duration varies while laterRL duration is fixed;this is not a fixed-total-budget learning-order test.",
+    "A teacher fixed as parameters still gives different targets at evolving student prefixes. Our images and teacher arrays are fixed;there is no autoregressive state-distribution mechanism to import.",
+    "Correct-answer masking uses verifiable labels/rewards. Our unlabeled U and E cannot supply an equivalent correctness gate.",
+    "Printed KL naming/direction and main/appendix KL coefficients differ;no formula,coefficient or guarantee imported."
+  ],
+  "research_use": "Assess preparation by its incremental effect on later acquisition,with a matched no-guidance continuation and matched exposure/updates. Do not infer prerequisite learning from a weaker intermediate classifier alone.",
+  "current_action": "No new GPU arm or warm-start method. Existing eight fixed-horizon fits continue unchanged. Generic two-stage training and selective imitation are prior art.",
+  "goal_complete": false
+}

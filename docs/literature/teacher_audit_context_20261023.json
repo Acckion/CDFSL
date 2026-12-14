@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn": "progress: completed and independently audited a fixed-geometry residual reflection;rechecked current chain and final_integrity_audit before proceeding. Reflection is synthetic and cannot establish reference-function persistence or chance-only diversity.",
+  "new_primary_reading": [{
+    "title": "Trust-calibrated Collaborative Learning for Long-Tailed Visual Recognition",
+    "venue": "CVPR 2026 main conference",
+    "official": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhou_Trust-calibrated_Collaborative_Learning_for_Long-Tailed_Visual_Recognition_CVPR_2026_paper.html",
+    "read_pdf": "https://www.openaccess.thecvf.com/content/CVPR2026/papers/Zhou_Trust-calibrated_Collaborative_Learning_for_Long-Tailed_Visual_Recognition_CVPR_2026_paper.pdf",
+    "read_scope": "Primary PDF Introduction,complete Method3.1-3.4(Eq1-11),opening4.1datasetprotocol. Full supplement,complete experiments and empirical reproduction not read/performed. Browser403;officialPDF fetched with urllib and converted locally with pdftotext.",
+    "established": "Already identifies error propagation and erroneous expert consensus. Knowledge quality gate explicitly compares each training prediction to its ground-truth label;inverse-class-accuracy compensation avoids starving tail knowledge. CEC uses true-class comparisons to suppress average hard-negative logits and excludes the target logit from that calibration KL.",
+    "boundary": "Fully labeled long-tailed multi-expert training,not a5-way5shot support-only protocol. Tail-class imbalance is not minority-reference-head voting. Do not implement its ground-truth gates on unlabeled target images or claim bias/consensus correction novel. Its method is not empirically falsified by our diagnostics."
+  }],
+  "reused_primary_reading": [{
+    "title": "Resolving Predictive Multiplicity for the Rashomon Set",
+    "venue": "AAAI 2026 Special Track on AI Alignment",
+    "primary": "https://arxiv.org/html/2601.09071v2",
+    "prior_record": "docs/literature/teacher_residual_reflection_20261023.json",
+    "analogy": "Validation and deployment regions should be defined by the same observable disagreement condition;validation labels assess errors inside that region. This motivates the matched native-pair context control,not a claim of inventing reconciliation.",
+    "limits": "Binary tabular calibration and20percentvalidationlabels do not provide an accuracy guarantee in scarce-support multiclass CDFSL. No label modification or outlier correction is authorized."
+  }],
+  "existing_evidence": ["Prior same-true-pair posthoc persistence failed too,so invocation mismatch cannot be the sole established explanation.", "A prediction-defined region uses fewer audit images than the four overlapping true-pair memberships per image;matching the population trades against sparse conditional estimates.", "Original source-risk controls and scalar uncertainty variants have not established target improvement;this is a fixed-action qualification mechanism test,not another neural selector."],
+  "new_method_claim": false,
+  "goal_complete": false
+}

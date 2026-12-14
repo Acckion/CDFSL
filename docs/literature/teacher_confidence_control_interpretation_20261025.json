@@ -1,0 +1,35 @@
+{
+  "date":"2026-10-25",
+  "purpose":"Qualify the interpretation of the live independent-support and strong-label controls;no change to training,targets,primary contrasts or budget.",
+  "papers":[
+    {
+      "title":"Knowledge Distillation ≈ Label Smoothing: Fact or Fallacy?",
+      "author":"Md Arafat Sultan",
+      "venue":"EMNLP2023;older directly relevant counterpoint,not a new2026paper",
+      "primary":"https://aclanthology.org/2023.emnlp-main.271.pdf",
+      "read_scope":"Main sections1-5,including Eqs1-2,Tables1-5,limitations,and AppendixA.1-A.3 setup/temperature grid. Not a replication or full source-code audit.",
+      "evidence":"Four GLUE text tasks compare BERT/DistilBERT KD,selfKD,reverseKD and uniform label smoothing. KD can lower student entropy while label smoothing raises it in the reported settings. Main experiments use temperature1;the appendix also searches temperatures.",
+      "boundary":"Single seed,validation-selected hyperparameters and epochs. Confidence direction alone doesnot prove transfer of useful class relations,rule out regularization,or guarantee our image-classification gain. A data-dependent teacher target isnot equivalent to a uniform smoothing prior merely because the losses have a similar form."
+    },
+    {
+      "title":"A generalist biomedical vision-language model via multi-CLIP knowledge distillation",
+      "venue":"Nature Communications17,7352,10June2026",
+      "DOI":"10.1038/s41467-026-74120-x",
+      "primary":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13402289/",
+      "read_scope":"Methods:data curation,teacher selection,dimension alignment,Eqs3-16,classification/linear-probing protocol;main selection-threshold/softweighting and modality-ensemble analyses;discussion limitations. Not complete supplementary material,all58benchmark outcomes or code audit.",
+      "method":"Pretrain on2,911,190medicalimage-caption pairs. Nine biomedicalCLIPs judge each paired caption against fourunpaired texts;retain teacher-instance pairs with over90percent probability on the known positive. Distill global image/textfeatures with MSE and cross-model contrastive losses,retaining CLIP loss,weights0.1/50/1. Teacher768D features are projected to512D using an autoencoder scheme.",
+      "boundary":"Known caption supervision and millions of paired examples differ from25targetsupport images. The reported confidence is relative to selected text alternatives;it isnot a calibrated guarantee for a new few-shot class pair or for student benefit. Published zero-shot/linear-probe results are not our jointCoOp+LoRA protocol. Biomedical coverage doesnot establish coverage of CropDiseases or EuroSAT RGB;no new checkpoint or method adopted."
+    }
+  ],
+  "current_control_interpretation":[
+    "The live normalizedlabel arm is a distinct objective parameterization,not an implementation of uniform label smoothing or a faithful reproduction of LogitStandardizationKD.",
+    "For centered raw class scores c,r=||c||,u=c/r,the normalizedCE gradient is (g/r)(I-u*u.T)(p-onehot(y)). It removes the score-radial component. This is output-space algebra;the encoder/ridge Jacobian can mix directions,and no parameter-space orthogonality guarantee follows.",
+    "For K=5,g=4,the analytic normalizedCE upperbound is1/[1+4*exp(-4*sqrt(5/4))]≈0.956304932. Earlier source binding records reported an empiricalmaximum0.956302503,which is slightly below this analyticallimit. These numbers must not be identified. The normalization constraint was already studied;this is not a new mechanism.",
+    "This bound belongs to the auxiliary source five-class score-row normalization. The imported five-shot jointbaseline uses scale4 dotproducts of normalized image/textfeatures;it doesnot fix the norm of the five-class score row. Do not apply this source ceiling to the imported baseline.",
+    "Raw CE+forwardKL instead has score gradient8*(2p-onehot(y)-q). Its finite training may combine teacher information with confidence and optimization effects. A pointwise effective-target identity doesnot equate trained networks or their generalization.",
+    "If KD exceeds the equal-budget normalizedlabel arm,it supports a better finite recipe under these settings,not unique causal attribution to new teacher semantics. If it doesnot exceed it,the apparent gain over weak rawlabels remains insufficient for a method claim;neither result alone rejects broad KD.",
+    "Teacher dependence on candidate classes and on resampled support are different conditioning axes. Current controls isolate an aspect of support sharing at fixed class/query tasks. The biomedical confidence-selection example motivates checking what a trust statistic conditions on,but no new candidate-set diagnostic,confidence gate or parallel route is launched."
+  ],
+  "active_run":"experiments/runs/20261025T040249_017306Z_source_independent_support_control",
+  "new_experiment":false,"new_method_claim":false,"goal_complete":false
+}

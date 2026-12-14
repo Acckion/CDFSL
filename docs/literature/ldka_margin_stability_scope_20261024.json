@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-24",
+  "UTC": "2026-10-24T11:48:52.294569+00:00",
+  "paper": {
+    "title": "Learnability-Driven Knowledge Assimilation for Class-Incremental Semantic Segmentation",
+    "authors": [
+      "Xinyue Zhang",
+      "Xu Zou",
+      "Wanjia Luo",
+      "Yanjie Wang",
+      "Jiahuan Zhou",
+      "Sheng Zhong",
+      "Luxin Yan"
+    ],
+    "venue": "ICML2026, official PMLR306:161106-161135",
+    "primary": "https://proceedings.mlr.press/v306/zhang26jo.html",
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26jo/zhang26jo.pdf",
+    "pdf_sha256": "c1a40919fa3fb48cee9ed9e8c8156f0f32f689a99502618b54cc73f54055f0a6",
+    "read_scope": "Sections1-3,4.1-4.3 and main setup/comparison tables;AppendixA.1-A.6,B.1-B.4,C.9-C.11,selectedC.14. Equations15-17 and Algorithm2 visually verified on rendered pages5/23. Not all30pages,completeMADsection,allablations,codeorbenchmarkreproduction.",
+    "summary": "The paper addresses low-margin learning while retaining old classes in incremental segmentation. It combines progressive sample weighting, feature distillation with stabilization, and confusion-based decoupling. Its CE directional-curvature argument invokes top-two probability dominance. Its boundary-radius derivation is a first-order local approximation. Reported segmentation improvements concern changing class sets and background-label ambiguity, not fixed-five-class CLIP adaptation. Appendix Algorithm 2 regularizes a feature-discrepancy gradient norm. Code has not been audited."
+  },
+  "own_checked_algebra": {
+    "audit": "experiments/results/ldka_objective_scope_audit_20261024.json",
+    "feature_term": "For a frozen target and printed D=||z-t||^2, ||grad_z D||^2=4D and Hessian_zD=2I. Verified on three feature dimensions and nonlinear parameter mappings. Uniform mean conventions change constants only.",
+    "scope": "The printed surrogate alone does not supply a distinct curvature-control mechanism beyond rescaled feature KD. This does not refute the full benchmark or establish what any uninspected code implements.",
+    "margin_coordinate": "v^T H v is curvature along z+alpha(e_y-e_c); the actual class gap changes by2alpha. With pair mean fixed, curvature in gap coordinates is one quarter. Neither is a full parameter-space or finite-training stability guarantee.",
+    "not_imported": "No Hessian KD,confidence gate,margin-loss variant or curriculum selected from these formulas."
+  },
+  "same_chain_action": {
+    "existing_interface_limit": "Only11/411 older relation-KD negative flips were rescued by the tested final visual ridge. A final-text-only sufficient explanation is already limited;no repeated rotation or readout swap.",
+    "question": "Do already trained Qwen-CE students reveal useful extra comparisons when the same focal images face the existing similar-class competitors, beyond matched self/label/shuffle controls?",
+    "diagnostic": "experiments/configs/source_student_competition_transport.json",
+    "reason": "A bounded evaluation of actual fixed students under the already frozen paired source contexts separates teacher information availability from student utility. It is not a test of the LDKA theorem or a new method.",
+    "limits": "Reused source development images,one training seed,fixed support-only ridge. Context-dependent accuracy does not establish a unique neural cause or medical-domain transfer."
+  },
+  "new_GPU_seconds": 0,
+  "goal_complete": false
+}

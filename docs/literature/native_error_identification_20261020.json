@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-20",
+  "question": "Separate persistent native errors, support variation, seed variation, fixed-readout witnesses and transferable rule identification.",
+  "papers": [
+    {
+      "title": "CLEAR: Calibrated Learning for Epistemic and Aleatoric Risk",
+      "venue": "ICLR2026 per publication/indexed OpenReview record; author arXivv2 read, not reviewed PDF bytes",
+      "primary": "https://arxiv.org/html/2507.08150v2",
+      "review_record": "https://openreview.net/forum?id=RY4IHaDLik",
+      "PDF_sha256": "290500f6c1e4cf52c0dd2d4c211210f168d5fd4c919d13f6cc5ed64d5e7d62ec",
+      "read_scope": "Sections2.1-2.4 plus abstract; conditional-coverage distinction and calibration, not a full proof/code reproduction",
+      "method": "PCS-selected/bootstrap ensemble interval plus residual quantile-regression interval; relative scaling chosen on validation then split-conformal calibration for a fixed ratio.",
+      "transfer": "Keep sources of uncertainty and their measurement procedures separate. Repeated wrong classification is not itself evidence of aleatoric uncertainty.",
+      "excluded": "Regression assumptions, estimator consistency and independent calibration do not hold automatically for our five adapted classifiers. No risk, conditional coverage or uncertainty calibration guarantee transferred."
+    },
+    {
+      "title": "What Do Tabular Foundation Models Compute In Context? In-Situ Representation Refinement through Attention-Gated Updates",
+      "venue": "September23,2026 arXivv1 preprint; reviewed venue not verified",
+      "primary": "https://arxiv.org/html/2609.27679v1",
+      "PDF_sha256": "b66a72da34a3d862677033e3205b691b2c775d90fd89c54ad998a68f058121c9",
+      "read_scope": "Abstract,Sections3.1-3.2,selected6.3 and AppendicesE.1-E.2,G.1; not full benchmark/code/proof reproduction",
+      "method": "Label-dependent leave-one-out soft-neighbor corrections of support states, kernel extension to queries, attention/gating contextual stack. A support-state descent guarantee is not a query generalization guarantee.",
+      "intervention": "Keep one block query output fixed, skip its support update, then continue later blocks. Tests whether later query use benefits from changed support states. Authors distinguish this effect from mediation by the leave-one-out objective.",
+      "sparse_identification": "G.1 varies rule labels on fixed coordinates and controls independent rows versus repeats. At32 unique rows deeper model identifies fewer candidate rules, while at128 both identify all and deeper model improves prediction loss. This separates finding a rule from executing an identified rule in its controlled setup.",
+      "transfer": "Borrow interventions separating identification, execution and query transfer rather than adding a generic support Transformer or TabPFN head. Our actual image rules are unknown, so their controlled labels/coordinates test is not directly available.",
+      "excluded": "Their72 geometry episodes use1024 support rows. No automatic5shot transfer, novelty claim, direct gradient equivalence or query guarantee. Benchmark-informed continuation is not pristine held-out model selection."
+    }
+  ],
+  "prior_art_guard": [
+    "docs/literature/tabular_readout_followup_20261019.json",
+    "docs/literature/pairwise_rule_induction_20261010.json"
+  ],
+  "relation_to_diagnostic": "Cohorts characterize finite errors. They do not identify a rule, explain why a fitted CLIP function failed, or authorize a new module."
+}

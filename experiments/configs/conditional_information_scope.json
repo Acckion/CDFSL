@@ -1,0 +1,37 @@
+{
+  "study": "Actual teacher conditional allocation utility at fixed true-class score",
+  "date": "2026-10-21",
+  "parent": "experiments/runs/20261020T120915_327273Z_teacher_function_consistency",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "nested_descriptive_episode_ids": [2,3],
+  "data_role": "All72 tasks previously inspected development data; the nested8 are not independent replication. This is a privileged diagnostic counterfactual,not a deployable classifier.",
+  "four_part_card": {
+    "specific_failure": "Conditional-only supervision fits support without established query classification benefit. Earlier external utility uses full teacher scores,and earlier nonwinner permutations preserve TEACHER argmax rather than the GROUND-TRUTH class excluded by this supervision. Thus utility of exactly the conditional allocation remains an unverified premise.",
+    "competing_explanations": "Hconditional: assignment of the four false-class scores provides extra decision utility even when true-class score and all scalar teacher quality are held fixed. Hother: observed full-score fusion utility need not depend on this allocation beyond native ranking. A positive diagnostic does not distinguish poor support identification,student extension or optimization.",
+    "targeted_diagnostic": "For each actual4shot teacher and query,hold the true-class coordinate and value fixed;enumerate all24 assignments of the other4 values. Also assign those values in descending native non-target rank. Preserve per-query teacher correctness,NLL,Brier,entropy,sorted scores and probabilities. Compare fixed full5class native+teacher fusion with original allocation. Report identical native-top2-restricted fusion secondarily. No new training,forward,weight or label-dependent deployment policy.",
+    "falsifiers_and_decision": "Only a REAL advantage of at least.5pp over EACH exact-permutation expectation and native-guided allocation,with both descriptive95 paired lower bounds above0 and at least2 positive domain means per contrast,supports prioritizing this conditional-component opportunity. If a contrast upper95 is below.5pp,it weakens the prespecified practical premise for this execution system. Other outcomes are inconclusive,not equivalence or broad rejection;no automatic larger run. A pass still does not prove conditional information alone is sufficient,acquired,novel,or useful in all4domains."
+  },
+  "interventions": {
+    "REAL": "Unchanged actual five4shot ridge.8 teacher scores. Each teacher's accuracy is evaluated separately then averaged,not score/prediction ensembling.",
+    "GT_PERM": "Keep ground-truth coordinate/value and enumerate all24 permutations of the remaining4 values. This differs from the previous predicted-top1-preserving intervention. The full sorted vector and teacher true-class probability remain fixed;teacher wrong-class identity/confusion may change.",
+    "GT_NATIVE_RANK": "Keep ground-truth coordinate/value,assign descending remaining values to descending native scores on those4 classes. Stable class-index tie order. This matches baseline ranking without importing an external wrong-class ordering.",
+    "ties": "If teacher true-class score equals the maximum false-class score exactly,all interventions are identity for that row,avoiding a teacher-correctness change from argmax index ties. Native top2 uses stable descending class-index order;pair-fusion tie keeps native top1.",
+    "normalization": "Exactly historical per-row class-center/L2 normalization then equal-weight sum. Permute the normalized teacher values by the same permutation to avoid order-dependent roundoff. Independently verify renormalized raw-score permutations agree within3e-12 and give identical predictions."
+  },
+  "primary": ["REAL_fusion_minus_GT_PERM_fusion", "REAL_fusion_minus_GT_NATIVE_RANK_fusion"],
+  "secondary": "Full teacher correctness/proper-score invariant checks;fixed native-top2 fusion for each intervention;72task per-domain effects;the existing8tasks ep2/3 reported descriptively with no replacement of the primary. Do not select a policy or coefficient.",
+  "statistics": {"seed":84271,"bootstrap_samples":8000,"interval_level":0.95,"method":"Paired18episodes/domain,equal4domain macro;average actual5fold and24permutation accuracies inside each episode before resampling. All intervals descriptive under adaptive reuse,not fresh confirmatory significance. Shared bootstrap draws for contrasts."},
+  "budget": {"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_seconds":90,"CPU_analysis_seconds":120,"CPU_audit_seconds":240,"CPU_total_seconds":450,"memory_GiB":1,"new_neural_fits":0,"new_encoder_forwards":0,"raw_image_reads":0,"downloads":0},
+  "query_labels_used_in_counterfactual_definition": true,
+  "query_label_tuning": false,
+  "query_images_used_for_adaptation": false,
+  "new_method_claim": false,
+  "limits": [
+    "Ground-truth coordinate selection uses evaluation labels only to define a privileged diagnosis;this intervention is not allowed in an inference method or a teacher-free performance claim.",
+    "Preserving teacher true-class confidence does not mean confidence is unnecessary;its interaction with the allocation remains in the fixed fusion.",
+    "Fused accuracy changes are functional dependence,not a unique causal account of KD training or semantic attributes.",
+    "Individual teacher correctness and proper scores stay fixed,but teacher confusion matrices and original input-response bindings need not.",
+    "Existing fixed8task finite conditional/RAW controls retain their uncertainty. No new source,probe generator,derivative loss,head or GPU fit is registered here."
+  ]
+}

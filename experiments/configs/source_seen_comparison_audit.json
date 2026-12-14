@@ -1,0 +1,80 @@
+{
+  "study": "Observed source-training comparisons versus already evaluated new images",
+  "date": "2026-10-24",
+  "project_target_identifiers": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "schedule_run": "experiments/runs/20261024T060733_351499Z_source_shared_label_kd",
+  "baseline_run": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping",
+  "teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "ce_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "self_run": "experiments/runs/20261024T111846_727971Z_source_native_self_teacher_control",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "banks": [
+    "baseline",
+    "Qwen",
+    "ce_labels",
+    "ce_kd_real",
+    "ce_kd_shuffle",
+    "ce_kd_self"
+  ],
+  "four_part_card": {
+    "failure": "A more faithful teacher-directed source student has not established a stable incremental classification gain on new source images. Existing control losses change correction and retention together. The exact512training comparisons have not been exhaustively evaluated at the final matched CE/KL checkpoints.",
+    "mechanisms": [
+      "Teacher-directed fitting is absent even on the observed source comparisons.",
+      "Teacher-directed fitting is acquired on those comparisons but remains weak on new images.",
+      "Teacher-directed fitting transfers to new images but follows teacher errors or trades off already learned label decisions; prediction fidelity alone is then inadequate."
+    ],
+    "diagnostic": "Evaluate all512recordedtrainingcomparisons for the same6fixed final banks. Independently reconstruct all3072ridgeheads. Decompose teacher fit and exact decision wins/losses by originalCLIP/label-only/teacher correctness. Reuse all384already saved new-image score arrays for matched metrics and replay old counts. No intervention or new checkpoint.",
+    "interpretation": [
+      "A lower deterministic source teacher KL with classification costs cannot establish useful acquisition; inspect both together.",
+      "Improved source fit with no new-image fit indicates a descriptive acquisition-to-transfer discrepancy,not a unique capacity,optimization or semantic cause.",
+      "Improved teacher fit on both doesnot justify a missing-learning explanation; teacher-error and teacher-correct costs distinguish possible paths. Counts and one seed are descriptive,not proof of causality.",
+      "Near-perfect label-only source correctness or small teacher-exclusive cohorts limit incremental-knowledge measurement. Do not infer teacher uselessness or automatically mine harder tasks.",
+      "These are deterministic deployment features,not dropout-on training activations. Historical per-step losses cannot be directly compared to final cache losses or used as convergence evidence.",
+      "No conditional metric,cohort,context or checkpoint is promoted to primary after results; no automatic training,gate or coefficient search."
+    ]
+  },
+  "readout": {
+    "way": 5,
+    "shot": 5,
+    "query_per_class_training": 5,
+    "ridge_lambda": 1,
+    "prior": 0.2,
+    "preprocess": "unit rows; support mean and RMS; fixed existing task_numpy convention",
+    "probability": "softmax(4*centered-unit-direction)"
+  },
+  "analysis": {
+    "training_tasks": 512,
+    "training_query_allocations": 12800,
+    "new_image_contexts": 384,
+    "metrics": [
+      "accuracy",
+      "teacher direction MSE",
+      "teacher KL",
+      "binary KL",
+      "weighted conditional non-target KL",
+      "all8B/L/Tcorrectnesscells",
+      "exact real-versus-label/shuffle/self correct transitions",
+      "teacher-wrong decision inheritance versus third-class mistakes"
+    ],
+    "statistics": "Exact finite paired accounting only. Training and new-image populations differ; no train-versus-validation causal or independent-sample inference. Existing new-image conditional intervals remain authoritative; no new success p-values."
+  },
+  "budget": {
+    "CPU_total_seconds": 300,
+    "CPU_threads": 2,
+    "host_RSS_GiB": 1.5,
+    "GPU_seconds": 0,
+    "new_neural_fits": 0,
+    "new_visual_forwards": 0,
+    "new_classifier_solutions": 3072,
+    "downloads": 0,
+    "automatic_extension": false
+  },
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

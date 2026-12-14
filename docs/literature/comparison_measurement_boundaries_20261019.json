@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-19",
+  "scope": "Focused primary method reading while the registered comparator runs; no run setting changes.",
+  "papers": [
+    {
+      "title": "Kernel-Based Steering of CLIP with Vision-Language Model Preferences",
+      "url": "https://arxiv.org/html/2609.32203v1",
+      "status": "September2026preprint; no peer-reviewed venue verified",
+      "sections_read": [
+        "2.1-2.5",
+        "3.1",
+        "D.7",
+        "E.1"
+      ],
+      "method": "ASK elicits criterion-conditioned pair ratings, projects group matrices toPSD, then trains both CLIP towers with kernel matching and frozen-distribution anchoring.",
+      "boundary": "Comparison distillation, explicit criterion steering and image-order checks already exist. It uses1000adaptationimages,3000updates and much larger judges; neither25supportcriterioninduction nor medicalmeasurement is established. The class-pair-mean control loses instance variation and underperforms individual judgments. Agreement with a judge is distinct from class-label retrieval utility.",
+      "transfer": "Validate teacher measurements and retain same-observer feature controls before distillation; infer support-specific criteria only after measurement viability."
+    },
+    {
+      "title": "Similarity Is Not Logic: Factored Inference for Dual-Encoder Vision-Language Models",
+      "url": "https://arxiv.org/html/2607.23052v1",
+      "venue": "ICML2026 verified https://proceedings.mlr.press/v306/alshehri26a.html",
+      "sections_read": [
+        "3",
+        "4.1-4.3",
+        "5.3"
+      ],
+      "method": "Separate atomic concept scores from explicit Boolean execution. LCSE calibrates frozen scores using held-out COCOdata, parses constraints, and corrects holistic rankings.",
+      "boundary": "Controlled object-concept/operator supervision isolates execution failure when perception works. Our disease labels provide neither verified attribute facts nor an executable rule. Reliable global classification does not establish reliable individual clinical measurements.",
+      "transfer": "Distinguish missing evidence from incorrectly combined evidence before adding a rule executor. A parser or external logic alone cannot repair unmeasured attributes."
+    }
+  ],
+  "current_action": "Registered same-model2image comparison and support-only additive score diagnostic. No ASK/LCSE training, medical parsing or new model download."
+}

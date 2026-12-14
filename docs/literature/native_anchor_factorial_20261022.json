@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-22",
+  "single_question": "Can relative-response learning change original decision levels, and does preserving the native function enable evidence-specific classification gains?",
+  "new_primary_reading": {
+    "title": "Compress What You See, Not What You Say: Anchored Context Distillation for Latent-Observation Software Engineering Agents",
+    "status": "arXiv2609.31430v1,25September2026preprint;acceptanceunverified",
+    "url": "https://arxiv.org/html/2609.31430v1",
+    "read_scope": "Methods2.1-2.4includingequations1-2;3.3;AppendixB.3-B.4,D.3-D.7,E.4. Notfullbenchmarkreproduction orcodeaudit.",
+    "method": "Latent-view imitation plus full-text KL to the unchanged base agent. The teaching model and preservation reference can differ. Cached targets and separately normalized losses use lambda1.",
+    "relevance": "Better read-back isnot sufficient for agent performance. Separate acquiring a new capability from preserving the original input behavior.",
+    "limits": "Overallfull-window compression still loses performance. Some ablations use20tasksselectedfrompreviouslysolvedcases andearlystop external-reference runs;not independentproof. A larger teacher isnot uniformlybetter. Longlanguagecontexts differ from25support images. No agentperformance numbers or guarantee imported.",
+    "novelty_boundary": "Functional self-anchoring,distinct teaching/retention references andtwo-view KL arealreadycovered. Our proposednativeKL is a diagnostic instrument,not itself a newpaperidea."
+  },
+  "already_read_relevant_work": [
+    {"record":"docs/literature/response_retention_coverage_20261021.json","paper":"Continual Distillation of Teachers from Different Domains,CVPR2026","overlap":"Previous-student KL onexternal inputs;retention andtransfer withadditional observations arealreadypriorart. No newfull-method readingclaimthisturn."},
+    {"record":"docs/literature/class_pair_function_identification_20261021.json","overlap":"Generic input-response/Jacobian matching andabstractadditivefunctionambiguityalreadyknown."}
+  ],
+  "discovery_only": [
+    "ICLR2026StPRofficialabstractread;no methodsorfeature-preservationimplementationadopted.",
+    "Condition-anchored distillation arXiv2610.06940discovered;v1HTML404,no methodreadingclaim."
+  ],
+  "own_hypothesis_not_result": "For eachimageanditsviews,addingthe sameclass-vector tooriginalandchangedlogitsleavesa purelogit-incrementresponseunchanged. Theactualneurallearner may useoriginal-leveldrift while reducingresponse loss. This invariance alone doesnotestablish thatmechanism inCLIP.",
+  "required_controls": "none/real/shuffledresponse crossedwith native-original-anchoroff/on. Only three newanchor-oncells;reuse archivedoffcells afterfullpathreplays. Anchor uses nativeCLIP outputs,not externalteacher originalclassanswers. Evidence-specific benefit andinteraction mustbe separated fromordinary pointKDpreservation.",
+  "protocol": "Same16developmenttasks,U40/E35split andseparateunlabeled-adaptationprotocol. No newquerytruthor Eanchors inupdates. No newmethodorinductivegain claim."
+}

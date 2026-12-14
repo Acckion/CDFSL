@@ -1,0 +1,7 @@
+{
+  "date": "2026-10-19",
+  "clarification_for": "docs/literature/support_statistics_20261019.json",
+  "Raviv_read_scope": "Sections1-3 primary full-text passages were available. Section11 was available as a publisher primary excerpt; subsequent attempts to fetch the full conclusion returned403. Do not treat that section as a full-text audit.",
+  "StableQDA_read_scope": "Downloaded official PMLR PDF; focused Sections3-4.4 and5.1 only, not proofs or all40pages.",
+  "effect_on_registered_experiment": "None: no scientific setting, gate, source prediction or input changes."
+}

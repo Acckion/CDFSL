@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-24",
+  "purpose": "Identify a single finite control for the binary-target versus conditional-weight ambiguity.",
+  "literature": [
+    {
+      "title": "Decoupled Knowledge Distillation",
+      "venue": "CVPR2022;older closest prior",
+      "primary": "https://arxiv.org/html/2203.08679v2",
+      "scope_this_turn": "Reread3.1and3.2-3.3confidence coupling;previous readings retained. Not a newpaper count.",
+      "boundary": "Target/rest decomposition and removing confidence-dependent non-target suppression are prior art. The proposed control is not a novelDKD method."
+    },
+    {
+      "title": "Difficulty-aware and relational decoupled knowledge distillation",
+      "venue": "Neurocomputing692,133850,September2026",
+      "primary": "https://www.sciencedirect.com/science/article/pii/S0925231226012476",
+      "scope": "Publisher abstract,introduction and section snippets only. Full methodology unavailable via accessed page;not counted as a fullpaper read.",
+      "coverage": "Abstract describes per-sample temperatures,difficulty-ranking supervision,and centered non-target similarity. Do not claim confidence/relational coupling is unexplored."
+    }
+  ],
+  "elementary_loss_audit": {
+    "record": "experiments/results/source_binary_weight_audit_20261024.json",
+    "definition": "Teacher a=q_y,r=q_non/(1-a);donor mass a'. Student b=p_y,s=p_non/(1-b). L=-log b+KL(Ber(a')||Ber(b))+(1-a)KL(r||s).",
+    "implementation_identity": "L equals original CE+KL plus(a-a')*(log b-log(1-b))+H(a)-H(a'). This stable binary correction avoids reconstructing an off-manifold teacher probability and preserves the original conditional weight.",
+    "unconstrained_minimum": "Both the new control and the earlier mass-shuffled control have optimum b=(1+a')/2,s=r. L-[2H((1+a')/2)-H(a')]=2KL(Ber((1+a')/2)||Ber(b))+(1-a)KL(r||s).",
+    "why_fixed_norm_does_not_create_a_wrong_class_optimum": "Let u=p_y,v=p_j>u, w=1-a in[0,1],B=1-a',A=1+a'. Swapping logits y,j preserves centered norm. Loss difference=(w*r_j-A)log(v/u)+(w-B)log((1-v)/(1-u)). If w>=B both terms are negative. If w<B, u+v<=1 implies log((1-u)/(1-v))<=log(v/u),so difference<=[-w(1-r_j)-2a']log(v/u)<0. A global score-space minimizer cannot strictly misrank y. This is an elementary audit,not a newKD theorem.",
+    "scope_limit": "The correct-ranking/same-optimum facts are pointwise. They do not prove shared CLIP-LoRA realizability,finite optimization,seed robustness,teacher acquisition or new-image utility.",
+    "numerical_check": "All12800source targets;direct/correction losses agree to3.56e-15,normalized-score gradients6.51e-19,25804fixed-sphere swap witnesses have negative loss changes. No neural model evaluated."
+  },
+  "four_part_card": {
+    "failure": "Mass reassignment improved source point accuracy but lost29of52old teacher-exclusive correct allocations,retaining23andgaining17. It moved both binary supervision and conditional loss weights.",
+    "mechanisms": [
+      "Loss of appropriate per-image conditional weighting contributed to those lost corrections.",
+      "Original binary confidence or its interaction with shared-feature/readout learning is necessary;restoring relation weight will not separate correction and repair costs."
+    ],
+    "targeted_control": "Keep the previous mass-shuffled binary targets and original conditional relations;restore only the original(1-a)conditionalKLweights. Same per-step/class weight multiset,source schedule,hardlabels,optimizer,seed,horizon and finalcheckpoint. One additional source fit.",
+    "support": "Relative to mass-shuffled,more teacher-exclusive corrections and recovery of fixed29lost cases,while retaining CE-label repairs and overall classification. Track new breaks and reciprocal tradeoffs.",
+    "falsifier": "Failure to recover the predicted useful corrections at sufficient precision weakens the weight-binding explanation. Recovery that only restores the old repair cost leaves the central tradeoff unresolved. Wide intervals are inconclusive."
+  },
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

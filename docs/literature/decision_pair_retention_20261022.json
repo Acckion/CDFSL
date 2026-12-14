@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Bound the novelty and causal interpretation of the actual teacher comparison-retention audit; one evidence chain, no new neural method selected.",
+  "papers": [
+    {
+      "title": "Test-Time Distillation for Continual Model Adaptation",
+      "venue": "Findings of CVPR 2026, not the CVPR main proceedings",
+      "official": "https://openaccess.thecvf.com/content/CVPR2026F/papers/Chen_Test-Time_Distillation_for_Continual_Model_Adaptation_CVPRF_2026_paper.pdf",
+      "primary_read": "https://arxiv.org/html/2506.02671v3",
+      "version_date": "2026-04-30",
+      "scope_read": "Main sections3-4.4,5.1 protocol, AppendixB confidence binning, AppendixC.1-C.2 including the confidence-error assumption and two lemmas. Not full experiments, code reproduction, or all appendices.",
+      "method": "CoDiRe blends CLIP and the current classifier in log-probability coordinates, weights the teacher by exp(MSP), uses confidence-weighted soft-label distillation and within-batch OT rectification, and resets selected layers across continual domain shifts. The blended teacher itself is used for inference.",
+      "direct_overlap": "Combining baseline and teacher before distillation, accounting for cross-model confidence, and preserving target expertise are already covered. Composed-target KD is not a new method contribution.",
+      "boundary": "Continual adaptation of source-trained fixed-label classifiers on unlabeled test streams, rather than novel five-way classes learned from25 support images. Inference still evaluates the VLM. Its AppendixC expert set is defined by correct top1 and relies on a high-MSP error bound; it does not certify individual class-pair reliability when neither model's top1 is correct. The blended formula can still select a third class: the theory's scope does not prove such evidence is absent or that CoDiRe fails on our setting.",
+      "transfer": "Evaluate the decision actually used with the native model, and distinguish a teacher's overall confidence from reliability of its specific native/challenger comparison. Do not transplant MSP weighting or OT without validating their assumptions."
+    },
+    {
+      "title": "Decoupled Knowledge Distillation",
+      "venue": "CVPR2022; established prior art, not a new2026 paper",
+      "primary_read": "https://arxiv.org/html/2203.08679",
+      "scope_read": "Section3.1 exact KL decomposition and3.2 TCKD/NCKD investigations; not all experiments or supplement.",
+      "finding": "Classical KL equals TCKD+(1-p_teacher_trueclass)*NCKD. Non-target relationships and the weighting that suppresses their transfer are established research subjects.",
+      "boundary": "Uses the true target class to define the decomposition in supervised classification. Our U/E labels cannot construct deployable class partitions. Its algebra does not show that our observed E reversals are caused by objective weighting; current U comparisons are already mostly acquired. Pairwise/ranking losses are not novel on their own."
+    },
+    {
+      "title": "Does Knowledge Distillation Really Work?",
+      "venue": "NeurIPS2021; established prior art",
+      "primary_read": "https://arxiv.org/html/2106.05945",
+      "scope_read": "Sections5.2-6.2: teacher-data recycling, training/test fidelity, augmentation, finite optimization and initialization experiments; not a full-paper or supplementary review.",
+      "finding": "Teacher agreement, generalization, and success on distillation inputs are distinct. Both data and optimization explanations require actual measurement, rather than treating imperfect imitation as a capacity proof.",
+      "boundary": "Their often-poor training fidelity differs from our155/160 native-context U agreement. Their CIFAR/self-distillation experiments do not explain the current new-image losses. Generic fidelity/accuracy separation is prior art."
+    },
+    {
+      "title": "Towards Effective Foundation Model Adaptation for Extreme Cross-Domain Few-Shot Learning",
+      "venue": "ICCV2025",
+      "primary": "https://openaccess.thecvf.com/content/ICCV2025/papers/Zhou_Towards_Effective_Foundation_Model_Adaptation_for_Extreme_Cross-Domain_Few-Shot_Learning_ICCV_2025_paper.pdf",
+      "scope_read": "Official PDF section3 MCR/DGA/training and4.1 protocol rechecked in preceding literature turn; section4.3 and limitation passages also inspected. Not independently reproduced.",
+      "finding": "Already contrasts direct logit/feature KD and decision fusion with masked feature reconstruction and CLS-patch association. The task expert is randomly initialized and jointly trained, not a frozen stronger foundation teacher.",
+      "boundary": "Cannot frame our contribution as merely discovering that direct alignment can be harmful or replacing it with relational alignment. The specific transfer of support-defined useful native/challenger comparisons still needs evidence beyond this diagnostic."
+    }
+  ],
+  "previous_turn_CDFSL_reading": {
+    "STARTUP": "https://arxiv.org/html/2010.07734 ; section4 and5.1 target20percent unlabeled protocol read",
+    "Dynamic_Distillation": "https://proceedings.neurips.cc/paper/2021/file/1d6408264d31d453d556c60fe7d0459e-Paper.pdf ; sections3-4.1 read",
+    "CLDFD": "https://arxiv.org/html/2311.02392 ; sections3-4.1 read",
+    "PromptSRC": "https://arxiv.org/html/2307.06948 ; section3.2 read; adjacent CLIP adaptation, not direct standard four-target CDFSL",
+    "PromptKD": "https://arxiv.org/html/2403.02781 ; section3.2 shared class vectors/projector/KL read; additional domain unlabeled pool",
+    "TheProfessor": "https://arxiv.org/html/2606.23897 ; sections3-4.1 read;2026preprint/single-seed, not established peer-reviewed CDFSL evidence",
+    "abstract_only_not_method_review": ["Task-Aware Knowledge Prompt and Distillation,ICME2025", "Prompt-Guided Cross-Network Distillation for Open-Set Cross-Domain Few-Shot Hyperspectral Image Classification,TGRS2026"]
+  },
+  "current_falsifiable_question": "Why are teacher comparisons that overturn native decisions mostly executed on U but often lost on E? Distinguish rule usefulness, support identification, actual student acquisition, and new-image net correction.",
+  "conditional_remedy_not_selected": "If further evidence localizes a transferable class-pair rule, supervise or otherwise preserve that rule at the same decision interface while protecting useful native comparisons. A pair loss, shared classifier, composed teacher or confidence gate is already prior art and cannot be promoted to a new idea without its specific failure mechanism and matched intervention.",
+  "claim_boundary": "The current sphere repair uses E teacher outputs and is a label-free construction but privileged evaluation-time diagnostic. It does not establish a supervised5shot single-model gain, support-only reliability estimation, student realizability or independent confirmation."
+}

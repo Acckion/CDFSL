@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-23",
+  "study": "Source-trained baseline-relative correction risk, fixed cached diagnostic",
+  "source_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "source_features": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping/source_features.npz",
+  "target_result": "experiments/results/teacher_mean_predictive_20261023.json",
+  "literature": "docs/literature/reference_conditional_value_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "The fixed reference-stability gate discards many useful teacher/native changes. It models repeated-reference agreement, not the expected correction minus damage relative to native.",
+    "competing_mechanisms": "An outcome-trained, role-based value estimate may distinguish changes missed by stability. Alternatively source score/outcome relations may not transfer across domains or from frozen ridge to joint CoOp+LoRA. A generic direct-risk estimator or source base rates may explain any result rather than the reference-conditional factorization.",
+    "targeted_diagnostic": "Train established reference-conditional risk and matched direct-risk baselines only on cached miniImageNet train queries. Freeze all models before source validation and target labels. Use the actual five-head teacher and same fixed unit-logit fusion on target E525. Evaluate matched frozen CLIP ridge and original joint baseline separately. This is teacher-at-query decision selection,not student distillation or a novel loss.",
+    "falsifiers_and_scope": "If source-held-class proper scores do not improve or target gains are explained by same-count random acceptance,do not claim transferable value selection. If direct-risk or shuffled outcome controls match the effect,do not claim a reference-conditional mechanism. Differences between frozen/native receivers delimit transfer but do not identify adaptation causality. Small reused tasks do not reject all value estimation or authorize student training."
+  },
+  "teacher": "Frozen unit Qwen mean2048 features;five balanced4shot heads,training-only origin/RMS,ridge.8,uniformprior.2,logitfactor4,mean of five softmax vectors. Exactly replay archived target teacher probabilities.",
+  "source_receiver": "Frozen unit CLIP final512 features;full25support ridge.8 with support-only origin/RMS,uniformprior.2 andlogitfactor4.",
+  "receivers": ["frozen_ridge", "joint_native"],
+  "candidate": "A=receiver top1;B=top1(unit-centered receiver logits + unit-centered log teacher mean probability). Only consider A!=B; otherwise retain A exactly.",
+  "role_features": ["base_p_A", "base_p_B", "teacher_p_A", "teacher_p_B", "teacher_p_top", "base_p_teacher_top", "base_top_probability_gap", "teacher_top_probability_gap", "base_entropy_over_log5", "teacher_entropy_over_log5", "candidate_is_teacher_top"],
+  "base_probability": "softmax(4*unit-centered base logits),fixed for both source andtarget;not assumed calibrated.",
+  "risk_models": {
+    "reference_conditional": "Onchangedsourcequeries,fit r=P(Awrong|features),c=P(Bcorrect|Awrong,features). Predicted gain=r*c-(1-r). Because A!=B, B is necessarily wrong when A is right;no third conditional head is needed.",
+    "direct_risk": "Samefeatures andtwo binarylogistic fits:r=P(Awrong),s=P(Bwrong);gain=r-s. Parameter-count matched to reference_conditional.",
+    "teacher_role_only": "Same reference-conditional construction,using feature indices2,3,4,7,9,10. A/B roles still depend on receiver;only its numeric confidences are removed.",
+    "shuffled_reference_conditional": "Same fullfeatures andmodel asprimary,permute paired(Awrong,Bcorrect) outcomes within each source task's changed rows,seed20261023. Preserves joint outcome counts,breaks image binding."
+  },
+  "fit": "One fixed L2 logistic solver,sum BCE +.5*||coefficient||^2,unpenalized intercept,source-train-only standardization,max50Newtoniterations,backtracking. Constant Jeffreys-smoothed probability for a single-class outcome. No regularization,feature,threshold orcheckpoint selection.",
+  "decision": "Accept originalB iff predictedgain>0;otherwise retainA. No new candidate class,no threshold sweep. Also preserve native,pointfusion and existing0.9empiricalstabilitygate for joint_native.",
+  "assessment": "Source train128tasks/64classes andvalidation96tasks/16classes are existing development cohorts,not fresh confirmation. Target15oldtasks/E525 exactly inherited,no newtarget images or labels. Report proper scores and harmful/helpful ranking,correct/rescue/break/acceptance per task/domain,and same-task same-count random acceptance expectation. No statistical equivalence claim or automatic keep/kill threshold.",
+  "audit": "Registered settings before fits;cache hashes and image-assignment parity;synthetic ridge/SVD and finite logistic checks;actual targetteacher replay;score/role permutation invariance away from ties;freeze models and predictions before target truth join;replay outcome identities and unchanged input hashes.",
+  "budget": {"CPU_wall_seconds": 120, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "neural_fits": 0, "visual_forwards": 0, "new_references": 0, "risk_logistic_fits": 8, "teacher_head_fits": 1195, "teacher_head_audit_replays_included": 75, "frozen_receiver_fits": 239},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

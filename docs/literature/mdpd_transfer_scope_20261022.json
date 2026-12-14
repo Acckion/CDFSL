@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-22",
+  "active_chain": "Why useful external evidence fails to transfer through scarce-support adaptation;no new method arm.",
+  "paper": {
+    "title": "Memory-Efficient Transfer Learning with Fading Side Networks via Masked Dual Path Distillation",
+    "venue": "CVPR 2026",
+    "primary": "https://arxiv.org/html/2604.09088v1",
+    "venue_verification": "https://openaccess.thecvf.com/CVPR2026?day=2026-06-06",
+    "code": "https://github.com/Zhang-VKk/MDPD",
+    "code_access": "Author repository presently exposes README only,with code promised later. No executable implementation orcheckpoint verified.",
+    "read_scope": "Primary HTML introduction,sections3.1-3.3,4.1,selected4.2,4.3tables5-6,AppendixB andselectedE. Not all results,PDFfigures orcomplete proofs.",
+    "method": "Backbone teaches features to a smaller side network;the task-trained side network teaches logits back to the backbone. Backbone LayerNorm scale/shift andfinal head are updated. Shallow features use direct imitation;deep features use masked-token generation through a projector. Side network is discarded for inference.",
+    "evidence": "Retrieval/QA/grounding,GLUE andVTAB-1K transfer experiments;the latter has1000trainingimages/dataset ratherthan25support. Ablations vary distillation directions andretained/discarded side inference.",
+    "limits": "Its direction/representation ablations establish outcomes inits own transfer setup,not our four target domains orwhy our100step response/retention fit misses. It includes CLIP-based tasks butdoesnot solve episodicCDFSL. Table6 retains a small side-versus-faded performance gap,so do not restate the abstract as exact equality.",
+    "novelty_boundary": "Bidirectional teaching,teaching different knowledge through different interfaces,temporary side models,andlayer-specific imitation/generation already have precedent. Copying these choices is not a new idea. A targeted use would require evidence for a specific scarce-support acquisition failure andmatched counterexamples.",
+    "current_use": "Literature boundary while the registered fixed-state objective evaluation runs. No side network,feature loss,mask change orrole-swap training is introduced."
+  },
+  "new_fits": 0,
+  "changes_registered_experiment": false
+}

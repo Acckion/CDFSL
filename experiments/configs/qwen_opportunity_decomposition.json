@@ -1,0 +1,28 @@
+{
+  "study": "separate_disagreement_frequency_from_conditional_nonwinner_score_effect",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "target_scores_run": "experiments/runs/20261019T142946_605948Z_dino_visual_replication",
+  "target_counterfactual_run": "experiments/runs/20261019T174206_285204Z_nonwinner_score_evidence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "target_primary_episode_ids": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "primary": "Source validation96uniform tasks, all25queries/task, versus target72old tasks with the SAME frozenCLIP ridge and Qwen ridge readouts. Native targetCoOp+LoRA is secondary. Source train128tasks and target8old descriptive tasks cannot replace primary.",
+  "selection": "No new task selection. Disagreement D is argmax(base)!=argmax(Qwen), computed from current query scores without its true label. Do not construct a classifier, select a gate or train on these target outcomes.",
+  "identity": "Fixed equal positive fusion and top1-preserving24nonwinner permutations. On agreement all fused predictions must remain the shared argmax; ties follow prior identity rule. Verify every row. Delta=P(D)*gamma exactly, where gamma is real-minus-expected-permutation correctness conditional on D. This is elementary score algebra, not a new theorem.",
+  "decomposition": "For target t and source s: Delta_t-Delta_s = (p_t-p_s)*(gamma_t+gamma_s)/2 + (gamma_t-gamma_s)*(p_t+p_s)/2. Report opportunity-rate and conditional-effect components. Symmetric rate standardization is descriptive, not causal transport identification.",
+  "gates": {
+    "primary_disagreement_rate_gap_min_pp": 10,
+    "primary_rate_component_min_pp": 0.5,
+    "both_CI95_lower_positive": true,
+    "positive_total_effect_gap": true,
+    "primary_rate_component_share_min": 0.5,
+    "agreement_invariant_failures": 0,
+    "decision": "All gates permit only a separately designed opportunity-coverage study, not student training or reopening the failed source availability/curriculum gates. Failure stops opportunity dilution as the main explanation under these readouts. A conditional CI crossing zero is not equivalence, and no theorem of equal conditional quality is asserted."
+  },
+  "statistics": {"bootstrap_samples":4000,"seed":83651,"unit":"Source focal-class clusters64x2train/16x6validation; target18episode/domain stratified/equal4domainmacro. Independent source and target resamples, shared across two target readouts. Zero-disagreement bootstrap draw is a recorded technical/nonidentifiability failure, never silently omitted. Conditional fixed pools, not patient/image-independent population intervals."},
+  "smoke": ["Synthetic agreement, disagreement, top1 ties and fusion ties; exact agreement invariance under every24permutation", "Elementary product and symmetric decomposition identities before real outcomes", "Reconstruct source and native-target archived predictions/metrics exactly"],
+  "budget": {"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_max_seconds":60,"CPU_analysis_max_seconds":100,"CPU_audit_max_seconds":180,"CPU_total_seconds":340,"new_fits":0,"downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits": ["Reuses known old target tasks; diagnostic, not fresh confirmation or a new performance claim.", "Different image resolutions and class pools remain even with matched readouts. Source frozenCLIP is not the nativeCoOp+LoRA baseline.", "Source availability failed; a descriptive opportunity decomposition cannot change that decision or prove learnability.", "Disagreement-based KD and ensemble-diversity exposure are established; not a novelty claim."]
+}

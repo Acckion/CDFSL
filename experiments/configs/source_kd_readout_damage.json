@@ -1,0 +1,32 @@
+{
+  "study": "source_KD_damage_under_matched_text_and_visual_readouts",
+  "date": "2026-10-23",
+  "parent_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "registration_scope": "Posthoc after aggregate accuracies and B/F/K correction accounting; before this baseline-text/baseline-visual partition is computed. All tasks are exposed development data.",
+  "specific_failure": "Real source relation KD improves frozen visual ridge, yet reduces accuracy after unchanged joint CoOp+LoRA adaptation. Existing final text/ridge averages are similar, but do not identify which old successes are broken or whether the same images fail both readouts.",
+  "competing_mechanisms": [
+    "The apparent damage may largely be specific to the adapted text readout: a fixed support-trained visual ridge on the same final features could already recover most broken baseline decisions.",
+    "Damage may concentrate on original baseline successes supported by both text and visual ridge, and remain errors under both final real-KD readouts. This would limit a text-readout-only account under the tested ridge protocol.",
+    "Similar breakage may occur after shuffled source binding, reflecting a non-specific source update or subsequent adaptation effect rather than evidence of a teacher-specific mechanism."
+  ],
+  "fixed_analysis": {
+    "baseline_partition": "Four exhaustive cells from baseline_joint_text B and baseline_joint_visual_ridge J correctness.",
+    "arm_readouts": "In each baseline cell,tabulate all16joint correctness patterns for real text A,real visual V,shuffle text S,shuffle visual W;also unconditional prediction agreement and scalar replay.",
+    "named_diagnostic": "Of B-correct/A-wrong cases,count V-correct and V-wrong,split by original J. Compare the same fixed baseline cells for shuffled binding. Do not fit a selector or substitute a diagnostic head choice for an actual method.",
+    "statistics": "Exact descriptive counts on6000query assignments;domain and per-episode accounting. No new threshold,checkpoint,seed,bootstrap selection or significance claim."
+  },
+  "interpretation_guards": [
+    "If most B-correct/A-wrong cases are V-correct,the fixed visual head provides a concrete readout-compatibility alternative to representation-loss claims.",
+    "If most B-correct/A-wrong cases also fail V,that limits only this specific visual-ridge rescue explanation;it does not prove irreversible information loss or rule out other readouts.",
+    "B/J cells use query labels for oracle-conditioned descriptive diagnosis only;they cannot be operationalized as support-observable confidence gates.",
+    "A real-versus-shuffle difference is conditional on one source seed and this fixed update;it does not identify the causal optimization mechanism.",
+    "No new method intervention follows automatically from these counts. Any later remedy requires an independent mechanism argument and matched established controls."
+  ],
+  "CPU_seconds": 60,
+  "GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_classifier_fits": 0,
+  "target_query_label_fitting": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

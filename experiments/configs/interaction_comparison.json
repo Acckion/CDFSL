@@ -1,0 +1,16 @@
+{
+  "study": "imported_CLIP_LoRA_CoOp_component_and_interaction_diagnostic",
+  "datasets": ["CropDiseases", "EuroSAT", "ISIC", "ChestX"],
+  "shots": [1, 5],
+  "seeds": [0, 1, 2],
+  "episodes": 600,
+  "steps": 100,
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "gpus": [3, 4],
+  "gpu_memory_limit_gib": 9,
+  "eval_batch_size": 15,
+  "save_logits": true,
+  "authorization": "User selected 600 episodes x 3 seeds and permitted sharing GPUs 3 and 4.",
+  "target_unlabeled_adaptation": false,
+  "source_domain_checkpoint": null
+}

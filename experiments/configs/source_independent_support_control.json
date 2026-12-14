@@ -1,0 +1,47 @@
+{
+  "study":"source_independent_support_control",
+  "parent_run":"experiments/runs/20261025T023051_693380Z_source_support_mean_control",
+  "binding_run":"experiments/runs/20261025T004714_366436Z_source_support_target_binding",
+  "sampling_run":"experiments/runs/20261025T034034_411817Z_source_support_sampling_coupling",
+  "literature":"docs/literature/source_independent_support_control_scope_20261025.json",
+  "conditions":["raw_ce_kd_independent_matched","raw_ce_kd_independent_crossed","ce_independent_labels"],
+  "source_protocol":{
+    "paired_tasks":512,"updates":1024,"source_images":2048,"classes":64,"images_per_class":32,
+    "way":5,"shot":5,"queries_per_class":5,"support_sampling_seed":20261203,"pair_orientation_seed":20261120,
+    "sampling":"Keep original A,query,class tasks. Draw C5perclass uniformly from all27nonquery images,without excludingA. C is conditionally independent of A given the finite pool and fixedquery;overlap across A/C is allowed. Both heads exclude everyquery.",
+    "matched":"A->qA,C->qC","crossed":"A->qC,C->qA",
+    "normalized_label_control":"Same A/Cpaired images,order,seeds,optimizer and1024steps;1000*CE(4*centered_unit(ridge),y);no appliedKD.",
+    "raw_KD_controls":"1000*(CE(8*center(ridge),y)+KL(q_teacher||softmax(8*center(ridge))));teacherq=softmax(4*FP32unit(teacher_ridge)).",
+    "training":"Unchanged FP32 fitter,72visualqkvLoRA tensors;CoOp/text/base frozen,SDRoff;AdamWlr0.0002,wd0.01;modelseed20261023,dropoutseed20261024;final1024checkpoint only."
+  },
+  "analysis":{
+    "validation":"Same384source-validation tasks,192uniform+192similar,3584focalimages in12contexts each. Exposed development,not independent confirmation.",
+    "primary_uniform_focal":[
+      {"name":"independent_crossed_minus_matched","weights":{"raw_ce_kd_independent_crossed":1,"raw_ce_kd_independent_matched":-1}},
+      {"name":"independent_minus_disjoint_crossing_effect","weights":{"raw_ce_kd_independent_crossed":1,"raw_ce_kd_independent_matched":-1,"raw_ce_kd_support_crossed":-1,"raw_ce_kd_support_matched":1}},
+      {"name":"independent_crossed_minus_normalized_labels","weights":{"raw_ce_kd_independent_crossed":1,"ce_independent_labels":-1}},
+      {"name":"independent_matched_minus_normalized_labels","weights":{"raw_ce_kd_independent_matched":1,"ce_independent_labels":-1}}
+    ],
+    "interval":"Preserved4000class-stratified paired unique-image bootstrap draws;four98.75percent conditional intervals;similar-mode95percent comparisons secondary. Fixedseed/classes/supports;not training-seed or sampling-policy uncertainty.",
+    "practical_reference_pp":0.2,
+    "response_sampling_seed":20261204,
+    "response_contrasts":[["raw_ce_kd_independent_matched","raw_ce_kd_independent_crossed"],["raw_ce_kd_independent_matched","raw_ce_kd_support_matched"],["raw_ce_kd_independent_crossed","raw_ce_kd_support_crossed"],["raw_ce_kd_independent_crossed","ce_independent_labels"]],
+    "secondary":"Retain22oldbanks as descriptive anchors;source fit and teachererror correction/damage;teacherexclusive262allocation cohort;independent-support response measured separately from classification.",
+    "response":"New source C and192uniform novel C contexts frozen before fit;novel C5fromall28supportpool images allows overlapA. Samplingseed20261204. Read5banks:old matched/crossed andnew3. Common8*rawridge response probe for allbanks,including normalized-label bank;not its traininglogit parameterization or exact trainingobjective."
+  },
+  "four_part_card":{
+    "specific_failure":"In the completed disjoint-pair sourceprogram,morefaithful teacher/support response accompanies lower new-image accuracy. Disjoint support induces real negative output covariance,so the crossing effect cannot yet be interpreted as an independent-evidence advantage. Its rawlabel comparison is also weaker than the old normalizedlabel anchor.",
+    "competing_mechanisms":["Matching incidental same-support teacher fluctuations harms finite generalization even with independentlydrawn alternative references.","Finite-pool anti-dependence materially modifies the observed crossing benefit.","Ordinary source regularization/scoreparameterization accounts for KD's apparent advantage over rawlabels;teacher information adds no demonstrated advantage over a strong matched labelcontrol."],
+    "targeted_intervention":"Only two missing independent-pair KD fits and one equal-budget normalizedlabel fit. Reuse completed disjoint KD arms,canonical fitter,images,queries,optimizer,seeds and evaluationmanifests. No new module or tuneable coefficient.",
+    "falsifiers_and_boundaries":[
+      "A clearlypositive independentcrossed-minus-matched contrast contradicts a solelydisjoint-pool explanation of crossing's effect in this finiteprogram. A reduced effect ornegative interaction supports sampling moderation,not unique causal mediation.",
+      "An interval crossingzero is insufficient evidence,not equivalence or rejection. Use the0.2ppreference only to describe conditional practical size;no automatic stop/expand rule.",
+      "KD must beat the equal-budget normalizedlabel control before proposing a benefit beyond that stronger program. This comparison changes objective parameterization as well as supervision,so it doesnot isolate pureKD causality.",
+      "One fixed source-training realization under each samplingpolicy doesnot establish an expectedpolicy effect. Intervals condition on trainingseed and chosen support schedules.",
+      "Teacher response correspondence is acquisition evidence,not semantic correctness or classification mediation. SourcevisualLoRA isnot jointtargetCoOp+LoRA. No fourtarget gain,source-test exposure,methodnovelty or independentlyconfirmed result follows.",
+      "No furtherfit,seed,horizon,temperature,filter or targetadaptation is added automatically after this unit."
+    ]
+  },
+  "budget":{"GPU_physical_index":6,"GPU_total_seconds":4500,"GPU_memory_GiB":2.25,"GPU_process_cap_GiB":2.75,"minimum_free_GiB":3.125,"host_RSS_GiB":6,"CPU_threads":2,"CPU_prepare_seconds":240,"CPU_analysis_seconds":360,"CPU_audit_seconds":180,"source_fits":3,"source_smoke_steps_per_arm":2,"target_fits":0,"boundary":"One sequential singleGPU unit;all smokes,three1024stepfits and4096image extraction inside75minutes. No autoextension or retry."},
+  "new_method_claim":false,"independent_confirmation":false,"goal_complete":false
+}

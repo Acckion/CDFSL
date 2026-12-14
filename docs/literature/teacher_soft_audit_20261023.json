@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn": "progress: context-aligned audit,sparse signed evidence and fixed-evaluation budget control completed and independently checked;current hashes and Page273revalidated before this intervention.",
+  "primary_reading": [{
+    "title": "Collaborative Prediction: Tractable Information Aggregation via Agreement",
+    "venue": "SODA 2026,official proceedings verified",
+    "official": "https://epubs.siam.org/doi/10.1137/1.9781611978971.172",
+    "author_manuscript": "https://arxiv.org/html/2504.06075v1",
+    "read_scope": "Introduction and1.1 through weak-learning and conversation-swap-regret setup;section5.2Definitions5.7-5.9/Theorem5.11opening;batch6.1.1regressionoracle and6.2.1Algorithms5-7. Notall87pages,proofs or complete generalization/sample-complexity analysis.",
+    "established": "Agreement alone need not aggregate complementary information. Conditional decision calibration and cross-calibration are existing routes to decision-relative guarantees. Batch protocol uses shared-instance labeled data,regressionoracles and repeated interactions;online protocol receives true labels after each round.",
+    "transfer_boundary": "The theory does not certify25labelCLIPadaptation or our arbitrary fixed softmax link;our experiment is only frozen-action qualification,not a reproduction of collaboration or single-student distillation. Squared-error improvement alone is not our final classification endpoint."
+  },{
+    "title": "Model selection with proper scoring rules on data sets of time series: prefer the mean scaled score",
+    "status": "June2026arXiv2606.24715v2;accepted venue not verified",
+    "primary": "https://arxiv.org/html/2606.24715v2",
+    "read_scope": "Sections1-3including finite-short-test simulation and mean/rank/median distinction;section4experimentaldesign and main discussion. Not appendices or independent reproduction.",
+    "established": "Finite short test scores can be skewed;rank/win summaries and expected proper score target different quantities. Their Poisson/negative-binomial forecasting analysis is not a multiclass teacher-selection result.",
+    "transfer_boundary": "We use mean/summed Brier within fixed regions and separately measure classification. No claim that strict propriety guarantees finite accuracy gain or fixes a biased teacher. This paper is supplementary motivation,not a new high-tier conference method."
+  },{
+    "title": "Calibration,Decisions,andCollaboration inLearning",
+    "venue": "ICML2026tutorial,not a research paper",
+    "primary": "https://calibration-tutorial.github.io/",
+    "read_scope": "Abstract,roadmap,decision-calibration andagreement annotated reading lists. Slides,recording andfull lecture notes not read.",
+    "role": "Discovery and conceptual overview;technicalclaims rely on the separately read primary SODA paper."
+  }],
+  "reused_reading": [{"title":"Resolving Predictive Multiplicity for the Rashomon Set","venue":"AAAI2026specialtrack","primary":"https://arxiv.org/html/2601.09071v2","prior_scope_record":"docs/literature/teacher_residual_reflection_20261023.json","coverage":"Already uses validation Brier for reconciliation,so proper-score validation is not our novelty."}],
+  "control_identity": "For a region,observed Brier minus expected label-permutation Brier equals-2sum_i[p_i(y_i)-sum_c(n_c/n)p_i(c)],or-2n sum_cCov_n(1[y=c],p_i(c)). Constant-label regions give zero difference. All hard eligibility still uses correct audit labels,so the control is neither label-free nor knowledge-free.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

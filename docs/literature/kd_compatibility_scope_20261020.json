@@ -1,0 +1,39 @@
+{
+  "date":"2026-10-20",
+  "role":"Additional primary-paper reading while the already fixed normalization intervention trains. No configuration, target, objective or outcome-analysis change. This file is not an original preregistration artifact.",
+  "papers":[
+    {
+      "title":"Student-Centered Distillation Narrows the Agentic Gap Between Small and Large LLMs",
+      "venue":"ICML2026,PMLR306; official record previously verified",
+      "primary":"https://proceedings.mlr.press/v306/lyu26j.html",
+      "pdf":"https://raw.githubusercontent.com/mlresearch/v306/main/assets/lyu26j/lyu26j.pdf",
+      "followup_read_scope":"Beyond the earlier Figure2/4.1/4.2 reading: section4.2 first-error correction bound and conditional assumptions;4.3 short-rollout/key-step-reward description and bounded variance statement; experimental setup andTable1 excerpt; Figure3 Hard-to-Teach discussion and limitations. Appendix proofs and complete experiments remain unread.",
+      "finding":"The first-error argument changes which state distribution the per-step alignment error is assumed small under, from teacher to student rollouts. The claimed reduction in horizon dependence is conditional on that assumption. The short-rollout variance result also assumes bounded rewards and policy-score gradients. Neither establishes an accuracy guarantee for fixed-image classification.",
+      "useful_boundary":"Cases unsolved even with teacher intervention during collection are called Hard-to-Teach; later training can solve a subset. The paper explicitly distinguishes failure under that procedure from fundamental unlearnability. This reinforces keeping finite-training, capacity and utility claims separate, and treating an unsuccessful small pilot as scoped evidence.",
+      "transfer_limit":"Our single-step five-way image classifier has no equivalent multi-step action horizon, verified-prefix intervention or online teacher oracle. Importing their bound, adding RL or calling a confidence transform 'student-centered' would be unjustified. No new experiment is introduced."
+    },
+    {
+      "title":"Distillation Traps and Guards: A Calibration Knob for LLM Distillability",
+      "venue":"ACL2026 Volume1 Long Papers,19814-19833; verified official proceedings",
+      "primary":"https://aclanthology.org/2026.acl-long.908/",
+      "pdf":"https://aclanthology.org/2026.acl-long.908.pdf",
+      "read_scope":"Official record and primary PDF section4.1 setup,4.2 traps1-5,4.3 summary,5.1 objective and5.2 composite reward. No full experimental, supplementary-proof or code audit.",
+      "actual_method":"Fine-tune the teacher with task reward plus a KL anchor to the original teacher and a signed divergence reward relative to a smaller calibration-target student/proxy. Negative sign encourages compatibility; positive sign amplifies divergence. Sequence log-probabilities permit different tokenizers. The paper calls this calibration, but it is a teacher-policy compatibility intervention, not temperature calibration to correctness frequencies.",
+      "useful_question":"A teacher's own task performance and its suitability as training supervision are separate quantities. Student training utility must be measured directly, with teacher capability and student compatibility separately considered.",
+      "nontransferable_assumptions":"Full-vocabulary tail accumulation, autoregressive trajectory sampling/off-policy importance instability and cross-tokenizer concerns are not established in our fixed five-class image task. Our Qwen bank is frozen visual features, not generated reasoning traces. No claim that the paper proves any current failure mechanism.",
+      "boundary":"No teacher policy training, RL, vocabulary-tail intervention or new compatibility loss is launched. 'Make the teacher student-compatible' is existing prior art, not a standalone new idea."
+    },
+    {
+      "title":"Revisit the Essence of Distilling Knowledge through Calibration",
+      "venue":"ICML2024,PMLR235:12882-12894; older direct precedent",
+      "primary":"https://proceedings.mlr.press/v235/fan24d.html",
+      "pdf":"https://raw.githubusercontent.com/mlresearch/v235/main/assets/fan24d/fan24d.pdf",
+      "read_scope":"Official abstract; primary PDF section3.1 definitions,3.2 known-posterior Gaussian-mixture experiment,3.3 setup and section5 including DIST equations5-6; table discussion in4.3. Full temperature results, appendices and implementation not audited.",
+      "finding":"Studies capacity mismatch and calibration sensitivity. The known-posterior example uses artificial Gaussian-mixture data with10000training and3000test examples. Real-image experiments vary teacher temperature and compare vanilla KD with DIST's inter/intra-class relation losses.",
+      "important_precision":"The displayed inter-class DIST objective uses Pearson correlation of teacher/student probability vectors. The paper describes this as ranking-based; Pearson is not a loss depending only on discrete ranks and is not invariant to arbitrary monotone transforms. Its reduced empirical temperature sensitivity is not universal calibration invariance.",
+      "boundary":"Our25support,domain-shifted,nonlinear joint student is not their known-posterior simulation. Better held-out proper scores do not supply a theorem of improved student accuracy. Ranking/correlation distillation is direct prior art, so switching to it would be a component intervention requiring its own mechanism justification. No such parallel intervention is started."
+    }
+  ],
+  "one_chain":"External evidence can help inference -> establish what support supervision actually contains -> distinguish useful transfer from imitation -> locate a causal interference before proposing a remedy. The current normalization intervention isolates one limited teacher-interface hypothesis.",
+  "claim_hierarchy":"Information availability, support identification, student acquisition and query utility require separate evidence. A positive RAW-versus-NORM result can repair this interface without establishing all four claims or independent generalization."
+}

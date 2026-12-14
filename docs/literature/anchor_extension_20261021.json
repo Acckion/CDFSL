@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Audit whether the constant original-label contribution is an active restriction in the already tested finite response probes, before proposing a new loss.",
+  "papers": [
+    {
+      "title": "When Evidence Vanishes: Distilling Visual-Evidence Dependency in Medical Vision-Language Models",
+      "status": "arXiv v1, 16 October 2026; peer-reviewed venue not verified",
+      "url": "https://arxiv.org/html/2610.23469v1",
+      "read_scope": "Primary introduction, methods 3.1-3.6, setup 4.1, ablation 4.4, specificity/limits 4.5-4.6, selected reported original-accuracy comparisons; not all appendix experiments or code.",
+      "method": "Original-image CE and KD plus a one-sided squared hinge on a capped positive teacher gold-versus-hardest-negative margin drop across an original/evidence-ablated pair. DME filters using known training labels, original teacher correctness and dependency strength. Changed images receive no new clinical ground-truth label.",
+      "direct_overlap": "Pointwise matching does not identify a two-input response; paired dependency/margin supervision, teacher-positive gates and evidence-removal losses are already directly covered. A replacement with a generic logit/margin difference loss is not a novel idea.",
+      "useful_distinction": "Their control is matched to an annotated lesion/object or a declared global image absence. Our teacher-selected patch contrast is not equivalent to a verified removal of all evidence needed to distinguish target classes.",
+      "utility_guard": "The matched DME ablation improves dependency while original accuracy is essentially retained. PathVQA uses an additional staged recipe and reference KL, so its accuracy gain is not an isolated dependency-loss effect. The paper states that ordinary KD on both original and altered inputs remains an untested matched-input comparison.",
+      "resource_and_truth_limits": "Large VLM teachers, region/object annotations and supervised VQA data are extra resources. Neither a teacher flip nor a drop is a verified changed medical label; no clinical-grounding theorem imported."
+    },
+    {
+      "title": "Visual Dependence Does Not Imply Answerability: A Systematic Analysis of Answerability Signals in Frozen InstructBLIP",
+      "status": "October 2026 arXiv v1; peer-reviewed venue not verified",
+      "url": "https://arxiv.org/html/2610.17902v1",
+      "read_scope": "Primary methods 3.1-3.3, results 4.1-4.4 and limitations 6; not all reason-wise experiments or code.",
+      "method": "Frozen InstructBLIP signals and probes on annotated UNK-VQA answerability. Targeted Grounding-DINO/SAM removal re-scores the original generated answer, with a same-size random mask control. Failed localizations remain as zero-mask cases.",
+      "relevance": "A targeted response can exceed random removal without identifying whether enough evidence is available. This distinguishes dependence from sufficiency, not an impossibility claim about classification.",
+      "limits": "One frozen model, substantial localization failure and acknowledged development exposure of the test subset. No gate, benchmark numbers or failure theorem is transferred into our four-domain study."
+    },
+    {
+      "title": "Evidence-Order Calibration for Selective Visual Reasoning under Progressive Loss of Question-Critical Evidence",
+      "status": "2026 arXiv v1; peer-reviewed venue not verified",
+      "url": "https://arxiv.org/html/2609.09184v1",
+      "read_scope": "Primary methods 3.1-3.4, setup 4, selected results 5.2-5.5 and stated limitations; no reproduction.",
+      "method": "A frozen VLM and a linear reliability head, trained with correctness BCE plus an ordinal hinge across five progressive local evidence-loss states. GQA scene-graph boxes and matched non-critical controls define the intervention; masking-to-local-blur transfer is evaluated by grouped question splits.",
+      "relevance": "Ordering consistency can improve while correctness discrimination and selective risk remain uncertain. Magnitude must accompany signs: tiny control fluctuations can produce many monotonicity violations.",
+      "limits": "Annotated question-critical boxes and correctness supervision differ from 25 target support images. The mask quality audit is limited, and local blur lacks the same full control structure as masking. This does not justify a generic uncertainty gate or require monotonically decreasing confidence for every arbitrary perturbation."
+    }
+  ],
+  "access_limited_not_method_read": [
+    {"title":"Making the Classification Explanation Faithful to the Confidence Score","venue":"CVPR 2026; conference program entry located","attempted_primary":"https://openaccess.thecvf.com/content/CVPR2026/papers/Mi_Making_the_Classification_Explanation_Faithful_to_the_Confidence_Score_CVPR_2026_paper.pdf","scope":"Indexed metadata/abstract and secondary discovery only. Web403; a bounded urllib download failed the PDF/size check. Do not claim a full primary method read or rely on the secondary method summary."}
+  ],
+  "own_algebra": "At an exact original mixed target m0=.5*onehot(y)+.5*q0, the tested probability increment gives mv=.5*onehot(y)+.5*qv and always keeps y as a maximizer. A comparison extension softmax(log(m0)+log(qv)-log(q0)) preserves m0 at the original point and applies the teacher log-score increment, without the same fixed .5 probability-mass floor. This is an analytic comparison, not a new method, a valid Bayes-factor guarantee, or a changed-image truth assignment.",
+  "required_discrimination": "The algebraic floor is not automatically an active explanation of classification failure. Count whether the alternative extension actually demands weaker commitment or a different class on the existing support probes, especially where the original teacher is correct. Do not call a teacher response a true semantic class change. No new neural training is justified by the algebra alone."
+}

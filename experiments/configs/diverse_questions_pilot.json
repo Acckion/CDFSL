@@ -1,0 +1,13 @@
+{
+  "study": "repair_comparison_question_collapse_on_source_only",
+  "source_reference": "experiments/runs/20261008T011553_610159Z_comparison_questions_source",
+  "fixed_source_data": "reuse verified frozen CLIP caches; identical600 training episodes and40 source validation episodes",
+  "variants": ["residual: normalize seed vectors, remove common context component, bound centered context contribution to0.1", "competitive: residual plus softmax across slots per patch before per-slot patch normalization", "diverse: competitive plus support attention-map cosine-overlap penalty0.1 and slot-coverage KL penalty0.01"],
+  "optimizer": "same AdamW lr0.001 weight_decay0.0001 clip5, seed510/710,600 final steps, no checkpoint selection",
+  "primary": "diverse, fixed before validation",
+  "metrics": ["question vector cosine", "actual support attention-map cosine", "slot answer standard deviation", "distinct top1 evidence fraction", "source validation accuracy"],
+  "source_gate": "primary source validation accuracy>=88.6% and mean attention-map cosine<=0.8; target testing permitted only after this source-only check passes",
+  "budget": "three fixed source ablations, no sweep; GPU3 preferred,3GiB cap,2400seconds total;2-step real-cache smoke first",
+  "target_data_used": false,
+  "interpretation": "different maps/answers are not verified semantic parts; source validation estimates depend on one small validation pool"
+}

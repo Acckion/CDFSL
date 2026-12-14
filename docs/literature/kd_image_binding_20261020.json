@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-20",
+  "question": "Separate individual-image supervision binding from the class-conditioned multiset of soft targets before attributing finite KD utility.",
+  "papers": [
+    {
+      "title": "Dataset Distillation for Memorized Data: Soft Labels can Leak Held-Out Teacher Knowledge",
+      "venue": "ICLR2026 official proceedings,first arXiv2025",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ff16a9219e0e6bc5f30c1ed58262addd-Abstract-Conference.html",
+      "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ff16a9219e0e6bc5f30c1ed58262addd-Paper-Conference.pdf",
+      "pdf_sha256": "c5ce989de9afa4b7a1651356174e52cace8b9b8eaaeb97eb650539aa14094cac",
+      "read_scope": "Previouslyread: setup/5.1. Thisturn reread finalPDF5.1temperature and within-class shuffling,5.2 distinction between fitting soft labels and teacher recovery,and AppendixD.3Figure16. PrimaryPDF pp6-9,18-19;not allproofs or officialcode.",
+      "finding": "The paper separates fitting observed soft targets from functionally recovering a teacher. It includes within-class target reassignment as a diagnostic and compares its training curves with unshuffled targets.",
+      "boundary": "Matched linear/one-hidden-layer teacher-student settings with memorized random or modular data differ from heterogeneous visual backbones plus nonlinearCoOp/LoRA. Their numerical identification thresholds cannot be applied to our25support. We use all120permutations includingfixedpoints rather than imposing different-source rows; our exact zero-mean reassignment property is elementary algebra,not a new theorem or privacy finding."
+    },
+    {
+      "title": "Self-Distillation as Instance-Specific Label Smoothing",
+      "venue": "NeurIPS2020 older direct precedent",
+      "primary": "https://proceedings.neurips.cc/paper/2020/hash/1731592aca5fb4d789c4119c65c10b4b-Abstract.html",
+      "review_reference": "docs/literature/kd_label_code_control_20261020.json",
+      "read_scope": "Reusepreviousprimary3.1,4.1-4.2,5-5.1reading;no newfull-paper claim.",
+      "boundary": "Class priors and instance-dependent regularization are established explanations. Whole-row reassignment moves confidence as well as non-target allocation,so a positive binding effect alone isnot evidence of specifically relational semantic knowledge."
+    }
+  ],
+  "workspace_overlap": "The earlier support_relation_interface used a5-row derangement on bothaxes of a rawfeature kernel with a controlled gradient update. This study instead uses unmodified ordinarysoftCE and reassigns whole RAW class-probability rows. Both test aspects of image binding; neither concept is new. Preserve the smallpilot's actual results without using it to reject all binding hypotheses.",
+  "own_derivation": "For5same-GTtarget rows q_i,uniform overall120permutations has E[q_pi(i)]=mean(q). Restricting to44derangements instead gives mean residual=-(q_i-mean(q))/4. Anypermutation preserves class-summed fixed-state logitgradients and target multiset,not image-Jacobian-weighted parametergradients. These identities do not predict finiteAdamWaccuracy."
+}

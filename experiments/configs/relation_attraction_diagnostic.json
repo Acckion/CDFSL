@@ -1,0 +1,15 @@
+{
+  "study": "common_attraction_in_raw_relation_surrogate_at_visual_self_match",
+  "date": "2026-10-19",
+  "tasks": "experiments/runs/20261018T214938_042684Z_spatial_statistics/full_80_analysis/tasks.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "observations": "Only the first25 frozen_F support rows from original cached runs. Normalize again in float64. No query features, logits, labels, or accuracy computed.",
+  "target": "At-match visual self-relation T=U U^T, detached. It is a controlled stationary-target probe, not MDT's full augmented/time-varying/text-mixed target or a reproduction.",
+  "raw": "Standard KLDivLoss(log_target=True,reduction=mean) applied to raw cosine matrices. W=exp(T); visual partial is weighted attraction with target fixed.",
+  "decomposition": "W=mean(W)*11^T + (W-mean(W)). The first term is common attraction; the residual is a signed relation-dependent component. Decompose gradients exactly in feature space after L2 normalization.",
+  "measurements": ["cosine between raw and common-attraction gradients", "residual gradient norm / raw gradient norm", "first derivative of mean offdiagonal cosine under negative raw gradient", "first derivative of within-minus-between support cosine margin", "equal-gradient-norm uniform-attraction control"],
+  "gates": {"minimum_domains_with_median_raw_common_gradient_cosine_ge_0p95": 3, "minimum_domains_with_median_raw_support_margin_derivative_lt_0": 3, "decomposition_and_autograd_max_error": 1e-10},
+  "budget": {"CPU_total_seconds":90,"CPU_threads":2,"GPU_seconds":0,"new_neural_fits":0,"downloads":0},
+  "limits": ["Probe concerns loss partial derivative in embedding space, not the optimizer/preconditioned LoRA parameter update.", "The original joint CoOp+LoRA baseline does not contain this loss.", "Even a passed gate justifies a controlled training study, not an accuracy or novelty claim.", "MDT deliberately suppresses visual discriminability early; contraction is not automatically an unintended flaw.", "Common-attraction dominance would concern this visual-self-target probe, not all text-mixed/augmented objectives.", "No target-query outcome used to fit/select this diagnostic; existing development supports are not independent confirmation.", "No threshold, target mixing, layer, or normalization search after outcomes."]
+}

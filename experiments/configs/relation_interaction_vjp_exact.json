@@ -1,0 +1,81 @@
+{
+  "study": "whether_interaction_filtering_survives_native_value_differentiable_LoRA_merge",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261019T204020_636967Z_relation_interaction_sensitivity",
+  "image_metadata_run": "experiments/runs/20261019T191457_477095Z_support_kd_branch_diagnostic",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episode_ids": [
+    0,
+    1
+  ],
+  "states": [
+    "frozen",
+    "native"
+  ],
+  "scope": "Same25supportimages/checkpoints/teacherKplus-minus. Noqueryimages/features/labels,nooptimizationorparameterupdate. ImportedbaselineincludesCoOp,LoRA,SDR;SDRoff. Originalall145adapterstatesloaded;only72visualLoRAparameterderivativesmeasured.",
+  "forward": "Original AMP FP16 merged-value arithmetic. Effectiveweight=(frozenbase.float()+LoRA_BA.float()*scaling).to(base.dtype), formed differentiablyoutsideAMP. torch.func.functional_call replacesvisualweightswiththese tensors; directevalflags and merged=True suppresssplitLoRApath. Eachstatefirstcapturedusingordinary.eval()native mergingthenfullunmergedsnapshotrestored. All25functionalrawoutputs mustbitmatchthenativemergedreference atmicrobatch5;gradient-bearingre-forwardmustbitmatch. NoFP32surrogate.",
+  "precision_checks": {
+    "maximum_support_unit_feature_L2_discrepancy_vs_cached_FP16": 0.01,
+    "maximum_unit_feature_gradient_contrast_difference_vs_cached_FP64": 0.02,
+    "exact_FP32_microbatch_repeat": false,
+    "maximum_smoke_direct_vs_chain_gradient_relative_L2_error": 0.0002,
+    "decision": "Failurestopsnumericalvalidation;nosilentthresholdrelaxation/stateselection.",
+    "exact_functional_vs_native_reference_raw_features": true,
+    "exact_unmerged_restore_after_native_reference": true,
+    "exact_AMP_microbatch_repeat": true
+  },
+  "VJP": "No-gradbatch5forwardall25rawfeatures. CPUFP64lossgradientsw.r.t.rawforfixedunitUcenteredGramtargetsKplus/Kminus. Re-forwardeachsamebatch5withgrad; VJPrawfeaturegradto72visualLoRAparams;sum5microbatchesinFP64. Saveall5batchFP32vectorsandtheirFP64sum. Full25relationkerneliscomputedbeforemicrobatchVJP,not5independentlosses. Recordunitfeature,rawoutputandparametercontrastsseparately.",
+  "metric": "Relativecontrast=norm(gplus-gminus)/(norm(gplus)+norm(gminus));notclassificationaccuracy. Rawoutputgradincludesimagewiserawnormfactors. Parametercontrastprimary. InitialLoRA_Agradientzerosallowed;allparametergradientvectorsmustbenonzero/finite.",
+  "gate": {
+    "native_over_frozen_parameter_contrast_max": 0.5,
+    "minimum_attenuated_episodes": 6,
+    "minimum_positive_domains_frozen_minus_native": 3,
+    "paired_frozen_minus_native_CI95_lower_positive": true,
+    "all_numeric_and_chain_checks": true,
+    "decision": "Onlyallgatesjustifyseparatelyregisteredfixed-referenceinterventiondiagnosis;doesnotauthorizeclaimingnewmethod/accuracyorrescuingoldKDcandidate. IfsharedJacobianrestorescontrast,stopthisneural-filteringexplanation."
+  },
+  "statistics": {
+    "bootstrap_samples": 4000,
+    "seed": 83760,
+    "unit": "Paired2oldtasks/domain,equal4domainmacro. Descriptiveconditionalepisodeuncertainty,notpatientgeneralization."
+  },
+  "smoke": "Same4predeterminedstates,both25supportmicroVJPs+5one/classdirectchaincheck. These4full-dataobservationsreusedasfullrecords;onlyremaining12statesnewevaluations. All16uniquestatesneedexactnative-referenceforwardandunchangedprecisionbounds.",
+  "budget": {
+    "GPU_count": 1,
+    "GPU_total_phase_wall_seconds_including_smoke": 300,
+    "GPU_memory_GiB": 5,
+    "minimum_free_GiB": 5.5,
+    "microbatch": 5,
+    "CPU_threads": 2,
+    "CPU_prepare_max_seconds": 60,
+    "CPU_summary_max_seconds": 45,
+    "CPU_audit_max_seconds": 135,
+    "CPU_total_stage_wall_seconds": 240,
+    "new_training": 0,
+    "new_model_or_data_downloads": 0,
+    "unique_smoke_states": 4,
+    "unique_additional_full_states": 12,
+    "full_state_records": 16
+  },
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limits": [
+    "FunctionalmergedAMPforwardmustbitmatchordinarymergednativevaluesatbatch5. Autogradusesdifferentiableweightcasting;thisisstilllocalcheckpointgradientunderAMP,notoriginalstochasticAdamWtrajectory.",
+    "Apassedgateestablishescheckpoint-localparametergradientsensitivityonly,notcumulativeoptimizerupdates,querytransferorsemanticcorrectness.",
+    "Kminusissyntheticmatrixcounterfactualpreservingperimageclassaverages/Frobeniusnorm,notarealteacherencoderorclassification-preservingteacherreadout.",
+    "Knownmatrixcalculus/relationalKD/frozenreferencesarenotnewconcepts. Four-domainclassificationgainandnovelmechanismgeneralizationremainunproven."
+  ],
+  "technical_continuation": {
+    "failed_run": "experiments/runs/20261019T205012_615259Z_relation_interaction_vjp",
+    "GPU_seconds_already_used": 89.10080798901618,
+    "reason": "FP32unmergedsurrogatefailedpreset.01unitfeatureL2boundatEuroSAT_ep00nativeafter5fullstates. Stopoldprecisioncandidate,keepallpartialstatesandthresholds. Replaceforwardwithdifferentiablemergedweightsrequiringbitexactnative-referencevalues;scientifictargets/metrics/gatesunchanged. Noquerystates/outcomesused.",
+    "failed_state": "EuroSAT_ep00/native",
+    "new_unique_states": 16,
+    "reuse": "4predeterminedexactsmokestatesarealsofullstateobservations;fullstagecomputesremaining12,notmixinganyfailedFP32states."
+  }
+}

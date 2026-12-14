@@ -1,0 +1,157 @@
+{
+  "date": "2026-10-15",
+  "status": "literature_and_release_review_only_no_experiment",
+  "question": "Which released datasets or pretrained models can support reusing images under different valid classification criteria?",
+  "target_identifiers": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "reading_scope": "Primary papers, author dataset documentation, annotation schemas, official repositories and model cards. Publication and artifact availability are separate. No image archives, model weights, inference, training or annotation-count experiment was executed. Public file links were inspected but complete downloads and checkpoint loading were not verified.",
+  "selection_criteria": [
+    "Per-image or per-object properties provide information beyond an expansion of a single diagnosis/category label.",
+    "Known positive, negative, uncertain and unannotated states remain distinct.",
+    "Multiple criteria must have sufficient crossed combinations to distinguish them; nominal attribute count is not the usable task count.",
+    "Source tasks should require the same image to receive different labels under genuinely different criteria, not merely renamed class IDs.",
+    "Human annotations supervise the intended criterion; pretrained model predictions are uncertain measurements, not ground truth."
+  ],
+  "source_candidates": [
+    {
+      "name": "PACO-LVIS",
+      "publication": "PACO, CVPR 2023",
+      "sources": ["https://openaccess.thecvf.com/content/CVPR2023/papers/Ramanathan_PACO_Parts_and_Attributes_of_Common_Objects_CVPR_2023_paper.pdf", "https://github.com/facebookresearch/paco", "https://raw.githubusercontent.com/facebookresearch/paco/main/docs/PACO_DATASET.md", "https://raw.githubusercontent.com/facebookresearch/paco/main/docs/MODEL_ZOO.md"],
+      "verified": "Human object/part masks and attributes with multi-review/majority-vote QA; 75 object categories, 200 shared part names/456 object-part categories, 55 attributes plus four other/background categories. Attribute groups are color, pattern/marking, material and transparency. Unknown flags are explicit. Many objects have no exhaustive attribute annotation.",
+      "task_use": "On the same known object instances, derive episodes distinguished by color versus pattern versus material, with shared support/query referent. Retain crossed attribute profiles so category or a second attribute cannot explain every task.",
+      "availability": "Official annotation archive URLs with SHA256, COCO image provenance and several pretrained R50/R101/ViT-B/ViT-L FPN/cascade checkpoints are documented. Prefer PACO-LVIS to the extra Ego4D access workflow for an initial source study.",
+      "limits": "Natural-object ontology does not contain medical or aerial semantic standards. Dataset annotation quality does not certify checkpoint predictions or cross-domain attribute measurement. Need actual annotation coverage and combination-count audit before choosing a task budget.",
+      "priority": "Preferred unified real-image supervision source; not an established four-domain transfer solution."
+    },
+    {
+      "name": "CUB-200-2011",
+      "source": "https://www.vision.caltech.edu/datasets/cub_200_2011/",
+      "verified": "11788 images, 200 bird categories; per-image 312 binary attributes, 15 part locations and a bounding box.",
+      "task_use": "Repartition the same birds by different annotated properties rather than only species. Use actual per-image labels rather than class-average attribute vectors; inspect uncertainty/visibility fields before defining eligible labels.",
+      "limits": "Narrow bird domain and correlated properties. Official page warns of overlap with ImageNet; not an untouched holdout for an ImageNet-trained VICIS model. Exact attribute-confidence encoding and usable crossed-combination counts were not audited in this review.",
+      "priority": "Smaller backup source for a criterion-switching feasibility test, not a clinical-property teacher."
+    },
+    {
+      "name": "VAW",
+      "publication": "Learning to Predict Visual Attributes in the Wild, CVPR 2021",
+      "sources": ["https://vawdataset.com/", "https://github.com/adobe-research/vaw_dataset"],
+      "verified": "620 attributes, 260895 object instances, 72274 Visual Genome images. Official schema separately records positive_attributes and negative_attributes; evaluation encodes unannotated as 2. Overall annotation count averages only 3.56 per instance despite 620 possible attributes.",
+      "task_use": "Broad source attribute vocabulary with genuine explicit negative evidence.",
+      "limits": "Sparse known labels reduce the pool jointly labeled under several criteria. Missing attributes cannot become negatives. Not selected ahead of PACO for the first controlled task-construction effort."
+    },
+    {
+      "name": "CLEVR and CLEVR-CoGenT",
+      "source": "https://cs.stanford.edu/people/jcjohns/clevr/",
+      "verified": "Training/validation scene graphs expose object attributes and relations; functional programs specify questions. CoGenT changes color/shape combinations between conditions.",
+      "task_use": "Known-criterion tests of support-dependent switching and sensitivity to broken correlations.",
+      "limits": "Synthetic factor supervision does not establish medical/plant/remote-sensing transfer. Not the sole source justification for a four-domain method."
+    },
+    {
+      "name": "PUG",
+      "sources": ["https://github.com/facebookresearch/PUG", "https://arxiv.org/abs/2308.03977"],
+      "verified": "Released semantically controllable rendered datasets with factor metadata and dataset loaders; author repository lists Animals/ImageNet/SPAR/AR4T archives.",
+      "limits": "Known rendering factors help isolate dependence but do not ensure visible or medically meaningful concepts. Larger downloads and no obvious initial advantage over CLEVR for mechanism checks; repository is archived."
+    },
+    {
+      "name": "DTD",
+      "sources": ["https://www.robots.ox.ac.uk/~vgg/publications/2014/Cimpoi14/cimpoi14.pdf", "https://www.robots.ox.ac.uk/~vgg/data/dtd/"],
+      "verified": "5640 texture images and 47 describable attributes; paper distinguishes main key-attribute labels from joint DTD-J annotations. Joint labeling used a selective procedure that can miss attributes.",
+      "limits": "Ordinary one-label DTD is not automatically a dense multi-criterion dataset. Do not treat every absent joint label as a verified negative. Possible later texture supplement, not selected as first source."
+    }
+  ],
+  "domain_resources": [
+    {
+      "target": "ISIC 2018 Task 3",
+      "preferred_diagnostic_data": "Derm7pt",
+      "sources": ["https://www.cs.sfu.ca/~hamarneh/ecopy/jbhi2018.pdf", "https://github.com/jeremykawahara/derm7pt", "https://github.com/jeremykawahara/derm7pt/blob/master/derm7pt/dataset.py"],
+      "verified": "1011 lesion cases with diagnosis and seven dermatologist-assigned dermoscopic criteria. Criteria include pigment network, blue-whitish veil, vascular structures, pigmentation, streaks, dots/globules and regression structures. Several criteria have multiclass states (e.g. absent/typical/atypical). Clinical/dermoscopic views are linked by case; official train/validation/test case splits are referenced.",
+      "recommendation": "Closest resource for determining whether meaningful dermoscopic property supervision addresses the gap exposed by brightness/edge/area probes. Only use dermoscopic image inputs for an image-only matched diagnostic; clinical images and patient metadata are extra inputs.",
+      "limits": "Image-level criteria do not provide dense property localization or a complete deterministic diagnosis rule. Severe label imbalance. Official data site produced no readable body in this review; author repository provides an external data entry, but full retrieval was not verified. Exact image/lesion overlap with target HAM10000 remains unverified. Training on these attributes is extra medical-domain supervision, even if target image hashes are disjoint. No ready verified attribute-observer checkpoint was established by the original data repository.",
+      "secondary": {"name": "SkinCon", "source": "https://skincon-dataset.github.io/", "verified": "3230 Fitzpatrick17k clinical images with 48 dermatologist concepts, plus 656 DDI images; 22 concepts have at least 50 positive images.", "limit": "Clinical photographs rather than the dermoscopy modality of our target; not interchangeable with Derm7pt. Do not confuse this dataset with similarly named ISIC-derived SkinCON distribution annotations."}
+    },
+    {
+      "target": "CropDiseases",
+      "candidate": "PlantSeg",
+      "sources": ["https://github.com/tqwei05/PlantSeg", "https://arxiv.org/abs/2409.04038"],
+      "verified": "More than 11400 web-collected images, 115 diseases; disease-region masks annotated with LabelMe and reviewed by experts; plant/disease metadata. Official Zenodo entry is linked.",
+      "recommendation": "Potential symptom-region supervision, beyond whole-leaf carrier masks. Derive only explicitly declared mask measurements; those are operational measurements, not additional expert symptom labels.",
+      "limits": "No complete multi-attribute symptom ontology. Mask-only criteria can repeat geometric-comparison limitations. Web-source overlap with our PlantVillage pool not checked; exact and near-duplicate audit required before claiming separate-source images."
+    },
+    {
+      "target": "EuroSAT RGB",
+      "candidate": "LoveDA; OpenEarthMap as an alternative",
+      "sources": ["https://github.com/Junjue-Wang/LoveDA", "https://github.com/torchgeo/torchgeo/blob/main/torchgeo/datasets/loveda.py", "https://open-earth-map.org/", "https://openaccess.thecvf.com/content/WACV2023/papers/Xia_OpenEarthMap_A_Benchmark_Dataset_for_Global_High-Resolution_Land_Cover_Mapping_WACV_2023_paper.pdf"],
+      "verified": "LoveDA has 5987 high-resolution Chinese urban/rural RGB images at 0.3m GSD with land-cover masks; known labels include building, road, water, barren, forest and agriculture, plus background/ignore. OpenEarthMap has 5000 images with eight manually annotated land-cover classes at 0.25-0.5m GSD.",
+      "task_use": "Same image can be regrouped by annotated land-cover presence, relative area or predeclared spatial relations derived from the label map.",
+      "limits": "Derived relations/thresholds are our defined criteria, not independently annotated image diagnoses. Fine spatial evidence at sub-metre resolution may not survive EuroSAT RGB's 10m,64x64 inputs. No new segmentation checkpoint was validated in this review."
+    },
+    {
+      "target": "ChestX",
+      "preferred_image_annotation_candidate": "VinDr-CXR",
+      "sources": ["https://physionet.org/content/vindr-cxr/1.0.0/", "https://physionet.org/content/chest-imagenome/1.0.0/", "https://huggingface.co/microsoft/BiomedVLP-BioViL-T"],
+      "verified": "VinDr-CXR provides18000 images with22 local findings and6 global diagnostic labels; training images independently labeled by3 radiologists, test consensus by5. Chest ImaGenome provides anatomy/attribute scene graphs, but most are automatic; even gold attribute relations are manually verified REPORT extractions, while anatomy boxes are manually checked on images.",
+      "recommendation": "Prefer VinDr for direct visual multi-label reference supervision. Chest ImaGenome is useful weak anatomy-linked supervision, with explicit report-omission uncertainty. BioViL-T is a released MIMIC-based representation/phrase-grounding candidate, not calibrated attribute ground truth.",
+      "limits": "VinDr labels include several target disease categories: this is extra domain/category supervision, not clean evidence that a natural-image-only method transferred. VinDr and MIMIC-related images require their published access process. Do not fill unmentioned report findings as absent."
+    }
+  ],
+  "released_model_candidates": [
+    {
+      "name": "VICIS",
+      "publication": "ECCV 2026",
+      "sources": ["https://arxiv.org/html/2607.02402v1", "https://github.com/CompVis/set-learner", "https://raw.githubusercontent.com/CompVis/set-learner/main/README.md", "https://github.com/CompVis/set-learner/blob/main/MODEL_CARD.md"],
+      "release_verified_in_documentation": "Official repository documents a complete model.pt via CompVis/set-learner on Hugging Face, roughly2GB, PyTorch Hub entry and saved directions/projections/context embedding. Released architecture uses a frozen DINOv2-L/14-reg encoder,24-layer set learner and latent generator, with four normalized256-dimensional concept directions.",
+      "applicability": "Closest ready pretrained concept-from-set capability reference. Can investigate concept readouts rather than treating generated images as factual supervision.",
+      "limits": "Four unlabeled coherent context images plus a query; not a labeled A/B rule interface. Public training uses ImageNet/WordNet hierarchy/custom groups, not expert medical criteria. Changing it into a labeled-contrast learner needs a separate method/training design. Matches must control the extra DINO backbone, source pretraining and compute. No successful local download/load/inference is claimed."
+    },
+    {
+      "name": "PACO released attribute detectors",
+      "source": "https://raw.githubusercontent.com/facebookresearch/paco/main/docs/MODEL_ZOO.md",
+      "role": "Optional natural-object/part attribute baseline or uncertain teacher; human PACO annotations remain the supervision reference.",
+      "limits": "Attribute detection AP is not a calibrated per-image error probability; detection errors mix localization and attributes. No reliability on the four target domains established."
+    },
+    {
+      "name": "relsim",
+      "publication": "CVPR 2026",
+      "sources": ["https://thaoshibe.github.io/relsim/", "https://huggingface.co/thaoshibe/relsim-qwenvl25-lora"],
+      "release": "Author project links model, LoRA checkpoint and114k relational-caption dataset.",
+      "limits": "Relational similarity representation, not a support-conditioned clinical measurement system or independently labeled multi-criterion image bank. Natural scene relational captions need not cover target distinctions."
+    }
+  ],
+  "important_rejections_and_unknowns": [
+    {
+      "name": "PlantExpertVQA, Scientific Data2026",
+      "source": "https://www.nature.com/articles/s41597-026-07779-y",
+      "finding": "Includes PlantVillage. QA generation links image crop/disease metadata to condition-level knowledge cards, then templates/refinement/expert review. Multiple questions per image do not establish independently measured, instance-specific symptom factors.",
+      "decision": "Not a clean first supervision source for our CropDiseases target or a substitute for per-image attribute annotations. Knowledge-card generation can aid candidate hypotheses only under a separately declared knowledge setting."
+    },
+    {
+      "name": "RAD-DINO public checkpoint",
+      "source": "https://huggingface.co/microsoft/rad-dino",
+      "finding": "Official card lists112120 NIH-CXR images in pretraining and publishes training_images.csv.",
+      "decision": "Not a clean unseen-target backbone for our NIH-derived ChestX evaluation."
+    },
+    {
+      "name": "DermFM-Zero-Open2026",
+      "sources": ["https://huggingface.co/redlessone/DermFM-Zero", "https://raw.githubusercontent.com/SiyuanYan1/DermFM-Zero/main/README.md"],
+      "finding": "Released gated checkpoint and SAE concept-discovery code/weights are documented. Image pretraining includes ISIC sources and a PanDerm initialization; the author repository also publishes duplicate-analysis results.",
+      "decision": "Potential domain-specialist diagnostic only until the released ISIC ID list, upstream initialization and our target IDs are audited. ISIC provenance alone is not proof of overlap with our exact target images; no positive or clean-overlap conclusion is asserted. SAE concept names are not independently validated measurements."
+    },
+    {
+      "name": "STRAP / SEAR-VLM2026",
+      "source": "https://klarajanouskova.github.io/STRAP/",
+      "finding": "Author page describes2M records generated by Qwen3.6-35B-A3B, no human labels, with paper still listed as coming soon.",
+      "decision": "Broad structured pseudo-supervision, not the independently reliable criterion labels needed to diagnose our failure."
+    }
+  ],
+  "recommended_path": {
+    "unified_method_source": "PACO-LVIS human instance/part attributes, with an ordinary predictor receiving identical supervision as the essential control.",
+    "smaller_backup": "CUB per-image properties; CLEVR for exact-factor sanity checks only.",
+    "ready_pretrained_reference": "VICIS; confirm actual shared-concept conditioning before considering any modification or new training.",
+    "medical_risk_check": "Derm7pt original case-level criteria are the most relevant diagnosis resource for whether our available visual representation can support meaningful ISIC-like properties. Keep any medical training separate from a natural-source-only protocol.",
+    "not_recommended": "Four domain-specific pretrained observers fused immediately into the joint baseline; improvements would be difficult to attribute and target exposure/annotation budgets differ.",
+    "unresolved": "Usable crossed-profile counts, label noise/visibility, target image/lesion overlap, actual pretrained model loadability and four-domain measurement transfer remain unverified."
+  },
+  "no_experiment": true,
+  "no_image_download": true,
+  "no_weight_download": true,
+  "no_new_accuracy_result": true
+}

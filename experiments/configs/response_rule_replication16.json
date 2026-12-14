@@ -1,0 +1,49 @@
+{
+  "study": "Expand the unchanged response-rule diagnosis to all16archived100step tasks",
+  "status": "protocol_ready_for_registration",
+  "date": "2026-10-22",
+  "prior_failed_attempts": [{"stage":"register_before_run_creation_or_fits", "error":"NameError: Path was not imported", "tool_wall_seconds":0.179053859, "outcomes_opened":false, "primary_ridge_fits":0, "repair":"Import pathlib.Path;manual rerun within the original cumulative CPU budget."}],
+  "parent_run": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+  "qualification_run": "experiments/runs/20261022T011022_393256Z_response_target_qualification",
+  "correspondence_run": "experiments/runs/20261022T012457_720435Z_response_replay_correspondence",
+  "training_control_run": "experiments/runs/20261022T012826_861377Z_response_correspondence_training_controls",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4, 8, 12, 16],
+  "steps": 100,
+  "four_part_card": {
+    "observed_condition": "On fourep04tasks,actual response replay depends on image correspondence;at200steps the net real-over-anchor replay advantage is entirely avoidedbreaks on the native-ceiling CropDiseases task. One task per domain is insufficient to generalize this localization.",
+    "competing_explanations": ["Response learning mostly protects native-redundant evidence,without additional net correction beyond point/anchor supervision.","The observed concentration is task-specific;other archived tasks show additional corrections.","100versus200training changes the pattern;the two horizons cannot be pooled or selected by outcomes."],
+    "targeted_check": "Use every preexisting task of the fixed16task100step factorial. Fit the same teacher-response and operator readouts on S25only,then apply unchanged teacher-rule replay,constantcontrols andall34Ereassignments to every archived cell. No new training or feature design.",
+    "falsifiers": "Consistent extra real-over-anchor correction outside the fourep04tasks would overturn the narrow redundant-preservation localization. Ifeffects remain uncertain or heterogeneous,report thatprecision limit rather than reject support rules. A strong real-vs-shuffle contrast alone remains insufficient because shuffling can damage behavior."
+  },
+  "readout": {
+    "teacher_response": "Exactsoftmax(changed-original)-1/5,two views flattenedto10coordinates. Susesownheldoutfunctioni%5,Eusesmeanof5probabilityresponses. Verify S/Uagainstparenttargets before fits.",
+    "heads": ["teacher_response", "operator_descriptor"],
+    "ridge": "SameS-onlymean/RMSradius normalization,centeredonehot targets,lambda0.8,no intercept. Operator103Ddefinition is unchanged from response_target_qualification.json.",
+    "fusion": "Same .5class-centeredunit(native100original)+.5unit(headscore). Keep identicalteacherStransform/Wforstudentreplay.",
+    "new_hyperparameters": false,
+    "support_scope": "AllSadaptedfeatures maybefit butare not held-outsupportvalidation. No E labels fit or select anything."
+  },
+  "response_conditions": ["teacher_response", "native", "point_only", "real_response", "shuffled_response", "anchor_only", "real_response_anchor", "shuffled_response_anchor"],
+  "controls": {
+    "constants": ["zero_response", "own_S_mean_response", "teacher_S_mean_response"],
+    "reassignment": "All34nonzero cyclic Eresponsepacket shifts;reportmeanindividualaccuracy andexactoffdiagonalcount. No permutation p-value or treating shifts/images as independent episodes.",
+    "shuffle_scope": "Both old shuffled cells retain true Sresponse targets and shuffle onlyU40. They are not the newer S+Ushuffle used in the four-task200stepstudy.",
+    "original_head": "Recount each archived model's original Epredictions and nativebreaks/rescues as a separate endpoint.",
+    "full_teacher_reference": "For each of the five originalteacherfunctions,recount the existing half-weight normalizednative+teacher fusion;average outcomes,not logits. Teacher query access remains a diagnostic resource."
+  },
+  "primary_comparisons": ["real_response_anchor minus anchor_only fixed-rule fusion", "real_response_anchor minus anchor_only native-rescue count per35E", "real_response_anchor minus anchor_only native-break count per35E", "real_response_anchor minus shuffled_response_anchor correspondence effect", "teacher_response fusion minus native original", "teacher_response fusion minus operator fusion"],
+  "secondary": "Allremainingfixedfactorialcells,constantcontrols,fullteacherreference,model-originalclassification andnetcorrection accounting. No best-cell or best-horizon selection.",
+  "statistics": {
+    "cohorts": {"all16": [4,8,12,16], "additional12": [8,12,16], "original4": [4]},
+    "scope": "All are olddevelopmenttasks;additional12 are newlyappliedreadout cases,notfreshholdouts.100stepsonly;200stepresultsremainseparate.",
+    "descriptive_interval": "Paired8000domain-stratifiedepisode bootstrap draws,seed20261022,95%percentileintervals for primarydifferences onall16andadditional12. Per-domainmeansandallper-episodevalues reported. Theintervals do not correct adaptive reuse,smalln,or imageoverlap andarenot confirmatorycoverage claims.",
+    "headroom": "Report rescuesandbreaks per35images aswellasrawcounts;never condition a method onquerycorrectness. Equalcountsdonot implysameaffectedimages.",
+    "exposure_overlap": "Count distinct S/U/Eimagekeys andcross-episodeoverlap;no independentimage/patientgeneralizationclaim."
+  },
+  "verification": ["Verify parent auditedsummary/source snapshots and everyusedcache hash;no model/checkpoint/image reload claim.", "IndependentprimalSVDreconstructionof32ridgeheads.", "Original4teacherheads,operatorreadouts,native/real100replayandcorrespondencecounts mustreproduce priorarchives;oldU-onlyshuffle is excludedfromthe S+Ucomparison.", "Everyresponsepair/classificationscore is independentlyreconstructedbyscalarcalculation;allconstantidentities,offdiagonalcountsandnativeerrortransitions checked.", "Saveallper-Epredictions/responsepairmatrices,sourceprovenance,classorder,seeds,commandsandruntime."],
+  "budget": {"CPU_total_seconds":120,"CPU_threads":2,"host_memory_GiB":1,"GPU_seconds":0,"new_model_forwards":0,"neural_optimizer_steps":0,"primary_ridge_fits":32,"independent_ridge_reconstructions":32,"synthetic_smoke_ridge_solutions":2,"automatic_extension":false},
+  "literature_scope": "docs/literature/response_correspondence_scope_20261022.json",
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,51 @@
+{
+  "study": "Finite source-state and episode-adapter crossing",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T060733_351499Z_source_shared_label_kd",
+  "evidence": "experiments/results/shared_label_correction_survival_20261024.json",
+  "literature": "docs/literature/task_arithmetic_transfer_scope_20261024.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "Shared-label real teacher gives+30frozen correct counts against native but-11final visual/-16final text. On common initially-correct images final visual is15lower;common initially-wrong images are3higher. This is not uniform erasure:the369native/frozen-wrong teacher-correct allocations improve79to95under shared real.",
+    "competing_mechanisms": [
+      "Source encoder changes themselves are unfavorable under either archived episode adaptation bundle.",
+      "The episode adaptation learned from the source-modified initialization contributes to the remaining deficit;holding the source state fixed and exchanging the bundle can alter it.",
+      "Finite source-by-adaptation compatibility matters;source and episode changes cannot be treated as additive independent effects.",
+      "Final text readout contributes differently from a fixed support-trained visual ridge readout."
+    ],
+    "targeted_intervention": "Cross two frozen source states with two archived final target bundles. S0 is original CLIP,S1 is the shared-label real canonical source state. A0 is the native episode's complete CoOp+visual/textLoRA bundle,A1 is the shared-real episode bundle. Restore full unmerged model state before each corner;never interpolate LoRA factors or retrain. Evaluate allfour corners on the same80tasks.",
+    "falsifiers_and_limits": [
+      "Both diagonal logits and features must reproduce archived arrays bitexact on four-domain smoke before any off-diagonal forward;otherwise repair the technical mismatch without interpreting accuracy.",
+      "A gap persisting when only the source state changes weakens an adaptation-bundle-only account. Improvement by exchanging a bundle establishes a finite context-dependent effect,not a globally better training procedure.",
+      "If neither crossed bundle repairs the deficit,this rejects that simple checkpoint repair,not all optimization/interaction explanations:the bundles were co-trained with their own source states.",
+      "Nonadditivity of accuracy is not alone nonlinear feature interference;accuracy thresholds can induce it even for additive scores.",
+      "S1 also includes source label learning. This crossing doesnot isolate teacher-specific effects from all source-training effects;matched label/shuffle controls would remain necessary for that stronger claim.",
+      "Intervals spanning zero mean insufficient precision. No corner or coefficient will be selected as a method using these exposed query outcomes."
+    ]
+  },
+  "protocol": {
+    "tasks": "All80exposed core tasks,20per exact dataset,5way5shot15query;unchanged manifests,pixels,class order and preprocessing.",
+    "corners": ["S0_A0", "S0_A1", "S1_A0", "S1_A1"],
+    "new_neural_training_fits": 0,
+    "teacher_at_query": false,
+    "query_labels_to_model_or_state_construction": false,
+    "heads": ["joint_text", "joint_ridge"],
+    "primary": ["S1_A0_minus_S1_A1", "S1_A0_minus_S0_A0", "source_effect_A1_minus_source_effect_A0"],
+    "bootstrap": {"draws": 4000, "seed": 20261102, "confidence_level": 0.9833333333333333, "unit": "paired episodes,stratified by allfour datasets"},
+    "readout": "Unchanged source_shared_label_target ridge(processed(features)),fit only25support labels;no coefficient search.",
+    "interpretation": "Finite frozen-checkpoint diagnostic on development outcomes,not a deployment method or independent confirmation. Report allcorners,allheads,allfour domains and existing teacher-origin cohorts."
+  },
+  "budget": {
+    "CPU_preflight_seconds": 120,
+    "GPU_process_seconds": 600,
+    "GPU_physical_index": 6,
+    "GPU_memory_GiB": 2.75,
+    "minimum_initial_free_GiB": 3.125,
+    "host_RSS_GiB": 6,
+    "CPU_analysis_seconds": 120,
+    "scope": "New separate diagnostic cap,not unused time from completed studies. GPU cap includes allsmokes and forward recomputations;no training,no automatic retry or cap extension."
+  },
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

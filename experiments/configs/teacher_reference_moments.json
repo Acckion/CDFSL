@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-23",
+  "study": "Factor the fixed teacher reference effect into origin, class contrasts and within-class residuals",
+  "parent_result": "experiments/results/teacher_reference_replacement_20261023.json",
+  "span_result": "experiments/results/teacher_reference_span_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "Old five-reference agreement can accompany harmful comparisons; independent references reverse some at a fixed frozen Qwen encoder. Most focused repairs remain expressible in the original support span.",
+    "competing_mechanisms": "The observed reversal may depend on translating the common comparison origin, changing centered class means, changing within-class residual geometry/RMS, or interactions among these. No unique block is assumed dominant.",
+    "targeted_diagnostic": "For all15eligible inherited tasks, use each original/replacement balanced20reference fold to compute its origin, centered class means and within-class residuals. Enumerate all2^3 block substitutions once. Keep class identities, query features, native model, ridge .8, logit factor4, fivefold probability average and final readout fixed. This is a parameter-functional diagnostic, not new neural training.",
+    "falsifiers": "If changing a block alone does not reverse a comparison and removing that block's replacement still leaves the full reversal, do not call it necessary or sufficient for that comparison. If effects depend on block interactions, do not infer a single dominant mechanism from a Shapley allocation. If endpoint reconstruction or independent moment solution fails, treat as technical failure. If useful and harmful suggestions both reverse, do not choose a block swap as an improvement method."
+  },
+  "factor_bits": {"origin": 1, "class_contrasts": 2, "within_residuals": 4},
+  "fold_definition": "Five folds leave one image per class, with20remainingreferences. Unit-normalize actual cached reference vectors before computing statistics. Class means mc, origin mu=mean(mc), centered means D=mc-mu, residuals R=x-mc[label]. No reference resampling.",
+  "functional_definition": "For bits g,c,w, H=R_w+D_c[label], s2=trace(HH')/20. beta=4H' inverse(HH'+.8*s2*I20)Yc; z=(x-mu_g)beta+.8. Centered labels Yc=onehot-.2. Hybrids are virtual feature statistics and are not renormalized as image features. RMS changes with both contrast and residual blocks, rather than an independently selected scale.",
+  "independent_check": "In an SVD basis spanning both old and replacement centered reference matrices, solve [R_w'R_w+4D_c'D_c+.8*s2*I] beta =16D_c'. Compare to the20row dual solution. Verify residual class sums, class centering, additive scatter identity and both inherited endpoint logits/predictions. Origin changes must be per-head class offsets constant across all100images.",
+  "primary": "Keep the old native A and old teacher-fusion B pair on E35 where A differs from B and all five old heads prefer B. For each fixed pair, preserve all8 mean-probability logodds(A/B), head votes, per-mask teacher/fusion class, exact three-factor Shapley allocation and sum check. Truth is joined only after arrays freeze to label original helpful/harmful/wrong-to-wrong groups.",
+  "focused_cases": "Retain the same four extra raw-student native breaks inherited from the parent. Compare native class A to the old erroneous teacher class, without selecting new cases.",
+  "secondary": "Report allE525 teacher/native-fusion correct counts per mask and dataset, and all original unanimous pairs. No confidence interval, hyperparameter fit, optimal-mask selection or causal student claim.",
+  "interpretation": "A block swap describes this finite teacher-function intervention. Shapley is a symmetric allocation of interactions, not a unique causal decomposition. Each origin/contrast/residual component comes from inherited labeled references. Joint diagnostic information still totals50labels per task.",
+  "budget": {"CPU_wall_seconds": 90, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "new_neural_fits": 0, "new_visual_forwards": 0, "new_reference_families": 0, "teacher_head_solutions": 300, "logit_arrays": 600},
+  "literature": "docs/literature/teacher_reference_moment_scope_20261023.json",
+  "query_labels_used_for_fitting": false,
+  "old_outcomes_exposed": true,
+  "new_method_claim": false,
+  "goal_complete": false
+}

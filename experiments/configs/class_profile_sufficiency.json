@@ -1,0 +1,15 @@
+{
+  "study":"teacher_C_information_is_class_mean_relation_profiles",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261019T204020_636967Z_relation_interaction_sensitivity",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "scope":"Same8support-only25x25teacherK/C/Bmatrices;noimages,querydata,newneuralforwardoroptimization. Knownmatrixidentityaudit,notcandidateperformancegate.",
+  "profile":"R[i,d]isaverageK[i,j]over5supportimagesofclassd,exceptownclassuses4nonselfimages;M[c,d]=meanR[i,d]overclassc.",
+  "reconstruction":"Forcrossclassiinc,jind:Cij=R[i,d]+R[j,c]-M[c,d]. Withinclassm=5,i!=j:Cij=(m-1)/(m-2)*(R[i,c]+R[j,c])-m/(m-2)*M[c,c]. Diagonal0. D usesonlyM[c,d]offdiagonal;A=C-Dcontainsper-imageclassprofiles,notB.",
+  "checks":"ReconstructedCmatchesregisteredblock-ANOVAC;R(C)=R(K);R(B)=0;R(Kplus)=R(Kminus);DorthogonalAandenergiesadd. Allmaxerrors<=1e-12. ReportD/Aenergyfractionsdescriptively,withoutquerylabelselection.",
+  "decision":"ThisonlyprovesCcontainsnoadditionalteacherinformationbeyondclass-meanrelationprofiles. ItdoesnotproveC-onlykernelKDidenticaltoprototypeKL,orC/D/Aclassificationutility. Do notpromotetrivialC-onlyrelabelingasanewmethod. Previousclosedcandidatesremainclosed.",
+  "budget":{"CPU_threads":2,"CPU_total_stage_wall_seconds":45,"GPU_seconds":0,"new_training":0,"new_model_or_data_downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false
+}

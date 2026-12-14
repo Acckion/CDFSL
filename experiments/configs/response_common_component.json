@@ -1,0 +1,24 @@
+{
+  "study": "Locate original teacher decision evidence in view-common and differential components",
+  "date": "2026-10-22",
+  "status": "fixed_before_component_outcomes",
+  "parent_run": "experiments/runs/20261022T024332_936983Z_response_readout_competence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4, 8, 12, 16],
+  "four_part_card": {
+    "failure": "Original teacher scores provide aggregate complementary classification evidence whereas probability/log-response probes have not preserved that benefit. Generic readout failure is not a complete explanation;ChestX remains an important competence exception.",
+    "mechanisms": "Hreference: the useful original decision includes an image-specific view-common class level that is not directly constrained by difference targets. Halternative: response components carry sufficient complementary decisions,or any apparent common contribution is a static class offset. The test localizes endpoint evidence,not a unique neural-learning mechanism.",
+    "targeted_manipulation": "Class-center each of three teacher views;define common=mean over views,residual=view-common. Compare original,common,original residual,andresidual plus a fixed support mean reference. Exchange only common components over all34nonzero E cyclic shifts,keeping each image's full pair of input responses unchanged. No new student or readout fit.",
+    "falsifiers": "If original residual/support-reference preserves full teacher utility,or common exchange has little effect,the image-specific missing-reference account is weakened for these probes. If common alone fails but original succeeds,retain an interaction explanation. High common energy alone is not evidence of label utility. No result proves response information absence,physical causality or broad route failure."
+  },
+  "definitions": "z[f,i,v,c] are class-centered logits for original/high/low views. C=mean_v(z),D=z-C;z0=C+D0. Difference targets depend onD_v-D0 and are invariant to replacingC. The static reference is the mean of25support C values,each fromits own heldoutteacher i%5,used unchanged for allEfunctions. C means a view-common score component,not background or a stable semantic factor.",
+  "scoring": "Direct class scores and0.5unit(native)+0.5unit(component),unit=class-centerL2. Each of5teacher functions evaluated separately,then accuracy/correction/break counts averaged. No mean-probability/logit aggregation substitution. Allcomponent scorearrays saved before E labels/metrics. Common-only is ordinary3viewlogit averaging,not a new method.",
+  "exchange": "For everytask,function,queryi,referencej!=i,replace C_i byC_j inallthreeviews. Average all35x34nonmatching ordered pairs,not34independent experiments. This diagnostic uses otherEimages' cached teacher scores withouttheirlabels;not an inductive inference method. Native context remains tied toi.",
+  "verification": "Exact reconstruction,orthogonal-energy identity,original/native accuracy reproduction,diagonal exchange identity,response invariance for eachfunction andtheirmean,both static andexchanged references;scalar reconstruction of11200primary plus98000crossscore events. Source/input hashes andstage separation verified.",
+  "statistics": "8000domain-stratified paired episode bootstrap draws,seed20261022;descriptive only. Primary contrasts:common minus original,residual minus original,support-reference minus original,original minus common-exchange. All16olddevelopment tasks andknownoverlap,no confirmation.",
+  "scope_boundary": "This is a cached teacher-endpoint intervention,not actual neuraltraining or physicalimage intervention. It doesnot claim free class offsets onobserved U under the existing native-anchor loss;that account was already refuted. It doesnot test finite capacity,optimizer reachability orallpossible response decoders.",
+  "budget": {"CPU_stage_wall_seconds": 120, "CPU_threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_model_forwards": 0, "new_readout_fits": 0, "new_neural_fits": 0, "automatic_extension": false},
+  "literature": "docs/literature/response_common_component_20261022.json",
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,37 @@
+{
+  "question": "Does a raw-pixel texture measurement retain class evidence that remains unavailable to a joint CoOp+LoRA global readout?",
+  "papers": [
+    {
+      "title": "BiGain: Unified Token Compression for Joint Generation and Classification",
+      "venue": "CVPR 2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Liu_BiGain_Unified_Token_Compression_for_Joint_Generation_and_Classification_CVPR_2026_paper.pdf",
+      "pdf_sha256": "b27987b8ad0c84665c70c65a08acc2113774db15b472dab7ac43284c3de882cc",
+      "read_scope": "Focused introduction and method3.1-3.3; supplement Table4 primary web excerpt. Not all experiments/code.",
+      "actual_method": "Diffusion classifier shares timesteps/noise across classes; Laplacian-gated merging retains high-contrast tokens, IE-KV downsampling mixes nearest and local means while retaining Q. Balanced frequency retention under compression.",
+      "transfer": "Compression can retain global appearance while losing useful discriminative evidence; test an analogous information prerequisite before modifying our model.",
+      "limits": "Diffusion acceleration, not CLIP adaptation. Does not establish our baseline loses high frequencies or that arbitrary high-frequency enhancement helps. Haar statistics are not its algorithm."
+    },
+    {
+      "title": "DLVP-CLIP: Enhancing Fine-Grained Zero-Shot Anomaly Detection via Dynamic Local Visual Prompting",
+      "venue": "CVPR 2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_DLVP-CLIP_Enhancing_Fine-Grained_Zero-Shot_Anomaly_Detection_via_Dynamic_Local_Visual_CVPR_2026_paper.pdf",
+      "pdf_sha256": "8e4c4406122881ae5e6d1e7e25cab658e40c4ec0165ed0824ab480e56bb0c65f",
+      "read_scope": "Focused3.3-3.6 and4.1, HFD ablation discussion. Not entire paper/supplement/code.",
+      "actual_method": "TopK CLS-attention patch prompts; projected intermediate CLIP features undergo DWT low/high branches, learned linear transforms, IDWT and residual. Classification plus segmentation losses; ViT-L/14 input518; source MVTec-AD training.",
+      "overlap": "Frequency decomposition inside CLIP is existing work. Cannot claim this as a new module. Our prerequisite uses unlearned raw pixels at same224 input and a power-preserving phase control.",
+      "limits": "Anomaly AUROC/segmentation differs from5way disease classification. Its low-pass motivation does not prove information loss or causality in our joint baseline."
+    },
+    {
+      "title": "Spectral-Semantic Consensus for Few-Shot Whole Slide Image Classification",
+      "venue": "MICCAI 2026, September, verified accepted open access",
+      "url": "https://papers.miccai.org/miccai-2026/0984-Paper4444.html",
+      "pdf_url": "https://papers.miccai.org/miccai-2026/paper/4444_paper.pdf",
+      "pdf_sha256": "b9a7bb0baafafa53a845340a470a09906cdbda3899de50038068b3316c7c91a3",
+      "read_scope": "Focused2.1-2.3, Eq1-5. Not all experiments/code.",
+      "actual_method": "Multiple learnable text queries distribute patch retrieval budgets; whiten text tokens then SVD; score visual patches by text-subspace projection energy; entropy-budget fusion, compression, cross attention.",
+      "limits": "Spectral means feature eigenspectrum, not image Fourier/wavelet frequency. WSI bags and diagnostic text priors differ from our224-image protocol. Not used as evidence that image high frequencies are missing."
+    }
+  ],
+  "previous_coverage": ["CLIP-token spatial/channel Gram statistics failed after joint adaptation; not raw-pixel measurements", "448 input failed on8tasks; keep native224 field of view", "Oracle ISIC lesion-mask pooling failed; do not reopen that candidate"],
+  "prospective_interpretation": "Passing all gates supports availability of structured raw-pixel class evidence for this fixed readout, not general high-frequency causality, new wavelet novelty, reliable semantic parts or clinical generalization. Failing closes only this fixed descriptor."
+}

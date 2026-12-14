@@ -1,0 +1,21 @@
+{
+  "study": "visual_LoRA_parameter_gradient_of_raw_relation_surrogate",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261018T214938_042684Z_spatial_statistics/full_80_analysis",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0],
+  "states": ["initial", "trained"],
+  "primary_target": "text_only",
+  "targets": {"visual_self":1.0,"half_visual_half_text":0.5,"text_only":0.0},
+  "features": "25support images only, original immutable preprocessing. Restore initial/trained original jointCoOp+LoRA adapters. No query images/features/labels/logits. Original FP16 merged-cache replay first, then controlled FP32 unmerged image-forward with original visual training flags/dropout/firstattention behavior. Text features fixed at corresponding state, text eval, targets detached for visual partial.",
+  "visual_forward": "Training mode, dropout0.25, deterministic per-batch seeds replayed exactly for forward capture and vector-Jacobian products. Batch5. All image LoRA A/B parameters in all12 q/k/v layers; all other parameters frozen. FP32 diagnostic copy, no autocast, no optimizer; not the exact mixed-precision/AdamW training trajectory.",
+  "losses": "Raw KLDivLoss(log_target=True,reduction=mean) on rawcosines; common control -mean(A). Proper reference uses row log_softmax then KL target||input, reduction=batchmean divided25 to match averaging convention; it is a normalization reference, not a claimed paper Eq10 reproduction or a selected correction.",
+  "decomposition": "W=exp(T), common part mean(W)*ones. Feature loss gradients generated in float64; vector-Jacobian products into FP32 LoRA parameters. Uniform VJP reused with exact mean(W) scaling for each target. Independently verify gradient norms/cosines from archived full parameter-gradient vectors.",
+  "secondary_checks": ["native visual CE partial with fixed text prototypes, original 5shot logit scale4", "support within-minus-between cosine margin gradient and its derivative under raw/common descent", "gradient linearity raw=common+residual in smoke", "proper selftarget gradient vanishes in feature space", "mean pair cosine derivative from uniform-gradient inner product"],
+  "gates": {"primary_text_only_raw_common_parameter_gradient_cosine_ge":0.95,"primary_text_only_residual_to_raw_gradient_norm_le":0.25,"primary_text_only_support_margin_descent_derivative_lt":0.0,"minimum_domains_passing_all_three_in_each_state":3,"smoke_VJP_relative_linearity_error_le":0.02},
+  "budget": {"GPU_count":1,"GPU_total_seconds_including_smoke":300,"GPU_memory_limit_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":120,"CPU_audit_max_seconds":120,"batch_size":5,"new_neural_fits":0,"downloads":0},
+  "statistics": "Descriptive fourtask mechanism probe, no accuracy, significance, or population generalization claim. No target/mix/state winner promotion if primary gate fails.",
+  "limits": ["Not complete MDT reproduction: no five-view augmentation, previous-step target, two-phase schedule, or official optimization. Corresponding joint-CoOp+LoRA states are not MDT states.","Only visual LoRA partial; a trainable text target has additional gradients absent here.","Parameter-gradient direction is not AdamW update direction; no performance conclusion.","MDT intentionally suppresses visual discriminability early, so common attraction is not automatically harmful or an unintended flaw.","The imported baseline has no MDT relation loss; this cannot explain its errors by itself.","Fixed previously examined development support, no independent confirmatory query evaluation."],
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-20",
+  "source": {
+    "title": "Using Deep Learning for Image-Based Plant Disease Detection",
+    "authors": "Mohanty, Hughes and Salathe",
+    "venue": "Frontiers in Plant Science2016, dataset-source verification rather than a new2026method",
+    "primary": "https://www.frontiersin.org/journals/plant-science/articles/10.3389/fpls.2016.01419/full",
+    "read_scope": "Materials and Methods/dataset versions and measurement of performance; no model reproduction.",
+    "relevant_fact": "The segmented version is produced by automated color/lightness/saturation masks in Lab/HSB spaces, and the processing also fixes color casts. It is not documented as only replacing background pixels.",
+    "grouping_fact": "Original study notes repeated views of the same leaf and describes leaf-level grouping for its own train/test splits. Our imported image-level episode protocol must not inherit that claim automatically."
+  },
+  "local_evidence": "The fixed300CropDiseasespaired-image audit found operational-foreground RGBMAEmean18.79215/255, independently replayed by PILarithmetic. One predeclared AppleCedarRustpair was visually inspected; five preview pairs were extracted without changing original encoded bytes. This is not an exhaustive semantic-mask validation.",
+  "research_consequence": "Do not use direct segmented-twin substitution as a background-only intervention. A later mask-based test would have to retain original RGBpixels and separately validate the mask boundary and label-preserving interpretation. No such model test has yet run."
+}

@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-19",
+  "title": "Reviving In-domain Fine-tuning Methods for Source-Free Cross-domain Few-shot Learning",
+  "authors": ["Yaze Zhao", "Yicong Liu", "Yixiong Zou", "Yuhua Li", "Ruixuan Li"],
+  "primary_url": "https://arxiv.org/html/2605.11659v1",
+  "status": "May2026 arXiv preprint; no peer-reviewed venue asserted in this record",
+  "focused_sections_read": ["2.3-2.4", "3.1-3.2", "4.1", "4.3/table2", "AppendixD.1"],
+  "method": "EAR forms an EOS-to-patch attention using a learned text-to-visual projection and query/key transformations, then mixes it with CLS attention. BAS combines bidirectional contrastive learning with a dynamic alignment term.",
+  "information_budget": "Llama3-8B-Instruct generates50descriptions/class using5prompts; each episode randomly selects30descriptions per support class. Their LP-only ablation is essential, not optional.",
+  "reported_LoRA_ablation_macro_accuracy_pp": {"base":65.99,"LP_only":67.10,"LP_BAS":67.50,"LP_EAR":67.73,"LP_BAS_EAR":68.01},
+  "interpretation": "In this ablation, added class text alone accounts for1.11pp of the2.02pp base-to-full difference. This arithmetic does not refute the remaining module improvements or uniquely identify a causal mechanism. A comparison module should be evaluated against a simple classifier with the same semantic information.",
+  "limits": ["Their LoRA-only recipe differs from our jointly learned CoOp and both-encoder LoRA; published numbers cannot be directly compared with our reused8or80tasks.","Ordinary pretrainedCLIP has separate encoders; EOS-to-image attention here is an explicitly constructed learned cross-modal operation, not native cross-attention that exists automatically before introducing the module.","Attention heatmaps or lower CLS self-focus do not independently validate a medical attribute or same-role correspondence."],
+  "current_action": "No EAR/BAS implementation or replication launched. Preserve the ongoing fixed unary-evidence experiment; this reading adds a same-information control requirement for future studies."
+}

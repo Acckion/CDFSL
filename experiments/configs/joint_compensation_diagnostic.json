@@ -1,0 +1,36 @@
+{
+  "study": "joint_compensation_cached_diagnostic",
+  "date": "2026-10-15",
+  "stage": "cached_logits_only",
+  "reference_study": "experiments/runs/20261005T121807_138954Z_interaction_study",
+  "datasets": {"CropDiseases": "CropDiseases", "EuroSAT RGB": "EuroSAT", "ISIC 2018 Task 3": "ISIC", "ChestX": "ChestX"},
+  "shot": 5,
+  "seed": 0,
+  "episode_ids": [0,1,2,3,4,5,6,7,8,9],
+  "smoke_episode_ids": [0,1],
+  "class_pairs": "all ten unordered episode class pairs; support 10 images and query 30 images per pair",
+  "cancellation": "1-mean(abs(a+b))/(mean(abs(a))+mean(abs(b))); a and b are correct-class pair-margin changes for L0 and 0C versus 00; zero if denominator <=1e-8",
+  "primary_outcome": "mean query correct-class pair-margin change LC minus 00",
+  "controls": ["initial support binary cross entropy", "support binary cross entropy improvement 00 minus LC", "class-centered support logit RMS displacement LC minus 00"],
+  "regression": "Within each dataset standardize support predictors and query outcome; pooled OLS with dataset intercepts; conditional association only, not causal identification or a deployable gate",
+  "bootstrap": "2000 stratified episode-cluster resamples within dataset; preserve all ten pairs of each episode",
+  "bootstrap_seed": 1710,
+  "continuation_gate": {
+    "pooled_cancellation_coefficient_ci95_upper_less_than": 0,
+    "minimum_domains_with_negative_coefficient_and_80_percent_leave_one_episode_out_negative": 2,
+    "minimum_domains_with_10_percent_pairs_support_margin_improved_query_margin_harmed": 2,
+    "notes": "Operationalizes the previously proposed stable within-domain relationship before inspecting these outcomes. Large interaction alone is insufficient. If unmet, no GPU intervention. Degenerate or inconclusive estimates do not establish universal absence."
+  },
+  "intervention_if_gate_passes": {
+    "conditions": ["joint 100 original learning rates", "joint 100 both learning rates multiplied by 0.5", "alternate LoRA then CoOp, 100 updates each", "joint 200 both learning rates multiplied by 0.5"],
+    "maximum_episode_adaptations": 160,
+    "max_gpu_hours": 4,
+    "max_gpu_allocated_gib": 9,
+    "hyperparameter_sweep": false,
+    "must_reduce_measured_compensation": true
+  },
+  "budget": {"cpu_threads": 2, "smoke_timeout_seconds": 120, "full_timeout_seconds": 240, "independent_replay_timeout_seconds": 240},
+  "query_labels": "Post-hoc diagnostic outcomes and explanatory regression only; never fit a deployed predictor, select competitors, tune method parameters or select checkpoints",
+  "new_images_or_models": false,
+  "limitations": ["Previously used image-level target development episodes", "One seed, ten episodes per domain", "Corner ablations are not independent training or causal interventions", "LoRA updates both encoders", "Candidate statistical thresholds are project decisions, not theoretical guarantees"]
+}

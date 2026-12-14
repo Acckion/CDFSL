@@ -1,0 +1,86 @@
+{
+  "date": "2026-10-23",
+  "UTC": "2026-10-23T10:16:55.540580+00:00",
+  "purpose": "Check prior-art mechanisms and mathematical scope while the original three-arm source acquisition experiment runs. No new training variant or loss selected.",
+  "active_run": "experiments/runs/20261023T090807_334545Z_source_task_direction_kd",
+  "papers": [
+    {
+      "method": "DTO-KD",
+      "title": "DTO-KD: Dynamic Trade-off Optimization for Effective Knowledge Distillation",
+      "venue": "ICLR2026,officialproceedingsverified",
+      "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e546ce4230c15bc422a500bb47b341ea-Abstract-Conference.html",
+      "paper": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e546ce4230c15bc422a500bb47b341ea-Paper-Conference.pdf",
+      "supplement": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e546ce4230c15bc422a500bb47b341ea-Supplemental-Conference.pdf",
+      "read_scope": "MainIntroduction/RelatedWork and complete3–3.1including closedform,Algorithm1,amortizedEq18and experimentalimplementation. Complete3page theoreticalsupplement including proofs. Main13page PDF downloaded and methodtext read;all experimental ablation discussion not audited. Supplement pages2/3 visually inspected. No implementation reproduction.",
+      "coverage": "Gradient conflict and dominance between simultaneous supervised-task and distillation objectives. Closed-form affine combination of log-loss gradients;practical approximate weight update followed bysoftmax avoids separate task backpropagations. These are already prior art.",
+      "important_scope": "Ideal closed-form update and practical amortized algorithm are distinct. Batch loss descent doesnot imply held-out accuracy or novel-class generalization. Current workspace source fits use one direction-MSE objective perarm;target support adaptation occurs later and has no simultaneous external-teacher loss. Its gradient-conflict premise is not established by our final accuracy decline.",
+      "analytical_check": {
+        "target": "Printed supplementCorollary1.4/MainCorollary3.4 noncollapse normlowerbound",
+        "g1": [
+          1.0,
+          0.0
+        ],
+        "g2": [
+          -0.5,
+          0.8660254037844386
+        ],
+        "norms": [
+          1.0,
+          0.9999999999999999
+        ],
+        "inner_product": -0.5,
+        "closed_form_weights": [
+          0.5,
+          0.5
+        ],
+        "actual_weighted_gradient": [
+          0.25,
+          0.4330127018922193
+        ],
+        "actual_norm": 0.49999999999999994,
+        "printed_lower_bound": 0.7071067811865474,
+        "bound_violated": true,
+        "correct_squared_norm_identity": "(g11*g22-g12**2)/(g11+g22-2*g12),when denominator>0",
+        "proof_scope_issue": "Printed proof omits the Gram determinant subtraction in norm squared,and uses ||g1-g2||²<=||g1||²+||g2||² which fails for negative inner product. The120degree example is within the stated conflict case and has positive weights. This check limits the printed normbound;it doesnot refute empirical DTO-KD gains,common first-order descent in nondegenerate cases,or teacher learning. No new CDFSL mechanism follows."
+      },
+      "download_hashes": {
+        "main": "d606560b33482052ac49a6d86f6addc5bbaa46d3e1d8bd6f8a3bf3e0b15cffee",
+        "supp": "209e71a8ba9d9bc4451f9be706e230494c14f7c8e8668f4d8a836712708a0654"
+      }
+    },
+    {
+      "method": "TPKD",
+      "title": "Learning Beyond Full Imitation:Task-Preserving Knowledge Distillation",
+      "status": "arXiv2609.39338v1,September2026;accepted venue not verified",
+      "url": "https://arxiv.org/html/2609.39338",
+      "read_scope": "Reread3,5.4and6.2,previous detailedmethod reading retained;not newly counted paper.",
+      "transfer_boundary": "Preserving source example class margins can coexist with learning teacher non-target class structure. Ordinary parameter updates require stated restricted-Jacobian conditions;label supervision and fixedpositive conditional targets are substantial assumptions. Neither support-margin protection nor common training descent proves new target-image correction. No TPKD implemented."
+    },
+    {
+      "method": "MPT",
+      "title": "Mitigating Negative Flips via Margin Preserving Training",
+      "venue": "AAAI2026",
+      "url": "https://arxiv.org/html/2511.08322",
+      "read_scope": "Method/ProblemFormulation reread;earlier completeMethodreading reused,not newpaper.",
+      "transfer_boundary": "Old/newclass margincalibration and correctness-weighted dualreference distillation are established. Our task classes stayfixed;classsetexpansion mechanism and access to query correctness are absent."
+    }
+  ],
+  "decision": "Keep single registered realteacher/labels/withinclassshuffle acquisition chain unchanged. Do not infer a simultaneous-gradient-conflict mechanism or add a balancing component from sequential postadaptation harm. Wait for complete prespecified acquisition,incrementalcorrection and finalclassification evidence.",
+  "new_GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_method_claim": false,
+  "goal_complete": false,
+  "source_stage_interpretation_followup": {
+    "source_result": "experiments/results/source_task_direction_source_stage_20261023.json",
+    "primary_recheck": "https://arxiv.org/html/2210.09922",
+    "read_scope": "Rechecked complete§4Eq4–10 and remarks,especially student Eq7commonclassificationCEplusKD. Previousfullreadingretained;notnewpapercount.",
+    "scope_correction": "Ourthree armssubstitute sourcequerydirectiontargets,withoutacommonhardlabelterm. Thus source-stagenear-equaltop1and24versus35teacherexclusivecorrectnesscannotrefuteCEplusKD/TSMD/FS-BAN. They diagnose fidelity-versus-incremental-correction for this fixed control.",
+    "competing_explanations": [
+      "An acquired teacher direction signal neednot prioritize teacheronlycorrectdecisions.",
+      "Missing common hardlabel supervision or finite training/targetcoveragemaymatter;noneidentifiedcausally.",
+      "Targetadaptation/readoutcostsremainpendingandmustnotbeassumedthewholebottleneck."
+    ],
+    "new_method_selected": false,
+    "registered_target_program_changed": false
+  }
+}

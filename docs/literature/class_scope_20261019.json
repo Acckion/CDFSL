@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-19",
+  "prior_turn_classification": "progress: output-coupling candidate completed80tasks, independent audit andPage record; fixed gain gatefailed andcandidate stopped",
+  "reading_and_sources": [
+    {
+      "title": "Feature Bagging Provides Stability",
+      "venue": "ICML2026",
+      "url": "https://proceedings.mlr.press/v306/ma26af.html",
+      "local_pdf": "/tmp/cdfsl_support_stability_20261019/feature_bagging.pdf",
+      "reading": "Direct cachedaccepted PDF Sections1-3.2 including conditional perturbation conventions andsketched least-squares setup;3.2 newly inspected thisturn",
+      "transfer": "Distinguish axes of instability and use coupled controls: here hold focalpair examples andlabels fixed whilechanging only nonparticipant constraints.",
+      "limit": "No transfer of Gaussian/isotropic/proportional-limit or bagging guarantees toCLIP; this candidate doesnotimplement featurebagging. Randomfeaturedropout is not a semanticrule.",
+      "pdf_sha256": "02e5f1da4b4ff17d9ea6f2f4c425f2bbe954d06efec0a13520fd943143c2ca24"
+    },
+    {
+      "title": "Few-Shot Hybrid Incremental Learning: Continually Learning under Data Scarcity and Task Uncertainty",
+      "venue": "CVPR2026main",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Few-Shot_Hybrid_Incremental_LearningContinually_Learning_under_Data_Scarcity_and_Task_CVPR_2026_paper.pdf",
+      "local_pdf": "/tmp/cdfsl_adaptation_path_20261019/FSHIL.pdf",
+      "reading": "Cached acceptedPDF abstract/introduction andselected3.2-3.4 mechanism passages; sections3.3-3.4 newly inspected, no fullpaper/proof readingclaim",
+      "finding": "Conditional expert expansion and multiple prototypes address incremental multidistribution classes. Their historical-accuracy monitor andmeta-trained experts need supervision/state beyond a25support episode.",
+      "decision": "Do not copy its monitor or call generic multiprototypes new. No empirical support that this paper establishes nonparticipant interference; notthe method source ofour class-scope diagnostic.",
+      "pdf_sha256": "96dcc0aa9611aa45b625107db45e098a736aa1aa11549e0b9a3b64b20bd8bffa"
+    },
+    {
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "venue": "CVPR2026main",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Mind_the_Discriminability_Trap_in_Source-Free_Cross-domain_Few-shot_Learning_CVPR_2026_paper.pdf",
+      "local_pdf": "/tmp/cdfsl_adaptation_path_20261019/MindTrap.pdf",
+      "reading": "Rechecked4.3-5.3 including visualGram relations andprogressive textrelation constraints",
+      "overlap": "Broad preserve-visual-relations/suppress-discriminability/warmup proposals alreadycovered. Do not restartthoseundernewnames.",
+      "pdf_sha256": "c2526d3e1d56ab1ad640fee51b02d0b4c4791537964abce6748bb85a0b9c29b8"
+    }
+  ],
+  "network_status": "New websearch/open attempts andone directprimary download failedtransport/TLS. Read existing cachedprimaryPDFs; no uninspected newpaper usedas evidence. No proxy/credential/networkconfiguration changed.",
+  "hypothesis": "Other-class rows may impose avoidable neutralityconstraints on a low-data A/B readout. First checkclassification anda precisely controlled linear mechanism; nativeencoder-level claim requires latercontrolledtraining evidence iffixedgatepasses.",
+  "mechanism": "With pair-centered features Z, local normalmatrix A=Zpair^T Zpair+lambda I; adding nonparticipantD withtarget0 addsD^T D toA without changingRHS. Thiscanrotate a pairboundary; an analytic toy only provespossibility, not prevalence orharm onrealdata.",
+  "novelty_boundary": "Dyadic classifiers/one-vs-one andmarginaggregation are established. A numericpilot wouldnot aloneestablish a papercontribution.",
+  "research_action": "Bounded CPU-only80same-task scope comparison withmatchedlambda andneutralconstraints; noadditionalneuraltraining andno gate weakening."
+}

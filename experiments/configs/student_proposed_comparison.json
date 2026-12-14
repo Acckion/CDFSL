@@ -1,0 +1,38 @@
+{
+  "study": "Utility and finite student retention of teacher rankings within native top-two proposals",
+  "date": "2026-10-22",
+  "parent": "experiments/runs/20261022T100516_163071Z_teacher_head_transport_replication",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "actual_student_parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "primary_episode_ids": [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "context_episode_id": 4,
+  "failure_condition": "External teacher/native fusion has utility, but actual U-trained students lose new-image corrections. Whole-teacher reliability does not identify whether its comparisons on alternatives proposed by the native model are useful or retained.",
+  "competing_mechanisms": {
+    "candidate_coverage": "Correct alternatives lie outside the fixed native top-two set; restricted teacher guidance cannot recover those cases.",
+    "partial_ranking_utility": "Teacher can improve ranking within native proposals, including some images on which its unrestricted first choice is wrong.",
+    "unreliable_partial_ranking": "Teacher's within-proposal changes break native successes at least as often as they rescue errors; useful final teacher fusion does not establish ordinal-only guidance utility.",
+    "finite_acquisition": "Teacher preferences are useful, but actual student retains them on U much more than on E, relative to the same-confidence rank control.",
+    "readout_amplitude": "Actual student already has correct within-pair ordering; original fusion fails because of score magnitudes or other candidates. Do not call the ranking absent."
+  },
+  "fixed_rule": "Proposals are native's first and second classes (stable descending order, class-index tie break), fixed before inspecting teacher or query truth. Teacher reranks only these two using the exact historical five 4-shot probability-mean teacher; an absolute score difference <=1e-12 keeps native. No k, confidence threshold, temperature or gate search.",
+  "teacher_recovery": "Recover centered unit teacher log-probability direction as 2*historical_teacher_fused-native_direction. Independently reconstruct mean softmax(4*cached_fold_ridge_score) from the original teacher cache and compare all75 query directions. Support rows are not analyzed; teacher support readout conventions can differ from the probability-mean query teacher.",
+  "comparators": ["native", "teacher_top_two_rerank", "teacher_unrestricted_top1", "historical_teacher_fusion"],
+  "primary_contrasts": ["teacher_top_two_rerank-native", "teacher_top_two_rerank-teacher_unrestricted_top1"],
+  "analysis": {"bootstrap_draws":8000,"bootstrap_seed":20261022,"CI":"paired within-domain 15-episode bootstrap,97.5percent Bonferroni for two contrasts; development descriptive"},
+  "secondary": "Native top-two truth inclusion is an oracle coverage statistic,never a selector. Count rescues/breaks,changes and cases corrected despite wrong unrestricted teacher top1. Preserve dataset results and same-query teacher fusion comparator.",
+  "actual_students": "Four ep04 tasks only, separate from60 primary tasks. On fixed native proposals compare actual teacher-reference and same-teacher-confidence/native-rank-control student ordering on U40 and E35, their restricted classification, teacher-preference change retention, and the6historical missing teacher-fusion rescues. Use archived states only,not new neural fits. U was trained, E was not. Teacher candidates proposed by itself in earlier pair-repair diagnostics differ from this native-only pair.",
+  "falsifiers": [
+    "If unrestricted teacher information is useful but within-proposal reranking is harmful,do not launch ordinal-only KD just because partial knowledge exists in a few examples.",
+    "If teacher advantages require labels outside proposals,top-two restricted guidance is insufficient;no posthoc larger-k rescue in this study.",
+    "If actual student already retains useful E pair preferences,investigate readout/scale before claiming absent acquisition.",
+    "If only U retention improves,there is no new-image transfer gain. Small four-task differences do not reject a broad route.",
+    "No new neural loss or gate is licensed solely by this cached diagnostic. Candidate reranking/relative confidence/rank KD already have direct prior art."
+  ],
+  "scope": "64 old development tasks, primary60ep05-19,4ep04context. Query-time Qwen is an extra encoder; not a CLIP-only or support-only deployment gain. No target query-label fitting, no new adaptation or images.",
+  "budget": {"CPU_seconds":45,"CPU_audit_seconds":30,"threads":2,"host_memory_GiB":2,"GPU_seconds":0,"new_encoder_forwards":0,"new_neural_training":0,"new_labels":0},
+  "literature": "docs/literature/student_proposed_comparison_20261022.json",
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

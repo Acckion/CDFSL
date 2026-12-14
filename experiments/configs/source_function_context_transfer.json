@@ -1,0 +1,42 @@
+{
+  "study": "Frozen shared-function transfer across comparison contexts and source classes",
+  "date": "2026-10-25",
+  "function_run": "experiments/runs/20261024T211644_887173Z_source_shared_function_control",
+  "feature_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "context_run": "experiments/runs/20261019T175942_599809Z_source_comparison_coverage",
+  "target_file": "experiments/runs/20261024T170632_059776Z_source_relation_preserving_repair_audit/conditional_control_targets.npz",
+  "literature_scope": "docs/literature/source_function_vs_lookup_scope_20261025.json",
+  "prior_evidence": "experiments/results/source_shared_function_control_mechanism_note_20261025.json",
+  "four_part_card": {
+    "failure": "A shared source function improves conditional acquisition73.20%yet loses0.58ppon exposed new-source-class validation. That comparison does not distinguish memorizing the512training contexts from class-specific transfer or fidelity without classification utility.",
+    "competing_explanations": ["The improvement largely depends on the512repeated source support/query contexts.", "The improvement survives different support/query contexts for the same64source classes, but not the16novel classes.", "Relation fidelity improves even on new classes while classification fails to improve; more fidelity is not sufficient to explain utility."],
+    "targeted_diagnostic": "Freeze the existing identity/Keep/shuffle/CE shared functions. Evaluate the512seen tasks,128preexisting uniform train-class tasks and96preexisting uniform validation-class tasks, all5way5shot5query/class. Recompute the same contextual Qwen probability target and repaired effective target, with exact replay on seen tasks. No fitting, sampler, extra images, image forwards or checkpoint selection.",
+    "interpretation": ["A new-context teacher-error conditional KL reduction>=50%relative to identity, positive conditional query-image bootstrap lower bound, and>=30teacher-error comparisons supports substantial transfer within that cohort. This is a descriptive reference, not an equivalence/rejection rule.", "If within-source transfer is substantial but novel-class transfer is weak, prioritize class specificity as a competing explanation; do not claim class novelty is uniquely causal across different image pools.", "If relations transfer to novel classes but classification worsens on those same tasks, fidelity and utility are empirically separate even under this shared function; no causal mediation or new loss follows automatically.", "Small wrong-teacher cohorts or wide intervals mean insufficient precision. Failure of replay, provenance or independent readouts is technical failure, not scientific rejection.", "All data are exposed development data. New contexts reuse already-trained images; this is not image-disjoint generalization or independent confirmation."]
+  },
+  "protocol": {
+    "arms": ["identity", "keep", "shuffle", "CE"],
+    "cohorts": {"seen": "512training schedule tasks", "source_new_context": "128existing train split uniform tasks only", "novel_class": "96existing validation split uniform tasks only"},
+    "source_classes": 64,
+    "novel_classes": 16,
+    "all_ways": 5,
+    "all_support_per_class": 5,
+    "all_query_per_class": 5,
+    "inherited_anchor_exclusions": "The224existing context tasks exclude the first4images of each class:28eligible/source class and12eligible/validation class. Seen training used all32/source class. Within-cohort method contrasts share these exact exclusions; cross-cohort differences are not a uniquely causal intervention on context/class novelty.",
+    "student_gain": 8,
+    "teacher_gain": 4,
+    "teacher_direction_precision": "Normalize raw Qwen ridge score direction inFP64, cast toFP32 as in original source schedule, thenFP64 softmax(4*direction). No teacher training or temperature recalibration.",
+    "student_readout": "Unit features, support-only mean/RMS, ridge1, prior0.2; fixed inherited matrix on both support and query roles",
+    "source_label_use": "Known source labels define evaluation-only error strata, CE and repaired effective targets. No label is backpropagated; no target data.",
+    "primary": "Same-task identity-minus-Keep conditional KL on original teacher errors, separate by cohort, plus matched classification difference and image-specific Keep-versus-shuffle contrast",
+    "secondary": "All four methods' full effective-target KL, accuracy, teacher-error copies, per-episode metrics and exact rescue/damage",
+    "bootstrap": "4000draws,seed20261109; resample query images within each fixed original class, preserve all their query-context allocations; ratio bootstrap for teacher-error conditional KL; fixed support contexts, classes and fitted models. Does not cover uncertainty over support contexts, training seeds or future classes.",
+    "frozen_before_correctness": "All three cohorts' scores and targets must be saved/hashed before summary joins; already exposed seen outcomes remain replay controls"
+  },
+  "verification": {"seen_target_atol": 1e-14, "score_atol": 1e-12, "selected_independent_SVD_tasks_per_cohort": 8, "all_source_specs_exact": true, "exclude_identical_training_contexts": true},
+  "budget": {"CPU_total_seconds": 240, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "new_fits": 0, "new_visual_forwards": 0, "new_target_fits": 0},
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

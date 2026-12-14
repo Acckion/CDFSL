@@ -1,0 +1,48 @@
+{
+  "date":"2026-10-23",
+  "purpose":"Interpret the completed source-only invariant-feature witness while the fixed80-task real/shuffle GPU program continues. No new KD intervention selected.",
+  "papers":[
+    {
+      "title":"Streamlined Knowledge Distillation",
+      "venue":"CVPR2026",
+      "official":"https://openaccess.thecvf.com/content/CVPR2026/html/Jeong_Streamlined_Knowledge_Distillation_CVPR_2026_paper.html",
+      "code":"https://github.com/HyunJunSik/StreamLined/blob/main/Distiller/SKD.py",
+      "read_scope":"Official abstract/publication record and entire98-line official SKD.py. Direct officialPDF browser fetch403; did not substitute third-party summaries for the paper's full method.",
+      "coverage":"Instance KL plus unit-logit Gram direction knowledge, regularized covariance/Mahalanobis loss with Cholesky. Covariance-aware relation weighting is already prior art, not a new CDFSL idea.",
+      "implementation_scope":"Code divides unit-logit Gram by class count, estimates covariance from discrepancy rows, and differentiates through the regularized inverse. CE/KD weights and temperature/Tikhonov parameters exist; official comments say parameters were chosen per pair. Do not claim parameter-free or direct applicability to different-dimensional feature descriptors.",
+      "mask_scope":"In the observed code, kd_loss defaults to scalar reduction, SKD_loss also returns a scalar. Multiplying either reduced scalar by a confidence mask and then averaging only rescales the batch loss; this code does not establish example-specific selective supervision. This is a reading observation,not a reproduced defect or comparison."
+    },
+    {
+      "title":"Entropy-Monitored Kernelized Token Distillation for Audio-Visual Compression",
+      "venue":"ICLR2026",
+      "official":"https://proceedings.iclr.cc/paper_files/paper/2026/hash/d75660d6eb0ce31360c768fef85301dd-Abstract-Conference.html",
+      "paper":"https://proceedings.iclr.cc/paper_files/paper/2026/file/d75660d6eb0ce31360c768fef85301dd-Paper-Conference.pdf",
+      "read_scope":"Introduction/related work/setup and full3.1 plus opening3.2. Later entropy section fetch timed out; only the primary abstract/introduction's entropy mechanism was verified,not its full formula.",
+      "coverage":"Uses within-example token unit-vector Gram relations,not across-image task descriptors; Huber loss, diagonalself-similarity cancels. Explicitly criticizes masking/softmax over relations changing or losing teacher scores. Different feature dimensions and entropy-weighted modality selection are already addressed.",
+      "relevance":"Supports checking the supervision representation itself rather than adding another selector. It does not empirically establish the observed failure of our source image-descriptor row-normalized loss; its teacher class heads, modality tokens and target-data setting differ."
+    },
+    {
+      "title":"Knowledge Distillation for Large Language Models through Residual Learning",
+      "venue":"ICLR2026",
+      "official":"https://proceedings.iclr.cc/paper_files/paper/2026/hash/608fe7e32f7b773545cc1d656a0fdc98-Abstract-Conference.html",
+      "paper":"https://proceedings.iclr.cc/paper_files/paper/2026/file/608fe7e32f7b773545cc1d656a0fdc98-Paper-Conference.pdf",
+      "read_scope":"Introduction,relatedwork,complete3.1-3.5,and4.1 implementation/setup; not full ablations/supplement.",
+      "coverage":"Task-supervised low-dimensional teacher projector pretraining, then subtract projected teacher states only where teacher top1 differs from ground truth, balanced with ordinary SFT. MoE fusion and cross-tokenizer attention are further components.",
+      "transfer_condition":"The error mask requires ground-truth training tokens; the paper uses roughly11000training/1000validation examples and task-head supervision, not25support images with a newly estimated teacher head. Its subtraction is conditional error-guided training,not blind bias subtraction. Do not import target query labels to create its gate or claim the mechanism directly solves scarce-support teacher uncertainty."
+    },
+    {
+      "title":"Rethinking Centered Kernel Alignment in Knowledge Distillation",
+      "venue":"IJCAI2024",
+      "official":"https://www.ijcai.org/proceedings/2024/628",
+      "paper":"https://arxiv.org/html/2401.11824",
+      "read_scope":"Abstract,introduction,and3.1-3.3. Printedtheoremderivations not independently checked; code repository retrieval unavailable,so no implementation centering claim.",
+      "coverage":"Feature and intra/inter-logit CKA relation objectives already exist. Simply replacing raw GramMSE with CKA is a standard control,not a new contribution. Geometric alignment does not alone prove additional classifier benefit."
+    }
+  ],
+  "own_evidence":"experiments/results/source_relation_cone_witness_20261023.json",
+  "own_scope":"A513D algebraic mapping of existing unit512D CLIP descriptors preserves the fixed support-centered/RMS-normalized ridge scores and centered CKA,while reducing class-disjoint source validation raw relation loss89.327%. Alpha comes only from unlabeled source-train cosine means. This verifies loss non-identification of decision-information acquisition for this exact protocol,not failure of all KD or of the above papers.",
+  "research_implication":"Do not propose another normalization/covariance component as an idea. Complete actual target frozen/text/joint readouts first; only then locate whether the missing link is useful information,readout compatibility or post-adaptation retention. Any remedy must exceed established invariant-relation/task-supervised KD controls under the same target label budget.",
+  "new_GPU_experiments":false,
+  "new_method_claim":false,
+  "goal_complete":false
+}

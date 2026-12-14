@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-20",
+  "previous_goal_turn": "Progress: same-architecture specialist capability screen completed and audited; fixed BioViL-T global224 branch stopped and Page section88 saved.",
+  "question": "Does the established DINO complementary classification evidence transfer through a source-only linear map of frozen CLIP features? Separate teacher availability from transferability before any backbone distillation.",
+  "papers": [
+    {
+      "title": "Generalizable Knowledge Distillation from Vision Foundation Models for Semantic Segmentation",
+      "venue": "CVPR 2026, official accepted PDF downloaded and inspected",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Lv_Generalizable_Knowledge_Distillation_from_Vision_Foundation_Models_for_Semantic_Segmentation_CVPR_2026_paper.pdf",
+      "html": "https://arxiv.org/html/2603.02554v1",
+      "pdf_sha256": "cb2db989ddbc8a1a4d4b675a5092a0b38569d4e43c838305a98ad9b55b2c12e0",
+      "read_scope": "Introduction, related work, methods3.1-3.3, experiments4.1 and selected F2L/F2F result tables. Not a full supplementary or reproduction claim.",
+      "mechanism": "Decouple representation distillation from task learning. F2L first uses ImageNet proxy distillation then source-domain distillation, then freezes the encoder for decoder task learning. QSD uses student-to-teacher token affinities to redistribute projected STUDENT values before teacher MSE, plus masked/global objectives.",
+      "transfer": "Teacher features may generalize even when a student trained to mimic them on source does not. Evaluate source fit and downstream transfer separately before launching task-loss plus distillation training.",
+      "limits": "Shared segmentation categories across source/target, large ImageNet proxy data,100/300-epoch schedules and spatial tokens differ from novel-class four-domain few-shot CLIP. This pilot is neither QSD nor a reproduction of GKD. Separating distillation/task training is established prior art."
+    },
+    {
+      "title": "LIFT and PLACE: A Simple, Stable, and Effective Knowledge Distillation Framework for Lightweight Diffusion Models",
+      "venue": "CVPR 2026, official accepted PDF downloaded and inspected",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Han_LIFT_and_PLACE_A_Simple_Stable_and_Effective_Knowledge_Distillation_CVPR_2026_paper.pdf",
+      "pdf_sha256": "90124d7fa75df582b016056493555c96267052cfdca6ba159a2ebca84282cb5e",
+      "read_scope": "Sections3.1-3.2, Algorithm1, methods4.1-4.2 through grouping definition. Not a full experimental review.",
+      "mechanism": "Per-example teacher/student scalar affine regression separates coarse moment mismatch from residual error; constrain intercept0/slope1 during distillation with residual weighting. PLACE groups spatial errors by difficulty. Their oracle regression diagnostic uses teacher inference each timestep and is explicitly impractical as an efficient deployment scheme.",
+      "transfer": "A simple mapping can be used as a diagnostic of readily transferable structure, while measuring remaining mismatch separately.",
+      "limits": "Our source-trained matrix maps frozen CLIP512 to DINO768; it is not their per-example denoising regression or training objective. A regression residual is not a bias or necessarily useful class evidence. No blind residual subtraction method is proposed."
+    }
+  ],
+  "existing_overlap": ["CVPR2026 Continual Distillation of Teachers from Different Domains already read in observer_transfer_followup_20261019.json; auxiliary data distribution matters.", "Generic linear feature alignment, ridge regression and distillation are established. A positive screen alone is no method novelty.", "Previous source_value_projection study examines a learned CLIP comparison-head rowspace, not cross-encoder source prediction. Source donor study tests gradient-selected donors, not this mapping.", "Existing DINO/Qwen positive visual branches consume no text or class names, so their basic availability without semantic names is already covered."],
+  "boundary": "Source-only linear predictability is a restricted readout property. Poor transfer does not prove missing information or failure of nonlinear/backbone distillation. A predicted feature is a deterministic metric transform of CLIP, not new information. Target-domain teacher reconstruction diagnostics use no target labels and do not update the map."
+}

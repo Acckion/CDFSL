@@ -1,0 +1,13 @@
+split	encoder	program	allocations	correct	accuracy_percent	own_corrected	own_broken	correct_on_old_Qwen_errors	wrong_on_old_Qwen_successes
+source	CLIP	original5	12800	12320	96.25				
+source	CLIP	rich_fixed_sum	12800	12557	98.1015625	310	73	275	136
+source	CLIP	rich_fixed_mean	12800	12514	97.765625	278	84	268	172
+source	Qwen	original5	12800	12418	97.015625				
+source	Qwen	rich_fixed_sum	12800	12593	98.3828125	229	54	229	54
+source	Qwen	rich_fixed_mean	12800	12568	98.1875	216	66	216	66
+validation	CLIP	original5	43008	41656	96.85639880952381				
+validation	CLIP	rich_fixed_sum	43008	42324	98.40959821428571	823	155	976	371
+validation	CLIP	rich_fixed_mean	43008	42167	98.04454985119048	711	200	923	475
+validation	Qwen	original5	43008	41719	97.00288318452381				
+validation	Qwen	rich_fixed_sum	43008	42339	98.44447544642857	792	172	792	172
+validation	Qwen	rich_fixed_mean	43008	42202	98.12593005952381	694	211	694	211

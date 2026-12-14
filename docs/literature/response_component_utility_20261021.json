@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Separate a useful teacher's original decision from the particular perturbation response being transferred. One existing evidence chain; no new distillation method adopted.",
+  "papers": [
+    {
+      "title": "Heterogeneous Complementary Distillation",
+      "venue": "AAAI 2026, official proceedings verified",
+      "official_entry": "https://ojs.aaai.org/index.php/AAAI/article/view/38112",
+      "method_version_read": "https://arxiv.org/html/2511.10942v1",
+      "version": "November 2025 v1; not represented as the accepted PDF, which failed retrieval",
+      "scope": "Method preliminary/motivation, CFM equations2-4, SDD5-9, orthogonality opening, appendix training setup and fusion discussion16-17; not all proofs, code or results.",
+      "method": "Concatenates mapped intermediate student and penultimate teacher features into shared sub-logits, adds teacher logits to task-anchor each sub-logit, and combines CE/KL with non-target diversity constraints.",
+      "relevance": "Complementary representation and original task guidance are separate. Shared useful features are not by themselves a sufficient teaching target.",
+      "boundary": "Generic complementarity-preserving KD and teacher-logit anchoring are prior art. Full supervised CIFAR/ImageNet/fine-grained training differs from25target support images. No CFM, sub-logit, orthogonality or fusion coefficient is implemented here. Their fusion ablations do not identify the cause of our response-transfer gap."
+    },
+    {
+      "title": "CROP: Task Relevance via Counterfactuals for Selective On-Policy Distillation",
+      "status": "arXiv2608.13387v1, August2026 preprint; peer-reviewed acceptance not verified",
+      "url": "https://arxiv.org/html/2608.13387v1",
+      "scope": "Introduction/related work, methods3.1-3.3 equations1-18, including matched rollout, top-K residual bucket, selector and sampled-token objective. Not appendix validation audit, all experiments or code.",
+      "method": "Uses the same realized student response prefixes under original, validated paraphrase and condition-changing prompts; ranks token positions by counterfactual-minus-paraphrase JSD, while keeping the original teacher OPD target unchanged.",
+      "transferable_distinction": "Perturbation sensitivity can locate where to teach without becoming the output target itself. Optimization need, operational sensitivity and ground-truth task relevance are distinguished.",
+      "limits": "The paper calls the score contrast-specific and not a correctness or unrestricted causal measure. Independent semantic rewrite validation and large text-training regimes have no automatic counterpart in our medical/remote-sensing images. No paraphrase-equivalent mask, subtraction score or token gate is imported."
+    },
+    {
+      "title": "VC-OPD: Visual Counterfactual On-Policy Distillation for Grounded Vision-Language Reasoning",
+      "status": "arXiv2610.14939v1, 10October2026 preprint; peer-reviewed acceptance not verified",
+      "url": "https://arxiv.org/html/2610.14939v1",
+      "scope": "Methods3.1-3.4 equations1-13, setup4.1, alternative corruption4.6 and limitations6; not full appendices, code or reproduction.",
+      "method": "Original teacher/student log-probability difference supplies update direction; original-minus-corrupted teacher scores supply soft grounding weights, with response-wise mass normalization and a supervised warm start.",
+      "relevance": "Separates the predictive target from a visual-dependence measurement. This motivates checking which measured component supplies original-image utility, rather than copying a larger response by default.",
+      "limits": "Visual dependence is not reasoning importance; visually invariant tokens may matter. Corruptions are not verified causal evidence removal. Uses39Kreasoning examples and large autoregressive teachers, not25support labels. No OPD or new weight is implemented."
+    }
+  ],
+  "access_failures": [
+    "AAAI official PDF link retrieval returned internal error; methods read in explicitly identified arXivv1.",
+    "CVPR2026 Distilling Balanced Knowledge from a Biased Teacher official page returned403; discovery metadata only, no method claim."
+  ],
+  "own_proposed_diagnostic": "At the historical teacher-original score scale, decompose centered original teacher scores exactly into centered mean high/low changed scores and original-minus-that-mean. Keep the native score and decoder fixed. Evaluate both components, their sum and their interaction. This is a fixed-score functional ablation, not a theorem, physical causal mediation, information-theoretic sufficiency test or deployable classifier.",
+  "prior_work_check": "Existing probe_native_complementarity compared separately normalized high versus low changed-teacher fusion, not this exact two-component accounting. Abstract additive-function ambiguity and response/decision mismatch were already recorded in evidence_requirement_20261021.json and are not new discoveries.",
+  "protocol": "Reuse64development tasks; report the overlapping16task E35 cohort separately. No new image, encoder forward, fit, coefficient search or query-truth construction."
+}

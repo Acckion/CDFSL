@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Return from pre-KD affine probes to actual trained U-teacher states;bound branch-location claims and remedies.",
+  "papers": [
+    {
+      "title": "Switch-KD: Visual-Switch Knowledge Distillation for Vision-Language Models",
+      "venue": "Findings of CVPR2026,not CVPR main proceedings",
+      "official": "https://openaccess.thecvf.com/content/CVPR2026F/html/Sun_Switch-KD_Visual-Switch_Knowledge_Distillation_for_Vision-Language_Models_CVPRF_2026_paper.html",
+      "primary_read": "https://arxiv.org/html/2604.14629v1",
+      "scope_read": "Complete3.1visual-switch and3.2DBiLD equations,4.1setup;not full experiments,appendix or code reproduction. Official CVF indexed publication metadata verified;direct CVF page open403,methods read in primary arXivv1.",
+      "method": "Two training paths:ordinary student/teacher logits and student visual encoder routed through frozen teacher projector+LLM. Both use adaptive bidirectional logit-difference alignment. Student visual outputs must be compatible with teacher language decoding;the teacher is frozen and student is trainable.",
+      "inspiration": "Final language/output imitation and visually useful knowledge acquisition are different. Test a fixed decoder before asserting that visual knowledge was acquired.",
+      "boundary": "TinyLLaVA/SigLIPorCLIP+QwenLLM,558Kprealignment and665Kinstruction data,same visual interface. Our diagnostic swaps CLIP student's pre/post-adaptation branches,not Qwen2048features into aCLIP512head. No DBiLD,Kneedle,languagegeneration or Switch-KD training implemented. Shared-decoder supervision is not a new concept."
+    },
+    {
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "venue": "CVPR2026",
+      "official": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Mind_the_Discriminability_Trap_in_Source-Free_Cross-domain_Few-shot_Learning_CVPR_2026_paper.html",
+      "primary_read": "https://arxiv.org/html/2603.13341v1",
+      "scope_read": "Re-read4.3.1-4.4 finite further-visual-training,gap-shift definition/measurement and interpretation;opening5.1-5.2method. Not full acceptedPDF/appendix review.",
+      "method_and_boundary": "Visual discriminability and image/text alignment can diverge. Their visual-learning loss and gap-shift evidence do not prove our U-logitKD failure mechanism. No query-based gap-shift selection,SVL or relationship loss transplanted."
+    },
+    {
+      "title": "CrossKD: Cross-Head Knowledge Distillation for Object Detection",
+      "venue": "CVPR2024",
+      "read_record": "docs/literature/teacher_head_transport_20261022.json",
+      "boundary": "Detection-assigner target conflict and partial-head gradient separation are specific. Our branch swaps diagnose finite state behavior and cannot prove that gradient routing will fix training."
+    }
+  ],
+  "earlier_local_evidence": "docs/literature/support_kd_branch_diagnostic_20261020.json and experiments/results/support_kd_branch_diagnostic_20261020.md already cover support-onlyKD and eightep0/1state swaps. Current fourep04actualUmean-teacher states were not part of that replay.",
+  "single_mechanism_question": "In actual teacher-supervised states,are useful class comparisons absent from the visual pathway,unavailable under the updated text decoder,or dependent on both branches? Check against the same-confidence native-rank control before any branch-specific training change.",
+  "confirmation": false,
+  "new_method_claim": false
+}

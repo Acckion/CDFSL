@@ -1,0 +1,37 @@
+{
+  "UTC": "2026-10-25T06:56:17.855527+00:00",
+  "role": "Focused non-CDFSL/non-CLIP primary-paper reading during the already running target-transfer comparison; no additional experimental route.",
+  "paper": {
+    "title": "Learn from A Rationalist: Distilling Intermediate Interpretable Rationales",
+    "method": "REKD",
+    "venue": "ICML2026,PMLR306:22493-22508",
+    "official": "https://proceedings.mlr.press/v306/dai26e.html",
+    "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/dai26e/dai26e.pdf",
+    "local_pdf": "experiments/runtime/literature_20261025/REKD_ICML2026.pdf",
+    "pdf_sha256": "942bf274f93e6ae01e5a8b198aa8a12d683a09ab307b80b112274522aa537116",
+    "read_scope": "Main1-6,methodEqs1-10,Tables1-3;AppendixBgradient argument,Ccomplete ablations/Tables4-6,D1-D3training/model selection. Remaining reference list,all hyperparameter grids and qualitative figures not fully audited;no code reproduction."
+  },
+  "method_evidence": {
+    "setup": "A trained generator selects binary patches/tokens;predictor sees masked original embeddings. Student receives hard CE,length penalty,teacher selection-distribution KL and teacher prediction KL with a shared annealing schedule.",
+    "vision_protocol": "CIFAR10 and CIFAR100coarse20;40000train/10000development/10000test;pretrained ViT Base teacher,Small/Tiny students,15%rationale target,35epochs,best development RE-loss checkpoint;10student seeds but one fixed teacher per task.",
+    "table1_CIFAR10_Small": "Full-input classification98.1%,RE88.9%,REKD96.8%. REKD improves constrained RE,not full-input classification.",
+    "table6_CIFAR10_Small": "REKD96.8%,rationale-only96.7%,prediction-only70.2%;all remain rationale-extraction models.",
+    "table5": "Self-distillation improves constrained RE but trails the stronger teacher. This does not equalize all optimization or selection-quality differences.",
+    "explicit_limitations": "Authors acknowledge covert communication through selection and require shared input features/tokenization for architectural transfer. Predictive selected features can expose dataset bias;human semantic correctness is not guaranteed."
+  },
+  "own_application_and_inference": {
+    "transferable_logic": "Identify which bottleneck the teacher resolves before choosing the teaching channel. Teaching a classification output and teaching an executable evidence selection are distinct.",
+    "important_counterfactual": "Our original full-input joint CoOp+LoRA has no imposed15%patch budget. A future sparse-student gain over a degraded sparse control would not establish an improvement over this baseline.",
+    "mechanism_limit": "The ablation is consistent with selection supervision resolving a constrained student problem. It does not uniquely separate teacher/student evidence mismatch,optimization,curriculum or stronger teacher priors. No claim that REKD demonstrates our failure mechanism.",
+    "semantic_limit": "A mask being used for prediction does not establish foreground,same-role anatomy,class-pair contrast or transferable medical attributes. The paper itself recognizes mask communication channels.",
+    "current_chain": "Complete the fixed X/P/N final-joint transfer before interpreting output-level non-target identity. Do not turn its possible limitations into a rationale-module experiment without evidence of a specific baseline failure.",
+    "novelty": "Rationale-supervised KD and separate selection/prediction channels are covered prior art;adding such a channel alone is not a novel CDFSL idea."
+  },
+  "active_run": "experiments/runs/20261025T063307_458422Z_source_identity_target_transfer",
+  "study_configuration_unchanged": true,
+  "partial_target_query_accuracy_opened": false,
+  "new_neural_fits": 0,
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

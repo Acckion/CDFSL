@@ -1,0 +1,45 @@
+{
+  "study": "Known standardized KL as a finite diagnostic of an unused scale constraint",
+  "date": "2026-10-22",
+  "status": "scientific_plan_fixed_before_GPU_preparation",
+  "raw_parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "equivalence_result": "experiments/results/decision_equivalence_kl_20261022.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "specific_failure": "Whole-teacher training fits U,but E teacher KL .0801contains.0359removablescaleerrorand.0442ray-invariantdirectionerror. Raw teacher versus native-ranked confidence control have similar own-target decompositions. This is not evidence of a unique neural cause or gradient allocation.",
+  "premise_under_test": "Matching the complete raw teacher probability scale is useful for transferring its operating decisions. Here positive per-image scales change rawKD but not standalone order or fixed-native unit-logit fusion.",
+  "question": "Does relaxing the unused raw logit-scale constraint improve finite transfer of teacher-specific decision directions and net Eclassification beyond the matched native-ranked confidence control?",
+  "competing_mechanisms": {
+    "unnecessary_constraint": "Normalized teacher fitting improves Eoperating-direction fidelity and useful teacher corrections beyond normalized rank control,relative to the same raw contrast.",
+    "generic_geometry": "Normalized rank control improves similarly;benefit need not be teacher class knowledge.",
+    "new_image_extension": "Normalized Ufit improves but E directions/classification do not;removing scale constraints has not resolved extension in this finite setup.",
+    "optimization": "Normalized targets do not fit U under100steps;do not infer absence of teacher information,capacity impossibility or broad method failure.",
+    "teacher_risk": "More faithful Eteacher decisions can include harmful changes;higher fidelity alone is not useful transfer."
+  },
+  "new_conditions": ["standardized_teacher", "standardized_native_rank"],
+  "auxiliary_loss": "Let ell=FP32 student logsoftmax;Z(ell)=center(ell)/sqrt(mean(center(ell)^2)) across5classes. KL(qZ||softmax(Z(ell))) with fixed base temperature1,existing auxiliary coefficient1. qZteacher=softmax(Z(log(actualteacherprobability)));rank target permutes the exact same qZteacher values onto native class order. No clamp or hidden rescale;zero variance is a recorded technical failure.",
+  "shared_optimum": "Complete standardized teacher targets and rawteacher targets have the same ideal operating classifier. RawKLzero requires matching logprobabilities up toshift;standardizedKLzero permits positivescaleplusshift. Both imply the same standalone teacher ordering and fixednativeunit-logitfusion. Unlike the earlierTNintervention,this does not substitute a different ideal operating decision function.",
+  "known_prior": "Logit StandardizationCVPR2024Algorithm1-2,base temperature1,applied only to the Uauxiliary KL. Not a full paper reproduction or a new loss. CSDICLR2026alreadycoversrelative logit residuals;LDKAICML2026local stability analyses do not establish finite CDFSLcausality.",
+  "preserved_training": "Same original S25pointloss .5FP16hardCE+.5FP32teacherCE;unchanged original/changed computations,effective response0,100steps,initialization,10S+15Uschedule,all145jointCoOp+bothencoderLoRA tensors,original optimizers and train-time attention,SDRoff. Reset every fit. Point supervision is not made scale invariant. Imported baseline containsCoOp,LoRA,SDR and is preserved.",
+  "raw_controls": "Reuse all4rawteacher_reference and4rawnative_rank_teacher_confidence100stepstates. Two100steprawteacherreplays onCropDiseases/ChestX must reproduce prior raw parameters and300viewoutputs exactly before formalnewfits. They are reproduction controls,not additional selected raw candidates.",
+  "implementation_guards": "Private auxiliary loss namespace,unchanged training/executor code objects,no globaltorchpatch. Teacher/ranknormalized target multisets identical in actualfloat32. Analytic normalization-outputgradient andparameterVJP smoke;data/view hashes and rawreplays before fullfits. Allcode/config/input snapshots pinned before GPU.",
+  "analysis": {
+    "primary": "Final100stepEclassification interaction(standardized_teacher-standardized_native_rank)-(rawteacher-rawrank),for fixednativeunit-logitfusion andstandalone separately. All4conditions andnative reported;no best head/checkpoint.",
+    "secondary": "Own normalizedtargetKL onU/E;shared actualteacher normalized direction fidelity,ray-invariantKL for allstates with same teacher target;teacher/native operating decisionagreement;helpful andharmful teacherfusionchanges retained;original6missingrescues. Diagnostics use cachedEteacheronlyfor measurement,not updates or calibration deployed.",
+    "statistics": "Descriptive paired4taskbootstrap8000draws,seed20261022;oneoldtaskperdomain. No domain-levelCI or independentconfirmation.2pp is a practical pilot reference,not automatic continuation/rejection.",
+    "confounds": "NormalizedKL changes gradients and optimizer trajectories. No gradient-norm or curvature matching;the intervention does not uniquely attribute changes to radial-gradient waste. Native-ranked control tests a generic objective/retention account. All tasks repeatedly exposed development."
+  },
+  "falsifiers": [
+    "Normalized fidelity without net usefulEcorrection does not demonstrate useful acquisition.",
+    "If normalized rank control matches gains,do not uniquely attribute them to teacher class comparisons.",
+    "U-only benefit does not establish new-image extension;poorUfit does not reject allscale-freeKD.",
+    "Wide four-task intervals mean limited evidence,not route invalidity. No query-selected new coefficient,temperature,seed,head or longer horizon."
+  ],
+  "runtime_allocator_config": "expandable_segments:True",
+  "training": {"steps":100,"anchor_weight":1.0,"response_weight":0.05,"effective_response_weight":0},
+  "budget": {"physical_GPU":5,"GPU_total_seconds_including_all_attempts":2700,"GPU_memory_GiB":3,"physical_process_GiB_ceiling":5,"minimum_free_GiB":3.1,"host_memory_GiB":8,"CPU_prepare_seconds":180,"CPU_analysis_seconds":120,"threads":2,"smoke_steps":2,"formal_fits":8,"smoke_fits":4,"replay_fits":2,"replay_steps":100,"automatic_extension":false},
+  "target_unlabeled_adaptation": true,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

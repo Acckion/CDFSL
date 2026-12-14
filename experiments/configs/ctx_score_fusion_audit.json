@@ -1,0 +1,13 @@
+{
+  "study":"posthoc_fixed_score_fusion_after_selector_oracle_diagnostic",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261019T105440_689083Z_ctx_joint_complementarity",
+  "scope":"Explicitly posthoc interpretation check, not original predeclared gate success or fresh method validation. Selector-oracle bounds apply only to choosing existing top1predictions; they do not bound mixtures of full class-score vectors. Source hard-selection gate remains failed.",
+  "conditions":{"native":"Archived jointly adapted CLIP logits","primary":"For each query independently center each5classlogitvector and divide by its L2norm. Equal mean of normalized joint logits and normalized CTX logits; no fitted parameter.","uniform":"Same score normalization/fusion using archived uniform-attention CTX","broken_mean":"Same fusion separately for fixed broken37,73,109; report mean individual correct counts, never bestshift or a score ensemble","duplicate":"Joint normalized logits fused with identical copy must preserve every native prediction"},
+  "normalization":"Per-input class-score centering is invariant to a common scalar and positive scale; uses no labels and no other query. Stop on any zero/nonfinite score norm without substituting a branch.",
+  "gates_all_required":{"gain_over_native_min_pp":1.0,"gain_over_each_uniform_and_broken_min_pp":0.5,"all_paired_CI_lower_strictly_positive":true,"positive_domains_vs_native_min":3,"worst_domain_vs_native_min_pp":-1.0},
+  "statistics":{"bootstrap_samples":4000,"seed":83441,"unit":"Episode paired within4domains,10episodes/domain. Integer3scaled correct counts for broken-control means."},
+  "budget":{"CPU_threads":2,"CPU_total_seconds_including_independent_audit_max":60,"GPU_seconds":0,"new_inference":0,"new_neural_fits":0,"downloads":0},
+  "stop":"No weights, temperatures, score transforms, datasets or checkpoints searched. If failed, stop this fixed score mixture without claiming all possible CTX readouts are useless.",
+  "query_label_tuning":false,"target_unlabeled_adaptation":false
+}

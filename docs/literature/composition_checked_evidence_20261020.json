@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-20",
+  "question": "Does support-composition sensitivity of a fixed candidate-versus-reference comparison provide useful information beyond the existing score margin?",
+  "papers": [
+    {
+      "title": "Dual Strategies for Test-Time Adaptation",
+      "venue": "CVPR2026 Findings, not main conference; author arXiv comments and institution publications verified",
+      "primary": "https://arxiv.org/html/2604.17542v1",
+      "venue_sources": ["https://arxiv.org/abs/2604.17542", "https://ai4life.hust.edu.vn/publications/"],
+      "PDF_sha256": "b3a225810ce2f70e7bd937ba11be7ed397ea83a695490d8bfc099bdfc58edaba",
+      "read_scope": "Primary sections3.1-3.5, equations2-7 and selected4.1/4.3.1-4.3.3. The downloaded main PDF refers theory to supplementary material; no proof audit or code reproduction claimed.",
+      "actual_method": "Partition unlabeled test images using response differences under patch shuffling and changes to early feature statistics; minimize entropy for the likely-correct group and maximize it for likely-incorrect samples.",
+      "coverage": "Reliability beyond entropy and using transformation responses to separate correct and incorrect predictions are prior art. A generic stability gate is not an innovation.",
+      "limits": "Its semantic-preserving/altering interpretation is an assumption about the task. Patch shuffling and color/texture statistics need not preserve or change our disease, satellite and chest labels as assumed. Our test changes labeled support composition and never adapts on query images. No transform, entropy loss or threshold from the paper is imported."
+    },
+    {
+      "title": "LEC: Linear Expectation Constraints for Selection-Conditioned Risk Control in Selective Prediction and Routing Systems",
+      "venue": "ICML2026 official PMLR, previously read reference",
+      "primary": "https://proceedings.mlr.press/v306/wang26a.html",
+      "prior_reading": "docs/literature/observer_pair_rules_20261019.json",
+      "reuse_scope": "Reuse the recorded primary3.1-3.3/equations1-11 reading, not a new full-paper read.",
+      "transfer": "Measure outcomes on the decisions actually selected for change, including errors introduced and valid corrections rejected. Global teacher accuracy does not determine the selected system's risk.",
+      "limits": "No independent target calibration set is available. Five overlapping4shot fits are not independent posterior samples, a conventional single-observation jackknife or an exchangeable calibration/test construction. No selective-risk or coverage guarantee is imported."
+    },
+    {
+      "title": "BayesAdapter: enhanced uncertainty estimation in CLIP few-shot adaptation",
+      "primary": "https://arxiv.org/abs/2412.09718",
+      "scope_this_turn": "Primary abstract screen only; not a full method reading or new2026paper.",
+      "coverage": "Probabilistic CLIP adaptation, uncertainty evaluation and selective classification are established topics. General uncertainty modeling is insufficient novelty."
+    }
+  ],
+  "workspace_overlap": "The previous observer_pair_rules chose an observer for each class pair using held-out support performance. The current hypothesis concerns a fixed query's evidence against the native prediction under balanced support-composition changes, not selecting one expert for an entire class pair. Both are established types of selection; conceptual difference alone is not novelty clearance.",
+  "scope_guard": "The current test retains the external frozen encoder at query inference, matching the existing external-fusion reference. It is not a result about compressing teacher knowledge into one CLIP model or acquiring human-readable attributes. One hypothesis, fixed cached controls, no parallel neural route."
+}

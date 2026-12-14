@@ -1,0 +1,22 @@
+{
+  "study":"balanced_episode_prior_shift_in_support_leave_one_out_screening",
+  "date":"2026-10-19",
+  "head_run":"experiments/runs/20261019T113028_467488Z_vlm_head_evidence",
+  "visual_cache_run":"experiments/runs/20261019T115600_969340Z_decomposed_image_comparison",
+  "semantic_run":"experiments/runs/20261019T104215_471246Z_semantic_compatibility_evidence",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "hypothesis":"In the fixed balanced5way5shot task, ordinaryLOO makes the held class4/24andothers5/24. Empirical-prior GDA or an empirical-intercept ridge then systematically penalizes that class, even though the specified target prior is uniform. This may bias a support eligibility screen without changing full25support query classification.",
+  "information":"Uniform prior1/5 follows the fixed benchmark episode protocol, not observed query labels. Use only frozen-observer support features for validation. No joint-adapted supportLOO, no query-based estimator selection.",
+  "banks":{"F0_RIDGE":"Unit frozen CLIP512D, support-centeredRMSridge lambda1/freeintercept.","V_RIDGE":"Unit Qwen visual2048D, same ridge.","C5_RIDGE":"Native frozenCLIP5class logits, row-centered only, no extra unit normalization; matches prior semantic control.","M5_RIDGE":"Previously stored5semantic contrasts, no extra unit normalization; matches prior semantic probe.","F0_GDA":"Unit frozen CLIP, published HEC sharedcovariance,reg1,tau10.","V_GDA":"Unit Qwen visual,sameGDA.","H_ALL":"All448domain-promptedheads, existingHECGDA.","H_HEC":"Existing top20support-rankedheads,tau10; ranking is recomputed on remaining24under each declared prior."},
+  "primary_change":"Same24images, same features, mean, covariance, normalizer, weights/temperature and lambda. Change only explicit GDA logprior to log1/5 or ridge freeintercept to1/5. For ridge, centered design annihilates the difference in constant target centering, so this is exactly an intercept-only change. No reweighting or generated samples.",
+  "secondary_validation":"Fixed5fold: foldjholds support positionsj,5+j,10+j,15+j,20+j; train20with4perclass and test5. This changes training size/means, so it corroborates but doesnot isolate the prior mechanism. No best fold/group selection.",
+  "toy_control":"Intercept-only majority classifier on25balancedlabels: empiricalLOOprior predicts the held classzero times; fixeduniformprior with stablelowestindex ties gives20%. Analytic toy, not image accuracy.",
+  "full_fit_invariance":"Fit25balanced support once. Empirical and uniform priors are exactlyequal; verify all available V/F0/C5querypredictions identical and M5coefficients/headselection unchanged. No new query features, neural inference or automatically reopened candidate.",
+  "diagnostic_conditions":{"primary_F0_RIDGE_LOO_gain_min_pp":5.0,"all_plain_ridge_GDA_prior_only_correct_predictions_never_broken":true,"all_full_fit_predictors_unchanged":true,"toy_expected_values_exact":true},
+  "interpretation":"Even if conditions pass, the result is a known evaluation mechanism, not an image classifier gain or a novel correction. Old gate outcomes stay in their records; new prior-aware eligibility is recorded separately. Previously observed query gains/failures remain valid.",
+  "budget":{"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_max_seconds":60,"CPU_diagnostic_max_seconds":120,"CPU_independent_audit_max_seconds":120,"new_neural_fits":0,"new_model_downloads":0},
+  "seed":83468,
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,
+  "limits":["Eightreuseddevelopmentepisodes only.","Prior-only correction doesnot eliminate geometry changes from4versus5supportexamples or all validation bias.","Balanced5fold trains4shot, not5shot, and is not guaranteed an unbiased estimate of5shotqueryaccuracy.","HEC headselection can change under prior correction; report this separately from a fixed-classifier intercept effect.","This diagnostic makes no claim that every historical rejection was caused by the prior shift."]
+}

@@ -1,0 +1,34 @@
+{
+  "study":"support_aggregation_and_covariance_orientation_decomposition",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261019T113028_467488Z_vlm_head_evidence",
+  "visual_cache_run":"experiments/runs/20261019T115600_969340Z_decomposed_image_comparison",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "scope":"Mechanism decomposition of an existing GDA control, not a new method, a paper reproduction, a query-tuned estimator or an information-theoretic proof. Previous comparator/head gates remain failed.",
+  "question":"Does the learned orientation of within-class support variation improve new-image classification beyond prototype aggregation and the same covariance spectrum in irrelevant orientations? Does the effect remain useful after joint CoOp+LoRA?",
+  "banks":{"V":"Archived frozen Qwen visual merger mean,2048D, same observer as pair comparison.","F0":"Archived frozen original CLIP visual output,512D.","J":"Archived jointly adapted CoOp+bothencoderLoRA visual output,512D,100native steps,SDRdisabled."},
+  "feature_processing":"L2normalize each image vector in float64 before fitting. No new feature extraction or dimensionality/projection/normalizer search.",
+  "protocol":{"V_F0":"Strict outer supportLOO200cases, recompute all statistics on the other24. Also fit on all25support and evaluate existing600queryassignments.","J":"Query only: fit on all25support, use existing600queryfeatures. No supportLOO because feature adaptation used all25support labels.","comparability":"All means, class priors, regularization and train/query assignments stay fixed between ISO/FULL/ROTATED. Class labels enter fitting only from support. No other query influences prediction."},
+  "readouts":{
+    "MEDOID_COS":"Actual support representative closest to normalized class mean, then cosine; stable smallest training index breaks ties.",
+    "MEAN_COS":"Cosine to normalized mean of all allowed support vectors per class.",
+    "ISO":"Same unnormalized class means and empirical class priors as FULL. Precision=(D/t)I, where t=trace(RTR/(n-1)). Zero precision if t exactlyzero.",
+    "FULL":"Published HEC shared-covariance formula P=D*(RTR+tI)^-1, regularizer1. No temperature needed for argmax. Common -xPx/2 term may be omitted.",
+    "ROTATED":"Replace only R by RQ, with Q a fixed signed coordinate permutation. Preserve residual Gram matrix, covariance/precision spectrum, trace, means and priors. Five individual classifiers, no bestseed or score ensemble.",
+    "RIDGE":"Support-centered/RMS-scaled ridge lambda1, free intercept, same as prior unary control.",
+    "native":"Archived native joint logits, no new adaptation."
+  },
+  "random_seeds":[83461,83462,83463,83464,83465],
+  "orientation_seed_rule":"SeedSequence([seed,task_index,bank_index]); same signed coordinate permutation acrossLOO folds and full fit in a task. Not selected from labels or outcomes.",
+  "statistics":{"bootstrap_samples":4000,"seed":83466,"unit":"Paired episodes stratified within4domains,2episodes/domain. Random-control accuracy is mean of five individual accuracies; integer correct counts scaled by5.","primary":"V_FULL versus V_ISO and V_ROTATED_mean on query; both must improve, no secondary promotion.","CI_level":0.95},
+  "continue_conditions":{
+    "orientation_evidence":{"support_gain_over_ISO_and_ROTATED_mean_min_pp":2.0,"query_gain_over_ISO_and_ROTATED_mean_min_pp":1.0,"both_query_CI95_lowers_strictly_positive":true,"positive_domains_vs_ISO_min":3},
+    "joint_relevance":{"FULL_gain_over_native_and_RIDGE_min_pp":1.0,"both_CI95_lowers_strictly_positive":true,"positive_domains_vs_native_min":3,"worst_domain_vs_native_min_pp":-1.0},
+    "route":"Only if orientation_evidence and joint_relevance both pass may this support-statistics route advance. Orientation alone is established methodology and cannot be claimed as new paper novelty. Secondary F0/J orientation results explain limits, never select a winner."
+  },
+  "budget":{"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_max_seconds":60,"CPU_diagnostic_max_seconds":120,"CPU_independent_audit_max_seconds":120,"new_model_downloads":0,"new_neural_fits":0},
+  "smoke":"Synthetic low-dimensional direct precision parity; source FULL predictions exact for V/F0 on200LOO+600queries. Independent audit uses a spectral covariance replay and direct squared-distance ISO scoring; confirms signed-permutation Gram invariance and paired bootstrap gates.",
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,
+  "limits":["Only8reuseddevelopmentepisodes, no confirmation claim.","Within-class covariance captures observed variation, not verified causal nuisances or semantic attributes.","Pooling all classes assumes a common metric; this experiment does not test or solve class-pair-specific invariance.","Changing a shared elliptical likelihood monotonically without changing means/covariance and equal priors cannot change standalone argmax; no heavy-tail likelihood swap is run.","No shrinkage/temperature/layer/covariance estimator sweep or automatic follow-up GPU job if gates fail."]
+}

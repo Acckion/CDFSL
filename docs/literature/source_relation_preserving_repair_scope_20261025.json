@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Check the closest posterior-repair and non-target-preservation precedents before selecting another source distillation intervention.",
+  "primary_reading": [
+    {
+      "title": "Enhanced Knowledge Distillation for Detection Transformers via Teacher Prediction Refinement",
+      "primary": "https://arxiv.org/abs/2609.19964",
+      "version": "2609.19964v1, submitted 2026-09-17; accepted venue not verified",
+      "local_pdf": "experiments/papers/2026/TPRD_2609_19964v1.pdf",
+      "pdf_sha256": "79f47a03e1fce4965b761bbfbbefd6eb7cd7232bde27be4d682ce6ea49a9e52b",
+      "reading_status": "New focused reading: introduction, methods III-A through III-D including Algorithm 1 and Eqs. 6-14, selected experimental setup and component/replacement ablations. Not a full appendix/code audit or reproduction.",
+      "what_is_already_covered": "TPRD identifies earlier DETR-stage predictions that improve the current teacher prediction. MDKP replaces a selected class logit while leaving the others unchanged, and uses DKD-style target/non-target losses. Local repair while preserving other class relations is direct prior art.",
+      "important_branch_distinction": "For positive predictions matched to ground truth, it replaces the true-class logit and bounding box. For background-negative predictions, it instead replaces the predicted-class logit, retaining the box. Thus the full method does not always preserve every non-true-class logit.",
+      "matching_and_selection": "Each stage uses its own Hungarian matching; cross-stage correspondence uses query index, without cross-stage rematching. Positive selection requires improvement in both true-class confidence and GT IoU; negative selection retains the predicted class and lowers confidence.",
+      "loss_boundary": "Eq. 13 uses separate binary and conditional non-target KL weights, alpha=beta=1 in reported experiments. This is not the natural 1-q_y conditional weight of our existing full KL. Their detection selection confidences and available supervision must not be silently treated as our episodic softmax classification protocol.",
+      "selected_empirical_evidence": "Table VI reports baseline 41.9 AP, GT replacement 42.2, all-logit replacement 42.3, and selective replacement 42.6. These detection results motivate a control, not an established result on our source/target data.",
+      "what_is_not_established_here": "Their fixed-label detection experiments do not test whether repairing source mistakes preserves teacher-exclusive corrections after changing to novel episodic classes. This is a scoped difference, not proof that the full literature leaves this question open."
+    },
+    {
+      "title": "From Knowledge Distillation to Self-Knowledge Distillation: A Unified Approach with Normalized Loss and Customized Soft Labels",
+      "primary": "https://arxiv.org/abs/2303.13005",
+      "version": "2303.13005v2, revised 2023-07-17; historical precedent, not a 2026 paper",
+      "local_pdf": "experiments/papers/2026/NKD_2303_13005.pdf",
+      "pdf_sha256": "4907469d9d34e7e24a86a620f6ab2214d0315e950db7f70e9fe9b1e0f5609cf5",
+      "reading_status": "New focused reading of methods 3.1-3.2, Eqs. 1-13, and selected experimental setup. Not a full-paper reproduction.",
+      "what_is_already_covered": "NKD separates the teacher-weighted target cross-entropy from a normalized conditional non-target cross-entropy, with its own temperature and weight; ordinary supervised CE is added. Separating target confidence and normalized non-target structure is established.",
+      "scope": "Not identical to binary KL or our matched natural-weight full KL. The USKD weak-head/Zipf soft-label construction is not selected here. Do not conflate this title with NormKD (2308.00520)."
+    },
+    {
+      "title": "BTKD++",
+      "primary": "https://link.springer.com/article/10.1007/s11263-026-02924-x",
+      "version": "IJCV, published 2026-07-08",
+      "reading_status": "Focused reread of 3.2-3.4, Eqs. 1-11 and Appendix E; previously read in decision_readout_contract_20261022.json. Not an additional new paper.",
+      "what_is_already_covered": "It partitions wrong teacher predictions into a true/wrong-class bias pair and remaining knowledge classes, proportionally corrects that pair, and uses a curriculum. It explicitly questions Probability Shift's use of wrong-top1 confidence as true-class confidence.",
+      "preservation_boundary": "Preserving raw probabilities outside the two-class bias pair does not preserve the entire conditional distribution excluding only the true class: the erroneous top1 class remains part of that distribution. The paper's knowledge subspace excludes both classes."
+    },
+    {
+      "title": "Trust the Uncertain Teacher: Distilling Dark Knowledge via Calibrated Uncertainty",
+      "primary": "https://arxiv.org/html/2602.12687v1",
+      "reading_status": "Previously read and scoped in source_new_image_teacher_correction_scope_20261024.json; checked against the current comparison, not counted as another new full reading.",
+      "what_is_already_covered": "DUS retrains the teacher and W-Clip moves bounded mass from an erroneous top1 class to the true class. The latter does not preserve all conditional non-target relations. Its OOD uncertainty experiments must not be described as absent; they are a different claim from our novel episodic-class correction-retention measurement."
+    }
+  ],
+  "access_boundary": "Primary PDFs were downloaded and read locally earlier in this research unit. GitHub connector code requests failed; no code inspection claimed. A later web refresh also failed. The local PDF hashes above identify the actual reading copies.",
+  "current_evidence": "experiments/results/source_probability_shift_mechanism_note_20261025.json",
+  "mathematical_control": "experiments/results/source_relation_preserving_repair_audit_20261025.json",
+  "research_space": {
+    "specific_failure": "Source Probability Shift reduces same-wrong-teacher source outputs from 61 to 6, but uniform novel-source teacher-exclusive corrections fall from 52 to 34. Overall new-image gain remains inconclusive. Fixing source mistakes and retaining new-class corrections are different outcomes.",
+    "candidate_explanation": "Changing conditional non-target comparison magnitudes during source repair contributes to this transfer cost, beyond the effect of increased true-class probability and its natural KL weight.",
+    "control_not_method": "Hold each repaired true-class probability and natural conditional KL weight fixed, varying only the conditional non-target target. Borrow a known invariance principle from detection; do not claim logit repair or relation preservation as new.",
+    "competing_explanations": "Stronger source-label supervision, shared optimization and the normalized score geometry, support-refitted readouts, and one-training-seed variation remain alternatives.",
+    "remaining_novelty_requirement": "A useful paper would need to establish the failure mechanism under episodic label-space/domain change, explain when teacher error and useful comparison information coexist, and demonstrate a targeted remedy against close error-repair/DKD baselines. The present control alone does not meet this requirement."
+  },
+  "new_full_2026_papers_claimed": 0,
+  "new_focused_2026_papers_read": 1,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

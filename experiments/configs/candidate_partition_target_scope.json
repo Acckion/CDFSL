@@ -1,0 +1,43 @@
+{
+  "study": "Availability and tradeoffs of the four already-defined ideal target functions",
+  "date": "2026-10-22",
+  "pilot": "experiments/runs/20261022T130643_165257Z_candidate_partition_intervention",
+  "proposal_parent": "experiments/runs/20261022T124301_599367Z_student_proposed_comparison",
+  "transport_parent": "experiments/runs/20261022T100516_163071Z_teacher_head_transport_replication",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "primary_episode_ids": [5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "context_episode_id": 4,
+  "failure_condition": "Four old-task finite fits show TN fusion92/140 versus TT88,NN90,native89,but all TN-minus-TTnetgainisEuroSAT RGB,andsharedteacherpairKLworsens. Target quality,finite acquisition and readout cannot be conflated.",
+  "premise_under_test": "Retaining native remaining output while supplying teacher candidate comparisons preserves useful corrections without losing essential teacher information. Native candidate coverage can violate that premise.",
+  "competing_mechanisms": {
+    "partial_target_utility": "The fixed TN ideal function provides useful candidate correction beyond NN on the larger development collection;this establishes available target utility,not student acquisition.",
+    "excluded_teacher_information": "TT supplies useful corrections outside native candidates or via different remaining scores that TN cannot retain. A protected native rest is not automatically harmless.",
+    "pilot_scope": "Four-task target and finite outcomes need not represent the60oldtasks. Heterogeneity and intervals are reported without converting uncertainty into route rejection.",
+    "finite_extension": "Ideal target utility can be present while actual students fail to acquire or execute it. This cache-only analysis does not replicate finite training or test that causal mechanism."
+  },
+  "fixed_functions": "Exactly the prior coherent per-image target optimum r_PR(C)=m_R(C)q_P(.|C),r_PR(notC)=m_R(notC)q_R(.|notC),P/R each teacherT or nativeN. C is fixed native top2 with stable class-index ties. No new losses,head,temperature,k,gate or coefficient selection.",
+  "probabilities": "Recover native probabilities from raw cached native_logits,not from unit directions. Teacher is the exact historical mean of five softmax(4*cached_fold_ridge_logits). Analyze query rows only;support-row teacher conventions can differ. All4ep04queryprobabilities must replay prior native/teacher probabilities exactly.",
+  "evaluation": {
+    "primary": "60previously inspected ep05-19 tasks;all75queries/task,4500total. No U or query fitting of any new model or readout.",
+    "context": "Four ep04 E35 subsets replay the pilot ideal-target vectors and all original classifications. They do not enter the60task primary estimates.",
+    "fixed_readouts": ["standalone", "native centered-unit-logit equal fusion", "native top2 restricted"],
+    "primary_contrasts_fused": ["TN-NN", "TT-NN", "TN-TT", "(TT-NT)-(TN-NN)"],
+    "statistics": "8000paired bootstrap resamples within each dataset15tasks,then equal four-domain macro. Seed20261022. Four primary contrasts use98.75percent Bonferroni intervals;also report95percent descriptive intervals. Per-domain means and95percent intervals are descriptive. All tasks are development,not confirmation.",
+    "secondary": "Rescues/breaks,truth coverage,TTrescues outside C,TNmissedTTrescues inside/outside C. Report every arm and domain,including harms. No newly selected hybrid or domain-specific gate.",
+    "label_free_controls": "TT equals actualteacher,NN equals native;all distributions normalize;sameP yields same candidate conditional for bothR;TNstandaloneandTNfixedpositivefusionstayinnativeC. Reconstruct prior teacher directions and prior native/teacher/restricted query classifications before reading new hybrid accuracy."
+  },
+  "structural_bound": "With C=native top2 and R=native,TN leaves each outside probability unchanged and preserves total C mass. Some c in C has TNprobability>=everyoutsideprobability,while native also ranks that c above everyoutsideclass. Thus both TNstandalone and any positive weighted monotone-logit fusion with native cannot correct truth outside C,apart from explicitly audited degeneracies/ties. This is a candidate restriction,not a new theorem claim or proof of finite-student impossibility.",
+  "interpretation_rules": [
+    "Do not turn ideal function accuracy into a trained single-CLIP result;teacher evaluation uses a separate query-time encoder.",
+    "If TN loses useful TTcorrections,report the tradeoff rather than search anotherk or gate on the same outcomes.",
+    "If TN has an uncertain or negative aggregate increment,this does not prove finite partialKD cannot help or reject all teacher comparisons. It weakens treating the current target as an obvious universal improvement.",
+    "A positive ideal-target increment establishes availability only. New finite replication requires its own unchanged-method design and explicit resource budget;no new GPU training is part of this study.",
+    "Four task and60task results are separate exposed-development scopes;not an independent holdout or confirmation."
+  ],
+  "literature": ["docs/literature/candidate_partition_intervention_20261022.json", "docs/literature/teacher_methods_gap_addendum_20261022.json"],
+  "budget": {"CPU_seconds":90,"CPU_audit_seconds":45,"threads":2,"host_memory_GiB":2,"GPU_seconds":0,"new_forwards":0,"new_fits":0,"new_labels":0},
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

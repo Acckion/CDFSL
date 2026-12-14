@@ -1,0 +1,114 @@
+{
+  "study": "Common raw-score CE/KD contract: source teacher repair by image binding with matched label baseline",
+  "date": "2026-10-25",
+  "status": "scientific_plan_fixed_no_new_neural_run_launched",
+  "project_target_identifiers": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "parent_run": "experiments/runs/20261024T172712_205034Z_source_relation_preserving_repair_control",
+  "evidence": "experiments/results/source_relation_preserving_repair_mechanism_note_20261025.json",
+  "contract_audit": "experiments/results/source_raw_score_contract_20261025.json",
+  "original_target_contract_audit": "experiments/results/source_raw_original_target_contract_20261025.json",
+  "literature": "docs/literature/source_raw_score_contract_scope_20261025.json",
+  "scope": "One source acquisition/transfer evidence chain, not seven independent method ideas or an accuracy-selected sweep. Same exposed miniImageNet development classes/images; no source test classes or new target inputs.",
+  "four_part_card": {
+    "failure": "The norm-4 control preserves the teacher target but only slightly restores student conditional relations; it restores one of the original 28 lost corrections. On 375/382 source errors, full relation preservation and correction are incompatible inside that imposed score family.",
+    "competing_mechanisms": [
+      "The restricted score family substantially limits actual relation acquisition; removing that obstruction permits source error repair while retaining novel-class useful comparisons.",
+      "Original conditional relations can be acquired under the revised contract, but do not supply material new-class corrections at matched repaired confidence.",
+      "Even individually feasible targets are not jointly acquired by one finite shared encoder across episode-specific support heads.",
+      "Changes arise mainly from the common supervised objective/score parameterization rather than image-linked teacher guidance."
+    ],
+    "intervention": "Use g=8 times centered RAW support-ridge scores for both CE and KL, without output row L2 normalization. Keep image-feature normalization, support mean/RMS, ridge lambda 1/prior .2 and all teacher probabilities unchanged. Apply the existing original/PS/keep-relations targets and identical within-class donor permutations. Refit label-only under the same raw-score objective.",
+    "falsifiers": [
+      "Substantial common-reference source relation acquisition without material new-image recovery weakens the sufficiency of preserving these relations in this pipeline.",
+      "If label-only explains the gains or real/shuffled teacher arms change equally, do not attribute the result to image-linked teacher information.",
+      "If source acquisition remains limited despite individual feasibility, distinguish shared-encoder/finite-optimization limitations before rejecting information value.",
+      "Wide intervals and small opportunity cohorts remain evidence insufficiency, not broad rejection."
+    ]
+  },
+  "conditions": [
+    "raw_ce_labels",
+    "raw_ce_kd_real",
+    "raw_ce_kd_shuffle",
+    "raw_ce_kd_probability_shift",
+    "raw_ce_kd_probability_shift_shuffle",
+    "raw_ce_kd_relation_preserving_repair",
+    "raw_ce_kd_relation_preserving_repair_shuffle"
+  ],
+  "why_all_seven": "Label-only measures changes in the matched native student. Original real/shuffled KD tests whether the repair tradeoff itself persists after fixing the contract. PS versus keep-relations isolates conditional target changes at matched repaired mass/weight; paired shuffles retain the image-binding control. Omitting these arms would mix the source objective correction with teacher-specific utility.",
+  "score_contract": {
+    "student": "v=task_torch(feature); logits=8*(v-v.mean(-1,keepdim=True)); CE and KL share these logits. No row-radius constraint or added trainable parameter.",
+    "teacher": "Same softmax(4*archived teacher direction), optional existing PS or full original-relations repair. Do not edit or renormalize those targets after their construction.",
+    "loss": "Same 1000*(CE+KL), or 1000*CE for raw_ce_labels; unchanged natural KL weighting.",
+    "gain": 8,
+    "gain_selection": "Frozen source-training feature/head feasibility calculation: maximum necessary gain 5.550091122627777 over four registered target families; smallest power of two above max(4,required) gives 8. No source validation or target accuracy enters this rule.",
+    "prelaunch_additional_check": "At this already fixed gain 8, verify the original uncorrected teacher targets and their CE+KL effective targets as well. Do not silently recalibrate gain if that check fails.",
+    "limits": "Per-query normalized-feature witnesses do not prove a common encoder can realize them. Changing the common CE/KD score function and its gain is a parameterization intervention; an old/new interaction is not unique mediation by one normalization derivative. This is a control, not a novel KD loss or a full NormKD/Logit-Standardization reproduction."
+  },
+  "source": {
+    "images": 2048,
+    "classes": 64,
+    "steps": 512,
+    "way": 5,
+    "support_per_class": 5,
+    "query_per_class": 5,
+    "optimizer": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "model_seed": 20261023,
+    "dropout_seed": 20261024,
+    "schedule_seed": 20261029,
+    "donor_seed": 20261030,
+    "source_schedule_sha256": "b5b27ded878412cd7a6c737a8ddf4fea192818ae21685677b6dc0dde2d564c45",
+    "trainable": "Same 72 visual qkv LoRA tensors; base/text/CoOp frozen and SDR off. Reset model and optimizer for every arm.",
+    "precision": "Same FP32 source forward and original mixed-precision canonical deployment.",
+    "checkpoint": "Final update 512 only; no development/target checkpoint selection."
+  },
+  "evaluation": {
+    "new_image_pool": "Same exposed 4096 validation images, 3584 unique queries and 384 uniform/similar contexts, with identical support/query assignments.",
+    "readout": "Unchanged frozen support-only ridge and per-episode state reset. No teacher needed at student query inference.",
+    "primary_uniform": [
+      "raw_keep_real minus raw_PS_real focal accuracy",
+      "raw_keep_real minus raw_PS_real conditional accuracy in the preregistered B0_rawCE0_Qwen1 cohort, defined only after all banks/scores are frozen"
+    ],
+    "statistics": "Reuse the same 4000 stratified paired unique-image bootstrap draws; two 97.5% conditional descriptive intervals with independent integer scalar replay. If the cohort is empty or any bootstrap denominator is zero, report the affected primary interval as undefined and report the actual counts; never replace it with zero or switch the primary cohort.",
+    "source_acquisition": "On the same 12800 source comparisons, especially the fixed 382 original teacher errors, evaluate original conditional KL using one common reference and fixed repaired weights, PS-conditional KL, binary KL, actual true-class probabilities and exact source errors. Compare old norm-4 outputs using their actual training probability interface and new raw outputs using raw gain 8; do not re-standardize new predictions for acquisition.",
+    "required_secondary": [
+      "All seven arms versus matched raw CE, original KD and within-class shuffle; both repairs by image-binding interactions.",
+      "Fixed old B0_L0_T1 cohort (210 allocations), original 52 useful corrections and PS-lost 28, with exact retention/loss/new counts. Do not call old-label-cohort results incremental over the new raw CE student.",
+      "Old and new eight-cell partitions separately, exact wins/losses/third-class errors, teacher-wrong costs and net utility.",
+      "Similar contexts, full accuracy and old/new intervention interactions; shared images are not independent replication."
+    ],
+    "expected_new_independent_primal_reconstructions": 6272
+  },
+  "decision_contract": {
+    "acquisition_reference": "Report the fraction of the raw PS excess original-conditional KL reversed by raw keep, relative to raw original KD, only when that excess is positive. Reversing at least half is a prospective material-acquisition reference, not a percentage of semantic knowledge.",
+    "repair_reference": "When raw PS reduces source same-wrong-teacher outputs relative to raw original KD, report how much of that reduction raw keep retains; 90% is the prospective retention reference. If the original tradeoff disappears, report that change rather than forcing an old norm-4 threshold.",
+    "continue": "Material source acquisition and retained correction, followed by positive matched-teacher-cohort or overall primary evidence, supports deeper study of the same mechanism. Teacher image-binding claims additionally require the matched shuffle contrasts. No four-target claim follows yet.",
+    "limited_negative": "With material source acquisition, precision excluding a +0.10pp overall gain and no recovery of at least half the fixed old 28 losses narrows this construction's utility on the development pool. It does not prove no effect or rule out all teacher relations. Report cohort-specific uncertainty and training-seed limits.",
+    "inconclusive": "Insufficient acquisition, scarce opportunities or intervals spanning material effects remain unresolved. Do not automatically add coefficients, seeds, horizons, temperatures or select another information target."
+  },
+  "budget_if_launched": {
+    "single_GPU_physical_index": 6,
+    "total_GPU_process_seconds": 5400,
+    "GPU_process_GiB": 2.75,
+    "GPU_allocator_GiB": 2.25,
+    "minimum_free_GiB": 3.125,
+    "host_RSS_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 180,
+    "CPU_analysis_and_curation_seconds": 600,
+    "new_neural_fits": 7,
+    "new_target_fits": 0,
+    "automatic_extension": false
+  },
+  "launch_prerequisites": [
+    "Finish all target-family compatibility checks at the fixed source-calibrated gain; pin source code, command, hashes, dirty diff, environment, seeds and actual per-episode outputs before training.",
+    "Verify FP32 target invariants, the repaired real/shuffle commutation and direct raw-score loss/gradient calculation.",
+    "Reproduce original norm-4 PS/keep two-update traces without changing their files; run finite two-update smokes for every new arm and verify frozen parameters plus canonical deployment.",
+    "Enforce one cumulative 5400s GPU-process budget including replays, all smokes, seven 512-step fits and seven feature extractions. Preserve any incomplete run without scientific rejection or silent extension."
+  ],
+  "not_selected_as_novel_method": true,
+  "independent_confirmation": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

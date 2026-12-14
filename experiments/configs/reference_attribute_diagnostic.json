@@ -1,0 +1,31 @@
+{
+  "study": "reference_measurement_attribute_classification_diagnostic",
+  "date": "2026-10-15",
+  "seed": 1680,
+  "datasets": {"CropDiseases": "CropDiseases", "ISIC": "ISIC 2018 Task 3"},
+  "episodes": [0, 1, 2, 3],
+  "manifest": "episodes_5shot_seed0.json",
+  "pair_selection": "largest cosine between normalized frozen official CLIP five-support class means; lexicographic class-slot tie break",
+  "query_positions": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "clip_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "preprocessing": "unchanged baseline deterministic TransformLoader(224): square Resize(257), CenterCrop(224), CLIP normalization",
+  "feature_device": "cpu",
+  "feature_batch_size": 4,
+  "attributes": ["core_minus_boundary_luminance", "core_minus_boundary_edge_energy", "carrier_area_fraction"],
+  "measurement_max_side": 256,
+  "role_radius": 5,
+  "minimum_role_pixels": 8,
+  "classifier": {"type": "ridge", "lambda": 1.0, "fit_intercept": true, "normalization": "support-only population mean and standard deviation, floor 1e-6", "labels": [-1, 1], "tie": "first class"},
+  "reference_policy": {
+    "ISIC 2018 Task 3": "Author-released HAM10000 masks, network initialized and individually approved/corrected/redrawn by a dermatologist. Exact image ID and native size matching mandatory; diagnostic privileged reference only.",
+    "CropDiseases": "Released segmented images are algorithmic processed data, not independent human ground truth. Extract same-image candidates and prepare blinded review; human-verification status remains pending until supplied. Never silently promote algorithmic or assistant-reviewed masks into independent human annotation."
+  },
+  "automatic_measurement": "Use frozen DINOv3/SAM2.1 and carrier prompts already fixed in observer/carrier pilots; support-only common reference, typed core/boundary. No reference masks in automatic selection.",
+  "missing_policy": "Unknown stays unknown. Pure-attribute accuracy has an explicit denominator; full-panel fallback classifier and any coverage comparison are separate, never substitute zero attributes.",
+  "primary_gate": "Reference attributes must predict independent images; reference-minus-automatic accuracy >=5 percentage points with positive task-paired interval and natural measurement errors linked to wrong class evidence before intervention.",
+  "training_scope": "Fixed three-dimensional ridge probe only; no encoder or comparison-module training; no target query-label selection",
+  "budget": {"cpu_threads": 2, "preparation_smoke_seconds": 120, "preparation_seconds": 900, "annotation_download_bytes_max": 100000000, "network_seconds": 300, "observer_smoke_seconds": 180, "observer_seconds": 1800, "observer_gpu_gib": 8, "new_weight_download_bytes": 0},
+  "interventions": false,
+  "confirmatory_benchmark": false
+}

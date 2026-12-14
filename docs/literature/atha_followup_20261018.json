@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-18",
+  "status": "focused reading and post-hoc CPU mechanism audit; no new GPU experiment",
+  "papers": [
+    {
+      "title": "CAPA: Contribution-Aware Pruning and FFN Approximation for Efficient Large Vision-Language Models",
+      "url": "https://arxiv.org/html/2602.00247",
+      "version": "v1,2026-01-30",
+      "venue": "2026preprint; conference acceptance not verified",
+      "read": "Full local HTML relevant §3.1,§4.1,§5.3; methodology and ablations inspected",
+      "source_sha256": "057f89a06dff5d7e61cf59807d1bcd143c5b7718e9be68f79162999433d1be24",
+      "transfer": "Measure actual attention-value-output contribution and hold prefixes fixed for intervention checks. Norm alone does not encode signed class-pair utility.",
+      "not_claimed": "Novel contribution weighting, proof for CLIP CDFSL, or a causal explanation of our accuracy differences."
+    },
+    {
+      "title": "When Sinks Help or Hurt: Unified Framework for Attention Sink in Large Vision-Language Models",
+      "url": "https://jh-geecs.github.io/lsg_public/",
+      "paper": "https://arxiv.org/abs/2604.03316",
+      "venue": "ECCV2026 according to author project",
+      "read": "Author project and abstract only; full paper HTML fetch failed",
+      "transfer": "Task/layer dependence motivates testing function rather than treating all sinks as harmful. No detailed non-overlap claim."
+    },
+    {
+      "title": "IWP: Token Pruning as Implicit Weight Pruning in Large Vision Language Models",
+      "url": "https://arxiv.org/abs/2604.00757",
+      "read": "Abstract/search only; full text timeout; not used to assert a fine-grained research gap."
+    },
+    {
+      "title": "SPOT: Sparsification with Attention Dynamics via Token Relevance in Vision Transformers",
+      "url": "https://arxiv.org/abs/2511.10488",
+      "read": "Abstract and official repository summary only; full paper HTML failed. Not a new full-paper reading."
+    }
+  ],
+  "results": "experiments/results/atha_control_accounting_20261018.json",
+  "caveat": "The normalization audit diagnoses the immediate pre-attention path. Residual and later-layer effects remain; failed original gate is unchanged."
+}

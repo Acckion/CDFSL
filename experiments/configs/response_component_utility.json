@@ -1,0 +1,26 @@
+{
+  "study": "Which exact teacher score component supplies fixed-readout complementary utility?",
+  "date": "2026-10-21",
+  "source_run": "experiments/runs/20261020T233137_627252Z_probe_native_complementarity",
+  "same_student_cohort_run": "experiments/runs/20261021T124521_949593Z_response_input_coverage_recovery",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure": "Useful actual-teacher/native original-image fusion coexists with no established response-student accuracy gain. More unlabeled observations improved response prediction without establishing utility; training fit is not uniform. Original teacher utility does not itself identify the useful target component.",
+    "competing_predictions": {
+      "response_component": "The exact original-minus-mean-changed teacher component is useful when added to native, and omitting it damages the full fusion. This supports response relevance under this decoder, without proving learnability.",
+      "retained_component": "The mean-changed component retains the full gain to adequate precision, while the original-minus-changed component alone has no practically meaningful gain at adequate precision. This limits response-only sufficiency under this fixed scale/readout, not all possible decoders or perturbations.",
+      "interaction": "The change component's gain conditional on retained scores exceeds its standalone gain. A positive interaction supports context-dependent utility in these scores, rather than treating each teacher response as a standalone class correction.",
+      "decoder_or_precision": "Score-scale dependence and wide intervals prevent a unique semantic mechanism or broad rejection. In particular the original teacher norm is retained during ablation, and therefore gives component arms extra original-image anchor access."
+    },
+    "targeted_diagnostic": "Let C subtract class mean, d=norm(C(t0)), n=C(native)/norm(C(native)), m=C((thigh+tlow)/2)/d, r=C(t0-(thigh+tlow)/2)/d. Evaluate n,n+m,n+r,n+m+r, with the same half factor as historical fusion. Do not renormalize components. Five actual functions evaluated separately; average outcomes, not their logits. Full recombination must exactly recover historical fusion predictions.",
+    "falsifiers": "If r-only recovers full utility within a preregistered0.5pp equivalence band, the retained-score explanation is restricted for this decoder. If conditional and standalone r gains are both positive and interaction small to sufficient precision, context-dependence is restricted. If removal of r is negligible only with wide intervals, evidence is insufficient. None of these score ablations proves a neural acquisition mechanism; no new training follows automatically."
+  },
+  "cohorts": {"primary": "64olddevelopmenttasks,episode4-19eachdomain,all75queries", "secondary": "Exact16task E35 subset from completed coverage intervention; not independent or pooled with primary"},
+  "primary_contrasts": ["full_minus_retained", "change_minus_native", "interaction"],
+  "secondary_contrasts": ["full_minus_native", "retained_minus_native", "full_minus_change", "shapley_change", "shapley_retained"],
+  "statistics": {"seed": 84571, "bootstrap_samples": 8000, "primary_interval": 0.9833333333333333, "secondary_interval": 0.95, "practical_reference_pp": 0.5, "method": "Paired bootstrap episodes within each of4fixed domains, equal-domain macro. Primary3Bonferroni intervals. E35 subset descriptive95%. Development exploration, not confirmation."},
+  "budget": {"GPU_seconds": 0, "new_fits": 0, "CPU_threads": 2, "CPU_prepare_seconds": 60, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 120, "host_memory_GiB": 2},
+  "limits": ["Functional score ablation, not pixel-level causal mediation or additive accuracy shares.", "The mean of two changed scores is a retained component at this dose, not invariant to every perturbation or known background.", "Components use the original teacher norm. Their success or failure is not an information-isolation result.", "The learned U target averages common-coordinate responses; it is not the individual teacher logit increment or mean log-odds. This decomposition does not exactly reproduce the student's target.", "Teacher query inference and probes are external diagnostic resources; no same-cost or inductive method gain claimed.", "Original query labels evaluate fixed scores only. No altered-image clinical truth is asserted.", "Imported baseline includes CoOp,LoRA,SDR; active joint comparisons SDRoff."],
+  "new_method_claim": false,
+  "query_label_tuning": false
+}

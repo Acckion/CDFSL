@@ -1,0 +1,27 @@
+{
+  "study":"whether_image_specific_support_relations_transfer_better_than_class_score_relations",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261019T142946_605948Z_dino_visual_replication",
+  "qwen_feature_run":"experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "stage_A_episode_ids":[0,1],
+  "stage_B_episode_ids":[2,3],
+  "conditions":["Qwen_raw","Qwen_scores","Qwen_within_class_shuffle","CLIP_raw"],
+  "baseline":"Exact imported native jointCoOp+both-encoder12layerqkvLoRA16/alpha8/sqrt(r)/dropout.25,CoOp4sharedcontext,100steps,224px,logitscale4,SDRoff. Imported baseline includesCoOp,LoRA,SDR. Preserve all145adaptive tensors,SGDCoOp.002/momentum.9/wd.0005,AdamWLoRA.0002/defaultbetas/wd.01; native hardCE precision,randomorders and train-time attention. No imported source changes.",
+  "teacher":"Cached25support Qwen raw2048 frozenvisual features only; no teacher query features, language/text input, new annotation or new encoder forward. FrozenCLIP512 supportfeatures control.",
+  "kernel":"Rowunit features -> symmetric Gram -> zero diagonal -> Ucenter offdiagonal: Aij-(rowi+rowj)/(n-2)+total/((n-1)*(n-2)); diagonal0 -> Frobenius unitnorm. Student same from rawvisualoutput castFP32 outside model AMP. Teacher kernelFP64 generated thenFP32 at training. Selfrelations excluded. Existing Ucentering/relationalKD, no unbiasedness or nuisance-removal claim.",
+  "student_update":"Original hardCE and original CoOp/text gradients. Auxiliary L=.5*FrobeniusSquared(Kstudent-Kteacher), visual72LoRA only. Let c=visualCEgradient,a=visualrelationgradient,h=a-proj_c(a),beta=.5. Used visualgradient=(c+beta*norm(c)*h/norm(h))/sqrt(1+beta^2). This holds rawvisualgradientEuclideannorm fixed; not a scalar lossgradient or guarantee about AdamW steps. If norm(c) or norm(h)<=1e-12, use originalCEgradient. No coefficient search.",
+  "controls":{
+    "Qwen_scores":"Same kernel and controlledupdate using5balanced4shotheldout Qwen classscore vectors, recovered by rowcenter(log(probabilities))/4. Original5fold supportreadout fixed,lambda.8,uniformpriors. This tests supervision format, not proof fiveclassoutputs are information-insufficient for the teacher's own classification.",
+    "Qwen_within_class_shuffle":"Fixed size5derangement within each GTclass, seed83730 plusSHA256taskID. Permute bothrawkernelaxes. Preserves teacherfeature/labelmultiset,eachclassmean/covariance,kernelspectrum/Frobeniusnorm,classblockmeans and fullsupportteacherlinearclassifier. Alters studentimage-to-teacherimage pairing. Different from previous wrongclass-probability permutation.",
+    "CLIP_raw":"Same densekernel/loss/controlledvisualupdate from originalfrozenCLIP supportfeatures. Tests genericpretrainingpreservation. No controlpromotion.",
+    "joint":"Original100step nativeclassifier. New noauxtrainer must bitmatchstock4steps and2archived100stepadaptationstates/logits/features."
+  },
+  "stage_A_gate":{"minimum_raw_minus_joint_pp":0.5,"minimum_raw_minus_each_control_pp":0.5,"minimum_positive_domains_vs_joint":2,"worst_domain_vs_joint_min_pp":-1,"CI_required":false,"meaning":"Predeclared small feasibility point gates only; 8oldtasks, no significance/independentconfirmation claim. Failure stops this fixed densegeometry candidate; no coefficient/kernel/pooling/teacher/seed search or controlpromotion."},
+  "stage_B_gate":{"minimum_raw_minus_joint_pp":1,"minimum_raw_minus_each_control_pp":0.5,"all_four_CI95_lowers_positive":true,"minimum_positive_domains_vs_joint":2,"worst_domain_vs_joint_min_pp":-1,"meaning":"Only afterApasses,8additionalfixedtasks unseen for these newloss outcomes. Other native/teacher outcomes ontheseimages were previously known. Bprimary, A+Bsecondary cannotrescueB. Not freshpatient/imagepool or finalpaperclaim."},
+  "statistics":{"bootstrap_samples":4000,"stage_A_seed":83732,"stage_B_seed":83733,"unit":"Paired2episodes/domain,stratifiedbootstrapwithin4domains,equalmacro. CIs are descriptive and coarse on8tasks, not patientgeneralization."},
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke_A_B":2700,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":180,"CPU_summary_max_seconds":60,"CPU_audit_max_seconds":240,"CPU_total_seconds":600,"stage_A_fits":34,"stage_B_fits":32,"smoke_fits":12,"smoke_steps":4,"teacher_forward_passes":0,"downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["Direction/norm control equalizes raw gradient magnitude only, not AdamW preconditioning,parameterdisplacement orCEprogress.","Ucentering and relational distillation already exist; a pass would establish specific transfer evidence, not publicationnovelty.","Rawrelations may include nuisance/background; imagepairing specificity alone is not semantic/attribute correctness.","SourceQwen,oldsoftCEKD,visualridge/hybrid gates remain failed. This is a different registered supervisioninterface, not revised oldgates.","Asharedlinearstudentmaptofullteacherfeatures then fixedlinearhead equals amapdirectlytoitslogits. That algebra cannot establish informationloss. No such equivalent-map experiment used.","Rawkernel differs fromfive-scorekernel is only an availability measurement; usefulness requires new heldquery classification."]
+}

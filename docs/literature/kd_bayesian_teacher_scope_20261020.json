@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-20",
+  "question": "When does better teacher probability estimation imply a better learning signal, and does a class-preserving shuffle retain the assumptions of that implication?",
+  "paper": {
+    "title": "SGD-Based Knowledge Distillation with Bayesian Teachers: Theory and Guidelines",
+    "authors": ["Itai Morad", "Nir Shlezinger", "Yonina C. Eldar"],
+    "venue": "ICLR 2026 official conference proceedings",
+    "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0bdbfac7d9df70021d694e5ac795bf9d-Abstract-Conference.html",
+    "PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0bdbfac7d9df70021d694e5ac795bf9d-Paper-Conference.pdf",
+    "local_reading_copy": "/tmp/cdfsl_bayesian_teachers_iclr2026.pdf",
+    "PDF_sha256": "55e568d8f154e96a113c7ecf29bdc9b8dc92071b09846c70801f62e38f2c5688",
+    "read_scope": "Main sections 1-3.3 including assumptions AS1-AS4, definitions and propositions 1-3/theorems 1-4; section 4.1 method and selected 4.2 discussion; appendix C.7's population-risk equality, D's conditionally unbiased Dirichlet model, selected E experimental setup and L limitations. Not all 36 pages, proof verification, code audit or empirical reproduction."
+  },
+  "method_and_result_scope": "Analyze cross-entropy SGD with exact Bayes class probabilities and conditionally unbiased approximations, then use variational or Laplace-approximated Bayesian teachers and average stochastic softmax outputs. Main real-image study uses CIFAR-100 and twelve teacher/student pairs, with Adam and six temperature/weight settings repeated five times. These reported outcomes are not a 25-support CLIP CDFSL experiment.",
+  "assumptions_that_matter_here": [
+    "The exact-probability guarantees require expressiveness sufficient to realize true conditional class probabilities, plus strong quasi-convexity or a PL condition and expected smoothness. These have not been verified for the restricted CoOp+LoRA episode learner.",
+    "Appendix C.7 uses zero-mean additive probability errors independent of inputs and labels. Appendix D keeps targets on the probability simplex with E[noisy_target|x]=true_conditional_probability(x). A deterministic, systematically wrong or shared-support-dependent teacher is not automatically this noise model.",
+    "The convergence-noise result is formulated for stochastic data/mini-batch SGD. Our steps use all25 fixed support images and fixed soft targets, mixed CoOp-SGD/LoRA-AdamW and dropout. Dropout/order randomness and finite-support estimation are not automatically the paper's label/target noise model.",
+    "A held-out proper score does not establish per-input equality to Bayes class probabilities, sufficient student expressiveness or a guaranteed finite classification gain. Bayesian parameter averaging is not by itself proof of those assumptions."
+  ],
+  "own_elementary_scope_identity": "For within-class row reassignment, E_pi[q_pi(i)|the fixed support set]=class_mean_q. This preserves the class mean, but the expected change at image i is class_mean_q-q_i, generally nonzero. Thus class-mean preservation is not input-conditional unbiasedness. The existing factorial control is an intervention on binding, not an exact unbiased-noise realization of this paper. This is a basic expectation identity, not a new theorem.",
+  "effect_on_current_single_chain": {
+    "retained_question": "Which image-linked part of support supervision changes completed student classification beyond correct-class probability reassignment?",
+    "boundary": "The current factorial can measure a finite binding-by-tail interaction. It cannot establish a unique reduction of gradient noise, semantic rule transfer or Bayesian posterior quality.",
+    "action": "Keep the running factorial and original analysis fixed. No Bayesian teacher, posterior fit, target averaging, uncertainty gate or new GPU arm is introduced from this reading."
+  },
+  "new_model_training": 0,
+  "new_query_outcomes_opened_for_this_reading": false
+}

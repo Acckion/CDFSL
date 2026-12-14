@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-19",
+  "paper": "GRIT: Teaching MLLMs to Think with Images",
+  "primary_url": "https://arxiv.org/html/2505.15879v1",
+  "official_code": "https://github.com/UCSB-AI/GRIT",
+  "sections_read": ["3.1", "3.2", "Appendix B", "Appendix C", "Appendix D"],
+  "read_scope": "Focused method and data/reward details, not full reproduction.",
+  "findings": [
+    "Twenty curated training triples comprise ten VSR and ten TallyQA examples, with counting examples covering zero to four objects.",
+    "Grounded output uses think/rethink delimiters and bounding-box coordinates.",
+    "Format reward checks delimiters and syntactically valid boxes; the paper explicitly states this does not constrain the semantic accuracy of the grounded regions.",
+    "Counting reward checks the number of boxes against the known count; answer reward combines a GPT-4o correctness judge with BLEU1. These require known training answers and are not available from unknown target query labels.",
+    "The counting ablation changes both training-data composition and counting reward, so it does not uniquely identify either factor's causal effect."
+  ],
+  "research_implication": "A grounding-trained checkpoint may be a candidate observer, but box production or plausible explanations do not certify reliable same-role attributes on CropDiseases, EuroSAT RGB, ISIC 2018 Task 3 or ChestX. Validate observable facts and support-defined criterion use independently before replacing the existing observer.",
+  "action": "No extra weights downloaded, new training launched or external judge contacted."
+}

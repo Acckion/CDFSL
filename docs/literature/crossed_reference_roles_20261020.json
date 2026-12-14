@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-20",
+  "question": "Does reference training membership matter after balancing fixed reference content and encoder quality?",
+  "design_relation": "The previous fixed-A diagnosis showed a strong seen-versus-independent geometry difference but limited, pool-confounded classification effects. This study crosses training and reference roles; it does not propose a new method.",
+  "papers": [
+    {
+      "title": "On the Unreasonable Effectiveness of Last-layer Retraining",
+      "venue": "TMLR May2026, official journal index verified again",
+      "primary": "https://arxiv.org/html/2512.01766v2",
+      "venue_source": "https://jmlr.org/tmlr/papers/",
+      "reading": "Prior focused reading Sections2-4.2 andselected4.3 retained; official venue index refreshed thisturn. No claim of new full-paper reading.",
+      "transfer": "Alternative heldout-pool composition can explain apparent benefits. Balance reference content, encoder quality and normalization before attributing a gain to a training/heldout role.",
+      "limits": "Class balancing doesnot fix latent subgroup composition. Their large-data logistic/group robustness setting doesnot establish a5shot mechanism or harm from feature contraction."
+    },
+    {
+      "title": "Improved Group Robustness via Classifier Retraining on Independent Splits",
+      "venue": "TMLR2023, historical closest independent-split prior art",
+      "primary": "https://arxiv.org/html/2204.09583v3",
+      "arxiv_review_link": "https://openreview.net/forum?id=KgfFAI9f3E",
+      "reading": "Thisturn read Section3.1-3.2 including Algorithm1 andseen/unseen featureargument; Section4.3 initialablationparagraph only. Prior turn abstract/algorithm-only scope remains historical.",
+      "covered": "Separate feature-extractor andclassifier fitting onindependentsplits; group-DRO classifierstage usesgroupannotations andvalidationselection. Seenfeatures maynot representtestgroups is already an explicitmotivation.",
+      "limits": "Wehave no target subgroup annotations or permittedquery validation. Independent reference fitting, seen/unseen geometry or a balancedcontrast alone cannot be claimednovel. No generalization theorem transferred."
+    }
+  ],
+  "novelty_boundary": "A positive balanced role interaction would establish a conditional failure ofthisfixedbaseline/readout, not anovelcross-fittingmethod or proof that neuralcollapse causeserrors.",
+  "registered_config": "experiments/configs/crossed_reference_roles.json"
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-21",
+  "single_question": "Does changing the number of distinct unlabeled response observations repair the fixed learner's extension, without changing its loss or labeled support?",
+  "papers": [
+    {
+      "title": "Utility Boundary of Dataset Distillation: Scaling and Coverage Laws",
+      "venue": "ICML2026 official PMLR306 entry verified; first arXiv version2025",
+      "official": "https://proceedings.mlr.press/v306/luo26aa.html",
+      "read_version": "https://arxiv.org/html/2512.05817v1",
+      "read_scope": "Sections2-4 equations1-9 andAssumption4.1,section5 assumptions/setup,andappendixF.1-F.2/G. Not all proofs or accepted-PDF comparison.",
+      "access": "Official PDF web endpoint reported unsupported octet-stream. Local downloads of it and other selected sources failed TLS; failures retained in runtime manifest. Do not claim a local accepted-PDF hash or complete accepted-version reading.",
+      "mechanism_and_transfer": "Separates optimization residual, finite sample fluctuation and matching discrepancy under fixed dynamics. Motivates changing observed data before replacing the learner. Our experiment is a finite exposure intervention, not dataset distillation or an estimate of its law.",
+      "limits": "PL contraction,bounded losses/updates and configuration Lipschitz assumptions are not verified for CLIP adaptation. Its coverage is over optimizer/architecture/augmentation choices, explicitly not semantic or domain coverage. No theorem or sqrt(k) law is imported."
+    },
+    {
+      "title": "ADS-C: Antidistillation Sampling for Classification",
+      "venue": "arXiv2607.15467v1,16July2026; acceptance not verified",
+      "primary": "https://arxiv.org/html/2607.15467v1",
+      "read_scope": "Introduction,section7 equations9-10 andAlgorithm1/proposition1,section8.1 setup. Not a full experimental or code review.",
+      "relevance_and_limits": "An input-dependent log-score perturbation can preserve unique teacher argmax under a margin budget while altering teaching. This is an explicit adversarial construction, not evidence our teacher is poisoned or that teacher accuracy explains our failure. No defense or gradient penalty adopted."
+    },
+    {
+      "title": "Antidistillation Fingerprinting",
+      "venue": "ICML2026 official PMLR306 verified",
+      "primary": "https://proceedings.mlr.press/v306/xu26y.html",
+      "read_scope": "Official abstract only; method PDF unavailable locally. Not used as method-level support.",
+      "relevance": "A proxy learner is used to design behavior that is actually internalized, rather than judging teacher-output quality alone. No fingerprinting implementation or guarantee imported."
+    }
+  ],
+  "prior_reading": "CVPR2026 Continual Distillation of Teachers from Different Domains was already read in response_retention_coverage_20261021.json. Its external data strategy is prior art, not permission to reinterpret prior inductive results.",
+  "protocol_boundary": "The new registered unit deliberately separates labeled support, a random unlabeled learning pool, and evaluation images. It changes the unlabeled-access protocol and is a mechanism diagnostic, not a fair same-information method improvement over the original supervised baseline. Earlier no-query-adaptation results remain unchanged.",
+  "new_method_claim": false
+}

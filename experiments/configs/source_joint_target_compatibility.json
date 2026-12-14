@@ -1,0 +1,47 @@
+{
+  "study": "Source fixed-readout compatibility across repeated query images",
+  "date": "2026-10-25",
+  "parent_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "baseline_features": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping/source_features.npz",
+  "target_audit": "experiments/runs/20261024T170632_059776Z_source_relation_preserving_repair_audit/conditional_control_targets.npz",
+  "prior_evidence": "experiments/results/source_raw_score_repair_mechanism_note_20261025.json",
+  "four_part_card": {
+    "failure": "All individual original-support target witnesses exist at gain8, but finite raw-score training restores only11.36%of the PS excess original-conditional KL. Individual feasibility does not require a repeated image to use one feature across tasks, or preserve accessibility after support features change.",
+    "competing_explanations": [
+      "Individually feasible targets become incompatible when one query image must satisfy all its observed frozen support heads.",
+      "Learned support geometry makes targets individually inaccessible despite accessibility at the original support geometry.",
+      "Both restricted compatibility checks pass; they do not explain the remaining finite shared-encoder acquisition deficit."
+    ],
+    "targeted_diagnostic": "At fixed gain8 and each frozen original/original-KD/PS/keep support frame, solve exact minimum-norm query-feature constraints, first per comparison and then jointly for each repeated source query image. Compare the same six teacher/effective targets. Use the actual frame's own raw scores as a known jointly realizable positive control, and its normalized-score targets as a contextual-normalization diagnostic.",
+    "falsifiers_and_limits": [
+      "Any failure of the own-raw positive control or archived score reconstruction is technical failure, not a mechanism result.",
+      "If all six families remain jointly feasible in all four frames, this fixed-readout compatibility explanation is weakened; shared LoRA optimization and changing support roles remain untested.",
+      "A joint failure establishes incompatibility only conditional on the frozen support heads. A trainable encoder also changes support features; do not call this proof of global encoder impossibility.",
+      "For prioritizing a further controlled study only: at least10%of repeated images robustly fail keep-effective constraints by norm>1.01 despite individual feasibility, or learned support geometry adds at least10percentagepoints of robust individual failures versus the baseline. Report smaller effects without automatic rejection or expansion.",
+      "Comparable failures for original/PS/keep or for the normalized-self control do not isolate a repair-specific mechanism. No new module, loss or GPU run follows automatically."
+    ]
+  },
+  "frames": ["baseline", "raw_ce_kd_real", "raw_ce_kd_probability_shift", "raw_ce_kd_relation_preserving_repair"],
+  "families": ["original", "PS", "keep", "effective_original", "effective_PS", "effective_keep", "self_raw", "self_normalized"],
+  "fixed_protocol": {
+    "source_tasks": 512,
+    "source_comparisons": 12800,
+    "gain": 8,
+    "feature_dimension": 512,
+    "ridge_lambda": 1,
+    "class_prior": 0.2,
+    "rank_relative_tolerance": 1e-10,
+    "equation_relative_residual_tolerance": 1e-8,
+    "unit_norm_boundary_tolerance": 1e-6,
+    "robust_outside_norm": 1.01,
+    "archive_score_absolute_tolerance": 1e-12,
+    "independent_QR_images_per_frame": 32,
+    "independent_QR_relative_tolerance": 2e-6,
+    "independent_QR_absolute_tolerance": 2e-7,
+    "outcomes": "Source-only counts, residuals, singular ranks and minimum norms. No generated feature is used as an image prediction; no validation/target classification or parameter selection."
+  },
+  "budget": {"CPU_total_seconds": 240, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "new_encoder_fits": 0, "new_visual_forwards": 0, "new_classification_evaluation": 0},
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

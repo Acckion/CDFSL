@@ -1,0 +1,41 @@
+{
+  "study": "within5shot_counterfactual_reference_pairing",
+  "date": "2026-10-20",
+  "status_at_registration": "Plan only; no outcomes from the new held-reference classifiers inspected",
+  "data_role": "Eight existing development tasks; fixed labels, images and archived encoders. No fresh confirmation claim or new paper method declared.",
+  "fold_source": "experiments/runs/20261016T123409_403476Z_frozen_evidence_audit",
+  "native_query_source": "experiments/runs/20261018T180634_366911Z_support_subbagging",
+  "full5shot_source": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "initial_feature_source": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "folds": [0, 1, 2, 3, 4],
+  "allowed_images": "Exactly original support A25 and fixed query75. Never include B/C images or their labels.",
+  "reason_for_all5folds": "Cover each of the five support positions exactly once as a held reference and four times as an encoder-training/seen reference; all5needed for balanced image weights, not chosen from query outcomes.",
+  "neural_states": "Reuse all40 original100step4shot inner fits. Each excludes ordinalk in every class, trains on20images, and preserves original n_shot option5/logit_scale4. Do not silently change n_shot to4, which would change imported logit scale. No new neural fits.",
+  "reference_sets": "R_l={support[c*5+l]:c=0..4},l0..4. Each head has exactly one reference/class. For encoderfoldk, R_k is unseen in encoder fitting and every R_l,l!=k is seen.",
+  "readout": {"kind": "Centered multiclass ridge", "lambda": 1, "labels": "onehot minus fixeduniform.2", "mean": "Each5image reference set mean", "scale": "One frozen initialA25 RMS scalar pertask, heldfixed across everyencoder/reference cell", "query_statistics": false},
+  "paired_predictions": {
+    "held_primary": "Equal mean of five softmax(ridge_scores) distributions for encoderk/referenceR_k; fixedtemperature1",
+    "seen_matched": "Equal mean of20 softmax(ridge_scores) distributions for encoderk/referenceR_l,l!=k; sameencoders, same25unique labeledsupportimages, same total marginalweight1/5 on eachreference ordinalset",
+    "frozen_identity": "Repeat using the identical initialfrozenmap for all5pseudoencoderrows. Held5 versusseen20 means must agree numerically because everyR_l appears onceversusfourtimes withequal normalizedmass; predictions must agree",
+    "no_oracle": "Never choose a fold, image, head, temperature or mixture based on query outcomes"
+  },
+  "controls": ["Original full5shot joint native A0", "Equal probability mean of the samefive4shot native heads", "Mean of the samefive4shot native individual accuracies", "Equal probability mean of five ridge heads using each encoder's full20 trainingreferenceimages", "Frozen initial balanced pairing identity"],
+  "idea_card": {
+    "specific_failure": "Previous3x3reference-role contrast waspositive in3domains, butindependent cells usedextra labels andChestX hadnegativeeffect despite largest seen/unseen geometrygap. Extra-label advantage cannot establish harm fromtrainingreferences.",
+    "mechanism_to_test": "For identical ensemble encoders and identical25unique labelbudget, reference features computed in a model that didnotfitthatreference may transfer to query better than reference features computed in models that didfitit.",
+    "targeted_intervention": "Change only the pairing between the fixedfivefoldencoders and the fixedfivereferencegroups. Allencoders, queryfeatures, images, labels and marginalreferenceweights are shared.",
+    "distinguishable_alternatives": ["Generic benefit from extra25labels, removed bywithin5shot inventory", "Generic benefit from multiple neuralmodels, controlled bysamefivefoldnative ensemble", "Referencecount/quality differences, controlled byone/class heads andbalanced marginalweights", "Allsampled-image noise or insufficient evidence rather than a consistent rolepairing benefit"],
+    "falsifiers": ["Heldpairing doesnotbeatseenmatched: no role-correction benefit under this fixedreadout", "Gain only over singlefullmodel, notsamefoldnative: ensemblecompute remains sufficient competingexplanation", "Frozenpairing identity fails: implementation ornormalization confound", "Benefit requires retuning temperature/lambda/scale/folds: not supported by this registeredtest"],
+    "limits": "A small negative/impreciseresult limits this implementation, notallcomparisonlearning. Apositivefinitepairingeffect doesnot prove neuralcollapse/semanticshortcut causality or novelty. No largeexpansion or newlossfollows automatically."
+  },
+  "evaluation": "Predict all75queries beforelabels usedforreporting. Exactper-task/domain accuracy andrescue/breakcounts; primaryheld-minus-seen, withmethodutilityheld-minus-fullnativeandsamefoldnative keptseparate. Eightdevelopmenttasks only; no population/equivalence claim.",
+  "cost": "Five distinct archivedencoders andfivequeryforwards/task, versusoneforfullnative. Seenmatched uses thesamequeryfeatures; its additional20linearheads addCPUcost. No efficiency or compression claim.",
+  "preflight": "Verify every initial/trained145tensor hash and source input identities; decode/hash images; exact source held5native-logit replay for a firstfold. Referencegroups forwarded in equal-sized5imagebatches, query in source15imagebatches; preserveprecision controls.",
+  "budget": {"GPU_count": 1, "GPU_total_seconds_including_smoke_and_failures": 300, "GPU_memory_GiB": 2, "minimum_free_GiB_after_context": 3, "CPU_threads": 2, "CPU_prepare_seconds": 120, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 120, "new_neural_fits": 0, "model_downloads": 0},
+  "GPU": "5, recheck availability before launch",
+  "query_label_fitting": false,
+  "target_unlabeled_query_adaptation": false,
+  "novelty_guard": "Cross-fitting/independentclassifierretrainingandensemblingareestablished, includingCROIS andTMLR2026LLR. This is a same-labelbudgetpairingdiagnosis, not a claimednovelalgorithm."
+}

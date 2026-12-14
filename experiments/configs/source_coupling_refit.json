@@ -1,0 +1,20 @@
+{
+  "study":"matched_marginal_source_teacher_receiver_state_coupling_refit",
+  "date":"2026-10-23",
+  "factorial_run":"experiments/runs/20261022T205619_412722Z_source_shot_factorial",
+  "literature":"docs/literature/source_coupling_refit_20261023.json",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "four_part_card":{
+    "failure":"Originalteachercontextcalibratorhasnegativeglobalcompetencecoefficientsandmedicalextrapolation. Fixedtaskfactorialshows thatthe same teacher can helpR1andhurtR4,butthisdoesnotidentifythetrainingcauseofthosecoefficients.",
+    "mechanisms":"Couplingteacher/receiverreferencesize canmakeoverallcompetenceproxyreceiveropportunity. Alternativelyconditionalfeaturecorrelations,selectionor readoutcapacityexplainnegativecoefficientsanddecouplingdoesnotrepairit.",
+    "targeted_intervention":"TrainknownRCCclasscontextcontrolsontheexactsourcequery-foldcaseswhereallfourcellschange. C usesT1R1/T4R4;X usesall4cells. Matchper-caseimageweight,teacherandreceiverstatemarginals,lossmass82/65,standardizationandmodel. Only jointcouplingchanges. Addintercept-onlyC/Xcontrols. Evalallheldsourceclassvalidationchangedqueries,samefourcells. No targetevaluationornewstudent.",
+    "falsifiers":"Ifdecouplingdoesnotremove/reducetheproblematicglobalmappingorimproveheldsource risk/actionselectionbeyondprioronly,do notclaimcouplingasthesufficientcause/remedy. Thesearecontrollednewsourcefunctions,notexactoldensembletrainingdata;evenasignchangeisnotuniqueattributionoftheoldcalibrator. No targetextensionselectedfromvalidationwithinthisrun."
+  },
+  "training":"All408fixedtrainquery-foldcommonchanges,225unique sourceimages. Eachhasall4cells,oneY. Cweights[.5,0,0,.5],X[.25,.25,.25,.25]percase;rescaletotalrweight82,conditionalcweight65. Thereforeteacher/reference-sizecorrelation1versus0whilemarginalreferencecountsandimageweightsmatch. No sourcequerylabelsusedtochoosethecommoncohort.",
+  "features":"Exactlyrole11plusOOFteacheraccuracyandclassskilllogodds,13features. Queryscoresarefromindividualfoldteachers/receivers;OOFcontextprofilesafittingfamily,notasinglefixedhead. SourceweightedCmean/stdusedforbothC/X. Prioronlyusesintercepts. No pairfeature,interactionsearchornewrepresentation.",
+  "model":"SameknownRCCtwoL2logisticheads,weightedBCE+.5coefficientL2,unpenalizedintercept;gain=r*c-(1-r),acceptiffpositive. All4modelsandpredictionsfrozenbeforevalidationoutcomerecount. Sourcequerylabelsfitmeta-riskonly,neverfrozenimageheads.",
+  "assessment":"Bothsourcevalidationmodes/all4cells;allchangedquery-foldevents. Reportthree-outcomeBrier,NLL,correct/rescue/break/acceptanceandtaskmatchedrandomselectionexcess. Correctcount=auditedsourcebaselinecorrect+rescues-breaks;all125queryrecords/task retainedin denominator. Alsoreportfittedoverallcompetencecoefficients. No targetmetricsinthisunit.",
+  "statistics":"X_classminusC_classpaired4000focalclassclusterbootstrap,16validationclasses,all6taskrepeatsretained,seed20261023;accuracyppandthree-outcomeBrier foreachmode/cell. Descriptivefixed-source-pool intervals;classes/images repeatedacrosscompetitors,notindependentconfirmation.",
+  "budget":{"CPU_wall_seconds":120,"CPU_audit_seconds":120,"CPU_threads":2,"host_memory_MiB":512,"GPU_seconds":0,"real_risk_heads":8,"new_teacher_heads":0,"new_receiver_heads":0,"new_visual_forwards":0,"new_neural_fits":0},
+  "query_label_tuning":false,"target_query_outcomes_read":false,"target_unlabeled_adaptation":false,"new_method_claim":false,"goal_complete":false
+}

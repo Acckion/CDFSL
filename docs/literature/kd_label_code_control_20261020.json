@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-20",
+  "previous_goal_turn": "Progress: actual balanced-fold target sensitivity completed and independently audited; all12240ridge fits replayed, Page121 saved. RAW target variation is appreciable in medical domains but smaller in EuroSAT RGB despite its largest student deficit. No averaging intervention launched.",
+  "single_chain": "Separate teacher-like output coding from acquisition of image-dependent decision evidence before proposing another retention/transfer loss.",
+  "papers": [
+    {
+      "title": "Dataset Distillation for Memorized Data: Soft Labels can Leak Held-Out Teacher Knowledge",
+      "venue": "ICLR2026, official proceedings previously verified",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ff16a9219e0e6bc5f30c1ed58262addd-Abstract-Conference.html",
+      "review_reference": "docs/literature/kd_partition_sensitivity_20261020.json",
+      "read_scope": "Prior focused primary reading of section5.1, especially within-class soft-label shuffling and the distinction between fitting observed targets and recovering a teacher function. Not a new full-paper read.",
+      "transfer": "A label-consistent teacher code and image-specific teacher response are separable. Our diagnosis uses predicted classes at inference, never query ground-truth labels for recoding.",
+      "limit": "The paper's matched linear input/architecture thresholds do not certify nonlinear heterogeneousCLIP/Qwen transfer or its impossibility. A class-code control can expose a proxy limitation without deciding whether realKD learns any new information."
+    },
+    {
+      "title": "Self-Distillation as Instance-Specific Label Smoothing",
+      "venue": "NeurIPS2020, older direct precedent, not a recent-paper substitute",
+      "primary": "https://proceedings.neurips.cc/paper/2020/hash/1731592aca5fb4d789c4119c65c10b4b-Abstract.html",
+      "pdf_sha256": "dae70ba64b4bf83d268940a97dcfc01ce3576f41d5ea44eb94970fe5eff749ba",
+      "read_scope": "Primary3.1Eq1-3,4.1-4.2predictive uncertainty versus diversity,5amortizedMAP construction and5.1label smoothing. Not full appendix or experiments/code reproduction.",
+      "finding": "Distillation can serve as input-dependent regularization, with teacher uncertainty and between-input variation playing different roles. The amortized prior view is already established.",
+      "limit": "A useful class-level prior is not useless just because it is not instance-specific. Output-recoding invariance is our diagnostic construction,not this paper's proposed algorithm or proof that allKD effects reduce to smoothing."
+    },
+    {
+      "title": "Prototype Decoupled Knowledge Distillation",
+      "venue": "IEEE TCSVT36(6),7979-7991,2026; publication2026-01-21",
+      "primary": "https://ieeexplore.ieee.org/abstract/document/11359730",
+      "DOI": "10.1109/TCSVT.2026.3656746",
+      "read_scope": "Publisher abstract/bibliographic metadata ONLY; full methods not obtained. No implementation details inferred.",
+      "overlap": "According to the publisher abstract, combining class-prototype and instance-level teacher supervision and feature-discrepancy alignment is already proposed. Neither class/instance separation nor prototype distillation is a novelty claim."
+    }
+  ],
+  "unavailable_reference": {
+    "url": "https://openreview.net/forum?id=ISB008MEaM",
+    "status": "Search-indexed under-review manuscript, acceptance/title not verified; forum/PDF/API returned browser challenge or403. Not method-read and not used as authoritative method support. No bypass attempted."
+  },
+  "prior_overlap": "The earlier nonwinner_score_evidence diagnostic permuted a frozen teacher's nonwinner query scores to measure fusion utility. This control instead uses a SUPPORT-derived per-class template to recode the existing baseline's nonwinner scores,strictly keeping all baseline decisions and sorted score values unchanged,and measures the previously used acquisition proxy. It is not another fusion method.",
+  "novelty_boundary": "A positive control result limits a specific evidence claim: greater teacher-output cosine can be obtained without improved decisions or learned visual discrimination. It does not establish that the realKDstudent acquires nothing,that class-level relations are useless,or that a new residual/contrastive distillation loss is justified."
+}

@@ -1,0 +1,46 @@
+{
+  "study": "Fixed replication of support-only teacher-head transport and content controls",
+  "date": "2026-10-22",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "CLIP_audit": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "pilot": "experiments/runs/20261022T095228_270970Z_teacher_head_transport",
+  "pilot_controls": "experiments/runs/20261022T095711_978074Z_teacher_head_transport_controls",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "primary_episodes": "The60tasks with episode_id5-19; ep04 is pilot context only. These are previously explored development tasks,not independent confirmation.",
+  "prior_failure": "Four-task native-feature S-only transport improves89to93/140,while same-confidence wrong-class derangement also gives93with13different predictions. Ordinary hard-label transport gives89. Attribution to correct teacher comparisons remains unresolved at this precision.",
+  "hypothesis": "Task-specific teacher comparison targets and their binding to support images may provide an increment beyond ordinary supervised readout. If correct non-target identities or within-class image binding are necessary,removing either should reduce new-image utility under the identical fixed solver.",
+  "feature_families": ["frozen_CLIP_F", "native_CLIP_F", "native_centered_logits", "teacher_Qwen_V"],
+  "conditions": ["actual_teacher", "hard_support_labels", "GT_confidence_flat_wrong", "GT_confidence_deranged_wrong", "within_class_target_cycle"],
+  "mapping": "Exactly the pilot S25-only minimum-slope-norm affine mapping to the five per-fold teacher class-centered logit vectors. No regularization,temperature,feature,rank or fusion search. Five per-fold softmax predictions are averaged,then combined with native by historical half unit-logit fusion. No U teacher target used to fit any mapping.",
+  "controls": {
+    "hard_support_labels": "Repeat4*(onehot-.2) over five heads; ordinary S-label-only control.",
+    "GT_confidence_flat_wrong": "Same per-image/per-fold true-class probability,all four wrong classes equal; identical pilot definition.",
+    "GT_confidence_deranged_wrong": "Same per-image/per-fold full logit multiset,true-class probability,norm and entropy;cycle the four wrong identities by one;identical pilot definition.",
+    "within_class_target_cycle": "Within each true support class,cycle the complete25-dimensional teacher target across its five images by one. Preserve each class/fold target multiset,mean,confidence and entropy distributions;remove exact image binding. Per-image confidence is not matched. Head membership/held-out-fold patterns move with the target;interpret this as a joint correspondence control,not a pure intervention on biological semantics.",
+    "historical_ridge_context": "Additionally report existing lambda.8 mean/RMS-normalized support ridge on frozen and native CLIP features,standalone and in the same native fusion. Fixed historical comparator,not an additional tuned candidate."
+  },
+  "evaluation": {
+    "primary": "All75queryimages per task,15/class. This support-only procedure fits no query or U images;all competing conditions use the exact same manifest,features and75queries.",
+    "pilot_replay": "Reproduce all100pilot scores for actual and three existing controls within1e-12 and every argmax exactly,before opening new query accuracy. The earlier E35 counts remain unchanged;do not call Q75 a new independent sample.",
+    "positive_control": "All64actual-teacher mappings on Qwen features must reproduce all100teacher probabilities within1e-10 and the exact native-context teacher decisions.",
+    "primary_contrasts": "On native_CLIP_F,actual minus hard labels,actual minus wrong-class derangement,and actual minus within-class target cycle. Report all three effects and family-adjusted98.333percent paired episode-bootstrap intervals. No best-control or best-domain selection.",
+    "secondary": "Per-dataset effects;true-class-confidence-flat control;all other feature families;native-only and fixed historical ridge comparators;teacher/native rescue and break counts.",
+    "statistics": "8000paired bootstrap resamples within each dataset's15primary tasks,then equal four-domain macro;seed20261022. Episode-level development intervals,not independent patient/image generalization.",
+    "practical_reference_pp": 1.0,
+    "truth_access": "Freeze all predictions,targets and fits before opening labels for new query accuracy;support labels are allowed to define controls."
+  },
+  "interpretation_rules": [
+    "If intervals remain wide enough to allow1pp,the fixed contrast remains uncertain;do not reject the broader teacher-rule direction.",
+    "If the adjusted interval excludes a1pp benefit,report lack of that practical increment for this fixed mapping/control on these development tasks. Do not infer general absence of semantic teacher knowledge.",
+    "Derangement preserves substantial structure and changes semantic assignments;equal aggregate utility would limit a unique correct-identity attribution,not prove all teacher information is meaningless.",
+    "An actual-target advantage over matched controls is only evidence for this specific teacher content under this map. It does not isolate the actual neural optimizer's failure or validate a new method.",
+    "Historical ridge gains or native-score-only gains prevent attributing all utility to external visual knowledge. All context conditions are reported rather than selected.",
+    "No new neural training is authorized by this replication's outcome alone;retain the single mechanism question and its unmet links."
+  ],
+  "budget": {"CPU_seconds": 300, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_affine_fits": 1280, "historical_ridge_fits": 128, "new_neural_training": 0, "new_model_forwards": 0},
+  "seed": 20261022,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

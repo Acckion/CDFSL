@@ -1,0 +1,39 @@
+{
+  "question": "Does the locus of a support-trained visual change alter its off-support extension after joint CoOp+LoRA, despite comparable support descent?",
+  "papers": [
+    {
+      "title": "Weight Updates as Activation Shifts: A Principled Framework for Steering",
+      "authors": "Dyah Adila, John Cooper, Alexander Yun, Avi Trost, Frederic Sala",
+      "venue": "ICML2026, PMLR306:565-590, verified individual official record",
+      "url": "https://proceedings.mlr.press/v306/adila26a.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/adila26a/adila26a.pdf",
+      "pdf_sha256": "a2a29a9ce6e202550f5a7e01554182ec06286056d96e7c842605dcc42a7bfdd9",
+      "read_scope": "Focused3.1-3.3 includingTheorem3.1,4opening/Proposition4.1,5.1-5.2. Not all experiments, appendices or proof verification.",
+      "actual_method": "Small-perturbation GLU analysis; compare postMLP/postblock sample-space geometry, input-dependent bottleneck h+W2 phi(W1h) at every block, optional weight/activation joint adaptation with orthogonality.",
+      "transfer": "A different intervention locus changes the induced function, which can matter even when the same support can be fit. Compare whole-block and MLP-output tangents with identical bottleneck bases.",
+      "limits": "Their LLM GLU/SFT/oracle expressivity analysis does not prove our CLIP GELU5shot query generalization. Their oracle uses full fine-tuning targets and is not available here. We do not claim reproduction, novel adapter placement or parameter-count matching to nativeLoRA. A smaller support loss cannot establish transfer.",
+      "attribution_check": "Search snippets from the proceedings index interleaved neighboring author entries; authors/venue taken from the individual adila26a record, not the index snippet."
+    },
+    {
+      "title": "Basis-Oriented Low-rank Transfer for Few-Shot and Test-Time Adaptation",
+      "venue": "CVPR2026, official PDF",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Park_Basis-Oriented_Low-rank_Transfer_for_Few-Shot_and_Test-Time_Adaptation_CVPR_2026_paper.pdf",
+      "pdf_sha256": "078fddc05b4ce9c972c633bd787f5f9dccd1b37c857690421b0bc92bccaf704e",
+      "read_scope": "Focused3.3-3.4 and4.1-4.4 Eq3-22; not full experimental protocol, proofs or code.",
+      "actual_method": "Stack source fine-tuned task-update singular directions, orthogonalize, project each update into shared coordinates, retain diagonal coefficients, pool and choose a global initializer scale on training minibatches, then learn target coefficients in fixed bases.",
+      "limits": "Requires appropriate source task models. Not a proof that arbitrary low-rank bases generalize or that preserving pretraining singular directions solves our failure. Source-gradient donor and intruder-trimming candidates stay closed. No BOLT reproduction or novelty claim for a fixed low-rank basis."
+    },
+    {
+      "title": "TRACER: Persistent Regularization for Robust Multimodal Finetuning",
+      "venue": "ICML2026, official proceedings index and author repository; method read from arXivv1May2026",
+      "url": "https://arxiv.org/html/2605.29380v1",
+      "official_code": "https://github.com/HesamAsad/TRACER",
+      "pdf_sha256": "ad157e1b81af8c1c8195332fddbf8891414e287a985e76c4b5a02a99e39bd513",
+      "read_scope": "Focused3.1-3.4 and4multi-perspective distillation definitions. Not full proof/appendix or code reproduction.",
+      "actual_method": "Linear encoder/frozen text surrogate yields task/orthogonal decomposition; normalized-time kernel WMAteacher retains finite-horizon regularization; practical contrastive fine-tuning uses feature, relational, interactive and cross-logit self-distillation.",
+      "limits": "More robust ImageNet fine-tuning is not a proof of harmful EMA collapse here: our native baseline has no EMAteacher. Linear frozen-text theory does not describe joint nonlinear CoOp+LoRA. Do not launch an EMA-to-WMA repair for a component absent from the baseline."
+    }
+  ],
+  "prior_evidence": "Native support CE near .04 and prior visual gradients have some positive query alignment; B-specific and support-CE-protection explanations failed. Local/global feature availability and raw texture controls also failed after joint adaptation. This diagnostic concerns the induced off-support change, not an already disproved assertion that baseline cannot use support.",
+  "novelty_status": "Crowded representation tuning and low-rank adaptation. A positive derivative gate would establish a limited functional difference to follow up, not a paper contribution or accuracy gain."
+}

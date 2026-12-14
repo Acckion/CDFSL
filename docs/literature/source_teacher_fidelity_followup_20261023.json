@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-23",
+  "UTC": "2026-10-23T11:59:05.560160+00:00",
+  "purpose": "Single-chain reading on why teacher fidelity may not provide new-image correction. No new method or training branch selected.",
+  "primary_sources": [
+    {
+      "title": "How to Choose Your Teacher for Fine Grained Image Recognition",
+      "primary": "https://arxiv.org/html/2605.15689",
+      "version": "2605.15689v1",
+      "publication_scope": "May2026 preprint; workshop association discovered but no primary conference record verified in this reading. Not counted as CVPR main.",
+      "read_scope": "Complete body sections1-5,including teacher/student setup,common CE+KL Eq2,raw-logit ratio Eq4,and all results tables.",
+      "method": "Compare teacher choices across multiple architectures,FGIR datasets and training strategies;select teachers by average top1/top2 raw-logit ratio.",
+      "transfer": "Teacher standalone accuracy and actual student utility are different;teacher-selection proxies need actual finite student evaluation. This is established motivation,not novel.",
+      "scope_limits": [
+        "Supervised fine-grained classification,not five-shot class-disjoint CDFSL.",
+        "Every student training condition includes common hard-label CE. The current source three-arm direction-target experiment does not reproduce this objective.",
+        "Teacher-only metrics do not directly establish incremental correction relative to an already adapted CoOp+LoRA student.",
+        "The raw-logit ratio is sensitive to arbitrary common offsets;its empirical correlation in a fixed implementation does not imply a prediction-function invariant confidence criterion."
+      ]
+    },
+    {
+      "title": "Task-Specific Knowledge Distillation via Intermediate Probes",
+      "primary": "https://arxiv.org/html/2603.12270",
+      "version": "2603.12270v1",
+      "publication_scope": "2026 preprint; peer-reviewed venue not verified.",
+      "read_scope": "Full method3.1-3.3/Algorithm1,experimental setup4.1-4.3,results5.1-5.4 and limitations6;introduction and related-work passages.",
+      "method": "Train a task-specific supervised probe on concatenated frozen LLM hidden states;distill probe predictions with common CE+KL rather than LLM answer-token logits.",
+      "transfer": "Teacher representation availability,task readout quality and actual student learning are separate links. Task-specific teacher readouts are existing methods.",
+      "scope_limits": [
+        "The present source teacher already uses raw Qwen visual features plus support-conditioned ridge,without answer-token decoding or language forward;therefore the unembedding bottleneck is not the tested failure.",
+        "Hundreds/thousands of source task labels and learned probes do not establish reliable five-shot new-class heads.",
+        "Its common CE+KD differs from our teacher-only direction target.",
+        "No stronger empirical conclusion is imported from its results;we have not reproduced this preprint."
+      ]
+    },
+    {
+      "title": "Task-Specific Knowledge Improves Generalization: A Logits-Based Framework for Continual Learning of Vision-Language Models",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026F/html/Wang_Task-Specific_Knowledge_Improves_Generalization_A_Logits-Based_Framework_for_Continual_Learning_CVPRF_2026_paper.html",
+      "publication_scope": "CVPR2026 Findings,not main.",
+      "read_scope": "Official abstract and publication metadata only;no detailed method reading claimed.",
+      "coverage": "Continual ID/OOD routing,retained task experts and zero-shot logit fusion;not evidence of single-student teacher acquisition. No intervention selected from this abstract."
+    }
+  ],
+  "elementary_metric_check_not_new_theory": {
+    "metric": "top1 raw logit / top2 raw logit",
+    "teacher_A_logits": [
+      2.0,
+      1.0,
+      0.0,
+      -1.0,
+      -2.0
+    ],
+    "teacher_B_logits": [
+      10.0,
+      6.0,
+      0.0,
+      -1.0,
+      -2.0
+    ],
+    "shared_offset": 100.0,
+    "ratio_before_A_B": [
+      2.0,
+      1.6666666666666667
+    ],
+    "ratio_after_A_B": [
+      1.00990099009901,
+      1.0377358490566038
+    ],
+    "max_softmax_difference": 0.0,
+    "statement": "The ranking reverses under a common offset,while both predictive distributions remain identical. This limits generic transfer of this proxy,not the validity of all reported correlations.",
+    "GPU_seconds": 0
+  },
+  "effect_on_next_action": "Do not add a probe or raw-confidence selector on the basis of these papers. Complete the fixed source-acquisition/target-adaptation comparison,then distinguish missing common labels from finite learning and adaptation before selecting one targeted intervention. Standard CE+KD remains an untested important control,not a new method.",
+  "target_outcomes_read": false,
+  "new_GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_method_claim": false,
+  "goal_complete": false
+}

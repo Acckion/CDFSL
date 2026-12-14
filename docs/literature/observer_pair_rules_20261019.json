@@ -1,0 +1,30 @@
+{
+  "date":"2026-10-19",
+  "scope":"Focusedprimarymethodreading beforefixedcache-onlydiagnosis; nofullproofreproduction orblanketnoveltyclearance.",
+  "papers":[
+    {
+      "title":"LEC: Linear Expectation Constraints for Selection-Conditioned Risk Control in Selective Prediction and Routing Systems",
+      "venue":"ICML2026, officialPMLRverified",
+      "url":"https://proceedings.mlr.press/v306/wang26a.html",
+      "pdf_url":"https://raw.githubusercontent.com/mlresearch/v306/main/assets/wang26a/wang26a.pdf",
+      "pdf_sha256":"27156335efedb1ed1a13ba0398c9d4a3e11f93bea9dea35b9c2a6c4ad8cb21e3",
+      "focused_read":"Introduction, Sections3.1-3.3 includingEq1-11 andTheorems3.1-3.2; notappendixproofs orfullbenchmarks.",
+      "finding":"Framesroutingasaccepted-error overaccepted-count risk, calibratingthresholdsonheldoutuncertainty/errorpairs jointlyforsystem-levelselection. Itsclaimedguaranteesrequirecalibration/testexchangeability.",
+      "transfer":"Audit thedecisionafterselection,notmerelytheunselectedexperts'overallaccuracy. Keepheld-outlabelsoutsidefitting.",
+      "boundary":"Our25support5foldpredictionscomefromoverlapping20imagefits anddeploymentuses25imagefits. Theseare not thepaper'sfixed-modelindependentcalibrationset;nofinite-sampleselection-conditionedguaranteeoruncertaintycalibrationclaimimported. LECnotimplemented."
+    },
+    {
+      "title":"Efficient Ensemble Selection from Binary and Pairwise Feedback",
+      "venue":"May2026preprint, acceptanceunverified; nonCDFSLcomputational-social-choice/ensemble-selectionwork",
+      "url":"https://arxiv.org/html/2605.09588v1",
+      "html_sha256":"cd196a8ac802b4644fcfc6f8133114ae49bf5edac08ad0e0a3901db0f558e9fd",
+      "focused_read":"Introduction/RelatedWork, Section3setup,4.1-4.2failure-conditionedmarginalidentityandquerybounds, opening5through5.4 includingcoverage-versusordinaldistinction. Notproofappendices orfullLLMexperiments.",
+      "finding":"Committeeutilityisthebestmember'staskutility;inbinarycasecoveragegainfactorizesintocommitteemissrate timescandidate rescue-rate. Failure-conditionedqueriesestimatecomplementarityefficiently. Pairwisepreferences andcommitteeoptimizationareseparatefromdeployedanswerselection.",
+      "transfer":"Complementarycorrected-error setsareinsufficienttoestablishadeployablerouter;testwhetherlabelledsupportfeedbackselectsusefulrulesonnewimages.",
+      "boundary":"Itsbest-membercoverageassumesoutputverificationorbest-outpututility. Ourclassificationsystemcannotusequerycorrectnessasaverifier. Nooraclecoverage orquerycomplexityguaranteeclaimedasactualaccuracy. Theirpairwisefeedbackcomparesexperts,notourclass-pairboundaries."
+    }
+  ],
+  "previous_turn":"Progress: auditedmatchedDINOreadoutpilotand72taskreplication,recordedPage81-82;native65.87->67.41,pairedgain1.54[.83,2.22]. Distinctadditionalvisualpriornowavailable;notreopeningoldCLIP-onlygatewithoutnewinformation.",
+  "question":"Can balancedheldoutsupport identifywhich of twofrozenobserverboundariesworksforaspecificclasspair, beyondoneglobalexpertchoiceandequalauxiliaryfusion?",
+  "continuation":"Requirebothpair-specificpermutationevidence andnewqueryaccuracyoverallfixedstrongcontrols. Otherwise stopthisfixedselector ratherthan addingaroutermoduleorsoft-weightsearch."
+}

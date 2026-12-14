@@ -1,0 +1,62 @@
+{
+  "UTC": "2026-10-25T08:08:59.264240+00:00",
+  "user_requested_paper": "https://arxiv.org/abs/2602.01219",
+  "purpose": "Read the requested primary method and examine a problem-driven CDFSL/CLIP analogy,without changing the ongoing fixed transfer comparison.",
+  "paper": {
+    "title": "Mixture-of-Top-k Attention: Efficient Attention via Scalable Fast Weights",
+    "version": "arxiv2602.01219v6,27September2026;firstposted1February2026",
+    "primary": "https://arxiv.org/html/2602.01219v6",
+    "local_pdf": "experiments/runtime/literature_20261025/MiTA_arxiv2602.01219v6.pdf",
+    "pdf_sha256": "18aeca2c72f3632a220685f1d8a346c4e640e5cc37f222c9b3c77bb913b5e9d3",
+    "venue_boundary": "Authors/arxiv comment markNeurIPS2026;official accepted-paper detail not independently retrieved,so no stronger venue claim.",
+    "read_scope": "Main1-3including3.1-3.2/Eqs1-12;4.1-4.2andselected4.3/Tables2-5;AppendixA/Table6,Bdiscussion/Algorithm1,C/Figure9discussion/Table7,Dlimitations. Full source-code/kernel implementation,every plot and complete long-sequence evaluation not independently reproduced."
+  },
+  "primary_facts": {
+    "mechanism": "Average-pooled landmark queries construct reusable top-k rawKV experts and compressed landmark values. Each query reads compressed plus routed rawKV under one attention normalization;main implementation routes to one specialist.",
+    "semantics": "Experts are input-dependent KV subsets,not separately trained category classifiers. Landmarks are not guaranteed anatomical parts. Gather/routing positional overlap is modest;AppendixB distinguishes routing from hard clustering.",
+    "matched_classification": "Table2 DeiT-S79.9,plainMiTA79.8,MiTAwithDWC80.6,withDWCandGate81.2. Pure sparseattention doesnot universally improve accuracy.",
+    "pretrained_conversion": "Table7 ViT-B full84.4versusMiTA82.8 after50epoch finetuning. Algorithmic transfer is not accuracy preservation forCLIP.",
+    "ablation": "AppendixA2Dpool71.1versuslearnedlandmarks66.3;authors suggest possible dual-role gradient conflict,not prove it. Increasing expert width k is often more effective than count m in these experiments,not a universal theorem.",
+    "scope": "ImageNetclassification,ADE20Ksegmentation,LRA and long-sequence efficiency;no published CLIP-CDFSL result in the read paper."
+  },
+  "related_primary_check": {
+    "paper": "SAS: Simple Attention Sparsification via End-to-End Optimization of Context Ranking",
+    "version": "arxiv2609.13141v1,11September2026;venue not independently checked",
+    "primary": "https://arxiv.org/html/2609.13141v1",
+    "read_scope": "Introduction,methods4.1-4.3includinggating/Algorithms1-2,controlledablationTable1andsetup5.1. Not fullappendixproofs,results or code.",
+    "coverage": "End-to-end prediction-loss-based context ranking versus dense-attention imitation is already studied. A generic utility-trained selector is not our novelty.",
+    "transfer_boundary": "FrozenQwen3 language-model sparse decoding with abundant source sequences;doesnot establish support-only visual rule estimation or cross-domain five-shot generalization."
+  },
+  "single_conditional_research_card": {
+    "question": "Which support evidence can be compressed into an episode summary,and which original evidence must a query be allowed to retrieve to discriminate its candidate classes?",
+    "specific_failure_condition": "An episode may contain heterogeneous within-class appearances and sparse cross-class distinctions. A global summary or support-fitted parameter update may fail to retain a distinction that remains accessible in raw support/query token evidence. This is a hypothesis,not an established failure of jointCoOp+LoRA.",
+    "competing_mechanisms": [
+      "Encoder/preprocessing may never contain the required signal.",
+      "Signal may be available but the episode representation or reader loses it.",
+      "Support distinctions may be accidental and fail on new images.",
+      "An ordinary cache or stronger nonlinear classifier may already exploit the signal;extraexpert routing is then unnecessary."
+    ],
+    "targeted_modification_if_supported": "Keep the original joint CLIP endpoint;construct an episode memory containing a shared summary and class-balanced groups of original support tokens. Let each query select a small number of reusable evidence groups. For a class-pair check,use a common evidence basis for both classes. Learn any projection/routing prior on disjoint source episodes;target support builds memory,not a newly fitted large comparator.",
+    "relation_to_old_modules": "Changing CrossTransformers into top-k attention alone is insufficient. Attention is already a fast-weight computation. Bind proposed comparison groups to inspectable stored evidence and test actual held-out class discrimination,not slot-parameter diversity. MiTA does not guarantee distinct experts or common semantic roles.",
+    "falsifiers": [
+      "After establishing adequate reader training and precision,if dense access to original evidence supplies no practically useful advantage over the matched joint baseline/cache controls,compression is not supported as the cause in this setting.",
+      "If shared,random or non-task-specific groupings provide the same gain,the proposed class-comparison routing explanation is unsupported.",
+      "Support discrimination or attention visualization without new-image accuracy is insufficient.",
+      "A gain caused by a different backbone,resolution or addedsource supervision cannot be assigned to this routing mechanism without matched controls."
+    ],
+    "existing_evidence_limit": "FrozenCLIP local/intermediate gains with little extra gain after jointCoOp+LoRA already argue against assuming a general local-information deficit. Current X/P/N target transfer is not a test of this new memory hypothesis. No premature rejection from a tiny interval crossingzero."
+  },
+  "secondary_engineering_application": {
+    "idea": "Efficiently retain more support tokens or higher-resolution evidence. At224/16 eachimage has196patchtokens;25supportimages wouldyield4900patchtokens before anyselection. This is an illustrative derived count,not an implemented jointcontext.",
+    "limits": "Single-image197tokenCLIP is not the original extreme-long-sequence regime. Higherresolution must have matched full-attention controls and documented preprocessing/positionalembedding changes. Interpolation cannot create missing native pixels;allfour dataset effects are empirical."
+  },
+  "research_decision": "Keep one conditional evidence-retention/retrieval question for further reading,not a finalizedmethod or newrun. Finish the alreadyregistered240targetfits first.",
+  "active_experiment": "experiments/runs/20261025T063307_458422Z_source_identity_target_transfer",
+  "original_scientific_settings_unchanged": true,
+  "new_GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "target_query_outcomes_opened": false,
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

@@ -1,0 +1,32 @@
+{
+  "study": "source_class_group_conditioned_comparison_questions",
+  "source_reference": "experiments/runs/20261008T011553_610159Z_comparison_questions_source",
+  "variants": [
+    "union: relation network sees pooled content and total variation, no class groups",
+    "grouped: same network sees pooled content, between-class squared mean difference and within-class variance ratios"
+  ],
+  "primary": "grouped, fixed before validation",
+  "fixed_settings": {
+    "dim": 128,
+    "slots": 12,
+    "relation_hidden": 128,
+    "relation_context_norm": 0.5,
+    "map_overlap_coefficient": 0.1,
+    "coverage_coefficient": 0.01,
+    "seed": 510,
+    "episode_seed": 710,
+    "validation_seed": 920,
+    "steps": 600,
+    "optimizer": "AdamW lr0.001 weight_decay0.0001 gradient_clip5"
+  },
+  "protocol": "verified frozen source CLIP caches; identical600 training episodes and40 validation episodes; query images never used to generate questions; equal slot averaging and classifier unchanged",
+  "diagnostics": [
+    "same image union changed grouping: question change",
+    "source heldout-query classification on true vs mixed generation grouping; answering groups remain true",
+    "actual map diversity and answer difference"
+  ],
+  "source_gate": "grouped accuracy>=original88.6%, grouped accuracy>union control, grouped true-generation accuracy>mixed-generation accuracy, mean question regrouping L2>0.001",
+  "budget": "two fixed variants,600 updates each, GPU3 preferred,3GiB cap,1800seconds total, two-step real-cache smoke first; no sweep",
+  "target_data_used": false,
+  "interpretation": "support label-group sensitivity is necessary but not sufficient for useful or semantic questions; same40 source episodes reused for development"
+}

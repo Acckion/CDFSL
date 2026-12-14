@@ -1,0 +1,29 @@
+{
+  "study": "source_case_coverage_and_honest_context_intervention_on_known_relative_value_control",
+  "date": "2026-10-23",
+  "source_result": "experiments/results/source_teacher_state_coverage_20261023.json",
+  "target_result": "experiments/results/support_value_observability_20261023.json",
+  "old_value_result": "experiments/results/reference_conditional_value_20261023.json",
+  "literature": "docs/literature/source_context_value_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure": "The existing uniform-source RCC control is optimistic about teacher-guided changes on medical target tasks. Honest teacher competence and candidate error composition differ;support pair preferences have limited ranking signal but no established independent advantage over class competence.",
+    "mechanisms": ["More natural difficult source events improve transfer even without extra context.","Risk transfer requires observable episode/context state,not only per-query confidence.","Average source rate or regularization change explains apparent selection;pair-specific information adds nothing in this fixed model.","Low medical competence or adapted-receiver behavior remains outside source support;neither intervention is sufficient."],
+    "targeted_modification": "Keep exactly the existingRCC two-logistic probability model and originalA/Bfusion. Cross fixedsource trainingdata(uniform versus 50/50uniform/similar eventmixture)with features(role11;plusglobalteacherOOFaccuracyandclassskilllogodds;pluspairlogLR). Add an intercept-only model for eachdataarm. No targettraining or thresholdselection.",
+    "falsifiers": "If hardcasesonly or interceptonly explain improvement,do not claim supportpair mechanism. If pair arm fails to improve proper three-outcome risk and receiver-relative gain beyondclassprofile,do not promote it to a newmethod. Small olddevelopment intervals do not reject allsupport estimation. If onlyfrozenreceiver benefits,do not claim jointnative solution. No single-student claim from query-time teacherselection."
+  },
+  "fixed_function": "Originalfive4shotQwenteacherprobabilitymean;full25frozenCLIP or archivedjointCoOp+bothencoderLoRA,SDRoff. Class-center/L2-unit equal scorefusion;A=receiverargmax,B=fusionargmax. No newheads,images,referencefits orclassifierchanges.",
+  "arms": "U_role,U_class,U_pair,U_prior,M_role,M_class,M_pair,M_prior. U=existing82uniformtrainchanges;M=82uniform+241similar fixedtrainchanges. role=current11numericqueryfeatures;classaddsOOFteacheraccuracyandlog((5accB+.5)/(5-5accA+.5));pairaddslog((teacherB>A votesamongtrueB+.5)/(samevotesamongtrueA+.5)). priorusesonlyintercepts. SupportOOFpredictionsfromexcluding4shotfrozenhead,notin-samplejointvalidation.",
+  "loss_control": "Fixed weighted sum BCE+.5coefficientL2,unpenalizedintercept. U eventweights1. M assigns half totalmass to eachsource mode. Allrheadmass82;allconditionalcheadmass65. StandardizationforALLarms computedoncefromUtrainchangedfeaturesonly. Thus penaltyunits and totallossmass stayfixed;M suppliesmore distinct butcorrelatedexamples. Same classconditionalRCCtarget andgain=r*c-(1-r).",
+  "source_splits": "Train64classes128pairedtasks;validation16disjointclasses96pairedtasks. Evaluate all25queries inbothvalidationmodes as separatefixedcohorts. Only source-trainlabels used to fit;sourcevalidation previously exposeddevelopment,notconfirmation.",
+  "target_scope": "All80existingep0-19tasks,6000queryassignments,forfrozenreceiverandjointnative separately. Same teacherandimages. Explicitold DEVELOPMENT. Allmodels/scoresfrozenbeforequerytruthaccounting. No newtargetunlabeledadaptation.",
+  "assessment": "Report proper3outcomeprobabilities[break=1-r,rescue=r*c,bothwrong=r*(1-c)],Brier=sum3squared,NLL,observed/predictedgain andrescueconditionalAw. Correct/rescue/break/acceptance,within-task helpful-vsharmfulAUROC,andsame-tasksame-count randomacceptanceexpectednet. Fixedgain>0 operatingpoint;no thresholdsweeporbestarmselection.",
+  "primary_contrasts": ["M_pair minus M_class", "M_role minus U_role", "M_class minus M_role", "M_pair minus M_prior"],
+  "statistics": "Target paired4000taskbootstrap stratified20perdomain,seed20261023,95descriptiveinterval. Report everydeclaredcontrastforaccuracy,3outcomeBrierandselectionexcess;retainperdomaincounts. Old adaptive reuse/sharedimageslimitinterpretation;not independentconfirmationorautomatic broadstoprule.",
+  "audit": "Existingcache/parenthashesandpreviousaudits;syntheticweightedlogisticfinitegradient/intercepttests;unitweightedsolverandU_roleparametersmustreplayoldRCC. Freezeweightsandallpredictionsbeforetargettruthjoin. Independentgradientsfor16realriskheads,recomputeallheldsupportprofiles/features,predictedprobabilities,outcomecounts,propermetricsanddeclaredbootstrapcontrasts. No targetlabels enterfits.",
+  "budget": {"CPU_wall_seconds":120,"CPU_audit_seconds":120,"CPU_threads":2,"host_memory_MiB":512,"GPU_seconds":0,"real_logistic_heads":16,"new_visual_forwards":0,"new_neural_fits":0,"new_teacher_heads":0,"new_frozen_heads":0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

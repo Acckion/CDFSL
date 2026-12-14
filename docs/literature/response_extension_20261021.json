@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-21",
+  "question": "Can the current support/output interface predict held-out-image teacher responses at all, as distinct from the trained neural student's failure to do so?",
+  "papers": [
+    {
+      "title": "In Good GRACES: Principled Teacher Selection for Knowledge Distillation",
+      "venue": "ICLR 2026, official proceedings verified",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/59fa5d049b777d880fdcddba2b24738f-Abstract-Conference.html",
+      "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/59fa5d049b777d880fdcddba2b24738f-Paper-Conference.pdf",
+      "local_pdf": "experiments/runtime/literature_response_extension_20261021/graces_iclr2026.pdf",
+      "pdf_sha256": "6e328e93b19d8505ffcee00d87f187be4e6581bb92832c90bc42d03d2f0b48b5",
+      "read_scope": "Sections 2.1-2.2.1, equations1-5, section3 setup, appendixD.2 throughCorollaryD.2 and its stated limitations, appendixD.3 andE.7. Not all experiments or proofs/code.",
+      "mechanism": "Cross-partition spectral weighting penalizes student gradients poorly covered by gradients of other prompts. GRACE is a teacher-distribution score; teacher accuracy, gradient magnitude and gradient diversity alone are insufficient predictors in its LLM experiments.",
+      "limits": "The mathematical connection requires a one-step noisy preconditioned update, bounded gradients and preconditioner stability; CorollaryD.2 also requires equation12. The paper explicitly notes that its preconditioner differs from Adam, its loss bounds do not order final accuracy, and teacher-validation losses do not explain the empirical ranking. Its512prompts and4generations differ from25support images. Do not use a new gradient score as a gate for our100step route.",
+      "use_here": "Motivates separating information available to a learner from training behavior. The registered linear response sufficiency check is an ordinary regression diagnostic, not GRACE, a reproduction, or a new gradient method."
+    },
+    {
+      "title": "TabPFN beyond Tabular Data: Calibration and Accuracy on Multimodal Embeddings",
+      "venue": "arXiv preprint2607.11007v1,13July2026; acceptance not verified",
+      "url": "https://arxiv.org/html/2607.11007v1",
+      "local_html": "experiments/runtime/literature_response_extension_20261021/tabpfn_embeddings_2607.11007v1.html",
+      "html_sha256": "732e29de5022de29945fbea712c44f2f3ea7a92a558eeb65ef80841a7130be61",
+      "read_scope": "Introduction and stated pipeline, ablation3 and table6, discussion and limitations. No complete experimental or code review.",
+      "overlap": "Directly applies TabPFN and other tabular foundation models to frozen multimodal embeddings and adapted-backbone heads. Merely replacing our classifier by TabPFN/TabICL is not a new idea.",
+      "limits": "Reported accuracy advantage is conditional on shot/dimension and competitors. The paper's moderate/high-shot regime is not evidence that a5shot head will work or fail here. Calibration and accuracy remain separate outcomes. No model downloaded or tested."
+    },
+    {
+      "title": "On the Generalization of Knowledge Distillation: An Information-Theoretic View",
+      "venue": "arXiv preprint2605.13143v1,13May2026; acceptance not verified",
+      "url": "https://arxiv.org/html/2605.13143v1",
+      "local_html": "experiments/runtime/literature_response_extension_20261021/kd_generalization_2605.13143v1.html",
+      "html_sha256": "eb2ff5d2dd36e34fb49edd43c361b148f44b29f733527a178e1ae1d3c9b956da",
+      "read_scope": "Abstract,introduction,andpreliminaries only;bounds andproofs not fully read.",
+      "relevance": "Separates dataset-induced and learning-kernel mismatch in a stochastic teacher/student formalism. This is a framing reference, not an applicable CLIP guarantee or evidence for our current mechanism."
+    }
+  ],
+  "existing_work_boundary": "Source-domain CLIP-to-DINO mapping was already tested on eight tasks; it is not the proposed within-episode response prediction test. The prior response_function_readout only fused trained original-image functions and did not fit these response predictors. Abstract support nonidentifiability was already illustrated and is not being rediscovered as an empirical mechanism.",
+  "new_method_claim": false
+}

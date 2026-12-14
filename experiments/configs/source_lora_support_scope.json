@@ -1,0 +1,28 @@
+{
+  "study": "Scope check of support transfer in actual one-pass source LoRA endpoints",
+  "date": "2026-10-25",
+  "source_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "matched_support_run": "experiments/runs/20261024T213638_436029Z_source_matched_support_transfer",
+  "prior_resampling_run": "experiments/runs/20261024T215146_430940Z_source_support_resampling_control",
+  "literature_reused": "docs/literature/source_support_resampling_scope_20261025.json",
+  "four_part_card": {
+    "failure_under_review": "The32replay shared-matrix candidate has support-specific fidelity and resampling does not improve novel-class accuracy. Actual source LoRA used512unique episodes once. Its behavior must be checked before treating the auxiliary's issue as its mechanism.",
+    "competing_explanations": ["Teacher guidance's fidelity advantage over matched label-only source training also materially erodes after support replacement in actual LoRA.", "Actual source LoRA advantage transfers reasonably across support;the large matrix effect is not a justified explanation for its weak acquisition.", "Actual teacher methods may mainly prevent relation degradation caused by label-only training, rather than improve upon the original frozen source representation."],
+    "diagnostic": "Freeze original visual features and all7actual raw-score source LoRA endpoints. Reuse the exact512original/replaced-support task pairs, all12800query identities and the same382original teacher-error rows. Compare original/PS/Keep versus matched CE, own shuffle and original representation using a common raw-gain8readout. No training or target data.",
+    "interpretation": ["Primary paired effect is replaced-minus-original change in (CEconditionalKL-KeepconditionalKL), on the same382rows. Predeclared material loss0.05nats:CIupper<-0.05supports that loss magnitude;CIlower>-0.05rules out that specified loss in this conditional analysis;otherwise inconclusive.", "Do not report a retained fraction if original advantage<=0.05;small denominators do not establish absence or perfect transfer.", "Original/PS/Keep and real/shuffle comparisons beyond the primary are descriptive,without simultaneous-error control.", "All methods,including original visual features,use raw-gain8. Older baseline acquisition summaries used normalized-gain4;do not silently compare those probability metrics.", "Positive versus CE but negative versus original representation is preservation relative to degraded continued training,not proof of new useful knowledge acquisition.", "This is the actual source visual-LoRA stage,not four-target joint CoOp+LoRA adaptation. No broad novelty,capacity or training-trajectory claim follows."]
+  },
+  "protocol": {
+    "methods": ["original", "raw_ce_labels", "raw_ce_kd_real", "raw_ce_kd_shuffle", "raw_ce_kd_probability_shift", "raw_ce_kd_probability_shift_shuffle", "raw_ce_kd_relation_preserving_repair", "raw_ce_kd_relation_preserving_repair_shuffle"],
+    "source_scope": "Source-only visual72qkvLoRA tensors trained512updates;CoOp/text/base frozen;all512episode assignments unique and used once. Imported baseline also containsCoOp,LoRA,SDR;do not call its code vanillaCLIP.",
+    "frames": ["original_support", "replaced_support"],
+    "episodes": 512, "ways": 5, "shots": 5, "queries_per_class": 5,
+    "readout": "Unit rows,support-only centering/RMS,ridge1,prior0.2,rawstudentgain8;same teacher contextual probabilities from matched-support audit",
+    "primary_stratum": "Same382original teacher-error allocations;teacher target is recomputed for each support frame but stratum membership is fixed",
+    "bootstrap": "4000draws,seed20261114,query images resampled within64fixed source classes;both frames and all methods share weights. Models,classes and support contexts fixed;no seed/context-population uncertainty.",
+    "material_loss_nats": 0.05,
+    "comparisons": ["rawCE-original", "originalKD-rawCE", "PS-rawCE", "Keep-rawCE", "originalKD-ownShuffle", "PS-ownShuffle", "Keep-ownShuffle", "originalKD-original", "PS-original", "Keep-original"],
+    "verification": "All4096original-frame raw score arrays replay;128independentSVDheads;independent scalar primary KL/counts and all primary bootstrap draws. Freeze scores before summaries."
+  },
+  "budget": {"CPU_total_seconds": 120, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "new_fits": 0, "new_visual_forwards": 0, "new_target_fits": 0},
+  "new_method_claim": false, "independent_confirmation": false, "major_progress_claim": false, "goal_complete": false
+}

@@ -1,0 +1,34 @@
+{
+  "study": "Posthoc accounting of completed source-context student costs and fixed-reference fidelity",
+  "date": "2026-10-25",
+  "new_run": "experiments/runs/20261024T232256_581463Z_source_teacher_context_control",
+  "old_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "reference_run": "experiments/runs/20261024T225757_372588Z_source_teacher_reference_error",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "literature": "docs/literature/source_context_cost_scope_20261025.json",
+  "four_part_card": {
+    "specific_failure": "Completed Qwen27student versus oldQwen5student gains64correct allocations on oldteacher errors but loses54on oldteacher successes. Overall+10/43008and the three main conditional intervals crosszero. Stronger teacher standalone accuracy has not yielded established teacher-specific new-image utility.",
+    "competing_explanations": [
+      "New28reference teacher errors coincide with much of the observed54netloss; improving overall teacher accuracy can still replace old errors with other errors.",
+      "Losses persist when both frozen teacher heads classify correctly; top1teachererror replacement alone is insufficient to describe them.",
+      "The new source-context student does not improve fidelity to the new teacher reference relative to the old student; an acquisition-success-then-preservation-failure interpretation would be premature.",
+      "An apparently larger real-shuffle contrast partly reflects a worse shuffled control rather than a better real student."
+    ],
+    "targeted_accounting": "Reuse frozen scores only. Split old5reference Qwen correctness by correctness under BOTHfixedsum andfixedmean28reference heads. Report all4groups,actual paired wins/losses and image counts. Cross all specified students against fixed teacher references for fullKL and conditional non-targetKL on source and new-image queries. Decompose the changed real-shuffle contrast arithmetically. No fitting,selection,threshold,newbootstrap,model or target data.",
+    "falsifiers_and_boundaries": [
+      "If oldteacher-correct losses largely remain in the both-correct group,they cannot all be attributed to a new incorrect top1of this diagnostic28reference teacher. This does not identify gradients or prove preservation failure.",
+      "If newstudent fixed-new-teacher fidelity is worse than oldstudent fidelity,do not claim stronger supervision was acquired before attributing its utility loss to forgetting. Oldstudent may already approximate that reference well.",
+      "If the real-shuffle difference grows while real accuracy barely changes and shuffle worsens,do not describe the interaction as wholly improved real knowledge transfer.",
+      "All groups and metrics are exploratory accounting on exposed development outputs. The28reference diagnostic teacher is not a deployed teacher or the exact source-training function on validation queries. Neither matching errors nor common correctness establishes causality.",
+      "This unit does not authorize a new loss,gate,training budget,target adaptation or source-test exposure. Previous confidence intervals and stopping interpretations remain unchanged."
+    ]
+  },
+  "students": ["baseline", "ce_labels", "raw_ce_labels", "raw_ce_kd_real", "raw_ce_kd_shuffle", "raw_ce_kd_Qwen27", "raw_ce_kd_Qwen27_shuffle", "raw_ce_kd_CLIP27"],
+  "fidelity": "Common raw8readout for baseline and raw-trained students only;oldnormalizedCE appears in accuracy accounting only. Teacher4unitcenter:sourceuses archivedFP32direction arrays castFP64;validation uses fixed raw heads centered/unit inFP64. No claim of bitexact GPU probability reproduction.",
+  "budget": {"CPU_main_seconds": 40, "CPU_audit_seconds": 40, "CPU_threads": 2, "host_RSS_GiB": 1.5, "GPU_seconds": 0, "new_fits": 0},
+  "technical_recovery_record": "experiments/runtime/source_context_cost_accounting_failure_20261025.json",
+  "posthoc_development_analysis": true,
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

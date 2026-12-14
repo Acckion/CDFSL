@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-23",
+  "study": "Independent training contexts distinguish support-pool difficulty from a unique CV-dependence account",
+  "role_run": "experiments/runs/20261020T152226_742622Z_crossed_reference_roles",
+  "full_native_run": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "fold_BC_run": "experiments/runs/20261020T163217_332050Z_fourshot_reference_replication",
+  "fold_query_run": "experiments/runs/20261022T220115_189152Z_native_fold_query_transport",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "four_part_card": {
+    "failure": "ISIC episode1 native4 OOF correct20/25 versus213/375 on identical-function query. The teacher-value interpretation depends on this estimate of receiver competence, but fixed-query audit resampling did not explain the selected extreme case.",
+    "competing_mechanisms": ["Original support A is easier than query for classifiers trained on other, disjoint support pools; image-pool composition contributes without original CV-fold dependence.", "A looks easy only for models derived from A; the observed gap is specific to adaptation context, four/five-shot change or original fold construction rather than a universal image-difficulty ordering.", "Both effects and finite sampling may coexist. A few fixed contexts cannot identify population CV covariance or a pure causal role of training dependence."],
+    "diagnostic": "For the same8 old tasks, use all three archived5shot native models trained onA/B/C. Evaluate each on every25image pool and the fixed75queries; exclude its own training pool from independent-audit claims. In particular B/C-trained models evaluate the complete A25 without having trained on anyAimage. Also evaluate the original fiveA4models on archived B/C predictions and exact heldA/query outputs, keeping those functions fixed. Include common initial-function pool accuracy and classwise counts. No model/readout fit or score mixture.",
+    "falsifiers": ["If A remains easier than query for both B- and C-trained models, original CV dependence is not necessary for that finite student-risk discrepancy.", "If neither independent context retains the A/query optimism, context-independent pool difficulty is not a sufficient explanation. Four/five-shot and function-by-pool interactions remain; this does not prove CV dependence.", "If results are heterogeneous, retain the heterogeneity rather than asserting a universal correction or selecting the best audit pool. No stopping gate or population p-value."]
+  },
+  "data_roles": "A25/B25/C25/Q75 are the exact historical assignments. Each training context uses25 labels, but this diagnostic exposes75 support labels across contexts. No fair5shot method gain or additional-label-free calibration claim. Native4 evaluates B/C without using their labels to fit; their existing labels are used solely for development analysis. No patient/lesion independence established.",
+  "provenance": "Verify every native5 score archive hash against the role-run condition record, same initialization/class order, exact source image keys and raw SHA disjointness. Verify native4 B/C trained-parameter hashes and held-logit parity with the exact latest cache. Abort on identity/parity failure; do not filter images.",
+  "teacher_boundary": "Actual Qwen features for the400 B/C image assignments are incomplete in the global80-task cache (coverage65/400, inventoried before analysis). No substitution, partial-image teacher evaluation, new Qwen forward or teacher fusion calculation. This study locates the receiver-competence measurement link only, not the cause of teacher fusion reversal.",
+  "statistics": "Exact per-function/pool and class counts, all six independent5shot context/audit pairs per task. Report support-minus-query percentage differences for each fixed function, not significance or population variance. Models and repeated images are not independent observations. Old tasks remain development data; no query-label tuning or new classifier.",
+  "literature": "docs/literature/audit_pool_composition_20261023.json",
+  "budget": {"CPU_main_wall_seconds": 60, "CPU_audit_wall_seconds": 60, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "new_neural_fits": 0, "new_readout_fits": 0, "new_images": 0},
+  "random_seed": null,
+  "query_label_fitting": false,
+  "independent_confirmation": false,
+  "new_method_claim": false
+}

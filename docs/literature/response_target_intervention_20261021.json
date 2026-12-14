@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-21",
+  "question": "Does retaining a label-derived point anchor require mixing that label into the evidence-change target?",
+  "papers": [
+    {
+      "title": "Cross-corruption distillation for robust instruction following under text corruptions",
+      "venue": "ETRI Journal, publisher Early View,21September2026",
+      "url": "https://onlinelibrary.wiley.com/doi/10.4218/etrij.2026-0159",
+      "read_scope": "Publisher full-text sections1-3.3,Eq1-7,Algorithm1,and4.1-4.3.2. Subsequent fetch403;no complete results,code or reproduction claim.",
+      "method_and_limits": "CCD adds KL between softmaxes of teacher/student original-to-corruption logit differences alongside original CE and optional KD. Position-aligned text corruption preserves token length. The study uses millions of instruction pairs, a pruned Qwen3-VL student and frozen vision components. It is direct prior art for pure logit-response supervision; it does not identify our few-shot failure or prove transfer/classification utility. Our squared common-coordinate target test is a controlled adaptation,not CCD reproduction or a novel response operator."
+    },
+    {
+      "title": "Differentiable JPEG-based Input Perturbation for Knowledge Distillation Amplification via Conditional Mutual Information Maximization",
+      "venue": "ICLR2026,verified official proceedings",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/f7d3cef7ff579f2f903c8f458e730cae-Abstract-Conference.html",
+      "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f7d3cef7ff579f2f903c8f458e730cae-Paper-Conference.pdf",
+      "read_scope": "PrimaryPDF sections3.1-4.3 throughEq10. Algorithm completion,experiments andproofs notyet read.",
+      "method_and_limits": "Empirical conditional information measures teacher-output variation within a true class. A differentiable JPEG module before the frozen teacher is optimized with CE minus a conditional-information term; class centroids and a backward-channel distribution are updated alternately. The student later sees original images while the teacher sees coded inputs. This is neither student-conditioned information nor evidence that all within-class variation is useful. No JPEG module,CMI estimator,augmentation search or theorem is imported."
+    }
+  ],
+  "existing_work": "Known normalize(m0*qv/q0) extension,ECDD paired-margin supervision andother Jacobian methods remain direct precedents. The old0/400argmax-flip result didnot adjudicate response amplitude. The latest actual support audit establishes a target/diagnostic distinction,not a classification cause.",
+  "own_target_contract": "At exact original m0,the mixed response imposes mv=.5y+.5qv. A pure centered log-score response instead imposes normalize(m0*qv/q0). Exact pure response fit preserves all pairwise log-odds CHANGES andhigh/low order. It doesNOT generally preserve the teacher's pair-conditional probability magnitude,because original student/teacher pair probabilities differ. The new acquisition metric must match this contract.",
+  "study_status": "Mechanism-targeted finite comparison to be registered separately;no publication-level novelty claim."
+}

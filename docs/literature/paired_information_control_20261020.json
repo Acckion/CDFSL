@@ -1,0 +1,36 @@
+{
+  "question": "Does the previously measured fullLM pair score add useful source-ranking evidence beyond independent features of the exact same Instruct visual tower?",
+  "papers": [
+    {
+      "title": "PinPoint: Evaluation of Composed Image Retrieval with Explicit Negatives, Multi-Image Queries, and Paraphrase Testing",
+      "venue": "CVPR2026, official individual CVF record andPDF",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Mahadev_PinPoint_Evaluation_of_Composed_Image_Retrieval_with_Explicit_Negatives_Multi-Image_CVPR_2026_paper.html",
+      "pdf_sha256": "80c48569df13c09b94fe414bb618aa0902f4b65aef826a455f14b154903814d0",
+      "read_scope": "Focused4.2.3 pointwise reranking Eq3-4,4.3implementation,5.3-5.4 andTable4,limitations opening. Not entire benchmark/code or human annotation audit.",
+      "actual_method": "Qwen2.5-VL-7B receives a query image, a textual composition instruction and candidate image; score is sigmoid ofyes-minus-no logits. Used after first-stage CIR retrieval, no new reranker training.",
+      "transfer": "A paired-image decoder can verify retrieved candidates, but its incremental evidence must be compared with strong independent representations and explicit negatives.",
+      "limits": "Lifestyle CIR includes explicit textual requirements, unlike support-defined biomedical distinctions. Table4's multi-image subset is unchanged after reranking; the displayed method specifies one query image. We do not infer that our3image comparison or the same multi-image clinical protocol was tested. No claim that2B reproduces7B performance, or that off-the-shelfMLLMreranking is a new idea."
+    },
+    {
+      "title": "Very Efficient Listwise Multimodal Reranking for Long Documents",
+      "method": "ZipRerank",
+      "venue": "ICML2026, PMLR306:117276-117297, individual official record verified",
+      "url": "https://proceedings.mlr.press/v306/sun26aq.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/sun26aq/sun26aq.pdf",
+      "pdf_sha256": "dc0b15ae98c2b678798d2426bd5456d61195dab64bbc71b000ffdbb536ac0160",
+      "read_scope": "Focused3problem/cost model,4.1.1-4.1.2 staged training and first-token ranking supervision,4.2query-image pruning/single-token scoring. Not all proofs, experiments or code.",
+      "actual_method": "Text query plus candidate document-page images, text-to-rendered-image ranking pretraining then VLM-teacher soft-ranking finetuning. Query-aware visual-token selection and candidate-ID logits produce a list in one pass.",
+      "transfer": "Candidate interaction and independent embedding similarity are different computations; listwise comparison also requires appropriate learned ranking behavior.",
+      "limits": "Text-query documents and substantial additional training do not supply a zero-shot support-set comparison ability or free compression theorem for our query images. Candidate-ID scoring and query-aware pruning are established. No implementation/training is launched by analogy."
+    },
+    {
+      "title": "Qwen3-VL-Embedding and Qwen3-VL-Reranker: A Unified Framework for State-of-the-Art Multimodal Retrieval and Ranking",
+      "status": "January2026 technical report; previously read, not new peer-reviewed evidence",
+      "url": "https://arxiv.org/html/2601.04720v2",
+      "prior_read": "docs/literature/pretrained_comparator_scope_20261020.json",
+      "boundary": "The earlier Reranker-versus-Instruct result failed. Adding an independent visual-feature control cannot retrospectively turn that result into success. A same-checkpoint fullLM-vs-visual difference also includes decoder capacity/readout/instruction computation, not isolated cross-image attention."
+    }
+  ],
+  "provenance_check": "Pair Instruct and independent visual runs record the same revision89644892e4d85e24eaac8bacfd4f463576704203 and modelmanifest210ac7033cd0c5ea0eec7b12ab589ca68f2388940dec5073a5a31b101acb51a9. Independent sourcevisual call bypasses the NF4language layers, explicitly leaves visual unquantized and uses BF16visual/FP32mean.",
+  "novelty_status": "Retrieval/reranking is an outside-domain source of questions and controls. This audit adds a missing comparator; it is not a newmethod, fresh source confirmation, causal interaction ablation or target accuracy experiment."
+}

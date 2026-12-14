@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Answer the user's teacher-method landscape and remaining-problem question using primary sources. Literature clarification only; no experiment or registered scientific setting changed.",
+  "prior_reviews": [
+    "docs/literature/teacher_methods_gap_review_20261022.json",
+    "docs/literature/teacher_methods_gap_addendum_20261022.json",
+    "docs/literature/decision_equivalence_kl_20261022.json"
+  ],
+  "new_primary_reading": [
+    {
+      "title": "ME-D2N: Multi-Expert Domain Decompositional Network for Cross-Domain Few-Shot Learning",
+      "venue": "ACM Multimedia 2022",
+      "primary": "https://arxiv.org/html/2210.05280",
+      "publication_verification": "https://arxiv.org/abs/2210.05280",
+      "publication_verification_detail": "Author submission explicitly states Accepted by ACM Multimedia 2022 and links DOI 10.1145/3503161.3547995. Do not substitute an unrelated CVPR2023 citation.",
+      "read_scope": "Problem definition, method overview, full Sections3.1-3.2 and Section3.3 through equations2-5; not complete experiments or author implementation.",
+      "mechanism": "Separate source and auxiliary-target experts teach a unified student. Learned binary domain-specific gates partition filters to address conflicting domain expertise. Student also receives episodic and global classification losses.",
+      "protocol": "Auxiliary labeled target classes used for training are disjoint from novel evaluation classes. These are not simply the evaluation episode's25 support images.",
+      "coverage": "Multi-domain teachers, teacher complementarity, and architecture changes for learning incompatible teacher knowledge already have direct CDFSL precedent."
+    },
+    {
+      "title": "Masking Teacher and Reinforcing Student for Distilling Vision-Language Models",
+      "method": "Masters",
+      "venue": "CVPR2026",
+      "primary": "https://arxiv.org/html/2512.22238",
+      "publication_verification": "https://research.nvidia.com/publication/2026-06_masking-teacher-and-reinforcing-student-distilling-vision-language-models",
+      "read_scope": "Sections3.1 and3.2 through mask scheduling, JSD objective and opening multiple-response discussion; primary publication abstract and contribution statements for offline RL. Full reward derivation, complete experiments and code not read.",
+      "mechanism": "Temporarily mask small-magnitude teacher weights per layer, progressively restore teacher capacity, and use an offline RL stage with correctness and transferability rewards.",
+      "protocol": "Generative multimodal question answering with large training data and model-capacity gaps, not support-only CLIP CDFSL.",
+      "coverage": "Teacher accuracy and student learnability are already separated as design concerns. Making a teacher easier to imitate is not by itself a new contribution. No implication that teacher pruning is validated for our setting."
+    },
+    {
+      "title": "DistillFSS: Synthesizing Few-Shot Knowledge into a Lightweight Segmentation Model",
+      "venue_status": "Author arXivv1 December2025; accepted venue not verified in this review",
+      "primary": "https://arxiv.org/html/2512.05613",
+      "read_scope": "Section3.4 motivation paragraph, full3.5 Distilled Architecture/Optimization/Generalization,3.6 implementation paragraph; not complete experiments or code.",
+      "mechanism": "A query-only convolutional module replaces support-dependent DCAMA attention blocks. Support-set segmentation supervision and teacher attention-map MSE train the task-specialized student; backbone and decoder are shared.",
+      "coverage": "Distilling support-conditioned comparison behavior into a student that no longer reads support at inference is already an explicit method. Neither this broad idea nor attention-map imitation is an open gap.",
+      "limits": "Pixel-mask supervision supplies many local labels per support image and differs from image-level5shot classification. No failure of this paper was demonstrated here."
+    }
+  ],
+  "rechecked_primary_methods": [
+    {
+      "method": "ProLAD",
+      "primary": "https://arxiv.org/html/2312.11260",
+      "read_scope": "Sections3.1-3.2 and experimental setup, including task-level support-derived coefficients and cosine feature distillation.",
+      "boundary": "Support-adaptive distillation is direct prior art. Its task-level coefficient is not an explicit per-query or per-class-pair incremental-risk estimate; this is a scope distinction, not a measured failure."
+    },
+    {
+      "method": "CoMuCo",
+      "primary": "https://arxiv.org/html/2508.12861",
+      "read_scope": "Complete Method and Experimental Settings rechecked.",
+      "boundary": "Both training and inference combine two adapted experts and frozen CLIP. Prior preservation, complementary experts and consensus are covered. Do not interpret its ensemble result as single-student acquisition."
+    },
+    {
+      "method": "GKD",
+      "primary": "https://arxiv.org/html/2603.02554v1",
+      "read_scope": "Sections3.1-3.3 including QSD equations7-12 rechecked.",
+      "boundary": "Generalization loss after KD and representation/task interference are explicit prior problems. The protocol uses proxy/source data and segmentation; no theorem guarantees few-support transfer of new-class comparisons. Its QSD Eq8 uses teacher-key attention to aggregate projected student values; do not describe it as literal teacher-value copying."
+    },
+    {
+      "method": "PromptKD",
+      "primary": "https://arxiv.org/html/2403.02781",
+      "read_scope": "Section3.2 teacher prompt fitting, shared cached text vectors, student projection and unlabeled-domain distillation rechecked.",
+      "boundary": "Shared classification coordinates and CLIP prompt distillation are direct precedent. Extensive unlabeled-domain training is not the same information budget as support-only episodic adaptation."
+    },
+    {
+      "method": "CSD",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1bfc9f74afa91b9b8add5a97a97001a1-Abstract-Conference.html",
+      "author_method": "https://arxiv.org/html/2509.25837v3",
+      "read_scope": "Official ICLR2026 abstract verified; earlier Sections3.1-3.2 reading reused.",
+      "boundary": "Relative logit differences and shift invariance are known. Shift invariance does not imply positive-scale invariance."
+    }
+  ],
+  "scoped_remaining_questions_not_novelty_claims": [
+    {
+      "question": "Can scarce support identify teacher comparisons that improve an already adapted student's decisions on new images?",
+      "distinction": "Teacher confidence, task similarity and teacher standalone accuracy do not directly estimate incremental correction versus damage conditional on the current student.",
+      "evidence_needed": "Independent-support or source-trained estimation with new-image validation and confidence-, ensemble- and regularization-matched controls.",
+      "refuter": "An established task-level or confidence baseline predicts and realizes the same incremental utility; no advantage attributable to the proposed conditional comparison rule."
+    },
+    {
+      "question": "When a teacher contains useful new-image comparisons, why can fitting its outputs fail to transfer those comparisons?",
+      "distinction": "Separate confidence/scale agreement, actual teacher-directed class ordering, finite training acquisition, and final classification under a fixed readout.",
+      "current_evidence": "Our four reused development tasks show removable raw-KL scale error under a fixed unit-logit operating classifier, while substantial new-image direction error remains. This is not a demonstrated failure of all reviewed methods or a causal optimizer-budget claim.",
+      "targeted_control": "The already fixed standardized-KL teacher/native-ranked factorial is an established-method mechanism control, not a proposed novel loss.",
+      "refuter": "Relaxation improves only confidence fit, or the matched native-ranked target obtains the same gain, or any apparent gain is explained solely by changing the final readout. Small imprecise estimates alone do not refute the broader teacher route."
+    },
+    {
+      "question": "Can support-conditioned comparisons generalize beyond the few supervised images rather than merely reproduce their teacher targets?",
+      "distinction": "Support-dependent knowledge compression itself is covered by DistillFSS. The unestablished part here is useful conditional correction for new image-level classes under a scarce-support protocol.",
+      "evidence_needed": "Holdout images and support replacements, matched mean/confidence targets, and explicit measurement of preserved useful versus harmful teacher decision changes.",
+      "refuter": "Equivalent gains from image-independent teacher means or native-ranked targets undermine the claim that additional image-specific comparison behavior was learned."
+    }
+  ],
+  "protocol_guards": [
+    "Keep CropDiseases, EuroSAT RGB, ISIC 2018 Task 3, and ChestX exact.",
+    "Imported baseline contains CoOp, LoRA and SDR; current joint studies disable SDR explicitly.",
+    "Separate additional unlabeled target images, labeled auxiliary target classes, teacher-at-query inference, and retained ensembles from supervised single-student episode adaptation.",
+    "Repeated development tasks are not independent confirmation.",
+    "A method's untested condition is not evidence of its empirical failure. No verified global novelty claim or stable four-domain student improvement."
+  ],
+  "new_training_or_model_forward": false,
+  "registered_GPU_plan_changed": false,
+  "GPU_launched": false,
+  "goal_complete": false
+}

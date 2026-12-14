@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Interpret actual-target utility, partial class evidence and observed-output ambiguity within the same evidence-transfer chain.",
+  "papers": [
+    {
+      "title": "DomED: Redesigning Ensemble Distillation for Domain Generalization",
+      "venue": "ICML2026, PMLR306; official proceedings verified",
+      "primary": "https://proceedings.mlr.press/v306/song26af.html",
+      "local_pdf": "/tmp/cdfsl_readout_contract_20261022/DomED.pdf",
+      "pdf_sha256": "a50f79180a76edf3389dd0a8bc84ff34eaf019060553e1cb7a2ff210c133ecbd",
+      "reading_addendum": "Earlier reading stopped around the opening Dirichlet likelihood. This turn read complete uncertainty-decoupling discussion/equations6-8 and3.1. Not full experiments or appendices.",
+      "method_and_boundary": "Separates mean-prediction training from an additional weighted Dirichlet uncertainty likelihood. This is a weighted sum, not a demonstrated gradient-orthogonality operation. It uses labeled source domains and source-domain validation. The distinction between useful predictions and distributional fidelity motivates our accounting; no Dirichlet loss, source-domain allocation or theorem is transplanted."
+    },
+    {
+      "title": "Knowledge Distillation With the Reused Teacher Classifier",
+      "venue": "CVPR2022; direct prior coverage, not a new2026 paper",
+      "official": "https://openaccess.thecvf.com/content/CVPR2022/html/Chen_Knowledge_Distillation_With_the_Reused_Teacher_Classifier_CVPR_2022_paper.html",
+      "primary_pdf": "https://arxiv.org/pdf/2203.14001",
+      "local_pdf": "/tmp/cdfsl_readout_contract_20261022/SimKD.pdf",
+      "pdf_sha256": "5c7186494a3b58aaa9829a546f6574b01d32ae603eacd8e0c696a1efeda45733",
+      "focused_read": "Section3.2 projector/feature-L2/classifier reuse and opening4.2 joint/sequential-training comparison. Locally extracted raw text used because layout extraction was corrupted; not full experiments or supplement.",
+      "method_and_boundary": "Reuse the teacher classifier, train a student feature projector with feature L2, and preserve the teacher decision map when alignment is exact. This already covers keeping a teacher's readout rather than relearning it. It does not prove approximate alignment transfers useful new-class comparisons or give a CDFSL method. No projector or SimKD fit was implemented."
+    },
+    {
+      "title": "From Consensus to Disagreement: Multi-Teacher Distillation for Semi-Supervised Relation Extraction",
+      "version": "Primary arXiv2112.01048v1,2021; accepted venue not independently verified this turn",
+      "primary": "https://arxiv.org/html/2112.01048v1",
+      "focused_read": "Introduction including the both-wrong/same-second-choice example; Methodology through equations4-8 and dataset/setup discussion. Not full ablations or code.",
+      "method_and_boundary": "Uses consensus to augment labeled examples and multiple teachers' soft distributions for student training with hard supervision plus summed forward KL. It explicitly illustrates complementary information when neither teacher's first choice is correct. Summed forward KL is equivalent, for student optimization, to KL toward the arithmetic teacher mean. Thus the generic complementarity story is prior art. It has a fixed relation inventory and thousands of labeled examples, unlike novel five-way tasks with25support images; it does not learn our task-specific pairwise reliability."
+    },
+    {
+      "title": "BTKD++: Beyond Teachers by Critically Distilling Knowledge from Teacher's Bias",
+      "venue": "IJCV2026; official publication date2026-07-08",
+      "primary": "https://link.springer.com/article/10.1007/s11263-026-02924-x",
+      "focused_read": "Sections3.2-3.3.2 through the mass-preserving rectification and conditional-structure proposition. Abstract/introduction and conceptual-analysis qualification inspected; not complete curriculum experiments or proofs.",
+      "method_and_boundary": "Uses ground truth to identify teacher errors, modifies the true/wrong winning class pair while preserving probabilities of other classes, and retains useful dark structure. Its teacher-error partition and corrected class are unavailable on our unlabeled U/E. This covers selective correction of partly useful teacher distributions; it cannot provide a label-free reliability selector here. Its information-theoretic competence threshold is described as conceptual rather than an exact predictor."
+    }
+  ],
+  "actual_current_findings_not_paper_claims": [
+    "With exact same teacher probability vectors, two historical decision interfaces yield different corrections; the unit-direction interface reproduces the old16-task teacher predictions exactly.",
+    "Four of11 native errors rescued by direction fusion have wrong standalone native AND teacher predictions. Do not equate useful evidence with teacher top1 correctness.",
+    "A decision-relevant teacher-space ambiguity witness is not automatically the actual student cause: under the final direction-fusion rule its damaged decisions overlap only2of9 teacher-fusion-correct/student-fusion-wrong cases."
+  ],
+  "conditional_modification_scope": "Before adding direction/Jacobian/relational losses, specify the decision function whose useful comparisons should be retained relative to native. Distilling a composed teacher/native function or its ranking would be a known ensemble-KD diagnostic, not publication novelty or an established remedy. No neural intervention selected or launched this turn.",
+  "single_chain_requirement": "Connect any added support comparison constraint to actual new-image margin retention and net correction, with matched extra-supervision controls. Generic teacher trust, classifier reuse, rank matching or mean ensembling is not sufficient novelty.",
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

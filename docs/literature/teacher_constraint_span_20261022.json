@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Keep the observed-output constraint witness separate from an original mechanism-transfer method.",
+  "papers": [
+    {
+      "title": "What Mechanisms Does Knowledge Distillation Distill?",
+      "venue": "UniReps 2023 workshop, published PMLR243 in2024; not a2026 paper or main-conference result",
+      "official": "https://proceedings.mlr.press/v243/wu24a.html",
+      "pdf": "https://proceedings.mlr.press/v243/wu24a/wu24a.pdf",
+      "local_pdf": "/tmp/cdfsl_mechanism_reading_20261022/wu24a.pdf",
+      "pdf_sha256": "2df7ab8e045e77962ee6c39083a8ddc6fab96ed45ad8aad76712185fe41ca316",
+      "focused_read": "Sections1-3 and4.1-4.2; the input-output Jacobian and contrastive losses, latent-intervention definition, dominoes distribution crossing, mechanism-specific results. Not all parity experiments or appendices.",
+      "actual_claim_in_scope": "Matching observed outputs need not transfer the teacher's mechanisms. Mechanistic equivalence is defined through controlled changes of known generative latents, and studied on synthetic tasks. Jacobian/contrastive matching has conditional effects rather than universally preserving every mechanism or improving accuracy.",
+      "coverage_of_our_motivation": "Direct prior coverage of 'same answers do not imply same reasoning' and generic Jacobian/relational remedies. Neither that slogan nor adding such a loss is our novelty.",
+      "transfer_limit": "Our affine teacher-feature projection is not an intervention on a known image-generating latent. It does not identify background shortcuts or prove actual CLIP simplicity bias."
+    },
+    {
+      "title": "Beyond Point Predictions: Manifold Expansion and Dual Alignment for Robust Time Series Distillation",
+      "venue": "ICML2026, PMLR306 official proceedings verified",
+      "official": "https://proceedings.mlr.press/v306/hong26e.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/hong26e/hong26e.pdf",
+      "local_pdf": "/tmp/cdfsl_mechanism_reading_20261022/hong26e.pdf",
+      "pdf_sha256": "e3a7353a6057693742deb3b4997d1a2ea7f56add093a57c68f7f36c42eee9315",
+      "access": "Web PDF parser failed on octet-stream; downloaded the primary PDF and read its locally extracted text.",
+      "focused_read": "Introduction and sections3.1-3.5, including equations5-16; section4.1 setup. Not all experimental results, ablations or supplements.",
+      "actual_method_in_scope": "DSD combines a new Expand-Evolve-Contract student, global sample cosine-Gram matching, token-level cosine-cost entropic OT when teacher tokens exist, and prediction distillation. Dataset-level prediction weight is selected on a labeled validation split; instance/horizon confidence explicitly uses teacher forecast error against ground truth.",
+      "inspiration": "Stable relational structure and reliability of point predictions are separate supervision channels. Test what structure remains unconstrained before treating lower prediction error as transferred knowledge.",
+      "nontransferable_access": "Its truth-error confidence gate is unavailable on our unlabeled U/E. Its validation sweep cannot be transplanted onto target query labels. Generic feature Gram matching and OT also do not specifically preserve the support-defined class margins missing in our student.",
+      "no_implementation_adopted": true
+    }
+  ],
+  "search_only_not_method_read": [
+    "DomED: Redesigning Ensemble Distillation for Domain Generalization, ICML2026: official abstract and bibliographic page only; no allocation/theorem method conclusions imported.",
+    "Unverified ICLR2026 submission PDFs surfaced by search were not treated as accepted papers or method evidence."
+  ],
+  "diagnostic_algebra": {
+    "teacher": "Five actual affine heads in unit teacher-feature coordinates; class-center logits to remove the common-offset softmax gauge.",
+    "observed_function": "For fold f, U40 plus only the five S rows actually assigned that excluded-fold teacher target. Preserve each U function, stronger than preserving the actual mean-probability U target.",
+    "construction": "At observed mean mu, let P project onto centered observed feature rows. Replace A by PA and b by b+mu(I-P)A. Observed logits are unchanged; E omission is (x-mu)(I-P)A. This is standard linear algebra, not a new method.",
+    "minimum_norm_scope": "PA minimizes affine-head weight norm among exact observed-logit interpolants with unpenalized intercept, in teacher-feature coordinates only. Actual CoOp/LoRA has a different parameterization and need not select it.",
+    "positive_control": "All S25 plus U40 constrain the actual support-generated head span; all100 teacher probabilities must be recovered.",
+    "not_proved": "Finite-output ambiguity is not an impossibility given known teacher weights/encoder/ridge algorithm, and is not a causal attribution of actual student errors."
+  },
+  "single_conditional_question": "Does failure to preserve support-defined class-comparison directions, rather than merely imperfect fit at observed outputs, explain a decision-relevant part of the actual student's new-image errors?",
+  "targeted_modification_status": "Not selected. A justified intervention must add constraints that distinguish observed-equivalent task rules, with matched random-direction/additional-supervision controls. No new neural training justified solely by this witness.",
+  "required_falsifiers": [
+    "A valid extra constraint reduces function ambiguity without changing actual student execution: ambiguity is not sufficient as the acquisition bottleneck explanation.",
+    "Execution improves without net useful correction at adequate precision: teacher utility/decision use remains the bottleneck; higher fidelity is not the objective.",
+    "Matched arbitrary or unrelated-task constraints work equally well: withdraw support-specific comparison attribution.",
+    "Small reused-development intervals, failed manipulation or negative restricted probes do not reject all support-rule learning."
+  ],
+  "qualified_new_method": false,
+  "confirmation": false,
+  "goal_complete": false
+}

@@ -1,0 +1,50 @@
+{
+  "study": "Common teacher-reference fidelity versus decisive comparisons on novel source-class images",
+  "date": "2026-10-25",
+  "parent_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "literature": "docs/literature/source_novel_decision_fidelity_scope_20261025.json",
+  "four_part_card": {
+    "failure_condition": "Original real KD has almost the same aggregate novel-source-class accuracy as within-class shuffle, with teacher-correct benefits offset by teacher-wrong losses. Source-training relation fidelity and moving-support error-stratum losses alone do not explain what the finite actual raw-score student acquired on other images.",
+    "competing_mechanisms": [
+      "No common-reference non-target relation advantage remains on novel source-class images.",
+      "A common-reference relation advantage remains but does not improve the decisive truth-versus-fixed-CE-competitor comparison, or excludes that competitor while another wrong class wins.",
+      "Useful decisive comparisons and corrections occur, but teacher-error costs offset them. This is compatible with useful acquisition plus error transfer, not uniform acquisition failure.",
+      "Repairs mainly undo the degradation of matched raw CE rather than adding image-bound teacher information; matched labels, original visual features and shuffled targets must remain separate controls."
+    ],
+    "diagnostic": "Reuse frozen score arrays only. Within every fixed task, use one original Qwen probability reference for all students. Set rival to the strongest non-truth class of the fixed matched raw-CE student. Decompose KL exactly into mass of pair{truth,rival} versus the other3classes, teacher-pair-mass-weighted within-pair KL and remaining-group weighted KL. Also report the usual truth/non-truth binary and conditional KL, raw pair/worst margins, pair exclusion and exact classification transitions.",
+    "falsifiers_and_limits": [
+      "Intervals wholly positive/negative provide directional descriptive evidence for fidelity gains/losses; crossing zero is insufficient precision. No arbitrary metric threshold triggers rejection of a broad idea.",
+      "If relation gains and decisive-pair gains coexist on teacher-correct opportunity cases, do not maintain the claim that alignment is confined to irrelevant distinctions.",
+      "If gains coexist with new-image corrections and opposite teacher-error costs, preserve both effects. Their arithmetic cancellation is not proof of the causal origin of training changes.",
+      "All comparison models, truth/CE/teacher strata and rivals are fixed before computing these new derived summaries. Labels define diagnostics only; they cannot form a deployable gate, loss selected on these queries, or a classifier.",
+      "This extends an earlier diagnosis to the corrected raw-score pipeline; the elementary partition, margin measurement and teacher-error cancellation are not novel methods. No new intervention follows automatically."
+    ]
+  },
+  "protocol": {
+    "split": "miniImageNet validation, already exposed development;16classes disjoint from64source-training classes,4096cached images",
+    "tasks": "192 existing uniform tasks; focal224queries each,43008allocations/3584uniquequeryimages/12contexts per image; same25support and1120fullquery scores per task",
+    "methods": ["baseline", "raw_ce_labels", "raw_ce_kd_real", "raw_ce_kd_shuffle", "raw_ce_kd_probability_shift", "raw_ce_kd_probability_shift_shuffle", "raw_ce_kd_relation_preserving_repair", "raw_ce_kd_relation_preserving_repair_shuffle"],
+    "student_probability": "Common raw gain8 for all eight score banks, including original visual readout; no output row L2 normalization. This analysis interface does not redefine original visual inference argmax.",
+    "teacher_probability": "softmax(4*center_and_row_unit(original Qwen raw ridge score)),FP64; original fixed per-task scores, no repair or averaging at evaluation",
+    "fixed_rival": "argmax of matched raw-CE scores over the four classes other than ground truth; never reselected for each method",
+    "strata": "All8fixed baseline/matchedCE/teacher correctness cells, plus all_queries and teacher_correct/teacher_wrong. Current-model correctness partitions are descriptive, not hypothesis selection.",
+    "paired_intervals": {
+      "pairs": [["raw_ce_kd_real", "baseline"], ["raw_ce_kd_real", "raw_ce_labels"], ["raw_ce_kd_relation_preserving_repair", "raw_ce_kd_probability_shift"], ["raw_ce_kd_real", "raw_ce_kd_shuffle"], ["raw_ce_kd_probability_shift", "raw_ce_kd_probability_shift_shuffle"], ["raw_ce_kd_relation_preserving_repair", "raw_ce_kd_relation_preserving_repair_shuffle"]],
+      "strata": ["all_queries", "teacher_wrong", "B0_L0_T1"],
+      "metrics": ["full_KL_gain", "non_target_KL_gain", "within_pair_KL_gain", "accuracy_pp"],
+      "bootstrap": "Reuse existing image_bootstrap_draws.npz4000draws; within16fixedclasses resample224focalimages and retain all12contexts. Ratios use resampled stratum denominators. Report zero-denominator draws as undefined, not zero. Conditional95% descriptive intervals, no multiplicity-adjusted confirmatory claim."
+    },
+    "verification": "Synthetic KL chain rule/shift invariance; exact archived accuracies/cohorts; frozen original score/feature-manifest hashes; same all8strata totals. Independent scalar replay for every focal allocation and student's KL partition/margins/transitions; independent frequency-weight bootstrap replay for all intervals.",
+    "new_fits": 0,
+    "new_visual_forwards": 0,
+    "new_target_fits": 0,
+    "target_inputs_opened": false
+  },
+  "budget": {"CPU_main_seconds": 150, "CPU_curation_seconds": 120, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "scope": "Bounded cache-only diagnostic; no implicit source or target GPU authorization, no new support/reference contexts, no temperature/weight/model/seed search."},
+  "posthoc_development_analysis": true,
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

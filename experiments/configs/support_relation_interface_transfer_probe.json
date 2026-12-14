@@ -1,0 +1,12 @@
+{
+  "study":"descriptive_geometry_fit_and_transfer_probe",
+  "date":"2026-10-20",
+  "timing":"RegisteredwhileprimaryStageArunning,beforeviewingnewmethodqueryoutcomes. Supplementarymechanismmeasurementonly; no change toprimarytraining,budget,conditions ordecisiongates.",
+  "primary_run":"experiments/runs/20261019T194945_104362Z_support_relation_interface",
+  "teacher":"Original cachedQwenraw2048 now including75queryrows for posthocgeometrymeasurement only. Neverusedforstudenttraining,teacherfitting,inference,selection,temperature oradaptation. No newencoderforward.",
+  "metrics":["S_kernel_alignment: dot ofunitUcentered25SGrams againstcorrectQwenimageidentitytarget; sameformulaasprimarykernel inFP64.","Q_profile_alignment: rowunitallfeatures, subtract25SmeanfromS/Q, then q-to-S dotprofiles, rowL2norm; meanrowcosineofstudentandteacher profiles. Onlysupportstatisticscenterfeatures; noquerybatchstatistics.","Q_withinclass_profile_alignment: sameq-to-Sprofile, subtracteachclass's5supportcolumnsmean separately foreachquery, rowL2normalizeandcosineagainstQwen. Measuresrelativewhich-instance relations beyondclassaverage; noGTquerylabelused. Degeneratezeroprofile maps tozero andiscounted.","Compareall4armsandoriginaljointonSfitandQalignment. Trainingfirst/lastrelationlosscomesfromsavedtraces; final100updateevalSfitfromsavedfeatures. Differenttrain/evalattention/dropout maydiffer."],
+  "statistics":"Macroaverageofperepisodealignmentmeans andbydomain; descriptivenogates. Notaccuracy,semanticcorrectness,causalityorproofteacherknowledgeisuseful. Cannotrescuefailedprimarygate.",
+  "budget":{"CPU_max_seconds":30,"CPU_threads":2,"GPU_seconds":0,"new_teacher_forward":0},
+  "query_labels_used":false,
+  "target_unlabeled_adaptation":false
+}

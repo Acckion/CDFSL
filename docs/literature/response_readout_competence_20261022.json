@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-22",
+  "previous_goal_turn": "Progress: authoritative research card reconciled with actual evidence;analytic outside-winner counterexample limits pair-coarse retention. No new empirical outcomes or qualified method in that turn.",
+  "paper": {
+    "title": "How Much 3D Do Video Foundation Models Encode?",
+    "authors": ["Zixuan Huang", "Xiang Li", "Zhaoyang Lv", "James M.Rehg"],
+    "venue": "CVPR2026,verified on author project page",
+    "project": "https://vidfm-3d-probe.github.io/",
+    "primary_pdf": "https://vidfm-3d-probe.github.io/static/assets/vidfm_3d_probe.pdf",
+    "pdf_sha256": "84fe2cea8b14fc2a3e92b5020128ed4abd8e954e2d90e99600f68ef29671d00d",
+    "local_pdf": "/tmp/cdfsl_video_probe_20261022/paper.pdf",
+    "version_boundary": "arXiv2512.19949currentlyonlyv1,2025-12-23;attemptedv2returned404. Reading uses author-hosted12,835,117bytePDF,not a verified accepted-PDF identity.",
+    "reading_scope": "Primary sections3,3.1-3.2,4.1controlgroups andsupplementaryA/Table3;selected adjacent passages only,not full paper or code reproduction.",
+    "actual_method": "Freeze video features;train a four-layer alternating-attention probe with point,depth andcamera heads. Use DINOv2 per-frame andnative-3D Fast3R controls. Supervision is VGGT-generated geometry;Fast3R sharesCO3D training exposure butnotDL3DV. Supplement halves width1024to512 andchecks ranking robustness.",
+    "transfer": "Use a known-useful original-score control under the same probe before interpreting a weak response probe. Separate information availability from restricted readout accessibility.",
+    "limits": "Their multi-frame geometric probe and abundant supervision do not prove our25support readout competent. No video model,3D metric,transformer module or claimed universal information test is transferred."
+  },
+  "own_derivation": {
+    "bijective_coordinates": "For strictly positive5-way p,center(log p) is invertible by softmax. For cached centered responseR,apply this toR+0.2 independently perview. This changes linear accessibility andregularization geometry,not exact information content. If a finite cache contains zero probabilities,the planned invertibility test fails;no silent clipping.",
+    "aggregation": "log(mean probability) differs from mean(log probability). Primary definition preserves the actual mean-probability target;per-function evaluation is separately reported with the same S fit. No averaging failure is assumed.",
+    "no_new_idea_claim": "An invertible coordinate change or positive-control probe is a diagnostic,not a paper-level idea. Even successful recovery requires a separate fair,deployment-compatible method and confirmation."
+  },
+  "plan": "experiments/configs/response_readout_competence.json",
+  "single_chain": "Qualify incremental evidence before attributing failed transfer to acquisition or adding another loss."
+}

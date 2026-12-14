@@ -1,0 +1,26 @@
+{
+  "study": "Query utility of the actual cross-fit teacher family",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T044707_323698Z_kd_normalization_intervention",
+  "feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "Same72 already inspected development tasks. New4shot-family query scores are a retrospective diagnostic, not fresh confirmation. No new encoder calls or network adaptation.",
+  "four_part_question": {
+    "specific_failure_condition": "External fusion utility was established for a full25support ridge1 teacher, whereas KD targets are held-out predictions from five20support ridge.8 teachers. Useful evidence of the former does not establish utility of the actual supervision family.",
+    "competing_mechanisms": "Hcontext: most external utility is absent in the actual4shot family, so changing teacher definition is an upstream bottleneck. Htransfer: the4shot family retains substantial utility, leaving target-point coverage, learning, preservation and readout as separate unresolved mechanisms.",
+    "targeted_diagnostic": "Reconstruct all five ACTUAL4shot teachers and evaluate each on the existing75queries, keeping frozen features and the exact fixed native-score combination. Primary4shot endpoint is average accuracy across the five teachers, not an ensemble of their predictions and not a query-selected fold. Reproduce original5shot scores and actual held-out RAW4/NORM4 targets before reporting.",
+    "falsifiers": "Loss from full5 to expected4family has upper97.5% bound below.5pp AND expected4family fusion gain has lower97.5% bound above1pp: weakens a practically dominant context-loss explanation. Conversely loss lower bound above1pp AND remaining4family gain upper bound below.5pp supports an upstream loss worth addressing. Wider/intermediate outcomes remain partial or inconclusive, with no broad stop or automatic new learner."
+  },
+  "definitions": {
+    "full": "All25unit-row Qwen2048 features; support-only mean/RMS;ridge1;uniformclassprior.2.",
+    "family": "Original five folds,each leaving one/class;20trainingfeatures;fold-onlymean/RMS;ridge.8;uniformprior.2. lambda/n is.04 inboth definitions. This compares the actual teacher definitions, not a unique causal effect of only sample count.",
+    "combination": "Exact historical fixed0.5/0.5class-center,rowL2scorecombination with archivednative logits. Teacherfeatures remain present atdiagnostic inference;not a CLIP-only compressed method.",
+    "distinction": "The old ordinary_scores helper uses ridge1 even with20examples. Do not use that helper silently for the actualKDfamily. Reconstruct the recordedridge.8 targets explicitly."
+  },
+  "statistics": {"seed": 84131, "bootstrap_samples": 8000, "primary_interval": 0.975, "equivalence_interval": 0.95, "equivalence_margin_pp": 0.5, "primary": ["full5_fusion_minus_expected4_fusion", "expected4_fusion_minus_native"], "method": "Paired18episode/domain bootstrap,equal4-domain macro. Within-task four-shot accuracies averaged over the five fixed folds before resampling. Two nominal family95 primary intervals;development reuse is not corrected. Per-domain means and teacher-only endpoints descriptive."},
+  "budget": {"GPU_seconds": 0, "CPU_threads": 2, "prepare_wall_seconds": 60, "analysis_wall_seconds": 120, "audit_wall_seconds": 120, "CPU_total_wall_seconds": 300, "memory_GiB": 1, "new_encoder_forwards": 0, "new_neural_fits": 0, "primary_teacher_readouts": 432},
+  "audit": "Hash-pinned input features/targets/tasks/original5shot scores;synthetic dual/SVD checks;exact image assignments and actualRAW/NORM target parity;original5shot prediction/fusion parity;independent primal SVD for all432readouts;per-episode accuracy and bootstrap replay. No winner or new hyperparameter selection.",
+  "query_label_tuning": false,
+  "query_images_used_for_adaptation": false,
+  "new_method_claim": false
+}

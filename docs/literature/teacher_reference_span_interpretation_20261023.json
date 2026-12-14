@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-23",
+  "result": "experiments/results/teacher_reference_span_20261023.json",
+  "previous_question": "Are the observedreference repairs necessaryconsequences of directions absentfromoldS25?",
+  "observed_resolution": "Mostlynotnecessary underthefixedaffineprojection:2/3teacherpairorders and4/4referencefusionrepairs retained.",
+  "retained_main_problem": "Which support-defined teachercomparisons improve native,andwhyareusefulstudentcorrections offset byotherlosses?",
+  "specific_estimation_question": "Within theoriginalfeature directions,do classmean/origin changes or covariance/RMS preconditioning changes control the concrete erroneous-versus-correct comparisons?",
+  "prerequisite": "Recheck class_scope andconditional_covariance_scope before another intervention;their prior readout diagnostics must notbe relabeled as anewteacher mechanism.",
+  "possible_remedy_boundary": "Onlyafterfactor-specific evidence should a sourceprior,robustclassestimate ormetricconstraint be selected. GenericBayesianhead,GP,ensembleoruncertaintyweighting already has directpriorart.",
+  "falsifiers": [
+    "If a proposed factor changesconfidencewithout changingthe relevantpairorder/readout,do notcallitcorrectivecomparisonlearning.",
+    "If newteacher quality improvesbutnative-contextnetcorrectiondoesnot,teacher-onlyaccuracy isnot thecorrectobjective.",
+    "If a supposedremedyneeds theadditional25reference labels,itdoesnot satisfytheoriginal5shotbudget."
+  ],
+  "no_new_method_selected": true,
+  "goal_complete": false
+}

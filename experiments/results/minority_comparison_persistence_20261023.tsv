@@ -1,0 +1,51 @@
+dataset	evaluation	method	correct_or_expected	n	accuracy_pct
+CropDiseases	heldout	native	100.0	100.0	100.0
+CropDiseases	heldout	pooled	100.0	100.0	100.0
+CropDiseases	heldout	global	100.0	100.0	100.0
+CropDiseases	heldout	pair	100.0	100.0	100.0
+CropDiseases	heldout	matched_random	100.0	100.0	100.0
+CropDiseases	query	native	147.0	150.0	98.0
+CropDiseases	query	pooled	148.0	150.0	98.66666666666667
+CropDiseases	query	global	148.0	150.0	98.66666666666667
+CropDiseases	query	pair	148.0	150.0	98.66666666666667
+CropDiseases	query	matched_random	148.0	150.0	98.66666666666667
+EuroSAT RGB	heldout	native	92.0	100.0	92.0
+EuroSAT RGB	heldout	pooled	93.0	100.0	93.0
+EuroSAT RGB	heldout	global	93.0	100.0	93.0
+EuroSAT RGB	heldout	pair	93.0	100.0	93.0
+EuroSAT RGB	heldout	matched_random	93.0	100.0	93.0
+EuroSAT RGB	query	native	139.0	150.0	92.66666666666667
+EuroSAT RGB	query	pooled	143.0	150.0	95.33333333333333
+EuroSAT RGB	query	global	142.0	150.0	94.66666666666667
+EuroSAT RGB	query	pair	142.5	150.0	95.0
+EuroSAT RGB	query	matched_random	142.57333333333332	150.0	95.04888888888888
+ISIC 2018 Task 3	heldout	native	60.0	100.0	60.0
+ISIC 2018 Task 3	heldout	pooled	63.0	100.0	63.0
+ISIC 2018 Task 3	heldout	global	60.0	100.0	60.0
+ISIC 2018 Task 3	heldout	pair	63.0	100.0	63.0
+ISIC 2018 Task 3	heldout	matched_random	61.04	100.0	61.04
+ISIC 2018 Task 3	query	native	91.0	150.0	60.666666666666664
+ISIC 2018 Task 3	query	pooled	97.0	150.0	64.66666666666667
+ISIC 2018 Task 3	query	global	97.5	150.0	65.0
+ISIC 2018 Task 3	query	pair	97.0	150.0	64.66666666666667
+ISIC 2018 Task 3	query	matched_random	96.91333333333333	150.0	64.60888888888888
+ChestX	heldout	native	20.0	100.0	20.0
+ChestX	heldout	pooled	23.0	100.0	23.0
+ChestX	heldout	global	21.0	100.0	21.0
+ChestX	heldout	pair	22.0	100.0	22.0
+ChestX	heldout	matched_random	21.6	100.0	21.6
+ChestX	query	native	30.0	150.0	20.0
+ChestX	query	pooled	38.0	150.0	25.333333333333332
+ChestX	query	global	37.5	150.0	25.0
+ChestX	query	pair	33.5	150.0	22.333333333333332
+ChestX	query	matched_random	36.11333333333333	150.0	24.075555555555553
+target_all	heldout	native	272.0	400.0	68.0
+target_all	heldout	pooled	279.0	400.0	69.75
+target_all	heldout	global	274.0	400.0	68.5
+target_all	heldout	pair	278.0	400.0	69.5
+target_all	heldout	matched_random	275.64	400.0	68.91
+target_all	query	native	407.0	600.0	67.83333333333333
+target_all	query	pooled	426.0	600.0	71.0
+target_all	query	global	425.0	600.0	70.83333333333333
+target_all	query	pair	421.0	600.0	70.16666666666667
+target_all	query	matched_random	423.6	600.0	70.6

@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Check the cached supervision contract and a specific correctness-role explanation of the support/query response gap, before any further finite intervention.",
+  "replication64": "experiments/runs/20261020T235315_646862Z_evidence_response_replication",
+  "finite16": "experiments/runs/20261021T045611_685058Z_response_reference_intervention",
+  "probe": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "measurement": "experiments/runs/20261021T042939_177781Z_response_reference_measurement",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "groups": ["all", "native_correct", "native_wrong", "native_and_allteacher_correct"],
+  "hypothesis": "Selecting comparison pairs with a support-fitted native classifier exposes support mostly to correct-native roles, while query also includes wrong-native roles. This could account for part of the response generalization gap.",
+  "falsifiers": "If zero-minus-model response MSE remains negative in the native-correct query group, wrong-native role selection is not necessary for the gap. Persistence in native-and-allteacher-correct queries further limits an explanation solely from incorrect original decisions. Crossing-zero intervals mean uncertainty, not equivalence. The strata do not identify causal effects or all possible coverage mechanisms.",
+  "fixed_scope": "Count native correctness and oriented-pair coverage; reconstruct pair selection, teacher margin contributions and masks. Compare the same three response coordinates with group-specific zero references. Do not change any existing views, labels, targets, losses or model states.",
+  "metrics": "Per-image MSE averages the five teacher-function errors on query, using each coordinate's unchanged support denominator. Support uses its own excluded-image fold. Query group masks are shared across all student conditions and formed only from archived native decisions and original teacher predictions.",
+  "aggregation": "Within each dataset pool group error/zero sums over episodes, divide by the pooled group count, then equal four-domain macro. Bootstrap episodes within domain. This conditional estimand is not an equal-episode mean of selected subgroup means.",
+  "empty_policy": "Keep empty cells as count0 and undefined means. If a dataset's pooled group count is0, macro is undefined. If any bootstrap draw has an empty dataset denominator, report no interval and the invalid-draw count; do not silently drop or replace such draws.",
+  "statistics": {"seed": 84381, "bootstrap_samples": 8000, "interval_level": 0.95},
+  "lineage": "Both cohorts are development data. finite16 is a subset of replication64; do not pool them or claim independent replication. Query truth enters offline grouping/reference evaluation only, not fitting or routing. Label conditioning of common/logodds targets is already known; original probability targets cancel the label prior.",
+  "budget": {"CPU_prepare_seconds": 90, "CPU_analysis_seconds": 120, "CPU_threads": 2, "host_GiB": 2, "GPU_seconds": 0, "new_fits": 0, "new_neural_forwards": 0},
+  "method_change": false,
+  "new_idea_claim": false
+}

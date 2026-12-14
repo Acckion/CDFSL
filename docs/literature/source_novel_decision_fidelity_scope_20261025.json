@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Separate common-reference acquisition on already exposed novel source-class images from decision-relevant corrections; no new method selected.",
+  "papers": [
+    {
+      "title": "Distillation of Large Language Models via Concrete Score Matching",
+      "authors": ["Yeongmin Kim", "Donghyeok Shin", "Mina Kang", "Byeonghu Na", "Il-Chul Moon"],
+      "venue": "ICLR 2026; official proceedings verified",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1bfc9f74afa91b9b8add5a97a97001a1-Abstract-Conference.html",
+      "primary_read": "https://proceedings.iclr.cc/paper_files/paper/2026/file/1bfc9f74afa91b9b8add5a97a97001a1-Paper-Conference.pdf",
+      "read_scope": "Sections 1-3.2 including Eqs.1-9, Algorithm1 and the statements/assumptions of Proposition1/Theorems2-3; Section4.1 including Table1 and on-policy comparisons; Section4.4/Table5 and conclusion. Sections4.2-4.3 and appendix proofs/code not fully read.",
+      "mechanism": "Uses log probability ratios, equivalently pairwise logit differences, with two weighting functions. Detached student-probability weighting emphasizes already likely vocabulary items; uniform/teacher alternatives change fidelity, diversity and calibration. Shift invariance avoids the unnecessary additive-constant constraint of direct uncentered logit matching.",
+      "limits": "Consistency statements assume unlimited model capacity and positive pair weights. They do not establish acquisition or beneficial generalization for finite episodic CLIP-LoRA. A five-class ridge task does not inherit the paper's huge-vocabulary sparsity problem. This is not evidence that our current conditional KL is blind to the specific decisive pair.",
+      "borrowed_question": "Does better fidelity on our fixed five-class teacher reference also improve the same truth-versus-fixed-competitor log odds and new-image decisions? Pairwise distillation itself is prior art.",
+      "direct_method_selected": false
+    },
+    {
+      "title": "Distilling Balanced Knowledge from a Biased Teacher",
+      "authors": ["Seonghak Kim"],
+      "venue": "CVPR 2026; official CVF indexed abstract verified; PDF fetch403",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Kim_Distilling_Balanced_Knowledge_from_a_Biased_Teacher_CVPR_2026_paper.html",
+      "primary_read": "https://arxiv.org/html/2506.18496v2",
+      "version": "27 February 2026 arXiv v2; proceedings-text equivalence not established",
+      "read_scope": "Full Sections1-3.4, Eqs.1-14, dataset/implementation Sections4.1-4.2 and selected main-result tables. Supplementary implementation and full ablations not read.",
+      "mechanism": "Applies the KL chain rule to head/medium/tail class groups, then batch-calibrates teacher cross-group probabilities and replaces teacher group-mass weights on within-group losses by a common coefficient.",
+      "limits": "Its groups depend on known long-tail training frequencies; our balanced episodic source design has a different problem. Batch rescaling followed by per-example normalization does not by itself impose exactly equal final batch group mass. No long-tail mechanism or benefit of reweighting is established in our CLIP setting.",
+      "borrowed_question": "Use an exact diagnostic KL partition to locate acquisition relative to the fixed CE comparator's strongest incorrect class, with all remaining classes kept, rather than introducing another loss. This chain rule is elementary and prior art.",
+      "direct_method_selected": false
+    }
+  ],
+  "existing_workspace_overlap": [
+    "source_task_direction_loss_localization_20261023 already studied fixed-rival and other-competitor errors for earlier normalized students on224source tasks. The present missing scope is the actual seven common-raw-score students on the4096-image new-image bank.",
+    "source_teacher_fidelity_components_20261024 already separated class means and within-class alignment. No new decomposition novelty is claimed.",
+    "source_reference_crossing_20261025 showed that moving teacher references can explain much of a selected source-error fidelity loss. All teacher references in this new analysis are fixed within each task and shared by every student comparison."
+  ],
+  "new_method_claim": false,
+  "goal_complete": false
+}

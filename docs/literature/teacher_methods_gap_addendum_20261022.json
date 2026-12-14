@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-22",
+  "scope": "Additional primary-source reading while the registered candidate-partition factorial runs. No intervention, training target, hyperparameter or primary analysis changed.",
+  "papers": [
+    {
+      "title": "Cross-Domain Few-Shot Learning via Multi-View Collaborative Optimization with Vision-Language Models",
+      "method": "CoMuCo",
+      "venue": "AAAI2026",
+      "official_publication": "https://ojs.aaai.org/index.php/AAAI/article/download/39086/43048",
+      "author_manuscript": "https://arxiv.org/html/2508.12861",
+      "read_scope": "Author manuscript complete Method: Overview,Dual-Expert Framework,Prior Consistency Constraint,Multi-view Consensus Constraint,Training and Inference;Experimental Settings and selected ablation paragraphs. Official AAAI publication indexed text verifies venue. Appendix proofs and complete experiments not read.",
+      "mechanism": "Feature Integrator conservatively adapts the last module;Feature Refiner uses a different fine-tuning strategy to learn task information. L1 deviations from frozen zero-shot logits preserve prior knowledge;Jeffreys divergence encourages predictive consensus. Training and inference use a weighted combination of both experts and frozen CLIP.",
+      "protocol": "K=1,2,4,8,16 images per class and full test-set evaluation,three seeds. Different cross-domain benchmark and all-way protocol;not our fixed 5-way episodes or a single joint CoOp+LoRA distilled model.",
+      "coverage": "Complementary adaptation branches,prior-preserving output regularization,consensus and fusion are already directly covered in CLIP cross-domain few-shot learning.",
+      "unverified_here": "Our current four-task experiment neither reproduces nor falsifies CoMuCo. Whether selected teacher comparisons are acquired by a single student without keeping the ensemble at inference is a scoped question,not a demonstrated failure of CoMuCo."
+    },
+    {
+      "title": "Prompt-Guided Cross-Network Distillation for Open-Set Cross-Domain Few-Shot Hyperspectral Image Classification",
+      "method": "PG-CPD",
+      "venue": "IEEE TGRS2026",
+      "official_publication": "https://ieeexplore.ieee.org/abstract/document/11668961/",
+      "DOI": "10.1109/TGRS.2026.3728201",
+      "author_repository": "https://github.com/ZhengSR-031/PG-CPD",
+      "read_scope": "Official indexed abstract/publication metadata plus author repository README sections Highlights,protocol,training and evaluation. Full IEEE page returned418;paper methods and implementation source not read. No technical novelty clearance from this source.",
+      "coverage": "Author sources describe evaluating student features with teacher semantic prototypes for logit distillation rather than directly aligning features;negative prototypes support open-set rejection. Shared semantic reference and avoiding direct feature alignment have recent specialized-CDFSL coverage.",
+      "protocol": "Hyperspectral open-set source/target training with frozen HyperFree backbone adaptation;not our RGB/X-ray closed-set CLIP episode protocol.",
+      "limits": "Do not infer exact loss behavior,limitations or empirical failure from the abstract and README."
+    }
+  ],
+  "relation_to_active_question": "Prior-preserving,complementary and shared-reference teacher designs are established. The active question remains finite acquisition and new-image execution of useful fixed-native candidate comparisons under separately controlled remaining output constraints. Neither the loss partition nor pairwise comparison is claimed novel.",
+  "objective_contract_guard": "All four registered objectives have coherent per-image optima and additive loss/output-gradient factors at a common state. A finite-training interaction is not an algebraic contradiction and does not identify a unique gradient-conflict mechanism. Separate the ideal function's classification value from student acquisition and from the shared teacher pair target.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

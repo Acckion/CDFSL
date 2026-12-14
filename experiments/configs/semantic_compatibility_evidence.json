@@ -1,0 +1,40 @@
+{
+  "study":"single_image_class_compatibility_prior_beyond_joint_clip",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "previous_model_run":"experiments/runs/20261018T232013_985933Z_multiimage_support",
+  "model_folder":"experiments/weights/Qwen3-VL-2B-Instruct_89644892e4d8",
+  "model_revision":"89644892e4d85e24eaac8bacfd4f463576704203",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "scope":"Extra pretrained-model evidence diagnostic, not DeCoDe or QwenReranker reproduction, not a novelty claim or training-budget-matched CLIP improvement. The previous20image anonymous-context candidate stays stopped.",
+  "hypothesis":"An existing observer may provide candidate-specific semantic compatibility information without performing support-label binding. Determine whether an auditable support-only readout can use it beyond jointly adapted CLIP and frozen-CLIP semantic controls.",
+  "preprocessing":"Identical original resize257square bilinear/center224 RGB, then native Qwen normalization;14x14visiongrid,49merged image tokens. No extra field of view, masks, descriptions, high resolution or query-context images.",
+  "prompt":"Does this image match the visual category \"{class}\"? Reply with exactly one lowercase word: yes or no.",
+  "class_names":"Use original task class_names, replace underscores by spaces only. No class descriptions, image captions or domain-specific expert facts. Each request contains exactly one image and one candidate name; no ground-truth assignment or other class candidates.",
+  "scores":"Five independently tokenized requests batched per image. Store logits for four distinct single-token yes/Yes/no/No variants, full-vocabulary logsumexp, native top tokens and input/pixel hashes. For candidate c use logsumexp(yes,Yes)-logsumexp(no,No). Five candidate scores are row-centered to remove a common scalar across categories; no null-image bias subtraction. No response generation or parsing.",
+  "model":"Same archived Qwen3VL2BInstruct revision, NF4double languageLinear, unquantized visual/lm_head BF16, SDPA, seed2122, no remote code, no weight update. Instruct checkpoint is not a relevance-finetuned reranker.",
+  "technical_smoke":"Exact yes and no text/image instructions produce requested binary globaltop. Each code variant must be one distinct token. Five-image grid/token count, frozen parameter hashes, finite outputs, repeated batch bit-exact replay, batch-row reversal within fixed0.03125logit tolerance. This tolerance is BF16 bookkeeping, not a prediction-improvement setting. Technical failure stops without semantic conclusions or prompt search.",
+  "support_screen":{
+    "images":200,
+    "pairs":1000,
+    "fit":"Each of25support images held out from normalization and ridge fitting; other24support only, free class intercept, lambda1. Compare5D VLM contrast scores with same5D original frozen CLIP class logits. AdaptedCLIP cannot be used as a heldout support comparator because it trained on all25.",
+    "gates_all_required":{"macro_VLM_LOO_accuracy_min":0.4,"minimum_domain_VLM_LOO_accuracy":0.2,"frozen_CLIP5_LOO_errors_corrected_minimum":10,"median_native_binary_mass_min":0.9},
+    "stop":"If failed, do not evaluate any original query image or classifier outcome, change prompt or download another observer under this plan."
+  },
+  "conditional_query_screen":{
+    "only_after_support_screen_pass":true,
+    "images":600,
+    "pairs":3000,
+    "primary":"Ridge lambda1 on an equal average of support-centered/support-RMS-normalized adapted512D kernel and5D VLM contrast kernel. Free intercept,25support labels only, no query fitting.",
+    "controls":["native jointCoOp+LoRA classifier","support-normalized adapted512D ridge lambda1","same adapted ridge lambda2 to match half-kernel contribution","same fusion with5D frozenCLIP semantic logits","same fusion with512D frozenCLIP features","five fixed shuffled-support VLM and five matched5D Gaussian controls, report mean individual accuracy not bestseed/ensemble","duplicate adapted normalized kernel exact identity"],
+    "secondary":["VLM compatibility argmax","VLM-only5D support-normalized ridge"],
+    "negative_seeds":[83431,83432,83433,83434,83435],
+    "gates_all_required":{"minimum_gain_over_native_and_normalized_joint_pp":1.0,"minimum_gain_over_each_semantic_and_negative_control_pp":0.5,"all_paired_CI_lowers_strictly_positive":true,"positive_domains_vs_native_min":3,"worst_domain_vs_native_min_pp":-1.0},
+    "statistics":{"bootstrap_samples":4000,"seed":83421,"unit":"Episode-paired within-domain resampling, equal4domain macro; two reused development episodes/domain; integer correct-count differences before conversion to percentage points."},
+    "stop":"Failed primary remains failed; no branch weights, lambda, class wording, token rule, checkpoint, precision or dataset selection from query outcomes. No new-task confirmation automatically launched."
+  },
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_load_smoke_and_hashes":900,"GPU_memory_limit_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":120,"CPU_audit_max_seconds":120,"extra_downloads":0,"new_neural_fits":0},
+  "limits":["Class-compatibility scores are not independently validated medical or physical attribute measurements.","An external2Bmodel changes prior knowledge and compute; any gain is evidence availability, not proof of a novel comparison mechanism.","Unknown target/pretraining overlap, image-level benchmark only, no patient/lesion holdout claim.","Instruct2B/NF4/224pxbinary scoring failure does not establish inability of a trained reranker or the full model family.","Two episodes/domain are development screens and not independent confirmation or publication evidence.","No original query image is sent during support-screen inference, and no query label enters any extraction, normalization, calibration or model decision."],
+  "query_label_tuning":false,"target_unlabeled_adaptation":false
+}

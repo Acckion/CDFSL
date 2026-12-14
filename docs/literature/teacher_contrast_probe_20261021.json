@@ -1,0 +1,31 @@
+{
+  "date":"2026-10-21",
+  "purpose":"Ground a same-function input-response probe before adding any distillation objective.",
+  "papers":[
+    {
+      "title":"Generalizable Knowledge Distillation from Vision Foundation Models for Semantic Segmentation",
+      "venue":"CVPR2026",
+      "primary_method":"https://arxiv.org/html/2603.02554v1",
+      "official_supplement":"https://openaccess.thecvf.com/content/CVPR2026/supplemental/Lv_Generalizable_Knowledge_Distillation_CVPR_2026_supplemental.pdf",
+      "read_scope":"Primary introduction,3.1-3.3,Eq1-12,and selected setup;not full code/supplement reproduction.",
+      "method":"Separate proxy/source representation distillation from frozen-encoder supervised decoding. Student queries retrieve teacher spatial structure through attention;masked andCLS terms supplement feature matching.",
+      "limits":"Large proxy/source datasets and dense segmentation differ from25support. Eq8 uses projected student values under teacher-key attention,not a simple teacher-value copy. It doesnot establish pixel-causal correspondence or justify blindly matching low-relevance tokens in CLIP. No GKD module is implemented.",
+      "transfer":"Validate whether selected spatial evidence corresponds to actual input-response changes before increasing the student matching machinery."
+    },
+    {
+      "title":"On-Policy Visual Evidence Distillation",
+      "short_name":"ReVuE",
+      "status":"2026-09-29preprint;not a verified conference acceptance",
+      "primary_method":"https://arxiv.org/html/2609.36838v1",
+      "project":"https://sylvain-wei.github.io/ReVuE/",
+      "read_scope":"Introduction,4.1-4.3,Eq4-8,and selected supervision discussion;not all critic prompts,experiments or proofs.",
+      "method":"A critic compares student trajectories and resulting observations,constructs evidence/failure reflections,and changes training-time teacher context. Token impact compares teacher logprobabilities on the SAME student history,then reweights grouped distillation.",
+      "limits":"Reflections include correct facts/rules and extra critic resources;our classifier has neither trajectories nor such an oracle. Token impact is not full gradient magnitude. Their context intervention is not our pixel occlusion;no guarantee is imported.",
+      "transfer":"Keep acquired observations,interpretation andfinal decision separate. Check that an intervention changes the claimed evidence before treating an output-matching gain as understanding."
+    }
+  ],
+  "local_derivation":"Our existing teacher is a linear ridge on the normalized mean of49Qwenmerged tokens. Its class margin admits an affine49term decomposition. Global transformer context makes a term's spatial index insufficient evidence of pixel causality. This standard linear/CAM-type decomposition is diagnostic,not novelty.",
+  "hypothesis_guard":"The planned finite input test asks whether contribution ranking predicts the teacher's actual response. Positive results alone do not show correct semantic reasoning,student failure causality or useful teacher-free classification.",
+  "prior_controls_reviewed":["class_evidence_intervention_inputs_20261020","far_background_dependence_20261020","native_error_operator_20261020","support_view_augmentation_20261019","conditional_information_scope_20261021"],
+  "new_method_claim":false
+}

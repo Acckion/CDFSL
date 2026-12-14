@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-24",
+  "purpose": "Interpret exact source-comparison acquisition and teacher-wrong prediction inheritance before further training.",
+  "primary_reading": [
+    {
+      "title": "Global Geometry Is Not Enough for Vision Representations",
+      "primary": "https://arxiv.org/html/2602.03282v2",
+      "status": "2026-06-01arXivv2;acceptedvenue not independently verified here",
+      "actually_read": "Main3-6,selectedA/E/G/H/I;not fullappendix,code or empirical reproduction.",
+      "relevance": "Task utility neednot track static representation geometry;functional sensitivity is studied as a complementary diagnostic. This is compositional representation evaluation,not an episodic CDFSL distillation result.",
+      "scope_limits": [
+        "Correlations across encoders and failures of three particular readouts do not prove all decoders cannot recover information.",
+        "AppendixG Eq7 as printed omits the clean feature term and a cross-view perturbation covariance condition: independent zero-mean views at fixedx have centered cross-covariance0,notJ*Sigma_delta*Jtranspose. An elementary2D exactenumeration confirms that counterexample. The empirical JER observations are separate from this analytical caveat.",
+        "No Jacobian regularizer,random-input sensitivity metric or rank-maximization method selected from this paper."
+      ]
+    },
+    {
+      "title": "Preparing Lessons: Improve Knowledge Distillation with Better Supervision",
+      "primary": "https://arxiv.org/html/1911.07471v2",
+      "publisher": "https://www.sciencedirect.com/science/article/abs/pii/S0925231221006603",
+      "status": "2020arXivv2 mainIII-Aread;2021Neurocomputing publisher abstract/introduction also read. Historical closest-prior check,not a new2026paper.",
+      "actually_read": "III-A,Eq1-4,ProbabilityShiftparagraph,selectedIVsetup/table. Not fullpaper/reproduction.",
+      "relevance": "Already names same-wrong-class teacher/student predictions and repairs wrong teacher distributions by swapping true-class and erroneous-top1 probabilities. Our proposed repair is a matched causal control using this existing operation,not an originalidea."
+    },
+    {
+      "title": "Trust the Uncertain Teacher: Distilling Dark Knowledge via Calibrated Uncertainty",
+      "primary": "https://arxiv.org/html/2602.12687v1",
+      "status": "Reread3.1-3.2 andselectedanalysis;already read earlier24October,not a newpaper count.",
+      "relevance": "DUS retrains teacher;W-Clip uses true labels to move a bounded wrong-top1 mass to the trueclass. Target repair/calibration are priorart. We would not reproduce the full CUDpipeline."
+    },
+    {
+      "title": "When Less Data Favors Smaller Teachers: Rethinking Teacher Capacity and Data Selection for Knowledge Distillation",
+      "primary": "https://arxiv.org/html/2609.34489v1",
+      "status": "Reread2-4 andselectedD/E;already read22October,not a newpaper count.",
+      "relevance": "Rank/score geometry decomposition,budget-dependent difficulty and relational diversity are existing concepts. The present exact-seen-comparison audit doesnot implement DVA."
+    }
+  ],
+  "evidence": "experiments/results/source_seen_comparison_audit_20261024.json",
+  "interpretation": [
+    "Teacher-directed fit is improved on actual seen source comparisons and on new-image comparisons. A claim of completely absent acquisition is inadequate for the measured function.",
+    "Seen comparisons have8teacher-exclusive opportunities beyond baseline andCElabels,andrealKDcorrects7. Label-only alreadycorrects12763/12800;this constrains incremental-knowledge measurement on those comparisons,not the usefulness of allsource data.",
+    "Among75label-correct/real-wrong seen allocations,56realpredictions match the teacher's erroneous class. Onuniformnewimages126of301losses do;on similar newimages250of689do. Shared mistakes and posthoc strata alone do not establish source-training causation.",
+    "EqualCE+KLpointwise optimum alreadyranks the trueclass first. Error repair tests finite shared learning andgeneralization,not a claimthat the combinedpointwise objective must predict the wrongclass.",
+    "A source-label-based ProbabilityShiftcontrol is legal onlyon source labels. Itcannot use targetquery truth. Positive source results would not solve targetteacher reliabilityor establish four-domain improvement."
+  ],
+  "next_control_rationale": {
+    "targeted_intervention": "A paired2x2 with existingreal/shuffled targets versusProbabilityShift-repaired real/shuffled targets. Two existing arms reused,two newarms would isolate the interaction withimagebinding.",
+    "essential_confound_control": "Repair commutes with the same-class donor permutation. Repairedreal and repairedshuffle therefore have identical per-step/class target-row multisets and differing imagebinding. A single repairedreal arm could confound benefitwith stronger correct-label supervision.",
+    "failure_or_falsifier": "If repair improves both binding arms equally,that doesnot establish a teacher-specificknowledge gain. If wrong-teacher matches decline but new costs offset them,the centraltradeoff remains. Wide intervals are inconclusive. No blanketKDrejection."
+  },
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

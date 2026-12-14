@@ -1,0 +1,16 @@
+{
+  "pooling_run": "experiments/runs/20261023T014019_959281Z_teacher_pooling_order",
+  "persistence_run": "experiments/runs/20261023T021836_249352Z_minority_comparison_persistence",
+  "literature": "docs/literature/teacher_residual_reflection_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "operator": "For each image let n be centered unit native logits, p centered unit log(mean softmax(raw teacher heads)), and m the mean of centered unit individual head logits h_f. Let P project onto span{ones,n,p,m}. Reflect every head by the SAME T=2P-I. The fixed native and original pooled teacher remain the comparison anchors.",
+  "rank_relative_tolerance": 1e-10,
+  "invariant_absolute_tolerance": 5e-8,
+  "evaluations": ["source_Q_32_functions", "target_Q_80_tasks", "target_BC_8_tasks"],
+  "endpoints": ["mean individual head-fusion correctness", "any-head oracle correctness", "any-head correctness among fixed native-and-pooled-fusion errors", "identity-versus-reflection opportunity overlap", "per-domain and per-task counts", "changed predictions and residual energy"],
+  "unchanged": ["native logits and predictions", "original pooled teacher anchor and its fusion", "each head unit norm", "head-head Gram matrix per image", "each head angle with native and pooled anchor", "mean centered unit head logits", "mean-unit-head plus native fusion", "fusion vector norms"],
+  "not_unchanged": ["per-head class probabilities and entropy", "arithmetic softmax pool recomputed from reconstructed raw reflected heads", "class-axis orientation outside the fixed span", "cross-image coherence of a learned classifier"],
+  "interpretation": "A deterministic geometric sensitivity control, NOT an exchangeable permutation test or a draw from actual trained teachers. It leaves semantic components in the anchor span intact and tests ONLY the remaining orientation. Equal results do not establish chance-only diversity; positive results do not establish support qualification or student acquisition. No p-value or new algorithm claim.",
+  "protocol": "All existing source functions and target tasks are development. B/C contain extra labels used only to evaluate diagnostic predictions after freezing; no selector, classifier, neural fit, forward pass, query adaptation or query-label tuning. Q80 and B/C8 are reported separately; the Q75 subset is not counted twice.",
+  "budget": {"CPU_prepare_seconds": 180, "CPU_analysis_seconds": 180, "CPU_audit_seconds": 240, "host_memory_MiB": 2048, "GPU_seconds": 0, "new_fits": 0, "new_visual_forwards": 0}
+}

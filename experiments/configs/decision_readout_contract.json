@@ -1,0 +1,35 @@
+{
+  "study": "Reconcile actual-target utility across two already-used decision interfaces",
+  "date": "2026-10-22",
+  "status": "post_outcome_development_audit_fixed_before_new_paired_replay",
+  "prior_failed_attempts": [{"run": "experiments/runs/20261022T070055_766940Z_decision_readout_contract", "exit_code": 1, "tool_wall_seconds": 0.319294461, "reason": "Reference-schema KeyError: old scope report has no native fusion entry. Use its identical native baseline count from primary summary; all scientific rules and inputs unchanged. All prediction arrays were frozen; classification loop stopped at first native entry. No new fits, model forwards or paired-result selection."}],
+  "primary_parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "historical_readout_parent": "experiments/runs/20261022T024332_936983Z_response_readout_competence",
+  "span_parent": "experiments/runs/20261022T062032_359661Z_decision_function_accessibility/constraint_span",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "primary_tasks": "The same four ep04 tasks, S25/U40/E35; all outcomes previously used for development.",
+  "context_tasks": "The same16 archived tasks, ep04/08/12/16; teacher utility context and exact historical outcome reconstruction, not additional student training or confirmation.",
+  "primary_conditions": ["native", "actual_teacher", "teacher_reference", "native_rank_teacher_confidence"],
+  "readouts": {
+    "probability_half": "0.5*p_native+0.5*p_condition; identical to latest scope accounting.",
+    "logit_direction_half": "0.5*unit(log(p_native))+0.5*unit(log(p_condition)); unit class-centers and L2-normalizes each image. Same score-direction rule as earlier teacher-utility studies. Use the exact actual mean teacher probabilities, never substitute mean teacher logits or average per-function accuracies."
+  },
+  "question": "Is useful classification evidence from the actual distilled teacher function still present under the same historical decision rule, and how much of it survives in actual students?",
+  "competing_explanations": {
+    "decision_interface": "Same teacher probability vectors have useful fixed-direction corrections that raw probability fusion suppresses. This limits readout-specific utility conclusions, not student training causality.",
+    "teacher_utility": "Even the historical rule supplies no useful teacher net correction in the tested cohort; no assumption that higher fidelity must help.",
+    "execution_gap": "The actual teacher supplies corrections under the fixed rule that the actual teacher-supervised student does not retain beyond confidence-only control. This characterizes a gap, not its unique cause."
+  },
+  "secondary_span_compatibility": "On exactly the16 E decisions where full and observed-equivalent teacher differ, count actual student/native agreement with each. For full-correct/projection-wrong rows count actual student errors. This is only compatibility/overlap; a single projected alternative is not the actual student's function.",
+  "validation": "Hash every cached score source; exact primary probability-fusion counts; historical16 teacher log-direction predictions; native/teacher overlap across both source runs; independent per-image scalar arithmetic; same-winner preservation. Freeze all readout outputs before computing accuracy.",
+  "falsifiers": [
+    "If both fixed interfaces fail to yield useful teacher net corrections, the utility premise is unsupported in this cohort, not universally refuted.",
+    "If actual student and same-confidence control preserve the same useful teacher corrections, no unique teacher-class-information attribution.",
+    "If actual student errors do not align with the span witness, that particular witness supplies no direct explanation; other extensions and mechanisms remain possible.",
+    "A changed fusion output is a deterministic interface effect; it does not prove changed learning, accurate confidence, background bias or an improved single-model inductive method."
+  ],
+  "no_query_fit_selection_or_new_method": true,
+  "budget": {"CPU_seconds": 60, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_fits": 0, "new_model_forwards": 0},
+  "confirmation": false,
+  "goal_complete": false
+}

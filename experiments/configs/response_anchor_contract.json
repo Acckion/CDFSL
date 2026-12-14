@@ -1,0 +1,32 @@
+{
+  "study": "What does the actual Uresponse-plus-nativepoint contract identify?",
+  "status": "protocol_ready_for_registration",
+  "date": "2026-10-22",
+  "parent_run": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4,8,12,16],
+  "literature": "docs/literature/response_anchor_contract_20261022.json",
+  "four_part_card": {
+    "condition": "The current learner acquires some image-correspondent response behavior,butitsaddedfixed-rulevalueismostlyavoidedbreaks anditsoriginalclassificationdoesnotexceednative. Complete-teacherutilitydoesnotqualifytheRtarget.",
+    "competing_explanations": ["The meaningfuloriginalclassoffset remainsunconstrained onobservedU.","Uoriginalclasslevels are constrained,butto thenative function rather than externalteacher evidence.","Reference choice isnot thematerialbottleneck:teacheroriginaltargets may bepoor,finitelearningmayfail,or Rmaylackincrementalutility."],
+    "targeted_check": "Audit the actual deterministic Uendpoint constraints andsample coverage. Reconstruct ideal endpoints using the SAMEactualRtarget with either archivednativeor a specifiedteacheroriginalreference. Recount teacher/native correction opportunities andrisks withouttraining.",
+    "falsifiers": "Fullendpoint rank withactualUanchors refutes anunconstrained-observed-Uoffset account. Little reference disagreement orpoor teacher-targetvalue weakens motivationfor a reference swap. A contract-leveldifference ororacle targetquality alone cannotestablish a learnedEbenefit or response-specificcausalmechanism."
+  },
+  "reference_definition": {
+    "actual_U": "Exactly archivednative_anchor target;verifyagainstsoftmax(native100original) andpositiveprobabilities. No teacherpointtargetcurrentlyusedonU.",
+    "alternative_U": "Meanofsoftmax(originallogits) over thefiveactual4shotteacherfunctions. Fixedbeforeoutcomes;notsoftmax(meanlogits),notbestteacher,notnormalizedlate-fusionandnotclaimedqualifiedbytheolderfullteacherfusion.",
+    "S_scope": "No new Scontract claim:pointtraining andauxiliarydeterministicforwards differ. The actual SCE/KD target is inherited,notmodified.",
+    "E_scope": "Eteacher/nativeoriginaltargetquality evaluatedonlyasoracle diagnostics;no Edata orlabels enteradaptation."
+  },
+  "analysis": {
+    "rank": "Use C=I-11T/5 andthetwooriginal-to-viewincidencerows. Response-onlyrankandresponse+actualoriginal-anchor rank arecomputedperUtripletusingtheactual100stepcoverage. This is rawendpointspace,not a CoOp/LoRAparameter-Jacobianrankor representabilityproof.",
+    "endpoint_completion": "For positive Rprob=real+.2 andoriginalreferenceq,define changed probabilities normalize(q*Rprob). Verifythe response target isrecovered with BOTHreferencechoices;theiroriginaldecisionsmaydiffer. No originalclassifierisrepairedorproposedbythisoracleconstruction.",
+    "metrics": "All16per-taskU40andE35native/teachermeanprobabilityaccuracy,disagreement,rescues/breaks,all5teacher-correct/native-wrongcounts,KL(native||teacher),actualstudentnativeKL andtargetKL. Truth is evaluation-only;no truth-derived reference,gate orselection.",
+    "sample_coverage": "Check actualUanchorandview exposure for all100steps,reportanymissingview explicitly.",
+    "interpretation": "No newgainclaim,CIfromimages,sweep,teacherselectionor automaticreference-swaptraining. Allolddevelopmenttasks. A usefulalternativepointreferencewouldstillneed a no-response trainingcontrol to separate ordinaryextraUteacherKD."
+  },
+  "verification": ["Pin parentauditedmetadata,targets,inputs,teachers,nativeandreal_response_anchoredoutputs,schedulesandtrainingcode.", "Verify storedUanchor equalsnativeoriginalprobabilitiesandactualRmatchesS/Uteacherresponse packet.", "Verify class-axisuniformpairMSEequalscenteredlogitMSEandpoint-plus-response rank synthetically.", "Independentlog-ratio reconstruction ofcompletedendpointresponse;recount everyclassificationcountby scalarloop.", "RecomputecurrentactualU-nativeKLandEaccuracyagainstparentmetrics."],
+  "budget": {"CPU_total_seconds":60,"CPU_threads":2,"host_memory_GiB":1,"GPU_seconds":0,"new_fits":0,"new_model_forwards":0,"automatic_extension":false},
+  "new_method_claim": false,
+  "goal_complete": false
+}

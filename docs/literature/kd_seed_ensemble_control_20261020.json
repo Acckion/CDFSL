@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-20",
+  "purpose": "Complete a missing capacity/diversity control in the existing acquisition-retention-utility chain. No newmodelroute ordistillationloss.",
+  "prior_primary_reading": [
+    {"title": "Diversity Matters When Learning From Ensembles", "venue": "NeurIPS2021", "primary": "https://proceedings.neurips.cc/paper_files/paper/2021/file/466473650870501e3600d9a1b4ee5d44-Paper.pdf", "read_record": "docs/literature/nonwinner_score_evidence_20261020.json", "scope": "Previouslysections2.1-2.4,3.1-3.2;not a newread. Ensemblediversity anditsdistillationare established;this control uses noODS orBatchEnsemble."},
+    {"title": "Mitigating Negative Flips via Margin Preserving Training", "venue": "AAAI2026", "primary": "https://ojs.aaai.org/index.php/AAAI/article/view/37825", "read_record": "docs/literature/kd_retention_and_compatibility_20261020.json", "scope": "Prior methodreadEq1-6;not newread. Itsold/newclassmarginconstructionisnotimplemented. Dual-referencepreservationandnegative-flipreductionarenotnewconcepts."}
+  ],
+  "newest_evidence": "Registered decision-invariant class-template control decreased the proxy.43803to.36824;it did not reproduceKD's.55784. This weakens that exact simple-recoding explanation,without proving image-specific decisionknowledge. The separate+.8889pp two-model utility result still needsanordinarytwo-joint-model control.",
+  "existing_control_audit": "scripts/analyze_same_support_ensemble.py already evaluates8oldtasks withseeds0/1/2 in20261015T114211_297438Z_support_seed_diagnostic. It is not a72taskteacher-KDmatchedensemble control. Do not poolthose8tasks,searcha winningseed orclaimtheirresults arethenewmeasurement.",
+  "decision_scope": "A newseed ensemble can explain orboundthefixedteacher-mixturegain relative to thiscontrol. It doesnotidentifythe internalKDmechanism,proveequivalencewithoutadequateprecision,orsatisfythenovel four-domainpaperobjective."
+}

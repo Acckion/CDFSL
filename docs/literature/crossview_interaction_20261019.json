@@ -1,0 +1,35 @@
+{
+  "date":"2026-10-19",
+  "papers":[
+    {
+      "title":"SYNPRED: A Synergistic Approach to Multimodal Learning for Clinical Prediction",
+      "venue":"MICCAI2026, official society record verified",
+      "url":"https://papers.miccai.org/miccai-2026/1029-Paper2011.html",
+      "pdf":"https://papers.miccai.org/miccai-2026/paper/2011_paper.pdf",
+      "pdf_sha256":"1341a26625e8d720b8a7a67f99b9959e475e108bb78ede4e39a560e88744d730",
+      "focused_read":"Introduction/RelatedWork and method2.1-2.2, including latent decomposition, task-conditionedKL, reconstruction and prediction fusion. Not all results or proofs.",
+      "method":"Factorizes MRI/RNA Gaussian latents into shared task-relevant, modality-specific task-relevant and instance components; combines reconstruction and label-conditioned regularization.",
+      "transfer_limit":"Paired distinct modalities, dense source supervision and generative training differ from25targetlabels. Improved multimodal accuracy does not alone establish irreducible inference-time interactions. We do not train aVAE or borrow missing-modality guarantees."
+    },
+    {
+      "title":"SynCo: Learning Cross-Modal Synergy by Contrasting Interaction Residuals",
+      "status":"September2026preprint, manuscript explicitlyUnderReview; no accepted-venue claim",
+      "url":"https://arxiv.org/html/2609.32846v1",
+      "html_sha256":"488c8dc6a75cd3f2763f566f0788e3738c0455c8857f1f0f9554dcfe72d170e4",
+      "focused_read":"Sections4.1-4.3, opening5.1 and AppendixA.3; not full supplementary proofs or all results.",
+      "method":"Subtracts a linear prediction of fused features from separate-view features, then contrastively supervises the residual with gradient isolation.",
+      "transfer_limit":"The information bound assumes the linear predictor excludes synergistic information and suitable augmentations. Residuals can retain nonlinear single-view information. With25samples and2560inputcoordinates, additive interpolation can erase training residuals without establishing absence of useful interactions. No PID estimate or SynCo theorem is claimed here."
+    },
+    {
+      "title":"Multimodal Compact Bilinear Pooling for Visual Question Answering and Visual Grounding",
+      "venue":"EMNLP2016, historical closest-method overlap",
+      "url":"https://aclanthology.org/D16-1044/",
+      "focused_read":"Introduction, related-workbilinearpooling andSection3.1outer-product/CountSketchformulation; not allVQAexperiments.",
+      "overlap":"Outer-product cross-view features and compact bilinear classification already exist. The current HadamardGram is an exact tensor-product kernel, not a new pooling invention."
+    }
+  ],
+  "hypothesis":"The newly verifiedQwen complement may include useful nonadditive relations with adaptedCLIP. Ensemble gain alone does not prove this; compare additivejointfits, same-degree single-view nonlinearities and unchanged-information pairing controls.",
+  "new_diagnosis":"Use fixed centeredproductkernel plus additivecomponents, ridge1; within-class support pairing permutations preserve eachview's classmembership and querydata. Because pairing also affects additivejointfits, test the interaction-minus-additive difference of differences separately.",
+  "decision_boundary":"Stop the fixed interaction if it cannot beat the positive late-fusion and matchedadditive/nonlinearcontrols. A passingpredictiontest is still not a certifiedsynergyestimate or a semantic-rule discovery. No source/targetneuraltraining orGPUwork planned in this run.",
+  "retrieval_notes":"SYNPRED7.65MBPDF downloaded with two partial timeouts and bounded resume; completePDFparsed and hashed. Partialdownloadhash was not used as manuscript evidence."
+}

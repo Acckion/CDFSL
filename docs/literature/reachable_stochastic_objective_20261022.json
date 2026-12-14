@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-22",
+  "question": "An actual known state dominates deterministic endpoint losses; does it also have lower loss under the same finite stochastic training operator?",
+  "papers": [
+    {
+      "title": "Calibrated Progressive Distillation: Co-Designing Curriculum and Target Mixing for Knowledge Distillation of Large Language Models",
+      "venue": "Findings of ACL 2026",
+      "url": "https://aclanthology.org/2026.findings-acl.335.pdf",
+      "read": "Primary introduction and problem framing; methodology sections3.1-3.3; selected experiment and static/dynamic profile discussion. Targeted web PDF fetches timed out; local official PDF text inspected. Not a claim of reading all20pages.",
+      "local_PDF": "/tmp/cdfsl_cpd_reading_20261022/main.pdf",
+      "PDF_sha256": "013fd5f8d7f2d626bedb6b5bc31e329f72f90ecf2a169b8b324ff38d61c5bca1",
+      "method": "Sort examples by initial student CE,choose curriculum prefixes through cumulative mean difficulty,and couple teacher/student target mixing and temperature to epoch progression.",
+      "relevance": "Learning-path and target-strength co-design is already prior art. It motivates distinguishing endpoint compatibility from finite learning difficulty,but it does not identify the cause of our failures.",
+      "boundary": "Its autoregressive capacity-gap/data-curriculum setting differs from25S/U40 image adaptation. No method,gradient guarantee,novelty orCDFSL gain is imported. Current experiment keeps targets and objectives unchanged."
+    },
+    {
+      "title": "DTO-KD: Dynamic Trade-off Optimization for Effective Knowledge Distillation",
+      "venue": "ICLR 2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e546ce4230c15bc422a500bb47b341ea-Paper-Conference.pdf",
+      "read_record": "docs/literature/native_anchor_objective_accounting_20261022.json",
+      "boundary": "Gradient conflict,gradient dominance and generic adaptive trade-offs are covered. Scalar counterfactual objective comparison does not measure either gradient mechanism,and this experiment adopts no new optimizer."
+    }
+  ],
+  "interpretation": "A lower actual fixed-mask objective at a known witness establishes suboptimality under that operator,not that Adam,dropout,capacity,landscape ortraining horizon uniquely caused it. A witness with higher actual loss leaves an objective-preference explanation available. No query classification is tested."
+}

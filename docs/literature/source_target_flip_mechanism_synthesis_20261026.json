@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-26",
+  "status": "mechanism_synthesis_requested_by_user_no_new_experiment",
+  "user_request": "结合379纠正/370误改仔细思考机制和研究路线，先不要急着跑新实验。",
+  "evidence_source": "experiments/results/source_identity_target_transfer_20261025.json",
+  "existing_counts": {
+    "query_allocations": 6000,
+    "baseline_correct": 3964,
+    "baseline_wrong": 2036,
+    "corrected": 379,
+    "harmed": 370,
+    "net_correct": 9,
+    "corrected_fraction_of_baseline_wrong": 0.18614931237721022,
+    "harmed_fraction_of_baseline_correct": 0.09334006054490414,
+    "by_dataset": {
+      "CropDiseases": {
+        "corrected": 24,
+        "harmed": 17,
+        "net": 7
+      },
+      "EuroSAT RGB": {
+        "corrected": 40,
+        "harmed": 45,
+        "net": -5
+      },
+      "ISIC 2018 Task 3": {
+        "corrected": 142,
+        "harmed": 136,
+        "net": 6
+      },
+      "ChestX": {
+        "corrected": 173,
+        "harmed": 172,
+        "net": 1
+      }
+    },
+    "scope": "All values are arithmetic from already curated scalar counts. No raw predictions were newly analyzed, no model was evaluated, and repeated image allocations are not claimed to be distinct patients/images."
+  },
+  "identified_limits": [
+    "Count cancellation is an outcome identity, not evidence that teacher usefulness and error inheritance have equal causal strength.",
+    "Cancellation already occurs within each medical domain; domain averaging alone is insufficient as its explanation.",
+    "X includes source labels plus teacher training and changes the initialization of target adaptation. Its379corrections are not all identified as newly acquired teacher knowledge;its370regressions are not all identified as teacher errors.",
+    "X/P/N use source-only teachers;no teacher is queried during target inference. A direct target-image teacher-wrong inheritance account requires separate evidence and cannot be inferred from these counts.",
+    "The current fixed training/permutation seeds do not identify whether ordinary training variability or task-boundary sensitivity explains similar churn.",
+    "Similar final visual/text readouts weaken a final-text-readout-only explanation. They do not prove irreversible information loss or exclude cross-modal learning effects on the visual encoder."
+  ],
+  "same_visual_readout_accounting": {
+    "native": {
+      "frozen_ridge_pct": 60.98333333333333,
+      "joint_ridge_pct": 66.03333333333333,
+      "within_model_change_pp": 5.05
+    },
+    "X": {
+      "frozen_ridge_pct": 62.05,
+      "joint_ridge_pct": 66.21666666666667,
+      "within_model_change_pp": 4.16666666666667
+    },
+    "X_minus_native_initial_pp": 1.06666666666667,
+    "X_minus_native_final_pp": 0.18333333333334,
+    "meaning": "Both students improve in aggregate after adaptation. A shrinking relative gap can reflect baseline catch-up,loss of some initial X successes,or mixed changes. The endpoint means do not distinguish their sample identities or causes."
+  },
+  "priority": "First distinguish baseline catch-up from loss/reversal of initial advantages;then assess whether remaining beneficial/harmful changes depend on teacher class assignments rather than shared source training.",
+  "proposed_existing_prediction_accounting_not_executed": {
+    "fixed_readouts": "Use frozen ridge and adapted ridge for both native and X,with identical recorded query assignments. Joint text remains the deployment endpoint.",
+    "initial_cohort": "F_X correct and F_native wrong;this is a retrospective development cohort,not a selectable query subset.",
+    "final_states": [
+      {
+        "native": "correct",
+        "X": "correct",
+        "meaning": "The original relative advantage became redundant because the baseline caught up."
+      },
+      {
+        "native": "wrong",
+        "X": "correct",
+        "meaning": "An initial relative advantage remains useful after full adaptation."
+      },
+      {
+        "native": "wrong",
+        "X": "wrong",
+        "meaning": "The initial X success is no longer read out;cause remains unidentified."
+      },
+      {
+        "native": "correct",
+        "X": "wrong",
+        "meaning": "An initial relative advantage has reversed;adaptation/coupling merits further distinction."
+      }
+    ],
+    "completeness": "If later authorized,report the complete16patterns of two frozen and two adapted correctness states,including initially harmed and initially agreed cases. Do not analyze only a selected favorable cohort or count every final correction as retention of an initial one.",
+    "guards": "Exploratory accounting on already exposed development outcomes only;no new confidence-interval search,query-label-based selection or new model settings. This accounting is not a causal intervention."
+  },
+  "distinguishable_explanations_and_route": {
+    "baseline_catches_up": {
+      "condition": "Most initial X-only successes become correct under both final students,and few become X failures.",
+      "implication": "Teach distinctions that remain useful beyond the fully adapted baseline. A generic frozen-feature gain is an inadequate surrogate for final marginal utility.",
+      "targeted_modification_if_verified": "Use disjoint labeled source episodes to assess teaching against new-image outcomes after the actual support-adaptation program,with matched labels/compute. Generic meta-distillation/learner-utility feedback already exists;novelty would require the specific demonstrated failure and remedy.",
+      "overturns": "Few initial gains are caught up by baseline,while many X successes instead fail after adaptation."
+    },
+    "X_loses_initial_successes": {
+      "condition": "Initial X-only successes often become wrong in X after adaptation,especially when the final native learner succeeds.",
+      "implication": "Study interaction between source changes and finite support adaptation;do not yet claim catastrophic forgetting,irreversible representation loss or optimization failure.",
+      "targeted_modification_if_verified": "Preserve independently generalizing source comparison evidence across adaptation,rather than uniformly fixing the original adapter or suppressing all feature change.",
+      "overturns": "The lost-success pattern is absent,depends only on the readout choice,or occurs equally under matched ordinary training variation without teacher specificity."
+    },
+    "common_training_or_boundary_changes": {
+      "condition": "X,P and N share most harmful changes,or comparable source/target-seed variation produces similar flip patterns.",
+      "implication": "Teacher-specific wrong-class relations are not established as the main cause. The source-training objective and task stability need attention before another teacher-filtering module.",
+      "targeted_modification_if_verified": "Address the identified shared training/transfer mismatch with teacher-free matched controls;do not infer a new confidence gate from target-query correctness.",
+      "overturns": "Consistent reproducible class-assignment-specific changes remain beyond these matched controls."
+    }
+  },
+  "earlier_counterevidence": {
+    "file": "experiments/results/source_target_bundle_crossing_interpretation_20261024.json",
+    "scope": "A different earlier source checkpoint,not the current fixed1024 X/P/N models.",
+    "lesson": "Uniformly preserving the native adaptation bundle protected some native successes but lost useful corrections,and removing finite score interaction also hurt. These constrain blanket-preservation stories without replacing a mechanism check for current X."
+  },
+  "literature_scope": [
+    {
+      "paper": "Positive-Congruent Training: Towards Regression-Free Model Updates",
+      "primary": "https://arxiv.org/html/2011.09161",
+      "role": "Negative flips and old-success protection are established prior art;generic regression avoidance is not a new contribution."
+    },
+    {
+      "paper": "Toward Understanding Adversarial Distillation: Why Robust Teachers Fail",
+      "primary": "https://proceedings.mlr.press/v306/lee26g.html",
+      "role": "Teacher utility can depend on student learnability;its adversarial model and unlearnable-signal assumptions are not demonstrated in our CLIP pipeline."
+    },
+    {
+      "paper": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Mind_the_Discriminability_Trap_in_Source-Free_Cross-domain_Few-shot_Learning_CVPR_2026_paper.html",
+      "role": "Visual/cross-modal training coupling is a relevant alternative;current final-ridge results do not prove or exclude its internal mechanism."
+    }
+  ],
+  "no_new_experiments": true,
+  "new_GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_model_forwards": 0,
+  "new_raw_prediction_analysis": false,
+  "new_method_selected": false,
+  "independent_confirmation": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

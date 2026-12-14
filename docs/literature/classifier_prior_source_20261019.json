@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-19",
+  "purpose": "Focused re-evaluation of a ready classifier prior before any source capability test; not a new CLIP-head invention.",
+  "prior_readings": ["docs/literature/pairwise_rule_induction_20261010.json", "docs/literature/tabular_readout_followup_20261019.json"],
+  "papers": [
+    {
+      "title": "TabICLv2: A Better, Faster, Scalable, and Open Tabular Foundation Model",
+      "status": "ICML2026, PMLR306:102477-102555, verified official proceedings",
+      "url": "https://proceedings.mlr.press/v306/qu26a.html",
+      "methods_url": "https://arxiv.org/html/2602.11139v1",
+      "read": "Earlier focused sections3-5,7-8; this turn re-read4.1 and AppendixB.1 plus official2.2.0 classifier fit/predict, preprocessing and column embedding code. No claim of reading all79 proceedings pages.",
+      "transferable": "Synthetic task diversity supplies a learned prior over support-to-query decision rules, rather than learning a comparator from a few hundred natural source episodes.",
+      "critical_boundary": "Stage1 has1024rows,30-90%train; stages2/3 have400-10240/60000rows,80%train. Our25labeled rows are far below those pretraining context sizes. Published benchmark superiority does not establish5-way5-shot transfer.",
+      "code_review": "Official wheel2.2.0, SHA c80b8ec2719be26bc0bf1dd758a2361f58019d8f7877038b785529a425789ce4: each fit rebuilds numerical encoder, model, ensemble preprocessor and clears model_kv_cache_; transform fits support only. Column embedding has embed_with_test=False, preventing test-to-context statistics. Runtime query-batch and reset checks still required. Official repo jingang/TabICL is public, modelBSD3; the earlier guessed repo401 was an incorrect path, not evidence of gated access.",
+      "overlap": "TabPFN/TabICL classification of frozen embeddings and support-aware rules are already established. This run is only a capability gate. No context-scaling or attention-temperature novelty claimed."
+    },
+    {
+      "title": "MultiModalPFN: Extending Prior-Data Fitted Networks for Multimodal Tabular Learning",
+      "status": "CVPR2026 main conference, accepted CVF PDF",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Kim_MultiModalPFN_Extending_Prior-Data_Fitted_Networks_for_Multimodal_Tabular_Learning_CVPR_2026_paper.pdf",
+      "pdf_sha256": "74ff5cbc4f351bb73fe94f7357e8c97861e84f9c10f2237a403db21e7076a75c",
+      "read": "Accepted PDF3.1-3.4 and4.1 dataset table; not full results/proofs.",
+      "method": "Frozen DINOv2-B CLS/ELECTRA embeddings feed trained projectors, PFN backbone and decoder. Gated MLP expands CLS into tokens; learned query cross-attention balances modality token counts.",
+      "boundary": "The PFN is trained, not a training-free25-label medical comparator. Main train counts are in the thousands;10%low-data still generally hundreds. Expanding a singleCLS cannot restore spatial information it discarded."
+    },
+    {
+      "title": "When Tabular Foundation Models Transfer Across Modalities: A Systematic Evaluation Across95Datasets,7Modalities,andTwoRegimes",
+      "status": "June2026 arXiv preprint, venue unverified",
+      "url": "https://arxiv.org/html/2606.02106v1",
+      "read": "Sections1-3.1 and selected4.1-4.3, not full appendix.",
+      "method": "Same-feature comparisons, ETF-trained depth4 projection and conditional choice of representation/head.",
+      "boundary": "Many panels show no benefit; its regime predictor includes tuned baseline validation accuracy. That is not a query-label-free oracle for25supports, and its tuned projection is not adopted here."
+    },
+    {
+      "title": "Can Tabular In-Context Learners Generalize to Biomolecular Property Prediction?",
+      "status": "2026 CSIRO preprint, venue unverified",
+      "url": "https://arxiv.org/html/2606.31126v1",
+      "read": "Sections1-3, opening4,5experimentalsettings and selected6; not all supplementary tables.",
+      "transferable": "Synthetic-task pretrained classifiers/regressors can work on fixed representations from unrelated domains, motivating a same-feature source check.",
+      "boundary": "Protein regression/binary settings and sample sizes8/16/32/64 do not prove5-way5-shot image performance. Main monotone best-so-far envelopes over sample size are not raw per-size means."
+    }
+  ],
+  "decision": "One fixed source-only5-shot capability test, with nested10-shot descriptive check, full-feature and preprocessing-matched ridge controls. This deliberately addresses low-context transfer uncertainty; no targets or projector training unless all preregistered source gates pass."
+}

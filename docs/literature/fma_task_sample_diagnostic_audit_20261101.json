@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-01",
+  "status": "static_code_and_literature_audit_only_no_experiments",
+  "workspace_commit": "751a9e11c68ae78d0b21a3152495f04ae60ba92a",
+  "upstream_commit": "af6c544c25cd56c775cc4b80686f746f0c50e93a",
+  "scope": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "source_hashes": {
+    "main.pdf": "6ccbf003e6ff909090b299132614dd7b47bad629d1b39b99ab6c8c6d9fc80df1",
+    "supp.pdf": "1ffb58e6af1036f4fff7800424a78b06383a019029dacd4ba360b98805c6827d",
+    "main_traditional_setting.py": "8defb89fb5eb7e0611148bc49c806d9f744ad6f79928002fcb40d21155dd26dc",
+    "main_extreme_setting.py": "f55f056d344fc11875afda12cdeac3782b6ce18e476cd977143aeba9407f0d77",
+    "vision_transformer.py": "ed40c780c1a5640274625055283263e8a011355b6f86d68f45b36166cd38dcd2",
+    "MAE_decoder.py": "5a5a4161c13052f0b86ac255e5ce8892597bb6fc9ea2f1ae362d5720869b7fe1",
+    "io_utils.py": "ec55f98ffdb8ea30151d2d97672a2f28fda2084f850bdd98e6eb79df663dd155"
+  },
+  "verified_code_facts": [
+    {
+      "fact": "Both reconstruction target expert and DGA branches receive gradients; reconstruction is directionally asymmetric, not stop-gradient teacher learning.",
+      "source": "main_traditional_setting.py:254-298"
+    },
+    {
+      "fact": "DGA is per-image CLS-to-patch cosine vector MSE, not an inter-image or inter-class graph.",
+      "source": "main_traditional_setting.py:276-290"
+    },
+    {
+      "fact": "Traditional training uses 100 epochs, batches of 4, support only, then refits LogisticRegression; transductive readout is separate.",
+      "source": "main_traditional_setting.py:139-185,244-302"
+    },
+    {
+      "fact": "Traditional entry uses vit_small patch8; parser default feature_size512 conflicts with actual embedding384. Must explicitly configure384 rather than treat default-run failure as scientific evidence.",
+      "source": "main_traditional_setting.py:202-225; vision_transformer.py:287-292; io_utils.py:12"
+    },
+    {
+      "fact": "get_intermediate_layers and get_last_selfattention pass prepare_tokens tuple to blocks. A future probe must extract raw branch explicitly; do not execute these unmodified helpers.",
+      "source": "vision_transformer.py:254-280"
+    },
+    {
+      "fact": "Default dropout and stochastic depth are zero. Traditional test missing explicit eval is not alone evidence of result corruption. Future diagnostics should declare eval state.",
+      "source": "vision_transformer.py:136-159; main_traditional_setting.py:139-145,300-302"
+    }
+  ],
+  "new_competing_explanation": {
+    "name": "agreement_without_discriminative_structure",
+    "status": "analytical_possibility_not_observed_failure",
+    "identity": "mean((gF-gT)^2)=(mean(gF)-mean(gT))^2+mean(((gF-mean(gF))-(gT-mean(gT)))^2)",
+    "interpretation": "Lower graph MSE may reflect mean agreement or spatial flattening. Neither proves retention of class evidence. CE can still classify from other feature directions, so graph flattening is not necessarily whole-feature collapse.",
+    "required_recordings": [
+      "raw DGA MSE",
+      "mean-offset term",
+      "centered residual term",
+      "per-image spatial variance for each branch",
+      "across-image graph variability",
+      "expert and foundation held-out accuracy",
+      "MCR target feature norms and variability"
+    ],
+    "non_domain_inspiration": {
+      "paper": "Emerging Properties in Self-Supervised Vision Transformers",
+      "url": "https://arxiv.org/abs/2104.14294",
+      "sections": [
+        "3.1 Avoiding collapse",
+        "5.3"
+      ],
+      "transfer": "Audit target diversity alongside agreement; do not transplant centering, sharpening or EMA without evidence. DINO collapse experiments do not establish FMA collapse."
+    }
+  },
+  "plan_refinements": {
+    "previous_plan_status": "Unexecuted plan; this audit refines interpretation, not experimental results.",
+    "pilot": "4 domains x 1 fixed class set x 2 disjoint 5-shot supports x 2 seeds x 2 conditions =32 training configurations. Each configuration contains two branches.",
+    "conditions": [
+      "independent CE branches",
+      "original FMA CE+MCR+DGA"
+    ],
+    "query": "Common untouched 15 images per class; opposite support used for post-training audit only.",
+    "primary": "Paired final-epoch inductive query accuracy FMA minus independent foundation branch, with corrections and harms.",
+    "checkpoints": "0,25,50,100 for diagnosis only; final100 fixed readout.",
+    "controls": [
+      "separate random streams for initialization, batches, masks and audit",
+      "same image comparisons across support models, not raw spatial index matching between distinct images",
+      "globally permuting class names is NOT a wrong-task control",
+      "no posthoc expert swap as causal test because of coadaptation",
+      "no hyperparameter or checkpoint selection from audit/query outcomes"
+    ],
+    "precision": "Four class sets are four domain-specific pilot clusters, not32 independent task replications. Report seeds separately; do not claim robust four-domain significance from32 fits. Additional confirmation size must be justified from precision and resource budget.",
+    "claims": "Original DINO FMA diagnosis first; CLIP CoOp+LoRA with SDR off requires its own subsequent controlled evidence. Imported baseline includes CoOp LoRA SDR.",
+    "continue": "Support-specific graph effects exceeding seed variation plus an extra held-out discriminative deficit under FMA support deeper causal investigation, not a completed mechanism claim.",
+    "falsifiers": [
+      "generalizable expert and foundation gains without extra seen/unseen deficit contradict sample-specific harmful transfer in tested setting",
+      "weak expert with consistent foundation gains contradicts the inference that expert weakness makes transfer harmful",
+      "graph flattening without novel-image harm does not establish the proposed failure",
+      "wide uncertainty or one class set per domain is inconclusive, not broad rejection"
+    ],
+    "execution": "No experiment, neural forward, GPU work or resource-budget extension authorized by this artifact."
+  },
+  "prior_goal_turn_classification": "progress: completed official paper/code verification and changed diagnostic design; no empirical FMA result exists"
+}

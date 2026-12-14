@@ -1,0 +1,30 @@
+{
+  "study": "Audit independent image binding of teacher true-class mass and conditional non-target relations",
+  "date": "2026-10-24",
+  "source_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "previous_reading": "docs/literature/source_new_image_teacher_correction_scope_20261024.json",
+  "old_different_factorial": "experiments/configs/kd_binding_factorial.json",
+  "four_part_card": {
+    "failure": "The fixed CE+KL Qwen student gains some teacher-exclusive new-image corrections but loses label-only repairs, including teacher-correct cases. Original versus within-class full-row shuffle changes true-class mass and conditional non-target relations together.",
+    "competing_mechanisms": [
+      "Image-bound teacher true-class confidence interferes with supervised repairs while conditional relations remain useful.",
+      "Conditional relation binding, or its interaction with confidence, accounts for the tradeoff instead.",
+      "Shared neural optimization/readout effects remain; target statistics alone will not explain finite classification."
+    ],
+    "targeted_diagnostic": "Use the exact archived 512 source tasks and within-class donors. Factor q into a=q_y and r=q_non_y/(1-a). Construct original/original, original/shuffled, shuffled/original and shuffled/shuffled bindings without recentering, temperature adjustment or probability renormalization.",
+    "falsifiers_and_limits": [
+      "This audit checks the manipulation, not a teacher-learning mechanism or classification benefit.",
+      "A failed mass/conditional matching identity blocks this implementation, not the research direction.",
+      "Hybrid targets generally leave the fixed-radius teacher-logit manifold; report this explicitly. Matching all target geometry while independently exchanging these factors is not promised.",
+      "These are controls based on existing KD probability decompositions, not a new method. No training follows automatically from a large target difference."
+    ]
+  },
+  "source_data": "Only archived source training schedules; no target images, new image features, source-validation predictions or target query outcomes opened.",
+  "conditions": ["C_original_R_original", "C_original_R_shuffled", "C_shuffled_R_original", "C_shuffled_R_shuffled"],
+  "score_scale": 4,
+  "labels": "Known source query class labels, five rows per local class. Donors stay in the same class and same task.",
+  "analysis": "Verify probability simplex, exact factor attachment, original/full-shuffle replay, per-task/class marginal factor multisets, noncommuting interaction, and uniform hard+soft mixture correct-class rank. Report conditional changes and centered-log probability norms; no finite-training inference from gradient/target algebra.",
+  "budget": {"CPU_seconds": 90, "CPU_threads": 2, "GPU_seconds": 0, "new_fits": 0, "downloads": 0},
+  "new_method_claim": false,
+  "goal_complete": false
+}

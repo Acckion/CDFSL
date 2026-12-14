@@ -1,0 +1,140 @@
+{
+  "study": "same_frozen_vlm_head_evidence_and_head_selection_after_joint_clip",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261019T104215_471246Z_semantic_compatibility_evidence",
+  "model_folder": "experiments/weights/Qwen3-VL-2B-Instruct_89644892e4d8",
+  "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episode_ids": [
+    0,
+    1
+  ],
+  "scope": "Existing-model representation diagnosis, not a full HEC reproduction, new head-selection invention or architecture-matched CLIP claim. Same frozen2B/NF4/224pxobserver; previous anonymous-context and named-category-score candidates remain stopped.",
+  "questions": [
+    "Does the frozen model retain useful class information in its attention-head outputs despite weak medical category-name scores?",
+    "Do support-ranked heads provide extra utility beyond all-head or random-head ensembles?",
+    "Does any such information improve the already jointly adapted CoOp+LoRA classifier?"
+  ],
+  "prompt_views": {
+    "TC": "What is the object in this image? Answer in one word.",
+    "DC": {
+      "CropDiseases": "What crop species and disease condition are shown in this image? Answer with the category only.",
+      "EuroSAT RGB": "What land-use or land-cover category is shown in this image? Answer with the category only.",
+      "ISIC 2018 Task 3": "What skin lesion type is shown in this image? Answer with the category only.",
+      "ChestX": "What chest X-ray finding is shown in this image? Answer with the category only."
+    }
+  },
+  "information": "One image plus a fixed task/domain question only, no class names, labels, descriptions, demonstrations or other query images. Domain identity is extra declared task metadata, supplied identically for all DC features.",
+  "preprocessing": "Exactly original Resize257square bilinear/CenterCrop224RGB then nativeQwen normalization;14x14grid,49merged tokens/image. Batch5leftpadding, lastnonpadding assistant-prefill token. No crop/resolution/precision/order/prompt sweep.",
+  "features": {
+    "V": "Mean of49final visual merger tokens, unit normalize. Must match bit-exactly across TC/DC on the same image.",
+    "L": "Final normalized language hidden state at last assistant-prefill token, unit normalize.",
+    "H": "For all28language layers, capture self_attn.o_proj input at lasttoken, reshape16heads x128dimensions, normalize each head. No attention intervention or generated text. These are pre-output-projection attention-value mixtures, not semantic role annotations.",
+    "storage": "Raw FP32 captures of BF16 tensors/visual mean. Normalize each head or single vector in float64 immediately before supervised readout; raw feature files retain numerical evidence."
+  },
+  "HEC": {
+    "heads": 20,
+    "tau": 10.0,
+    "cov_reg": 1.0,
+    "covariance": "Within-class residual covariance divided byn-1. Precision D*pinv(RTR+trace(cov)*I), exactly public HECSV formula. Algebraically use a dual solve in float64; precision0 when covariance is exactlyzero, matching pinv0.",
+    "ranking": "Mean support probability of true class after GDAsoftmax/tau, resubstitution ranking as in paper; stable ascending head index breaks exact score ties.",
+    "prediction": "Mean class posterior over selected heads. Also all448heads and mean of5individual random20head classifiers. No bestseed or random-score ensemble.",
+    "random_seeds": [
+      83451,
+      83452,
+      83453,
+      83454,
+      83455
+    ],
+    "official_reference_tree": "0e282e13ff505c59689b77df6498818f27d52d37"
+  },
+  "support_screen": {
+    "images": 200,
+    "fit": "For each held support, all head statistics, ranking, selection and other feature classifiers recomputed on the other24only. No head selected using the held label. V/L/frozenCLIP use support-centeredRMS-normalized ridge lambda1 and free intercept. V/L/frozenCLIP also receive the same empirical-Bayes shared-covariance GDA readout (tau10); all single-vector classifiers are refit on24 only.",
+    "gates_each_branch": {
+      "macro_accuracy_min": 0.45,
+      "minimum_medical_domain_accuracy": 0.24,
+      "frozen_global_CLIP_LOO_errors_corrected_minimum": 12
+    },
+    "branches": [
+      "DC_ALL",
+      "DC_HEC"
+    ],
+    "conditional_query": "Only if at least one independently registered branch passes. Record eligibility per branch; a branch that failed support cannot be promoted from query outcomes. Otherwise stop before originalquery inference."
+  },
+  "query_screen": {
+    "images": 600,
+    "native": "Archived100step jointCoOp+bothencoderLoRA,SDRoff, no new fit.",
+    "fusion": "Each5classscore vector centered across classes and L2normalized per query. Equal mean with normalized native joint logits. Uses no query labels or other query images; no learned fusion coefficient.",
+    "co_primary_E": "J_DC_ALL: any head-bank evidence beyond nativeJ and matched ordinary readouts J_DC_V, J_DC_L, J_F0.",
+    "co_primary_R": "J_DC_HEC: selected heads additionally beat J_DC_ALL and mean individual J_DC_RANDOM20.",
+    "secondary": "TC/DC prompt effect and HEC/ALL standalone accuracies; no new winner promotion. Duplicate joint score fusion preserves every native prediction.",
+    "gates_all_required": {
+      "native_gain_min_pp": 1.0,
+      "gain_over_each_ordinary_readout_min_pp": 0.5,
+      "selected_gain_over_all_and_random_min_pp": 0.5,
+      "all_family_adjusted_CI_lowers_strictly_positive": true,
+      "positive_domains_vs_native_min": 3,
+      "worst_domain_vs_native_min_pp": -1.0
+    },
+    "statistics": {
+      "bootstrap_samples": 4000,
+      "seed": 83456,
+      "two_co_primary_Bonferroni_CI_level": 0.975,
+      "CI_quantiles": [
+        0.0125,
+        0.9875
+      ],
+      "unit": "Episode paired within each of4domains,2development episodes/domain. Random-control means use five-scaled integer correct counts."
+    },
+    "ordinary_controls": [
+      "J_DC_V",
+      "J_DC_L",
+      "J_F0",
+      "J_DC_V_GDA",
+      "J_DC_L_GDA",
+      "J_F0_GDA"
+    ]
+  },
+  "budget": {
+    "GPU_count": 1,
+    "GPU_total_seconds_including_all_loads_smokes_hashes": 900,
+    "GPU_memory_limit_GiB": 5,
+    "minimum_free_GiB": 5.5,
+    "CPU_threads": 2,
+    "CPU_prepare_max_seconds": 120,
+    "CPU_support_analysis_max_seconds": 240,
+    "CPU_query_analysis_max_seconds": 120,
+    "CPU_independent_audit_max_seconds": 300,
+    "extra_downloads": 0,
+    "new_neural_fits": 0,
+    "CPU_math_smoke_max_seconds": 30
+  },
+  "technical_smoke": "Native language outputs with/without nonmutating hooks bit-exact; repeated feature extraction bit-exact. Feature shapes/finiteness and image token positions verified. Visual merger vectors match across prompts. Independent official-classifier AST parity on synthetic and real head subsets before interpreting classification. No tolerance or scientific setting relaxed after failure.",
+  "limits": [
+    "PublishedHEC uses larger other LVLMs and different image processing; adaptation to this existing2Bobserver is explicitly separate.",
+    "No claim that heads represent verified medical attributes or common semantic roles.",
+    "HEC support soft-accuracy uses resubstitution; the outer leave-one-out diagnosis is an additional strict evaluation, not the published support ranking score.",
+    "External pretrained knowledge/compute differs from CLIP; a gain would first show available evidence, not a new comparison mechanism.",
+    "Two reused episodes/domain, unknownpretrainingoverlap, image-levelbenchmark not patient/lesion holdout.",
+    "A failedfixedreadout doesnot ruleout all hiddenrepresentations or a trainedreranker; noautomatic headcount,temperature,prompt ormodel search."
+  ],
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "seeds": {
+    "model_initialization": 2122,
+    "random_heads": [
+      83451,
+      83452,
+      83453,
+      83454,
+      83455
+    ],
+    "bootstrap": 83456
+  }
+}

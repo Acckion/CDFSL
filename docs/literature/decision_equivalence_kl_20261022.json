@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-22",
+  "active_scope": "Qualify actual finite-student mismatch before selecting a normalizedKD control;no new training selected.",
+  "papers": [
+    {
+      "title": "Learnability-Driven Knowledge Assimilation for Class-Incremental Semantic Segmentation",
+      "method": "LDKA",
+      "venue": "ICML2026,officialPMLRverified",
+      "official": "https://proceedings.mlr.press/v306/zhang26jo.html",
+      "accepted_PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhang26jo/zhang26jo.pdf",
+      "PDF_sha256": "c1a40919fa3fb48cee9ed9e8c8156f0f32f689a99502618b54cc73f54055f0a6",
+      "local_read_copy": "/tmp/cdfsl-ldka-lzqd54bk/paper.pdf",
+      "read_scope": "AcceptedPDFsections3.1-3.2,4.1-4.4,opening5.1andAppendixC.9-C.11Algorithms1-2. Not full experimental supplement or reproduction. Web PDF content-type unsupported;downloaded exact primaryPDF and extracted text withpdftotext.",
+      "coverage": "Low-margin optimization under old-knowledge preservation,progressive pixel weighting,perturbation stabilization and confusion-weighted class-token separation are already highqualityprior.",
+      "transfer_boundary": "Their true/pseudo-pixel margins and epoch-level confusion matrix need supervision not provided by25supportimages;Uteacherlabels are not groundtruth. A local stability-radius approximation is not a finite-training causal guarantee.",
+      "implementation_reading_caution": "AppendixC.11usesnorm of the gradient of squared decoded-feature discrepancy. Under the stated plain squaredMSE definition that norm penalty is a constant multiple of MSE;doublebackprop does not alone prove a distinct curvature penalty. Perturbations propagated through a nonlinear decoder are separate and need not be constant. No author-code audit or whole-method failure claim."
+    },
+    {
+      "title": "Logit Standardization in Knowledge Distillation",
+      "venue": "CVPR2024",
+      "primary": "https://arxiv.org/html/2403.01427",
+      "read_scope": "Reuse prior complete author-method4.1-4.3 reading recorded in candidate_partition_target_scope_20261022.json.",
+      "coverage": "Per-model logit scale freedom and misleading rawKD fidelity already motivate a normalizedKD baseline. A scalar-equivariant fidelity audit is a scoped diagnostic,not a novel distillation recipe."
+    },
+    {
+      "title": "Distillation of Large Language Models via Concrete Score Matching",
+      "venue": "ICLR2026",
+      "primary": "https://arxiv.org/html/2509.25837v3",
+      "read_scope": "Reuse prior3.1-3.2reading of pairwise logit residuals and weighted-centering gradients.",
+      "coverage": "Shift-invariant relative scores and flexible pair weights are priorart. Positive scalar invariance of our unit-logit operating readout is a separate property."
+    }
+  ],
+  "research_question": "Distinguish a rawKD scale penalty that changes no deployed decision from a comparison-direction mismatch;neither component alone proves a neural learning cause.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

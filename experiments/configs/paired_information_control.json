@@ -1,0 +1,22 @@
+{
+  "study": "same_checkpoint_visual_control_for_existing_pair_scores",
+  "date": "2026-10-20",
+  "pair_run": "experiments/runs/20261019T224956_516702Z_pretrained_pair_comparator_source",
+  "visual_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "feature_run": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping",
+  "source_scope": "Exactly old miniImageNet validation256images,16classes,128anchors,256positive/CLIP-mined-hardnegative pairs. No new pair sampling, image/model forward or training.",
+  "target_datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "primary": "Old Qwen3-VL-2B-Instruct fullBF16 two-image yes-minus-no rawlogit ranking, unchanged",
+  "controls": ["same Instruct checkpoint independent visual-merger mean2048 cosine", "existing frozenCLIP cosine", "existing frozenDINO CLS cosine"],
+  "features": "Normalize each independent image feature inFP64 then dot. Qwenvisualmean49BF16merger tokens, FP32mean, cachebatch5. Existing language weights were NF4 but language layers never executed and visual was explicitly excluded from quantization; paired fullLM was fullBF16. Model manifest/revision must match exactly. No claim of exactbatch5-versus2 numerical forward parity or matched task-specific training.",
+  "input_parity": "Verify original256raw sourceimage hashes/array_ids/crops, exact pool order and matching model manifest. Reconstruct all53old validation pixel batches (including5image smoke) with local Instructprocessor; reconstruct all256pair pixel hashes from localRerankerprocessor per-image tensors. Require corresponding Instruct/Reranker pixel outputs exactly equal and all original hashes reproduced. No network fallback or model loading.",
+  "outcome": "Within each128anchor, scorepositive>negative wins1, equality.5, otherwise0. Equal16sourceclass macro. This is conditional pair-ranking, not standard5way classification or target accuracy.",
+  "screen": {"pair_accuracy_min_percent": 75, "minimum_gain_vs_own_visual_pp": 5, "minimum_gain_vs_CLIP_DINO_pp": 3, "all_paired_CI95_lower_positive": true, "minimum_source_classes_nonnegative_vs_own_visual": 12},
+  "statistics": {"bootstrap_draws": 4000, "seed": 83930, "unit": "paired16source-class clusters,8anchors each; fixed previously used candidate corpus"},
+  "audit": "Rebuildanchors from fixed oldselectionseed83861 and sourceCLIPhardnegative rule. Independently reconstruct all cosine scores using per-pair einsum, all cached fullLM logits and classcluster statistics/gates. Scoretolerance1e-12; allow order disagreement only when both primary/audit margins<=1e-12, retain primary and report such numerical boundary cases. No score-dependent filtering.",
+  "budget": {"CPU_total_wall_seconds": 180, "CPU_threads": 2, "GPU_seconds": 0, "new_model_forwards": 0, "new_neural_fits": 0, "new_model_or_data_downloads": 0},
+  "target_data_used": false,
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "decision": "This is a missing-control audit, not promotion of the prior Instruct control. The stopped Reranker candidate and its gates remain unchanged regardless of outcome. Failure rejects using the old strong pair score as evidence of an incremental advantage over these independent representations. Passing would only motivate a separately registered fresh-source study, not target expansion or a claim that cross-image attention is the isolated cause. No prompt/model/subset/threshold/seed search or new reranker is automatically authorized by this screen."
+}

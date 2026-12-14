@@ -1,0 +1,63 @@
+{
+  "study": "PACO official regional attribute observer replacement",
+  "seed": 0,
+  "previous_config": "experiments/configs/paco_switch_execution.json",
+  "previous_result": "experiments/results/paco_criterion_switch_20261015.json",
+  "previous_run": "experiments/runs/20261015T133724_199474Z_paco_switch_pilot",
+  "paco_source": "experiments/vendor/paco",
+  "paco_commit": "cdefd3198773f7d7cad26478e311ce563c200326",
+  "detectron2_source": "experiments/vendor/detectron2-paco",
+  "detectron2_commit": "0703e08a5f589f7503a3fbfce41309c80204eec8",
+  "checkpoint": "experiments/weights/paco_vit_l_fpn_lvis.pth",
+  "checkpoint_bytes": 4165238749,
+  "checkpoint_url": "https://dl.fbaipublicfiles.com/paco/models/vit_l_fpn_lvis.pth",
+  "official_config": "configs/mask_rcnn_configs/vit_l_attr_fpn_100_ep.py",
+  "training_scope": "Official model-zoo PACO-LVIS-only train checkpoint. MAE ImageNet backbone initialization. No checkpoint selection in this study; full PACO train supervision exceeds old 600-image observer.",
+  "observer": {
+    "trainable_parameters": 0,
+    "input": "full original RGB image, official ResizeShortestEdge(1024,1024), official normalization and square padding1024, existing object box transformed by same resize",
+    "modules": ["backbone", "roi_heads.attr_pooler", "roi_heads.attr_head", "roi_heads.attr_predictor"],
+    "exclude": ["object detection", "mask prediction", "ground-truth object category", "ground-truth attributes", "task criterion ID"],
+    "groups": [[30,40],[55,57]],
+    "conditional_probability": "pair softmax from official logits; algebraically P(value)/(P(a)+P(b)); save full group probabilities and pair mass without filtering",
+    "head_outputs": 59,
+    "shared_input": "same float64 [1-p_text,p_text,1-p_transparent,p_transparent] to every classifier"
+  },
+  "classifier": {
+    "primary_ridge_lambda": 1.0,
+    "unchanged_selector": "support leave-one-out squared error for two group-specific lambda1 ridge fits; ties average; refit with all support",
+    "ordinary_ridge_loo_lambdas": [0.1,1.0,10.0],
+    "ordinary_ridge_loo_tie": "smallest lambda within1e-12 of minimum support LOO error",
+    "query_labels": "reporting only, after predictions serialized",
+    "reset_between_episodes": true
+  },
+  "budget": {
+    "checkpoints": 1,
+    "full_inference_configurations": 1,
+    "training_runs": 0,
+    "device": "cpu",
+    "cpu_threads": 8,
+    "max_forward_wall_seconds": 1800,
+    "max_gpu_seconds": 3600,
+    "smoke_images": 4,
+    "validation_images": 40,
+    "test_images": 128,
+    "batch_size": 1
+  },
+  "decision": {
+    "primary_gain_pp_vs_fixed_ridge": 3.0,
+    "primary_paired_ci_lower_above_zero": true,
+    "correct_switch_gain_positive": true,
+    "report_same_comparison_vs_support_tuned_ridge": true,
+    "measurement": "per-attribute label agreement and Brier; report measurement-error claims only with independent scope-aligned human reference",
+    "no_new_sweeps_after_failure": true
+  },
+  "semantic_audit": {
+    "independent_human_review": "pending; no independent reviewers available in this execution",
+    "known_annotation_scope_conflicts": "audit all selected test objects versus linked parts before new observer inference; not an annotation-error estimate",
+    "labels_or_manifests_changed": false,
+    "clear_subset_policy": "no clear subset or human-clean measurement claim without completed independent review; no prediction-based filtering"
+  },
+  "scope": "Exploratory follow-up on an already analyzed PACO test panel; known two criteria, not unseen criteria or four-target transfer.",
+  "target_datasets_used": []
+}

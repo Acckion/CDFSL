@@ -1,0 +1,19 @@
+{
+  "study": "Eligibility of observed factors and paired inputs for class-evidence diagnosis",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "scope": "Data/provenance and image-pair eligibility only. Same8 development tasks, three disjoint25-image support sets and75 fixed queries/task. No prediction files read, no classification results, new model or causal shortcut conclusion.",
+  "before_outcomes": "Freeze this input audit before reading its pairing, metadata-diversity or pixel-difference outcomes. The old support/seed classification results were already inspected historically and remain development data.",
+  "inputs": {
+    "CropDiseases": "Read existing immutable datasets/raw/PlantVillage.zip. Match segmented twins in the same class by unique UUID, or normalized basename when UUID unavailable. Record missing/ambiguous cases explicitly; never choose a substitute. Decode only requested twins. Compare dimensions and original RGB against segmented RGB on a fixed operational foreground core.",
+    "ISIC 2018 Task 3": "Read existing HAM10000segmentation ZIP; match exact image IDs and report dimensions and binary-mask validity. Lesion masks do not establish that surrounding skin is irrelevant to diagnosis.",
+    "ChestX": "Join exact filenames to existing Data_Entry_2017.csv. Verify labels; report observedAP/PA counts, same-view support classes, opposite-view queries, and public deidentified-patient overlap. Do not infer that view is non-semantic or that a view-response association is a shortcut.",
+    "EuroSAT RGB": "Check indexed RGB inputs and current annotation inventory. Do not designate a background or invent factor annotations for scene classes."
+  },
+  "pixel_audit": "Operational Crop core: any segmented RGB channel>8 followed by one3x3minimum-filter erosion. Record core area, mean/median/95th-percentile absolute RGB difference and mean channel shifts. Threshold is fixed, not adjusted to pass; no image is declared semantically valid from this mask or from pixel similarity alone.",
+  "pair_keys": "Prefer canonical36-character UUID within exact class. If no UUID exists, remove an optional UUID prefix and the literal_final_masked suffix, casefold the remaining stem. Ambiguous suffix matches remain ambiguous. Every matched member has its own SHA256 and ZIPCRC.",
+  "manual_preview": "Extract only the first selected Crop image per local class in task0 and its unique paired member, at most5pairs, before model outputs. Preserve original encoded bytes. These are previews, not a representative semantic-mask audit or an accuracy-selected subset.",
+  "budget": {"GPU_seconds": 0, "new_encoder_forwards": 0, "new_neural_fits": 0, "CPU_threads": 2, "wall_seconds": 120, "memory_GiB": 1, "downloads": 0},
+  "falsifiable_use": "A pure background intervention requires preserving original foreground content and validating the foreground boundary. If supplied twins alter foreground appearance, do not treat direct twin replacement as a background-only counterfactual. Missing annotations or invalid interventions mean the proposed diagnosis is unidentifiable with those inputs, not that the research hypothesis is false."
+}

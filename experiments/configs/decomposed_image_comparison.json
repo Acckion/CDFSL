@@ -1,0 +1,29 @@
+{
+  "study":"same_observer_two_image_comparison_versus_independent_features",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261019T113028_467488Z_vlm_head_evidence",
+  "model_folder":"experiments/weights/Qwen3-VL-2B-Instruct_89644892e4d8",
+  "model_revision":"89644892e4d85e24eaac8bacfd4f463576704203",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "scope":"DeCoDe-inspired prerequisite interaction diagnosis, not a new comparison method, a full paper reproduction or evidence that a class-pair rule has been learned. All-head and selected-head candidates from the prior study remain failed; their predictions are controls only.",
+  "hypothesis":"A pretrained two-image comparator may expose useful discrimination beyond independent-image representations, even though the previous20support-image label-binding interface failed. A gain over a weak cosine control alone is insufficient.",
+  "model":"ExistingQwen3VL2B, NF4 language/BF16 vision+lmhead, SDPA, frozen; native257resize224center crop and49mergedtokens/image; no new weights, training, crop, precision or prompt search.",
+  "prompts":{
+    "CropDiseases":"Do these two images show the same crop species and the same disease or healthy condition? Reply with exactly one lowercase word: yes or no.",
+    "EuroSAT RGB":"Do these two images show the same land-use or land-cover category? Reply with exactly one lowercase word: yes or no.",
+    "ISIC 2018 Task 3":"Do these two images show the same skin lesion type? Reply with exactly one lowercase word: yes or no.",
+    "ChestX":"Do these two chest X-ray images show the same main radiographic finding? Reply with exactly one lowercase word: yes or no."
+  },
+  "information":"Exactly two images and one fixed dataset-domain question per call. No category names, labels, descriptions, demonstrations, other query images or true query candidate pruning. Dataset identity is declared extra task metadata, as in the previous DC controls.",
+  "representative":"For each class choose the actual support image closest by cosine to the unit-normalized mean of unit Qwen visual vectors. Stable lowest support position breaks ties. All200support outer-LOO cases select representatives from the other24only; original query cases select from all25. Image representation and selection are label-supervised only on allowed support.",
+  "scores":{"primary":"For each candidate, average over both image orders the logsumexp(yes,Yes)-logsumexp(no,No) next-token contrast. Argmax across five candidates. No fitted scorer.","secondary":"Mean raw Yes-token logit over both orders; report only, no winner promotion.","fusion":"Center and unit-normalize five scores per image, equal mean with normalized native joint scores. Exactly zero auxiliary contrast maps to zero vector and preserves native argmax; explicitly declared abstention, no learned gate.","negative":"Cyclically permute candidate scores by offsets1,2,3,4; mean of individual fusion correct counts, not best offset or a score ensemble."},
+  "support_screen":{"cases":200,"protocol":"Each image is held out once; it is excluded before representative selection. Compare pairwise direct predictions with identical-representative visual cosine and archived strictly nested independent readouts. No jointly adapted in-sample support predictions.","gates_all_required":{"macro_accuracy_min":0.45,"minimum_medical_domain_accuracy":0.20,"macro_regret_vs_visual_GDA_max":0.10,"visual_GDA_errors_corrected_minimum":10,"median_native_yes_no_probability_mass_min":0.90},"limits":"Viability/complementarity screen, not a reliable estimator of final joint-fusion gain. Failure stops this fixed interface only."},
+  "conditional_query":{"positions":[25,26,40,41,55,56,70,71,85,86],"cases":80,"selection":"First two existing queries per class in each frozen episode, fixed before any new pair inference. Reused development images, not confirmation.","primary":"J_PAIR","controls":["native","J_DC_V","J_DC_V_GDA","J_DC_L","J_DC_L_GDA","J_DC_ALL","J_DC_HEC","J_F0","J_F0_GDA","J_COS_MEDOID","J_PERMUTED_mean"],"gates_all_required":{"native_gain_min_pp":2.5,"gain_over_each_other_control_min_pp":1.25,"every_paired_CI95_lower_strictly_positive":true,"positive_domains_vs_native_min":3,"worst_domain_vs_native_min_pp":-5.0},"statistics":{"bootstrap_samples":4000,"seed":83460,"unit":"Paired episode resampling within each domain,2episodes/domain,10queries/episode; four-permutation means use integer correct counts scaled by4."}},
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_load_smokes_hashes_and_support_analysis":900,"GPU_memory_limit_GiB":5,"minimum_free_GiB":5.5,"batch_size":10,"CPU_threads":2,"CPU_prepare_max_seconds":120,"CPU_independent_audit_max_seconds":180,"extra_model_downloads":0,"new_neural_fits":0},
+  "infrastructure":"Cache native processor pixels per image on CPU. Reconstruct only the deterministic fixed224px native token/pixel batches. Before GPU use, exact equality with full native processor on every task's support and query sample; no altered processor, model or visual field.",
+  "smoke":"Native binary word-following batch with two images, repeated semantic batch bit-exact, all parameter hashes frozen, batch grid10x2x[1,14,14],980image tokens, all runtime/source hashes retained.",
+  "seeds":{"model_initialization":2122,"bootstrap":83460},
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,
+  "stop":"If support fails, no originalquerypair inference. If query fails matched unary controls, stop this comparator; no prompt/medoid/shot/temperature/model search. A positive result is a capability lead requiring new tasks and a mechanism beyond the existing DeCoDe method."
+}

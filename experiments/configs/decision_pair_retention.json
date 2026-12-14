@@ -1,0 +1,36 @@
+{
+  "study": "Locate actual teacher comparison loss in the same native decision context",
+  "date": "2026-10-22",
+  "status": "development_analysis_rules_fixed_before_new_pair_metrics",
+  "parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "readout_parent_result": "experiments/results/decision_readout_contract_20261022.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "tasks": "The four previously used ep04 tasks only; S25/U40/E35. No independent confirmation.",
+  "conditions": ["teacher_reference", "native_rank_teacher_confidence"],
+  "splits": ["U40", "E"],
+  "failure": "The actual five-function mean teacher provides corrections with the fixed historical unit-logit fusion, but the actual teacher-supervised student does not preserve all of them.",
+  "question": "Do teacher-relative class comparisons already fail on U, or mostly on E? On changed decisions, is the teacher's preferred class ranked below the native winner, merely insufficient to overturn it, or displaced by a third class?",
+  "rules": {
+    "readout": "g(p)=class_center(log(p))/L2_norm; all final scores=(g(native)+g(condition))/2. No new temperature, weights or readout selected.",
+    "pair": "For each image, a=argmax native, b=argmax historical native+actual-teacher fusion. Define before consulting labels. If a=b, leave the student unchanged.",
+    "failure_partition": "For a!=b and student-fused winner!=b: reversed_pair if gS[b]-gS[a]<=0; insufficient_margin if 0<gS[b]-gS[a]<=gN[a]-gN[b]; third_class otherwise. Also report all winner mismatches, including a=b.",
+    "counterfactual": "On a!=b, change only the unit student's coordinate along n=(e_b-e_a)/sqrt(2) to the actual unit teacher coordinate, preserving the direction of its orthogonal component and unit norm. This is the nearest unit vector satisfying that pair contrast when the orthogonal part is nonzero. It is a query-teacher diagnostic, not a deployable support-only method or a realizability claim.",
+    "controls": "16 fixed random rotations with exactly the same per-image geodesic angle as the pair repair, centered and unit-norm; report all and their mean, never select one. Apply identical rules to the trained native-rank confidence control.",
+    "fidelity": "Report teacher KL, unit-direction MSE, native-context winner agreement, and pair partitions separately on U and E. U is seen during training. S is not treated as held-out validation and is excluded from the primary audit.",
+    "truth": "Freeze every original, repaired and random-control prediction first; use known labels only for subsequent accuracy/rescue/break accounting. Correctness groups are diagnostic and unavailable for deployment."
+  },
+  "competing_mechanisms_and_falsifiers": [
+    "If native-context comparisons already fail on U, correct teacher top1 imitation does not demonstrate execution of the composed decision. If U execution is strong and E weak, a training-only nonacquisition explanation is insufficient.",
+    "If pair repair does not recover the lost corrections, the selected native/challenger comparison is not sufficient; do not immediately register a pairwise loss.",
+    "If matched random rotations provide similar recovery, no comparison-specific attribution is supported by this diagnostic.",
+    "If repair recovers corrections but also introduces comparable breaks, retaining teacher comparisons is not a complete utility-selection solution.",
+    "A repair on E uses teacher outputs at evaluation: even positive results do not prove support can select reliable comparisons, student realizability, a causal optimization mechanism, or classification gains without an inference teacher.",
+    "KL/direction disagreement by itself does not establish the reason for finite training or new-image generalization failure. No rejection of a broad idea from four development tasks."
+  ],
+  "seed": 20261022,
+  "random_controls": 16,
+  "budget": {"CPU_seconds": 60, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_fits": 0, "new_model_forwards": 0},
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

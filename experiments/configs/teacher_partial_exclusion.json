@@ -1,0 +1,86 @@
+{
+  "study": "Can support-calibrated partial teacher exclusions correct native decisions?",
+  "date": "2026-10-22",
+  "parent": "experiments/runs/20261022T100516_163071Z_teacher_head_transport_replication",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "primary_episode_ids": [
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "pilot_episode_id": 4,
+  "data_role": "64olddevelopmenttasks,primary60ep5-19and4ep04contexttasks. S25/75queriesfixed. Not independent confirmation.",
+  "failure_condition": "Whole-teacher probability imitation has no stable gain after strong U fitting;teacher/native fusion can correct cases where both standalone winners are wrong. Absolute teacher uncertainty need not characterize which class alternatives it can exclude.",
+  "competing_mechanisms": {
+    "partial_evidence": "Multi-class teacher sets can exclude the wrong native class while retaining the correct alternative;native decides within remaining classes.",
+    "ordinary_rank_filter": "A same-size raw teacher top-k set provides equal benefit. Then support-calibrated exclusion is not the uniquely useful component.",
+    "singleton_gate": "Only singleton teacher answers help. No added value established for partial ambiguous evidence.",
+    "harm_or_weak_signal": "Native successes are excluded or sets are too broad;teacher set coverage alone does not ensure net correction."
+  },
+  "nonconformity": "For each query and candidate classc,augment25Swithqueryhypotheticallylabeledc. UnitQwenfeaturesarecentered/scaledusingall26featurevectors(noquerylabel). Fitfixedridge0.8withtargetsonehot-.2anduniformprior.2. Scoreeachofthe6classcpointsusingitsleave-one-outprediction,keepingthe26-derivedfeaturetransformfixed. LACscore1-softmax(4*LOOscore)[c]. Thisispermutation-equivariantwithinthe6classcpoints;frozenprefeaturesonly.",
+  "efficient_exact_computation": "One26x26featureGram/hatmatrixperquery;PRESSformula forleave-one-outpredictions.Fixedtransformusesunlabeledqueryfeatures.Thisisfull-conformalhypothesis inference,not extra calibration labels or target query-truth training.",
+  "p_value": "Countamong6classcpointswithscore>=queryscore,dividedby6. Include1e-12conservativenumericaltieallowance. Acceptcwhenp>1/6;integercount>1. Thisisthesmallestnontrivialdeterministiclevelfor5refs,notquery-selectedalpha.Atalpha0.1allclassessurvivebyrankresolution;1shotminp=1/2.",
+  "theory_scope": "Class-conditionalmarginalsetcoverage>=5/6requiresclass-conditionalexchangeabilityandsymmetricfixedscoring,beforefreshsampling.No guaranteeeachsetiscorrect,thatnativeoverridehaslowconditionalrisk,thataccuracyimproves,orcoverageonadaptivelyreuseddevelopmenttasks. No guarantee transfer to a distilled student.",
+  "prediction_rules": {
+    "partial_set": "Keepnativeifnativeclassisaccepted;ifexcluded,choosethehighestnativerankedacceptedclass;emptysetfallsbacktonative.",
+    "same_size_topk": "Usenativewithsamefallbackbutreplaceacceptedsetwithtop|C|classesofthesamequeryteacherLOOprediction.No labels or separate k selection.",
+    "singleton_only": "Override native only whenacceptedsethasexactlyoneclass;otherwise keepnative.",
+    "teacher_raw": "ArgmaxofthequeryLOOpredictionwithall25supportlabels;26featuretransformisretained.",
+    "historical_teacher_fusion": "Existingnative+mean4shotteacherunit-logitfusionfromparent;historicalcomparator,differentreadout."
+  },
+  "secondary": "Reportsetsize,true-classretention,nativecorrecttoincorrectanderrorcorrections;howmanypartialsetcorrectionsoccurwith|C|>1andteacher_rawwrong. Theseareevaluationcohorts,neverselectors.",
+  "checks": "Hashsources,cachesandmanifestmatch;reconstructoriginalnativeandteachercomparators;syntheticPRESSvsdirectfitsandwithin-classpermutations;realfirstqueryep04eachdomainall5candidateclassesdirectLOOfits;allpredictionsfrozenbeforeanynewtruth-basedcounts;repeataggregatebootstrapindependently.",
+  "analysis": {
+    "primary_contrasts": [
+      "partial_set-native",
+      "partial_set-same_size_topk",
+      "partial_set-singleton_only"
+    ],
+    "bootstrap_draws": 8000,
+    "bootstrap_seed": 20261022,
+    "CI": "pairedwithin-dataset15episodes,Bonferroni98.333percentforthreecontrasts;developmentdescriptiveonly",
+    "no_hyperparameter_selection": true
+  },
+  "falsifiers_and_limits": [
+    "Ifsame-size-topkmatchesbenefit,calibration-specificmechanismunestablished.",
+    "Ifambiguoussetsaddnoincrementoversingletongating,thepartial-evidencehypothesisisnotestablishedforthisrule.",
+    "Setcoverageisnotclassificationutility;falseexclusionsandfallbacksmustremainreported.",
+    "Widepilotintervalsdonotrefutetheteacherroute.NopromotiontoKDwithoutusefulexternal-ruleevidenceandaseparatefiniteacquisitiontest.",
+    "Query-timeQwenfeaturesareanextraencoder,includedindiagnosticcost;notasupervised5shotCLIP-onlygain.",
+    "Full-conformalranks,partial-labellearningandsetdistillationarepriorart;nonewprimitiveortheoremclaimed."
+  ],
+  "budget": {
+    "CPU_seconds": 180,
+    "CPU_audit_seconds": 60,
+    "threads": 2,
+    "host_memory_GiB": 2,
+    "GPU_seconds": 0,
+    "new_neural_training": 0,
+    "new_encoder_forwards": 0,
+    "new_labels": 0,
+    "new_downloads": 0
+  },
+  "literature": "docs/literature/teacher_partial_exclusion_20261022.json",
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false,
+  "technical_preflight_failure": "experiments/runs/20261022T120217_290443Z_teacher_partial_exclusion_preflight_failure"
+}

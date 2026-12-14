@@ -1,0 +1,25 @@
+{
+  "study": "Winner-preserving support-derived label-code control for the acquisition proxy",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T060243_283739Z_kd_error_overlap",
+  "target_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "Same72known development tasks,episode2-19,18/domain. Support labels construct templates. Archived query logits/teacher scores and truth evaluate fixed metrics after registration;query truth never enters template construction,recoding or model fitting. No rawimages,feature fitting,new training or encoder calls.",
+  "four_part_question": {
+    "specific_failure_condition": "The earlier wrong-class cosine increased under supportKD while classification fell. A class-conditional output code might increase this proxy without learning new image-specific discrimination. Need an explicit decision-invariant negative control before interpreting proxy increase as acquisition.",
+    "competing_mechanisms": "Support-derived class-level recoding is enough to obtain teacher-like non-target shape versus image-dependent teacher matching needed beyond the baseline's existing predicted class and score values. This is a test of the proxy,not a causal account of all realKD behavior.",
+    "targeted_diagnostic": "For each support GTclass,average row-centered log archivedNORM4Qwenprobabilities over its5images. For each query,use ONLY baselineargmax to choose the template;assign its original sorted nonwinner logits to wrong-class coordinates in the template's ascending order. Retain winninglogit. If the original maximum is tied,apply identity and recordthetie. Allpredictions,sortedvalues,entropy,maximumconfidence and topmargin must remain exactly unchanged.",
+    "targeted_assessment_change": "If the decision-invariant code substantially raises the proxy,report proxy gains against this control and require separate finite classification evidence for acquired decision ability. No new learner loss,residual subtraction,projection,gate or method intervention is implied.",
+    "falsifiers": "A precisely small code-minus-native gain below.05 weakens this particular explanation of the proxy. A gain above.05 with unchanged decisions establishes proxy susceptibility only. Even matching realKDalignment does not show the actualKDtrajectory used this shortcut or lacks complementary information. Wide intervals and incomplete reproduction remain inconclusive."
+  },
+  "template": "Use only archived25x5QwenNORM4supporttargets. Take log probabilities,center each5vector,then averagewithinGTclass. No norm/temperature/coefficient tuning. Stable sort ties by existingepisodeclassindex.",
+  "conditions": ["native", "label_code", "uniform24_expected_metric", "NORM_full", "NORM_flat", "NORM_permuted", "CLIP_KD", "RAW_full", "RAW_flat"],
+  "uniform_control": "Enumerate all24permutations of eachquery'snonwinnerlogits and averageINDIVIDUALmetrics,notpredictionsorlogits. Samewinnerpreservation/tieidentityrule. This is an exact per-image random-recoding expectation,not24trainedmodels or a new classifier.",
+  "metric": "Original legacy metric: exclude TRUE queryclass forposthoc evaluation,center remaining4logits separately forstudentandteacher,compute cosine;denominator<=1e-12 receives originalzero convention andexplicitinvalidcounts. Also report native/code commonvalid-row mean. Querytruth must notchoose templateorpermutation.",
+  "statistics": {"bootstrap_samples": 8000, "seed": 84094, "primary": [["label_code", "native"], ["label_code", "uniform24_expected_metric"]], "interval_level": 0.975, "method": "TwoBonferroni97.5%paired episodebootstrapintervals,nominalfamily95;18episodesindependentlyresampledperdomain,equalmacro. Othercomparisonsdescriptive95;developmentreuseuncorrected.", "practical_proxy_gain": 0.05, "decision": "No automatickeep/killgate,bestcontrolselectionorclassificationgainclaim."},
+  "budget": {"GPU_seconds": 0, "new_neural_fits": 0, "encoder_forwards": 0, "raw_image_reads": 0, "downloads": 0, "CPU_threads": 2, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 180, "CPU_total_seconds": 300},
+  "audit": "Syntheticexhaustive24permutationcasehascosine0to1withidenticalcorrectdecisions;wrongpredictionsandtoptiestested;supporttemplatehashes;independentscalarrecoding/24waymetricreplay;sortedvaluesandpredictionsofall5400assignments;allcountsandbootstrap;reproducehistoricalnative/NORMalignmentwithinrecordedprecision.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false
+}

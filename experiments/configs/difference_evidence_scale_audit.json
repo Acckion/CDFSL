@@ -1,0 +1,20 @@
+{
+ "study":"posthoc_FGAesQ_support_scale_interpretation_audit",
+ "date":"2026-10-19",
+ "parent":"experiments/runs/20261019T093948_047691Z_difference_pretrained_evidence",
+ "trigger":"Original fixed raw-unit fusion failed all gain/CI gates. Then a support-only diagnostic found mean centered varianceJ0.9243 versusFine0.01868, approximately50:1. Prevent overstating this null as absence of complementary information. Reuse the existing task_scale method, whose earlier CLIP-frozen-bank candidate also failed; not a novel normalization or a weight search.",
+ "posthoc":true,
+ "original_query_results_previously_viewed":true,
+ "original_primary_unchanged":true,
+ "normalization":"For each branch subtract25support mean and divide by sqrt(mean support squared centered norm). No query statistics. Reject nonfinite or variance<=1e-12. Same method as scripts/task_scale.py.",
+ "conditions":["native","J_raw","J_scaled","Fine_scaled","OriginalPath_scaled","raw_fusion","global_scaled_raw_fusion","primary_scaled_fusion","matched_original_scaled_fusion","frozenF_scaled_fusion","duplicate_scaled","shuffle_mean","noise_mean"],
+ "readout":"Equal average of support-unit-variance kernels, free-intercept ridge lambda1. Global_scaled_raw_fusion preserves raw branch ratio but changes total variance; duplicate equalsJ_scaled.",
+ "negative_control_seeds":[83001,83002,83003,83004,83005],
+ "negative_controls":"Only25support rows ofFine permuted,query rows unchanged. Matched512D Gaussian branch of100rows. Same task_index seed rule as existing scale study. Mean of individual5seed accuracies, never best seed or prediction ensemble. These controls are diagnostics, not adaptation using query distribution.",
+ "statistics":{"seed":2212,"bootstrap":4000,"unit":"paired episode within domain, equal-domain macro, same80developmenttasks"},
+ "screening_gate":{"minimum_gain_vs_native_pp":1.0,"minimum_gain_vs_other_controls_pp":0.5,"controls":["native","J_scaled","global_scaled_raw_fusion","matched_original_scaled_fusion","frozenF_scaled_fusion","shuffle_mean","noise_mean"],"all_CI_lowers_positive":true,"positive_domains_min":3,"worst_domain_min_pp":-0.5},
+ "interpretation":"A positive exploratory screen requires separately registered new-task confirmation before any efficacy claim. It never turns the failed original primary into a success. A negative screen stops this fixed observer/readout direction; no mixture/lambda/checkpoint sweep or secondary winner promotion.",
+ "budget":{"GPU_count":0,"new_neural_fits":0,"CPU_threads":2,"CPU_prepare_compute_audit_seconds_max":180,"downloads":0},
+ "query_labels_in_any_normalization_or_fit":false,
+ "target_unlabeled_adaptation":false
+}

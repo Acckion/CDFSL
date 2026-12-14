@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Resolve a previously inaccessible directly related source and sharpen interpretation of functional-transfer statistics. No new experiment or change to the frozen native-anchor factorial.",
+  "source": {
+    "title": "A Functional Perspective on Knowledge Distillation in Neural Networks",
+    "url": "https://arxiv.org/html/2510.12615v2",
+    "metadata_url": "https://arxiv.org/abs/2510.12615",
+    "version": "v2 revised 16 March 2026; first posted 14 October 2025 under the title Rethinking Knowledge Distillation: A Data Dependent Regulariser With a Negative Asymmetric Payoff",
+    "status": "Primary arXiv revision read. Conference or journal acceptance not verified; the v2 journal-style template is not evidence of acceptance.",
+    "access_history": "OpenReview PDFs previously returned browser challenges. Subsequent title search located arXiv2510.12615, whose v2 HTML is accessible. Preserve the earlier access-failure record rather than retroactively claiming that version was read.",
+    "read_scope": "Introduction; setup 3 and transfer definitions 3.1-3.3; 4.2.1 and selected 4.3-4.4 tables/discussion; section5 gradient explanation; section8 limitations; AppendixB label-smoothing comparison. No complete appendix reading, code audit or reproduction.",
+    "control_definition": "The v2 text defines RCD as a class-uniform target, equivalent to label smoothing in this loss, and SIDDO as independently trained models sharing initialization with different training-order randomness. Do not substitute the older snippet's random-logit wording or call this our whole-image response permutation.",
+    "operational_definition": "Transfer is increased teacher-function similarity against controls. Negative asymmetry is delta agreement on teacher-incorrect inputs greater than delta agreement on teacher-correct inputs. This is a conditional agreement statistic, not the definition of a negative total accuracy effect.",
+    "gradient_scope": "At temperature1, full loss gradient is p_student-(1-alpha)*onehot(y)-alpha*p_teacher; for an incorrect class it is p_student-alpha*p_teacher. The teacher-dependent component favors teacher mass, but this formula alone does not prove a universal ordering of finite-network error versus correct-rule learnability. The source explicitly limits its derivation to logit matching."
+  },
+  "own_interpretation_analysis_not_a_paper_claim": {
+    "headroom_counterexample": "Suppose a student copies the teacher with the same probability rho on every image and otherwise retains a control prediction. If baseline teacher agreement is b_C on teacher-correct images and b_I on teacher-incorrect images, the agreement gains are rho*(1-b_C) and rho*(1-b_I). When b_C>b_I, negative asymmetry follows despite identical copy propensity. This does not refute the paper's measured rates or operational definition; it restricts interpreting raw rate differences as intrinsic error-specific learnability.",
+    "positive_accuracy_counterexample": {
+      "teacher_correct_fraction": 0.8,
+      "copy_probability": 0.2,
+      "baseline_teacher_agreement_when_teacher_correct": 0.8,
+      "baseline_teacher_agreement_when_teacher_incorrect": 0.1,
+      "baseline_true_accuracy_when_teacher_incorrect": 0.1,
+      "baseline_overall_accuracy": 0.66,
+      "expected_copy_model_accuracy": 0.688,
+      "correct_agreement_gain": 0.04,
+      "incorrect_agreement_gain": 0.18,
+      "scope": "Three or more classes permit the remaining teacher-incorrect cases to choose a third wrong label. Exact mixture expectations, not sampled models, dataset outcomes or a proposed method."
+    },
+    "classification_accounting": "An increase in agreement on teacher-incorrect inputs can come from replacing another wrong class or replacing the true class; only the latter directly loses accuracy. Similarly conditional rates have different group sizes. Actual correct-to-wrong and wrong-to-correct transitions are required for the net classification change. Do not treat every copied wrong class as one new classification error.",
+    "same_cohort_requirement": "Teacher-function similarity and transition accounting must use the actual teaching functions, the same evaluated images and controls. Our prior 5-shot-versus-actual4-shot teacher correction remains relevant. Existing archived transition reports already cover breaks and rescues; do not launch another experiment merely to rename them."
+  },
+  "relevance_to_single_active_chain": {
+    "overlap": "Functional alignment versus accuracy, label-smoothing controls and teacher-error transfer are direct prior art. They cannot be claimed as new discoveries in this workspace.",
+    "specific_remaining_question": "Some archived development-image decisions become wrong even when native and all five actual teachers predict correctly. Direct copying of an incorrect teacher top1 cannot explain those cases. Finite shared-network extension, ordinary training variation and losses retaining different parts of the teacher function remain competing explanations; the observed counts alone do not identify their causal shares.",
+    "current_intervention_scope": "The already frozen anchor factorial tests whether finite original-function preservation changes the utility of true response learning beyond point-only and shuffled-response controls. It does not infer semantic validity from a lower auxiliary error or equate a positive interaction with a unique mediator.",
+    "no_new_route": "No noise-teacher sweep, alternative loss, acquisition gate or new training is added. Existing primary contrasts, target construction, statistics and resource budget remain unchanged.",
+    "data_status": "All reused tasks remain development data; the current U40 input access remains a separate unlabeled-adaptation diagnostic rather than the original supervised 5-shot protocol.",
+    "new_method_claim": false
+  }
+}

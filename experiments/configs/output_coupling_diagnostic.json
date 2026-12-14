@@ -1,0 +1,20 @@
+{
+  "study":"class_output_coupling_vs_scalar_affinity",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261018T200822_697121Z_tangent_information",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "primary":"Same lastV factors, retain full5x5 class-output kernel perimagepair instead of scalartrace; equal0.5mixture with globalF lifted to zero-sum outputspace; centered25support kernelridge lambda1",
+  "factor_preprocessing":"Load immutable float32 caches asfloat64; subtract exactclassmean fromdelta toremove FP16classsum roundoff. No factor/layer/label search.",
+  "normalization":"P=I-11T/5; fulloutputkernel scaled so trace of eachselfblock=4. Scalarcontrol=unittracekernel timesP, giving matched outputtrace and exact ordinaryridge equivalence. F lift isFdotF timesP.",
+  "controls":["nativejoint","globalF ridge","samefactor scalartrace kernel","separableoutput kernel using25support mean selfblockB","predictionmean over ALL44 classlabel derangements, samefullkernel spectrum anddata"],
+  "wrong_output_control":"Enumerate all5class permutations withno fixedpoint; conjugate classindices of outputkernel, keep labelsfixed. Exactgroupconjugation computes predictions with45RHS using onefactorization; no choice amongpermutations.",
+  "fit":"Only25support labels; doublecenter sampleaxes of theblockkernel, free5classintercept; lambda1, no nativeprior residual adjustment. This is not a ProKeR reproduction.",
+  "diagnostics":"Support-only B-vsP anisotropy and full-vsseparable centeredkernel residual, plus predictions; anisotropy alone cannot pass.",
+  "gates":{"primary_minus_native_and_F_min_pp":1.0,"primary_minus_scalar_separable_wrongmean_min_pp":0.5,"all_paired_lower_positive":true,"minimum_positive_domains_vs_native":2,"worst_domain_vs_native_min_pp":-1.0},
+  "statistics":{"bootstrap":4000,"seed":2090,"unit":"paired episode resampling within eachdomain, equal-domain macro;20episodes/domain"},
+  "budget":{"GPU_seconds":0,"new_neural_fits":0,"CPU_total_seconds_including_prepare_smoke_full_audit":600,"CPU_threads":2,"additional_downloads":"papers only, no data/model/package"},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["Vectorvalued kernels andfullNTKs are established. No novelty claim for retaining outputcouplings.","The importedjointbaseline already has support-conditioned comparison; thetest targets only scalar-affinity readout approximation, not a claim baseline lacks conditioning.","Same80previouslyviewed developmenttasks, no independent confirmation", "No search overlambda, layer, mixture, kernel whitening, priormean orcheckpoint", "If gatefails stopthisfulloutputcandidate; do not promote controls or reinterpret anisotropy asclassificationgain", "A negative result doesnot ruleout all class-pair-specific rules"]
+}

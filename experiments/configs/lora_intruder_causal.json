@@ -1,0 +1,38 @@
+{
+  "study": "archived_joint_lora_intruder_causal_pilot",
+  "registered_date": "2026-10-20",
+  "execution_status_at_registration": "not_started",
+  "presence_result": "experiments/results/lora_intruder_presence_20261020.json",
+  "parent": "experiments/runs/20261019T160320_474487Z_lora_intruder_presence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episodes": [0, 1],
+  "task_policy": "Same8archived5-way5-shot15-query/class development tasks as presence screen; no new adaptation fits. All image/text LoRA72matrix locations are fixed. Candidate matrices are exactly the47with primary top10maxcos<0.5 in the audited algebraic screen; no extension to lower ranks or other thresholds.",
+  "weight_policy": "Build original model from pinnedCLIP and exact initial snapshot, load archived joint CoOp+LoRA factors/context, eval-merge once using original code. Native batch10logits for all100images/task must match archived native logits bitexact. Record both stored merged FP32weights and their effective FP16autocast weights. Before each condition restore the complete unmerged initial snapshot and identical trained adapters, merge once, then install the prescribed patched effective weights in the original storage dtype. This avoids accumulating merge/unmerge rounding.",
+  "deployed_precondition": "For each of the47candidate matrices compute Float64 SVD of its ACTUAL merged weight after the original forward's FP16autocast rounding. Relative to saved full pretrained left basis, the algebraically selected highest-ranked intruder must still satisfy maxabs<0.5. Any failed candidate stops the experiment before classification metrics; do not silently substitute another direction.",
+  "intervention": "For candidate matrixM with highest-ranked validated intruder(i), R_I=-0.10*sigma_i*u_i*v_i^T. Change all47eligible matrices in both encoders simultaneously. CoOp and all adapter factors remain unchanged. This is10%attenuation of an existing merged-weight component, not removal of an estimated cross-domain bias or new training method.",
+  "controls": {
+    "native": "Original identical joint model, no patch.",
+    "intruder_down": "Primary: M+R_I.",
+    "neighbor_down": "Within the SAME matrix choose nonintruder j among top10 minimizing abs(sigma_j-sigma_i), tie lowest rank. R_N=-0.10*sigma_i*u_j*v_j^T, same nominal per-matrix Frobenius norm. No different matrix/layer selection.",
+    "update_shrink": "Same candidate matrices only. D=actualMergedFP16-pretrainedFP16; R_D=-(norm(R_I)_F/norm(D)_F)*D. Require coefficient<=1 before query scoring; do not extrapolate past the pretrained weight. Same nominal per-matrix patch norm."
+  },
+  "quantization_checks": "Round Float64(M+R) once to the effective FP16compute dtype, copy that exactly representable matrix into the original FP32storage, and verify its next FP16cast is bitexact. Record actual rounded patch norms and directions. For each candidate matrix require neighbor and update-shrink norm within1%of intruder patch norm; otherwise stop before reading classification outcomes. No target-dependent adjustment to amplitudes. Restore weights bitexact and replay native outputs after interventions.",
+  "prelaunch_precision_clarification": "Static inspection of PlainMultiheadAttentionLoRA/LinearLoRA constructors and CustomCLIP.forward shows FP32projection storage with FP16autocast. This corrects the earlier shorthand 'mergedFP16weight' before any intervention forward or accuracy calculation; it does not change effective-forward precision, amplitude, selected matrices or gates. Runtime storage/effective dtypes must be recorded and checked.",
+  "metrics": "Only after all outcomes saved: support accuracy,75-query accuracy, native-correct broken/native-wrong corrected counts; all conditions on identical images. Class-position labels only enter this final analysis. Do not use query labels for direction, neighbor, magnitude, checkpoint or task selection.",
+  "statistics": {"bootstrap_resamples": 4000, "bootstrap_seed": 83593, "numeric_zero_tolerance_pp": 1e-10, "unit": "Paired episodes sampled within each exact dataset, equal four-dataset macro. Generate ONE fixed4000x4x2episode-index tensor and reuse it for every mean and difference. Treat differences within1e-10pp ofzero aszero and allow that rounding tolerance at fixed numeric gates.8old tasks are exploratory; no independent confirmation claim."},
+  "continue_all_required": {
+    "intruder_down_minus_native_min_pp": 1.0,
+    "intruder_down_minus_neighbor_down_min_pp": 0.5,
+    "intruder_down_minus_update_shrink_min_pp": 0.5,
+    "all_three_paired_CI_lower_strictly_positive": true,
+    "positive_domains_versus_native_minimum": 3,
+    "worst_domain_delta_vs_native_min_pp": -0.5,
+    "mean_support_delta_vs_native_min_pp": -1.0,
+    "native_parity_restore_quantization_and_independent_audit_passed": true
+  },
+  "stop": "If any gate fails, stop this fixed harmful-intruder correction route. Do not sweep amplitude, subset layers/encoders, promote a winning control, or infer that every intruder/LoRA update is useless. If all pass, register an unchanged72-task episode2-19 replication before launching it.",
+  "technical_smoke": "CropDiseases_ep00 and ChestX_ep00, same full100images but no accuracy aggregation. Check all matrix preconditions, norm matching, native parity and restore; reuse completed smoke inference in the pilot to avoid duplicate GPU work.",
+  "budget": {"GPU_count": 1, "GPU_device": 5, "GPU_total_seconds_max": 240, "GPU_reserved_bytes_max": 5368709120, "CPU_threads": 2, "CPU_prepare_and_audit_seconds_max": 300, "new_neural_fits": 0, "new_model_downloads": 0, "large_sweeps": 0},
+  "target_unlabeled_adaptation": false,
+  "novelty": "Detection and attenuation of intruders are established, including pretrained-direction protection in2026CLIP/medicalVLM papers. This is a causal screen of current baseline failure, not a paper contribution by itself. Only verified utility and a more specific explanation could justify continued method research."
+}

@@ -1,0 +1,20 @@
+{
+  "study":"whether_student_class_clustering_filters_teacher_instance_interaction_gradients",
+  "date":"2026-10-20",
+  "head_visibility_run":"experiments/runs/20261019T203119_019926Z_relation_head_visibility",
+  "teacher_kernel_run":"experiments/runs/20261019T194945_104362Z_support_relation_interface",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "known_evidence":"Nativeheadvisibilityraw92.15%,score92.88%;head-invisibilitygatefailed. Previousnative supportkernel-labelalignment.9968alreadyknown. Newteacherinteractiondecomposition/gradientsensitivitynotyetmeasured.",
+  "teacher_decomposition":"QwenrawunitUcentered25supportkernelK. Projecteachcrossclass5x5blockbyH5 Kcd H5; withinclasshollow5x5blocksbyUcenter5. Bresultissymmetric,hollow,andzeroSUMovereachclass'scolumnsforeachrow. C=K-B isFrobeniusorthogonaltoB. CounterfactualtargetsKplus=C+B(actualK),Kminus=C-B;preserveentireper-imageclassblockaverages,endpoint effects,Frobeniusnorm;fliponlydoublyresidualinstanceinteractions. Kmin neednotbePSD;alreadyUcenteredkernelsnotPSD. This is an algebraic target intervention,notanactualsecondteacherencoder.",
+  "states":["frozen:originalfrozenCLIPsupport512","native:100stepjointCoOpLoRAsupport512","frozen_collapsed:replaceeachfrozenrowbyitsownclassmeanthenrowunitnormalize","native_residual_restored:classmeans+gamma*withinclassresidual,gammamatchfrozenwithin/betweenenergyRATIOusing25supportonly,thenrowunitnormalize"],
+  "gradient":"ExactFP64featuregradientofsameunitUcenteredGramdistance forKplus/Kminus. Relativecontrast=norm(gplus-gminus)/(norm(gplus)+norm(gminus)). Smallcontrastmeansspecifictargetdifferencebarelychangeslocalfeaturegradient,notnecessarilylowloss orlowclassifierrelevance. ObjectivegradienthasformA(X,K)X;atclassconstantX, B X=0 andcontrastmustvanish. NeuralparameterJacobiansandAdamWcanalterthis;notatheoremaboutfulltraining.",
+  "metrics":"Benergy,within/betweenenergy,stategradientcontrast,cosine,fullgradientnorm andnative/frozen,restored/native sensitivityratios. Fixedmatchingstatisticgammaisadiagnosticcounterfactual,notselectedhyperparameterornewmethod. It mayproduceoff-manifoldfeatures.",
+  "gate":{"minimum_B_energy":0.05,"minimum_B_eligible_episodes":6,"native_over_frozen_contrast_max":0.5,"minimum_attenuated_episodes":6,"restored_over_native_contrast_min":2,"minimum_restored_episodes":6,"minimum_domains_frozen_minus_native_positive":3,"paired_frozen_minus_native_CI95_lower_positive":true,"collapsed_contrast_max":1e-10,"decision":"Onlyallgatesjustifyspecificparameter-Jacobian/frozen-referenceinterventiondiagnosis,notfulltraining,accuracyclaimoroldcandidatepromotion. Failurestopsthisfixedgradient-filteringexplanation;nodecomposition/gamma/teacher/layer/seedsearch."},
+  "statistics":{"bootstrap_samples":4000,"seed":83751,"unit":"Paired2oldtasks/domain,equal4domainmacro;notpatientgeneralization."},
+  "budget":{"CPU_threads":2,"CPU_total_wall_seconds":180,"CPU_prepare_max_seconds":45,"CPU_compute_max_seconds":60,"CPU_audit_max_seconds":75,"GPU_seconds":0,"new_fits":0,"new_model_or_data_downloads":0},
+  "query_labels_used":false,
+  "query_images_or_features_used":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["Featurecollapse/filteringandgradientrankrestrictionsareknownlinearalgebra;empiricalscopeandcausalcontrolsrequired,nogeneralnoveltyclaim.","Bonlyrepresentsdoublyresidualimageinteractions;otherper-imageclassaffinityinformationremainsinC. Do notclaimallimage-specificteacherknowledgeisblocked.","Kminusdoesnotpreserveeigenspectrumorreadoutclassification;counterfactualisolatesBwhilepreservingclass-blockmeans/norm.","Residualliftingchangesstudentgeometryoff-manifold;doesnotshownewclasses/generalizationorlearnablebenefit.","Frozen/classifiedfeaturesarepairedoldsupportmeasurements,notheldoutclassificationvalidation. Oldsource/KDcandidategatesremainfailed."]
+}

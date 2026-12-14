@@ -1,0 +1,263 @@
+{
+  "date": "2026-10-15",
+  "purpose": "Combine assumption-failure analysis with transfer of mechanisms from related fields, without restricting the study to support-query spatial comparison.",
+  "status": "Literature research and hypotheses only. No experiment, installation, model download or baseline modification.",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "baseline": "Imported CLIP contains CoOp, LoRA and SDR. The active joint baseline disables SDR; its LoRA updates both encoders, so LoRA is not synonymous with a visual-only branch.",
+  "reading_scope": "Focused primary-source method and selected experiment/ablation reading, including parallel independent literature reviews. No complete-paper/appendix or proof-reproduction claim. Explicit exceptions below distinguish code reading, abstracts and failed PDF access.",
+  "papers": [
+    {
+      "title": "ID-Sim: An Identity-Focused Similarity Metric",
+      "venue": "CVPR 2026",
+      "url": "https://arxiv.org/html/2604.05039",
+      "venue_evidence": "https://openaccess.thecvf.com/content/CVPR2026/html/Chae_ID-Sim_An_Identity-Focused_Similarity_Metric_CVPR_2026_paper.html",
+      "read": "Sections 3.1-3.3, 4.1, 4.3-4.4: data curation, dual global/local objective, sensitivity analysis and component comparisons.",
+      "mechanism": "Curate identity-preserving contextual positives and identity-altering hard negatives; adapt DINOv3 with LoRA and separate global/patch projections, using cosine and Sinkhorn similarities.",
+      "transfer": "Distinguish task-relevant sensitivity from nuisance invariance rather than assuming overall similarity is a sufficient criterion.",
+      "limit": "Visual instance identity is not disease/land-use class identity. Extensive instance supervision and synthetic edits do not establish class-preserving medical edits or a five-shot solution. Cosine itself is still used in the learned representation."
+    },
+    {
+      "title": "INSID3: Training-Free In-Context Segmentation with DINOv3",
+      "venue": "CVPR 2026",
+      "url": "https://arxiv.org/html/2603.28480",
+      "read": "Sections 3.1-3.4, 4.2-4.3, supplementary A.2 and C.1.",
+      "mechanism": "Separate original-feature intra-image grouping from position-corrected cross-image similarity; use backward matching against annotated reference foreground and its implicit negatives, then region aggregation.",
+      "transfer": "Shared comparison granularity and explicit negative references matter; a high positive similarity alone does not establish correct concept correspondence.",
+      "limit": "Requires a reference mask, absent from classification-only support. Position correction and semantic correspondence are established ideas, not a new contribution for our project. Hyperparameter tuning in the paper cannot be copied onto target query labels."
+    },
+    {
+      "title": "Scaling Multi-Identity Consistency for Image Customization via Multi-to-Multi Matching Paradigm (UMO)",
+      "venue": "CVPR 2026; arXiv initial version 2025",
+      "url": "https://arxiv.org/html/2509.06818",
+      "venue_evidence": "https://openaccess.thecvf.com/content/CVPR2026/papers/Cheng_Scaling_Multi-Identity_Consistency_for_Image_Customization_via_Multi-to-Multi_Matching_Paradigm_CVPR_2026_paper.pdf",
+      "read": "Sections 3.3.2-3.3.3, 4.1 and 4.5, especially same-pipeline single-identity versus multi-identity reward ablation.",
+      "mechanism": "Joint assignment of reference and generated identities with Hungarian matching, positive reward for assigned pairs and negative reward for competing identity pairs.",
+      "transfer": "Independently favorable matches need not produce a coherent comparison; use shared constraints when several references compete.",
+      "limit": "Classes can share structural roles, unlike exclusive identity assignment. A one-to-one Hungarian constraint across classes is not justified. This paper does not diagnose our classification failures."
+    },
+    {
+      "title": "Partial Soft-Matching Distance for Neural Representational Comparison with Partial Unit Correspondence",
+      "venue": "2026 arXiv preprint; conference acceptance not verified",
+      "url": "https://arxiv.org/html/2602.19331",
+      "read": "Sections 2.1-2.5, 3.1-3.2 and reported fMRI/deep-network comparison setting.",
+      "mechanism": "Partial optimal transport permits non-corresponding neural units to remain unmatched; L-curve heuristic selects matched mass.",
+      "transfer": "Rejecting nonexistent correspondences can be necessary, but correspondence failure must be distinguished from a genuinely discriminative attribute difference.",
+      "limit": "Unmatched visual content may contain the very class evidence we seek. Partial transport alone is established and could discard meaningful disease differences. Neural tuning curves use shared probe stimuli, unlike arbitrary image pairs."
+    },
+    {
+      "title": "Adaptive Concept Discovery for Interpretable Few-Shot Text Classification (StructCBM)",
+      "venue": "ICLR 2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/61f425da6e0a201b8fe1454601abfba5-Paper-Conference.pdf",
+      "read": "Sections 3.1-3.5, 4.1-4.4 and appendices A.4, A.6-A.8.",
+      "mechanism": "Prototypical concepts recall candidate classes; pairwise discriminative concepts rerank them; support classification mistakes drive constrained concept refinement.",
+      "overlap": "Support-derived pairwise rules, coarse-to-fine candidate comparison and error-feedback refinement already exist outside image classification.",
+      "limit": "Feedback uses the same few-shot support, not target test labels and not independent support auditing. Main results also include embedding fine-tuning. Its text concepts do not validate visual object identification or attribute observability."
+    },
+    {
+      "title": "There Was Never a Bottleneck in Concept Bottleneck Models (MCBM)",
+      "venue": "ICLR 2026; initial preprint 2025",
+      "url": "https://arxiv.org/html/2506.04877v3",
+      "venue_evidence": "https://openreview.net/pdf?id=Fy7V5dalvX",
+      "read": "Sections 2.1-2.4, 4.1-4.3 and limitations.",
+      "mechanism": "Predicting a concept from a representation does not restrict that representation to the concept. A conditional variational information-bottleneck objective penalizes additional information; leakage and intervention behavior are evaluated separately.",
+      "transfer": "Audit whether a learned comparison vector responds specifically to its claimed property, rather than interpreting predictive slots as semantically pure measurements.",
+      "limit": "Uses concept supervision unavailable in our ordinary episodes. Finite optimization does not guarantee perfect purity. Incomplete concepts create an accuracy/compression trade-off; do not delete all unnamed visual information."
+    },
+    {
+      "title": "Debugging Concept Bottleneck Models through Removal and Retraining (CBDebug)",
+      "venue": "ICLR 2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/03d113a060c0ac93a5859517a0f07271-Paper-Conference.pdf",
+      "read": "Sections 3.1-4.3, 5.1-5.3 and Tables 1-3.",
+      "mechanism": "Deleting a flagged concept may leave proxy shortcuts in other concepts; turn expert feedback into sample-level auxiliary information with targeted reweighting/augmentation and retraining.",
+      "transfer": "A rejected rule should prompt investigation of the error mechanism, not an assumption that removing that channel removes the shortcut.",
+      "limit": "Uses expert feedback and substantially more training information; includes CLIP concept-model implementations and should not be advertised as entirely unrelated to CLIP."
+    },
+    {
+      "title": "Conformal Prediction with Corrupted Labels: Uncertain Imputation and Robust Re-weighting",
+      "venue": "ICLR 2026",
+      "url": "https://arxiv.org/html/2505.04733v3",
+      "read": "Sections 1.2, 3.1-3.3, 4.1-4.3 and F.5.",
+      "mechanism": "Retain uncertainty in label imputation instead of replacing uncertain labels by a point prediction; address selection bias from calibrating only on clean observations under stated conditions.",
+      "transfer": "Rejecting unreliable measurements changes which images remain observable. Missing measurements cannot simply be treated as absent attributes or an unbiased sample subset.",
+      "limit": "Its independent calibration, privileged information and distributional assumptions do not hold automatically for five support examples. No conformal guarantee is claimed for our candidate method."
+    },
+    {
+      "title": "JANUS-LoRA: A Balanced Low-Rank Adaptation for Continual Learning",
+      "venue": "ICML 2026",
+      "url": "https://arxiv.org/html/2605.28495",
+      "venue_evidence": "https://proceedings.mlr.press/v306/chen26fz.html",
+      "read": "Sections 3.1-3.4, 4.1-4.2 and component/orthogonality diagnostics.",
+      "mechanism": "Inspect the composite effective LoRA weight update rather than assuming separately processed factor updates satisfy the intended constraint; reverse-map a desired projected weight update to factor updates, with a separate feature margin objective.",
+      "transfer": "Examine actual functional changes of joint CoOp+LoRA, including support-specific compensation, rather than treating small factors or separate regularizers as sufficient evidence of safe adaptation.",
+      "limit": "Continual-learning historical activation subspaces are not our source-free episode supervision. Approximate finite-step constraints do not give a general nonlinear safety theorem. Joint compensation, including harmless common transformations, has not been established as a harmful mechanism in our study."
+    },
+    {
+      "title": "SFT Doesn't Always Hurt General Capabilities (TALR)",
+      "venue": "ICLR 2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4e447acb68f57e29234bc0eb19896f11-Paper-Conference.pdf",
+      "read": "Sections 3.2-3.3, 4.1-4.3 and algorithm; lower-learning-rate and regularization controls.",
+      "mechanism": "Token-adaptive loss shaping suppresses low-probability target tokens; lower learning rate itself accounts for part of the retention improvement.",
+      "transfer": "Hard examples can have different causes; confidence or hardness alone need not identify which knowledge should change.",
+      "limit": "Language token probability and ATHA visual-token difficulty are different definitions, not directly contradictory conclusions. Must beat smaller steps and ordinary regularization."
+    },
+    {
+      "title": "Entropy-Adaptive Fine-Tuning",
+      "venue": "2026 arXiv preprint; acceptance not verified",
+      "url": "https://arxiv.org/html/2601.02151",
+      "read": "Sections 3.1-3.3, 4.1-4.4 including low-probability/low-entropy mask intervention and group trajectories.",
+      "mechanism": "Distinguish high-entropy uncertainty from confident conflicting target tokens during language-model adaptation.",
+      "limit": "Confident wrong predictions in a shifted visual domain may be the knowledge that must be corrected. Entropy does not determine whether an update is appropriate."
+    },
+    {
+      "title": "SplitLoRA",
+      "venue": "ICLR 2026; initial preprint 2025",
+      "url": "https://arxiv.org/html/2505.22370",
+      "venue_evidence": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5035a409f5798e188079e236f437e522-Abstract-Conference.html",
+      "read": "Sections 4-5.",
+      "mechanism": "Partition protected and plastic subspaces; analyze stability/plasticity trade-offs.",
+      "limit": "Energy-based subspace protection is established; its approximate distribution assumptions and fixed trade-off do not provide assumption-free safe target adaptation."
+    },
+    {
+      "title": "Unsupervised Identification and Removal of Spurious Correlations During Fine-Tuning (GRASP)",
+      "venue": "2026 arXiv preprint; acceptance not verified",
+      "url": "https://arxiv.org/html/2605.27676",
+      "read": "Sections 2.1-2.5, 4 and supplementary assumption checks.",
+      "mechanism": "Use initial LoRA update directions to identify a candidate shortcut and restart training with constraints on newly acquired dependence rather than indiscriminately erase an attribute.",
+      "limit": "Assumes coherent/dominant spurious directions and sufficiently high-rank true signal. Five-way true task structure can itself be low rank, so dominant directions cannot be called bias. Lower priority."
+    },
+    {
+      "title": "Learning-To-Measure: In-Context Active Feature Acquisition (L2M)",
+      "venue": "ICML 2026; initial preprint 2025",
+      "url": "https://arxiv.org/html/2510.12624",
+      "venue_evidence": "https://proceedings.mlr.press/v306/kobayashi26a.html",
+      "read": "Sections 3-5 and supplementary adaptivity, synergy and prior-misspecification studies.",
+      "mechanism": "A labeled context conditions prediction and acquisition of the next query feature. Train the predictor first and then freeze it while learning an acquisition policy; includes MNIST class pairs with twenty image blocks.",
+      "overlap": "Support-conditioned query observation selection already exists; neither dynamic comparison nor information-gain selection alone is new.",
+      "transfer": "Separate label ambiguity, observation validity and achievable incremental classification benefit; consider joint property acquisitions when individual properties are insufficient.",
+      "limit": "MAR, No Direct Effect and Positivity assumptions do not automatically hold for vision-observer failures. Small/simple tasks sometimes do not benefit from instance-adaptive policies. Re-reading the same image is computation allocation, not newly acquired raw information."
+    },
+    {
+      "title": "JADAI",
+      "venue": "ICML 2026; initial preprint 2025",
+      "url": "https://arxiv.org/html/2512.22999",
+      "venue_evidence": "https://proceedings.mlr.press/v306/bracher26a.html",
+      "read": "Sections 3.1-3.4, 5.3 and appendix C.4.",
+      "mechanism": "Jointly learn observation actions, history representation and posterior inference; compare inference under random versus optimized observations.",
+      "transfer": "Train observation choice for downstream predictive improvement rather than attention diversity or feature displacement.",
+      "limit": "Its image example reconstructs the whole image, not our classification decision. Posterior entropy reduction is not automatically an accuracy gain."
+    },
+    {
+      "title": "Chain-of-Glimpse",
+      "venue": "ICML 2026",
+      "url": "https://arxiv.org/html/2604.14692",
+      "venue_evidence": "https://proceedings.mlr.press/v306/wu26bv.html",
+      "read": "Sections 4-5 and Table 3: random grounding, greedy observation and full search/training system.",
+      "mechanism": "Bind video reasoning actions to objects; search action trajectories and train them with supervised/reinforcement learning.",
+      "transfer": "Object-level grounding alone need not add value; random and compute-matched observation controls are essential.",
+      "limit": "Large-model training and search resources are not comparable to our baseline. Do not transfer performance claims or equate grounding with valid medical attributes."
+    },
+    {
+      "title": "Bayesian Model Selection and Misspecification Testing in Imaging Inverse Problems Only from Noisy and Partial Measurements",
+      "venue": "ICML 2026; initial preprint 2025",
+      "url": "https://arxiv.org/html/2510.27663",
+      "venue_evidence": "https://proceedings.mlr.press/v306/sprunck26a.html",
+      "read": "Sections 3-4.",
+      "mechanism": "Use known measurement-noise structure and data fission to construct independent predictive checks of an imaging model.",
+      "transfer": "Check predictions on information not already used to fit the hypothesis.",
+      "limit": "Ordinary image augmentations are correlated observations and do not satisfy the independent-noise assumptions. No statistical certificate is transferred to our rule audit."
+    }
+  ],
+  "direct_overlap_checks": [
+    {
+      "title": "Training-free Discriminative Patch Mining for Robust Few-Shot Recognition with CLIP (CDPS)",
+      "venue": "ECCV 2026, published 2026-09-12 per author university record",
+      "url": "https://www.research.ed.ac.uk/en/publications/training-free-discriminative-patch-mining-for-robust-few-shot-rec/",
+      "official_code": "https://raw.githubusercontent.com/VICO-UoE/CDPS/main/cdps_classification.py",
+      "reading_status": "Author manuscript PDF fetch timed out. Read author university abstract and official classification code construct_cdps_feats, compute_patch_logits and grid_search (lines 63-293 in retrieved version). No full-paper reading claim.",
+      "overlap": "Global support features identify confusable classes; local patches are ranked by same-class average maximum similarity minus confusable-class similarity; query patches match the selected class patch set; support scores excluding the current image's own stored patches select text/local fusion.",
+      "independence_limit": "The selected class patch bank is mined from all support before masking self-patches. This is not a full independently refitted held-out audit, and is not a claim of target test-label use."
+    },
+    {
+      "title": "Hold-One-Shot-Out (HOSO) for Validation-Free Few-Shot CLIP Adapters",
+      "venue": "CVPR Findings 2026, not main CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026F/html/Vorster_Hold-One-Shot-Out_HOSO_for_Validation-Free_Few-Shot_CLIP_Adapters_CVPRF_2026_paper.html",
+      "reading_status": "Official abstract checked; PDF unavailable in this review.",
+      "overlap": "Support hold-one-out selection of pretrained/adapted mixture is already proposed. LOO or mixing alone cannot be a contribution."
+    },
+    {
+      "title": "Prompt-aligned Gradient for Prompt Tuning (ProGrad)",
+      "venue": "ICCV 2023",
+      "url": "https://openaccess.thecvf.com/content/ICCV2023/papers/Zhu_Prompt-aligned_Gradient_for_Prompt_Tuning_ICCV_2023_paper.pdf",
+      "reading_status": "Focused method overlap check.",
+      "overlap": "Classification-gradient projection against frozen-prediction KL gradient is existing prior-preservation machinery."
+    }
+  ],
+  "hypotheses": [
+    {
+      "id": "rule_observability",
+      "priority": "Primary continuation of support comparison",
+      "premise": "A weak or missing attribute response can be used as evidence against a candidate class.",
+      "failure_condition": "Cross-domain object/role identification or property measurement is invalid, and observability depends on morphology or class.",
+      "mechanism_hypothesis": "Unknown measurements become false negative class evidence; reliability filtering may further select an unrepresentative class subset.",
+      "proposal": "Rules carry an applicability contract, measurement uncertainty and support/contradiction/unknown outcomes. Only robust contradictions under plausible valid measurements may reject a class.",
+      "required_evidence": "Separate true absence from observation failure in controlled diagnostic data; report full-population accuracy and coverage, not only accepted samples.",
+      "controls": ["Same observer and attributes supplied to an ordinary classifier", "Matched-coverage random/confidence rejection", "Uniformly reduced correction strength", "Unknown-aware versus point-filled measurements"],
+      "existing_evidence": "Carrier pilot shows coverage/specificity failures, not a verified selection-bias mechanism or classification benefit."
+    },
+    {
+      "id": "faithful_rule_execution",
+      "priority": "Secondary continuation; supervision requirement unresolved",
+      "premise": "A predictive or named comparison vector measures the stated difference.",
+      "failure_condition": "Contextual features carry global appearance, background or another correlated property into the comparison vector.",
+      "proposal": "Separate explicit property measurements from free visual residuals; test selective responses under controlled nuisance/property changes before considering conditional-information constraints.",
+      "required_evidence": "The rule stays stable when the intended property is preserved and responds in the intended direction when only that property changes. Generative edits are not assumed to provide ground truth.",
+      "controls": ["Same encoder and input information", "Explicit measurement versus learned vector", "Classification-only and diversity-only training", "Ordinary classifier with identical residual information"],
+      "limit": "Concept supervision is not available in ordinary target episodes, and discarding unnamed information can hurt classification."
+    },
+    {
+      "id": "task_conditional_sensitivity",
+      "priority": "Broader representation alternative; high prior-art burden",
+      "premise": "Pretrained invariances provide the appropriate tolerance to visual changes for each new class distinction.",
+      "failure_condition": "An attribute ignored for generic recognition is discriminative for a target class pair, or a nuisance is overemphasized.",
+      "proposal": "Distinguish allowed same-class changes from class-changing differences; first check whether information remains in intermediate/local features before selecting task-dependent readouts or adapting representations.",
+      "required_evidence": "Separate information availability from readout failure; class-preserving interventions must be independently justified.",
+      "controls": ["Cosine on identical embeddings", "Ordinary task-conditioned metric/linear classifier", "Same layer/token access", "Same source data and adaptation budget"],
+      "limit": "Task-conditioned metrics, selective invariance and differing alignment/classification embeddings already exist. No current evidence establishes cosine as our bottleneck."
+    },
+    {
+      "id": "joint_functional_update",
+      "priority": "Primary independent route close to the active baseline",
+      "premise": "Small or separately regularized adaptation components sufficiently control the final joint functional change.",
+      "failure_condition": "CoOp and LoRA compensate on scarce support but the combined class-pair margin change does not transfer to independent images.",
+      "proposal": "Inspect actual joint, single-component corner and predicted versus realized margin changes. Only if harmful support-specific compensation is established, constrain actual functional changes rather than factor norms alone.",
+      "required_evidence": "Independent source images show distinct transfer after matching support loss reduction, actual output step size and confidence; exclude harmless common transformations and simple step-size explanations.",
+      "controls": ["Lower learning rate", "Freeze or alternate components", "Prediction/feature distillation", "Simple gradient consistency", "Same extra-forward budget"],
+      "limit": "Existing interaction decomposition does not by itself establish this mechanism. LoRA affects both image and text encoders. Janus-LoRA, ProGrad, PromptSRC and Mind the Discriminability Trap require close comparison."
+    },
+    {
+      "id": "actionable_query_comparison",
+      "priority": "Conditional on a demonstrably useful measurement library",
+      "premise": "Low classifier confidence identifies queries that benefit from more comparison.",
+      "failure_condition": "Low confidence mixes recoverable omitted evidence, intrinsically ambiguous observations and invalid measurements.",
+      "proposal": "Select a valid comparison for expected incremental classification improvement; do not optimize only attention diversity, disagreement or entropy reduction.",
+      "required_evidence": "Establish that all available actions together contain independent classification evidence before learning a selector. Re-reading the same image is computation allocation, not new raw information.",
+      "controls": ["Fixed and random action selection", "Baseline entropy routing", "All-actions ordinary classifier", "Equal model/pixel/compute budgets"],
+      "limit": "L2M already conditions query feature acquisition on labeled context. Support-conditioned attention or information gain alone is not novel."
+    },
+    {
+      "id": "joint_rule_audit",
+      "priority": "Reserve hypothesis; no current reliable semantic measurement bank",
+      "premise": "Every useful property must pass an individual predictive audit before properties are combined.",
+      "failure_condition": "Two observations are jointly informative but each marginally weak, so individual screening removes the useful combination.",
+      "proposal": "Audit explicitly specified relational groups, while holding the property bank fixed.",
+      "controls": ["Single-property screening", "Equal-size random pairs", "Second-order ridge/kernel classifier", "Equal rule-bank size and support use"],
+      "limit": "Relational features and feature synergy are established. Must isolate an audit-selection failure rather than increased capacity."
+    }
+  ],
+  "current_evidence_anchors": [
+    "docs/ROTATING_RULE_AUDIT_DIAGNOSTIC.md: primary 96.2833% versus identical null ensemble 96.3167%, on reused miniImageNet development episodes; no independent rule-audit benefit established.",
+    "docs/CARRIER_ROLE_PILOT.md: eight fixed historical wrong-background candidates rejected, but class-pair evaluation coverage remains zero for constrained methods in every domain. Not a semantic accuracy rate or classification result.",
+    "docs/ADAPTATION_COMPARISON.md: joint CoOp+LoRA corner decomposition already defined; large interaction alone is not evidence of harm."
+  ],
+  "research_policy": "These are alternative, falsifiable hypotheses, not modules to combine automatically. Establish a repeatable meaningful failure, isolate the mechanism, test the simplest targeted repair with matched resources, and reject the route if the diagnosis fails. All future target comparisons retain exact episode manifests and no target-query-label parameter selection. No novelty clearance or four-domain improvement is claimed."
+}

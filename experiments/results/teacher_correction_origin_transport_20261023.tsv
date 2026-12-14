@@ -1,0 +1,225 @@
+cohort	task_id	reference	n	joint_correct	joint_teacher_correct	joint_initial_correct	joint_ridge_correct	X13_correct	persistent_n	persistent_rescues	lost_n	restoration_rescues	acquired_n	acquired_breaks	retained_n	retained_breaks
+source	validation_pair009__uniform	initial	25	23	24	24	25	24	1	0	1	1	2	0	21	0
+source	validation_pair009__uniform	ridge	25	23	24	24	25	24	0	0	2	1	0	0	23	0
+source	validation_pair009__similar	initial	25	23	25	25	24	25	0	0	2	2	0	0	23	0
+source	validation_pair009__similar	ridge	25	23	25	25	24	25	1	1	1	1	1	0	22	0
+source	validation_pair001__uniform	initial	25	24	25	25	25	25	0	0	1	1	0	0	24	0
+source	validation_pair001__uniform	ridge	25	24	25	25	25	25	0	0	1	1	1	0	23	0
+source	validation_pair001__similar	initial	25	24	24	25	23	24	0	0	1	0	0	0	24	0
+source	validation_pair001__similar	ridge	25	24	24	25	23	24	1	0	0	0	1	0	23	0
+source	validation_pair000__uniform	initial	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair000__uniform	ridge	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair000__similar	initial	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair000__similar	ridge	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair004__uniform	initial	25	23	25	25	24	25	0	0	2	2	0	0	23	0
+source	validation_pair004__uniform	ridge	25	23	25	25	24	25	0	0	2	2	1	0	22	0
+source	validation_pair004__similar	initial	25	25	24	25	25	24	0	0	0	0	0	0	25	1
+source	validation_pair004__similar	ridge	25	25	24	25	25	24	0	0	0	0	1	0	24	1
+source	validation_pair008__uniform	initial	25	24	25	24	24	25	0	0	1	1	0	0	24	0
+source	validation_pair008__uniform	ridge	25	24	25	24	24	25	0	0	1	1	0	0	24	0
+source	validation_pair008__similar	initial	25	24	25	25	24	25	0	0	1	1	0	0	24	0
+source	validation_pair008__similar	ridge	25	24	25	25	24	25	0	0	1	1	0	0	24	0
+source	validation_pair002__uniform	initial	25	24	25	24	25	25	0	0	1	1	0	0	24	0
+source	validation_pair002__uniform	ridge	25	24	25	24	25	25	0	0	1	1	0	0	24	0
+source	validation_pair002__similar	initial	25	24	24	24	24	24	0	0	1	0	0	0	24	0
+source	validation_pair002__similar	ridge	25	24	24	24	24	24	0	0	1	0	0	0	24	0
+source	validation_pair007__uniform	initial	25	24	24	25	24	24	0	0	1	0	0	0	24	0
+source	validation_pair007__uniform	ridge	25	24	24	25	24	24	1	0	0	0	0	0	24	0
+source	validation_pair007__similar	initial	25	19	23	23	22	23	1	0	5	4	2	0	17	0
+source	validation_pair007__similar	ridge	25	19	23	23	22	23	1	0	5	4	1	0	18	0
+source	validation_pair013__uniform	initial	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair013__uniform	ridge	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair013__similar	initial	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair013__similar	ridge	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair039__uniform	initial	25	24	25	25	25	25	0	0	1	1	0	0	24	0
+source	validation_pair039__uniform	ridge	25	24	25	25	25	25	0	0	1	1	0	0	24	0
+source	validation_pair039__similar	initial	25	25	25	25	24	25	0	0	0	0	1	0	24	0
+source	validation_pair039__similar	ridge	25	25	25	25	24	25	0	0	0	0	4	0	21	0
+source	validation_pair040__uniform	initial	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair040__uniform	ridge	25	25	25	25	25	25	0	0	0	0	0	0	25	0
+source	validation_pair040__similar	initial	25	21	23	22	23	23	0	0	4	2	0	0	21	0
+source	validation_pair040__similar	ridge	25	21	23	22	23	23	0	0	4	2	0	0	21	0
+source	validation_pair016__uniform	initial	25	24	25	25	25	25	0	0	1	1	0	0	24	0
+source	validation_pair016__uniform	ridge	25	24	25	25	25	25	0	0	1	1	0	0	24	0
+source	validation_pair016__similar	initial	25	24	24	25	23	24	0	0	1	0	2	0	22	0
+source	validation_pair016__similar	ridge	25	24	24	25	23	24	1	0	0	0	1	0	23	0
+source	validation_pair005__uniform	initial	25	22	22	23	22	22	1	0	2	0	3	0	19	0
+source	validation_pair005__uniform	ridge	25	22	22	23	22	22	2	0	1	0	3	0	19	0
+source	validation_pair005__similar	initial	25	24	24	24	24	24	1	0	0	0	2	0	22	0
+source	validation_pair005__similar	ridge	25	24	24	24	24	24	1	0	0	0	2	0	22	0
+source	validation_pair025__uniform	initial	25	24	24	25	24	24	0	0	1	0	0	0	24	0
+source	validation_pair025__uniform	ridge	25	24	24	25	24	24	0	0	1	0	1	0	23	0
+source	validation_pair025__similar	initial	25	22	24	24	23	24	0	0	3	2	2	0	20	0
+source	validation_pair025__similar	ridge	25	22	24	24	23	24	0	0	3	2	1	0	21	0
+source	validation_pair027__uniform	initial	25	21	20	21	21	20	3	0	1	0	1	1	20	0
+source	validation_pair027__uniform	ridge	25	21	20	21	21	20	3	0	1	0	1	1	20	0
+source	validation_pair027__similar	initial	25	25	24	25	25	25	0	0	0	0	0	0	25	1
+source	validation_pair027__similar	ridge	25	25	24	25	25	25	0	0	0	0	0	0	25	1
+source	validation_pair019__uniform	initial	25	23	25	23	23	25	2	2	0	0	0	0	23	0
+source	validation_pair019__uniform	ridge	25	23	25	23	23	25	1	1	1	1	1	0	22	0
+source	validation_pair019__similar	initial	25	22	24	25	23	24	0	0	3	2	0	0	22	0
+source	validation_pair019__similar	ridge	25	22	24	25	23	24	0	0	3	2	1	0	21	0
+source	validation_pair021__uniform	initial	25	24	24	25	24	24	0	0	1	0	0	0	24	0
+source	validation_pair021__uniform	ridge	25	24	24	25	24	24	1	0	0	0	1	0	23	0
+source	validation_pair021__similar	initial	25	24	25	24	24	25	0	0	1	1	0	0	24	0
+source	validation_pair021__similar	ridge	25	24	25	24	24	25	1	1	0	0	0	0	24	0
+CropDiseases	CropDiseases_ep00	initial	75	75	75	65	75	75	0	0	0	0	52	0	23	0
+CropDiseases	CropDiseases_ep00	ridge	75	75	75	65	75	75	0	0	0	0	3	0	72	0
+CropDiseases	CropDiseases_ep01	initial	75	72	73	59	73	73	1	0	2	1	28	0	44	0
+CropDiseases	CropDiseases_ep01	ridge	75	72	73	59	73	73	3	1	0	0	0	0	72	0
+CropDiseases	CropDiseases_ep02	initial	75	72	71	63	69	71	3	2	0	0	46	1	26	2
+CropDiseases	CropDiseases_ep02	ridge	75	72	71	63	69	71	2	1	1	1	13	2	59	1
+CropDiseases	CropDiseases_ep03	initial	75	68	68	66	68	68	3	0	4	0	54	0	14	0
+CropDiseases	CropDiseases_ep03	ridge	75	68	68	66	68	68	4	0	3	0	12	0	56	0
+CropDiseases	CropDiseases_ep04	initial	75	75	75	75	75	75	0	0	0	0	45	0	30	0
+CropDiseases	CropDiseases_ep04	ridge	75	75	75	75	75	75	0	0	0	0	0	0	75	0
+CropDiseases	CropDiseases_ep05	initial	75	74	75	72	74	75	1	1	0	0	18	0	56	0
+CropDiseases	CropDiseases_ep05	ridge	75	74	75	72	74	75	0	0	1	1	2	0	72	0
+CropDiseases	CropDiseases_ep06	initial	75	72	73	60	73	73	3	2	0	0	51	1	21	0
+CropDiseases	CropDiseases_ep06	ridge	75	72	73	60	73	73	2	1	1	1	0	0	72	1
+CropDiseases	CropDiseases_ep07	initial	75	64	64	56	64	64	11	2	0	0	49	2	15	0
+CropDiseases	CropDiseases_ep07	ridge	75	64	64	56	64	64	8	1	3	1	8	0	56	2
+CropDiseases	CropDiseases_ep08	initial	75	71	71	51	72	71	4	1	0	0	55	1	16	0
+CropDiseases	CropDiseases_ep08	ridge	75	71	71	51	72	71	2	1	2	0	3	1	68	0
+CropDiseases	CropDiseases_ep09	initial	75	75	75	67	75	75	0	0	0	0	49	0	26	0
+CropDiseases	CropDiseases_ep09	ridge	75	75	75	67	75	75	0	0	0	0	6	0	69	0
+CropDiseases	CropDiseases_ep10	initial	75	72	75	63	72	75	2	2	1	1	37	0	35	0
+CropDiseases	CropDiseases_ep10	ridge	75	72	75	63	72	75	3	3	0	0	1	0	71	0
+CropDiseases	CropDiseases_ep11	initial	75	75	75	74	74	75	0	0	0	0	27	0	48	0
+CropDiseases	CropDiseases_ep11	ridge	75	75	75	74	74	75	0	0	0	0	8	0	67	0
+CropDiseases	CropDiseases_ep12	initial	75	68	74	56	71	74	7	6	0	0	53	0	15	0
+CropDiseases	CropDiseases_ep12	ridge	75	68	74	56	71	74	4	3	3	3	0	0	68	0
+CropDiseases	CropDiseases_ep13	initial	75	67	69	51	69	69	6	2	2	1	45	1	22	0
+CropDiseases	CropDiseases_ep13	ridge	75	67	69	51	69	69	5	1	3	2	6	0	61	1
+CropDiseases	CropDiseases_ep14	initial	75	72	71	56	71	71	1	0	2	0	45	1	27	0
+CropDiseases	CropDiseases_ep14	ridge	75	72	71	56	71	71	3	0	0	0	3	0	69	1
+CropDiseases	CropDiseases_ep15	initial	75	68	73	56	70	73	5	4	2	1	41	0	27	0
+CropDiseases	CropDiseases_ep15	ridge	75	68	73	56	70	73	3	1	4	4	3	0	65	0
+CropDiseases	CropDiseases_ep16	initial	75	72	73	58	72	73	1	0	2	1	45	0	27	0
+CropDiseases	CropDiseases_ep16	ridge	75	72	73	58	72	73	1	0	2	1	6	0	66	0
+CropDiseases	CropDiseases_ep17	initial	75	74	75	74	75	75	0	0	1	1	53	0	21	0
+CropDiseases	CropDiseases_ep17	ridge	75	74	75	74	75	75	0	0	1	1	0	0	74	0
+CropDiseases	CropDiseases_ep18	initial	75	64	66	49	67	66	9	2	2	0	34	0	30	0
+CropDiseases	CropDiseases_ep18	ridge	75	64	66	49	67	66	9	1	2	1	2	0	62	0
+CropDiseases	CropDiseases_ep19	initial	75	75	75	71	73	75	0	0	0	0	46	0	29	0
+CropDiseases	CropDiseases_ep19	ridge	75	75	75	71	73	75	0	0	0	0	7	0	68	0
+EuroSAT RGB	EuroSAT_ep00	initial	75	69	71	69	69	71	3	1	3	1	26	0	43	0
+EuroSAT RGB	EuroSAT_ep00	ridge	75	69	71	69	69	71	3	0	3	2	8	0	61	0
+EuroSAT RGB	EuroSAT_ep01	initial	75	70	72	69	70	72	3	2	2	0	26	0	44	0
+EuroSAT RGB	EuroSAT_ep01	ridge	75	70	72	69	70	72	3	1	2	1	12	0	58	0
+EuroSAT RGB	EuroSAT_ep02	initial	75	70	69	66	69	69	4	1	1	0	38	1	32	1
+EuroSAT RGB	EuroSAT_ep02	ridge	75	70	69	66	69	69	4	1	1	0	13	2	57	0
+EuroSAT RGB	EuroSAT_ep03	initial	75	70	70	65	69	70	0	0	5	0	52	0	18	0
+EuroSAT RGB	EuroSAT_ep03	ridge	75	70	70	65	69	70	1	0	4	0	5	0	65	0
+EuroSAT RGB	EuroSAT_ep04	initial	75	70	68	68	66	68	3	1	2	1	40	3	30	1
+EuroSAT RGB	EuroSAT_ep04	ridge	75	70	68	68	66	68	4	1	1	1	20	4	50	0
+EuroSAT RGB	EuroSAT_ep05	initial	75	72	73	70	72	73	1	0	2	1	21	0	51	0
+EuroSAT RGB	EuroSAT_ep05	ridge	75	72	73	70	72	73	1	0	2	1	7	0	65	0
+EuroSAT RGB	EuroSAT_ep06	initial	75	70	71	69	72	71	5	2	0	0	38	1	32	0
+EuroSAT RGB	EuroSAT_ep06	ridge	75	70	71	69	72	71	3	1	2	1	2	0	68	1
+EuroSAT RGB	EuroSAT_ep07	initial	75	71	73	72	72	73	3	1	1	1	45	0	26	0
+EuroSAT RGB	EuroSAT_ep07	ridge	75	71	73	72	72	73	3	1	1	1	4	0	67	0
+EuroSAT RGB	EuroSAT_ep08	initial	75	70	72	67	68	72	4	2	1	0	24	0	46	0
+EuroSAT RGB	EuroSAT_ep08	ridge	75	70	72	67	68	72	5	2	0	0	8	0	62	0
+EuroSAT RGB	EuroSAT_ep09	initial	75	68	67	60	68	67	5	0	2	1	46	1	22	1
+EuroSAT RGB	EuroSAT_ep09	ridge	75	68	67	60	68	67	6	1	1	0	6	1	62	1
+EuroSAT RGB	EuroSAT_ep10	initial	75	69	71	64	70	71	6	2	0	0	37	0	32	0
+EuroSAT RGB	EuroSAT_ep10	ridge	75	69	71	64	70	71	4	0	2	2	6	0	63	0
+EuroSAT RGB	EuroSAT_ep11	initial	75	73	73	69	73	73	2	0	0	0	26	0	47	0
+EuroSAT RGB	EuroSAT_ep11	ridge	75	73	73	69	73	73	0	0	2	0	9	0	64	0
+EuroSAT RGB	EuroSAT_ep12	initial	75	75	75	65	73	75	0	0	0	0	41	0	34	0
+EuroSAT RGB	EuroSAT_ep12	ridge	75	75	75	65	73	75	0	0	0	0	7	0	68	0
+EuroSAT RGB	EuroSAT_ep13	initial	75	71	71	70	72	71	1	0	3	1	30	0	41	1
+EuroSAT RGB	EuroSAT_ep13	ridge	75	71	71	70	72	71	2	1	2	0	7	0	64	1
+EuroSAT RGB	EuroSAT_ep14	initial	75	70	71	71	72	71	4	2	1	0	33	0	37	1
+EuroSAT RGB	EuroSAT_ep14	ridge	75	70	71	71	72	71	2	0	3	2	8	1	62	0
+EuroSAT RGB	EuroSAT_ep15	initial	75	69	70	62	70	70	5	2	1	0	37	1	32	0
+EuroSAT RGB	EuroSAT_ep15	ridge	75	69	70	62	70	70	1	0	5	2	10	0	59	1
+EuroSAT RGB	EuroSAT_ep16	initial	75	74	73	55	71	73	0	0	1	0	41	0	33	1
+EuroSAT RGB	EuroSAT_ep16	ridge	75	74	73	55	71	73	1	0	0	0	15	0	59	1
+EuroSAT RGB	EuroSAT_ep17	initial	75	67	68	65	67	68	5	2	3	0	36	1	31	0
+EuroSAT RGB	EuroSAT_ep17	ridge	75	67	68	65	67	68	5	0	3	2	13	0	54	1
+EuroSAT RGB	EuroSAT_ep18	initial	75	63	66	51	66	66	10	3	2	1	37	1	26	0
+EuroSAT RGB	EuroSAT_ep18	ridge	75	63	66	51	66	66	7	0	5	4	12	0	51	1
+EuroSAT RGB	EuroSAT_ep19	initial	75	73	71	71	70	71	1	0	1	0	31	1	42	1
+EuroSAT RGB	EuroSAT_ep19	ridge	75	73	71	71	70	71	1	0	1	0	13	1	60	1
+ISIC 2018 Task 3	ISIC_ep00	initial	75	49	52	36	50	52	19	2	7	2	33	1	16	0
+ISIC 2018 Task 3	ISIC_ep00	ridge	75	49	52	36	50	52	20	3	6	1	14	0	35	1
+ISIC 2018 Task 3	ISIC_ep01	initial	75	42	45	36	44	44	30	2	3	1	31	0	11	0
+ISIC 2018 Task 3	ISIC_ep01	ridge	75	42	45	36	44	44	24	2	9	1	8	0	34	0
+ISIC 2018 Task 3	ISIC_ep02	initial	75	32	35	28	37	34	33	3	10	1	22	1	10	0
+ISIC 2018 Task 3	ISIC_ep02	ridge	75	32	35	28	37	34	29	2	14	2	8	1	24	0
+ISIC 2018 Task 3	ISIC_ep03	initial	75	48	50	33	45	48	23	3	4	2	32	2	16	1
+ISIC 2018 Task 3	ISIC_ep03	ridge	75	48	50	33	45	48	22	3	5	2	13	2	35	1
+ISIC 2018 Task 3	ISIC_ep04	initial	75	43	46	38	43	47	29	6	3	0	31	3	12	0
+ISIC 2018 Task 3	ISIC_ep04	ridge	75	43	46	38	43	47	25	3	7	3	11	1	32	2
+ISIC 2018 Task 3	ISIC_ep05	initial	75	37	37	31	38	37	26	3	12	1	24	2	13	2
+ISIC 2018 Task 3	ISIC_ep05	ridge	75	37	37	31	38	37	28	1	10	3	11	2	26	2
+ISIC 2018 Task 3	ISIC_ep06	initial	75	50	52	37	45	52	16	2	9	3	36	3	14	0
+ISIC 2018 Task 3	ISIC_ep06	ridge	75	50	52	37	45	52	20	3	5	2	18	1	32	2
+ISIC 2018 Task 3	ISIC_ep07	initial	75	36	43	28	34	40	29	8	10	3	25	3	11	1
+ISIC 2018 Task 3	ISIC_ep07	ridge	75	36	43	28	34	40	33	8	6	3	11	4	25	0
+ISIC 2018 Task 3	ISIC_ep08	initial	75	42	43	33	44	44	23	5	10	0	37	4	5	0
+ISIC 2018 Task 3	ISIC_ep08	ridge	75	42	43	33	44	44	26	1	7	4	11	2	31	2
+ISIC 2018 Task 3	ISIC_ep09	initial	75	42	43	37	38	44	29	4	4	0	29	0	13	3
+ISIC 2018 Task 3	ISIC_ep09	ridge	75	42	43	37	38	44	23	3	10	1	14	2	28	1
+ISIC 2018 Task 3	ISIC_ep10	initial	75	34	34	33	34	36	33	5	8	0	24	2	10	3
+ISIC 2018 Task 3	ISIC_ep10	ridge	75	34	34	33	34	36	25	0	16	5	13	5	21	0
+ISIC 2018 Task 3	ISIC_ep11	initial	75	30	30	24	35	29	36	4	9	1	23	4	7	1
+ISIC 2018 Task 3	ISIC_ep11	ridge	75	30	30	24	35	29	35	1	10	4	14	5	16	0
+ISIC 2018 Task 3	ISIC_ep12	initial	75	47	50	35	53	50	27	4	1	0	32	1	15	0
+ISIC 2018 Task 3	ISIC_ep12	ridge	75	47	50	35	53	50	21	0	7	4	10	1	37	0
+ISIC 2018 Task 3	ISIC_ep13	initial	75	37	40	31	35	41	31	6	7	1	23	4	14	0
+ISIC 2018 Task 3	ISIC_ep13	ridge	75	37	40	31	35	41	28	4	10	3	13	2	24	2
+ISIC 2018 Task 3	ISIC_ep14	initial	75	34	32	26	28	34	34	1	7	1	19	2	15	2
+ISIC 2018 Task 3	ISIC_ep14	ridge	75	34	32	26	28	34	39	2	2	0	13	2	21	2
+ISIC 2018 Task 3	ISIC_ep15	initial	75	44	48	38	43	46	24	5	7	1	26	2	18	0
+ISIC 2018 Task 3	ISIC_ep15	ridge	75	44	48	38	43	46	24	3	7	3	17	1	27	1
+ISIC 2018 Task 3	ISIC_ep16	initial	75	22	21	24	22	22	40	2	13	0	16	2	6	1
+ISIC 2018 Task 3	ISIC_ep16	ridge	75	22	21	24	22	22	48	1	5	1	11	1	11	2
+ISIC 2018 Task 3	ISIC_ep17	initial	75	32	42	26	33	39	35	11	8	2	25	2	7	1
+ISIC 2018 Task 3	ISIC_ep17	ridge	75	32	42	26	33	39	27	4	16	9	11	2	21	1
+ISIC 2018 Task 3	ISIC_ep18	initial	75	32	39	32	35	38	32	6	11	4	20	2	12	1
+ISIC 2018 Task 3	ISIC_ep18	ridge	75	32	39	32	35	38	29	5	14	5	10	3	22	0
+ISIC 2018 Task 3	ISIC_ep19	initial	75	37	44	33	38	41	31	7	7	3	23	0	14	3
+ISIC 2018 Task 3	ISIC_ep19	ridge	75	37	44	33	38	41	29	5	9	5	14	2	23	1
+ChestX	ChestX_ep00	initial	75	12	15	12	15	14	49	5	14	1	10	2	2	1
+ChestX	ChestX_ep00	ridge	75	12	15	12	15	14	48	0	15	6	7	2	5	1
+ChestX	ChestX_ep01	initial	75	18	23	19	21	21	46	5	11	2	14	1	4	1
+ChestX	ChestX_ep01	ridge	75	18	23	19	21	21	41	4	16	3	10	1	8	1
+ChestX	ChestX_ep02	initial	75	20	14	18	21	19	46	1	9	1	15	6	5	2
+ChestX	ChestX_ep02	ridge	75	20	14	18	21	19	47	1	8	1	8	5	12	3
+ChestX	ChestX_ep03	initial	75	18	23	20	13	22	44	5	13	2	16	2	2	0
+ChestX	ChestX_ep03	ridge	75	18	23	20	13	22	49	5	8	2	13	2	5	0
+ChestX	ChestX_ep04	initial	75	18	22	19	15	19	43	6	14	2	14	3	4	1
+ChestX	ChestX_ep04	ridge	75	18	22	19	15	19	49	7	8	1	8	2	10	2
+ChestX	ChestX_ep05	initial	75	18	22	19	17	21	46	7	11	1	14	2	4	2
+ChestX	ChestX_ep05	ridge	75	18	22	19	17	21	51	6	6	2	9	4	9	0
+ChestX	ChestX_ep06	initial	75	15	18	14	17	16	46	5	14	1	12	2	3	1
+ChestX	ChestX_ep06	ridge	75	15	18	14	17	16	54	6	6	0	10	2	5	1
+ChestX	ChestX_ep07	initial	75	28	28	22	26	28	37	5	10	2	27	7	1	0
+ChestX	ChestX_ep07	ridge	75	28	28	22	26	28	37	3	10	4	14	5	14	2
+ChestX	ChestX_ep08	initial	75	19	20	15	18	15	45	4	11	2	17	5	2	0
+ChestX	ChestX_ep08	ridge	75	19	20	15	18	15	45	4	11	2	13	4	6	1
+ChestX	ChestX_ep09	initial	75	16	25	15	23	20	43	10	16	1	13	2	3	0
+ChestX	ChestX_ep09	ridge	75	16	25	15	23	20	50	5	9	6	7	2	9	0
+ChestX	ChestX_ep10	initial	75	17	19	19	18	18	45	5	13	2	13	4	4	1
+ChestX	ChestX_ep10	ridge	75	17	19	19	18	18	48	5	10	2	12	5	5	0
+ChestX	ChestX_ep11	initial	75	23	22	19	19	24	43	3	9	0	17	4	6	0
+ChestX	ChestX_ep11	ridge	75	23	22	19	19	24	41	2	11	1	14	2	9	2
+ChestX	ChestX_ep12	initial	75	16	17	19	15	17	40	6	19	1	12	5	4	1
+ChestX	ChestX_ep12	ridge	75	16	17	19	15	17	49	3	10	4	8	3	8	3
+ChestX	ChestX_ep13	initial	75	18	18	19	17	17	46	6	11	0	11	4	7	2
+ChestX	ChestX_ep13	ridge	75	18	18	19	17	17	44	4	13	2	16	6	2	0
+ChestX	ChestX_ep14	initial	75	16	19	16	18	17	44	4	15	3	15	4	1	0
+ChestX	ChestX_ep14	ridge	75	16	19	16	18	17	47	5	12	2	10	4	6	0
+ChestX	ChestX_ep15	initial	75	15	17	14	15	14	50	4	10	0	9	2	6	0
+ChestX	ChestX_ep15	ridge	75	15	17	14	15	14	51	3	9	1	10	1	5	1
+ChestX	ChestX_ep16	initial	75	18	21	14	20	21	48	7	9	0	14	4	4	0
+ChestX	ChestX_ep16	ridge	75	18	21	14	20	21	49	5	8	2	6	0	12	4
+ChestX	ChestX_ep17	initial	75	13	17	14	11	14	45	5	17	4	11	5	2	0
+ChestX	ChestX_ep17	ridge	75	13	17	14	11	14	56	7	6	2	10	5	3	0
+ChestX	ChestX_ep18	initial	75	26	22	21	24	23	45	2	4	0	13	4	13	2
+ChestX	ChestX_ep18	ridge	75	26	22	21	24	23	44	1	5	1	13	3	13	3
+ChestX	ChestX_ep19	initial	75	21	21	26	23	19	45	8	9	0	15	6	6	2
+ChestX	ChestX_ep19	ridge	75	21	21	26	23	19	47	3	7	5	13	5	8	3

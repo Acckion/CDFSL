@@ -1,0 +1,19 @@
+{
+  "study":"archived_source_trained_alignment_information_beyond_joint_clip",
+  "date":"2026-10-19",
+  "ctx_run":"experiments/runs/20261006T034705_558001Z_official_ctx",
+  "joint_run":"experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1,2,3,4,5,6,7,8,9],
+  "scope":"Posthoc information diagnostic using all40overlapping5shot episodes, not a fusion method, fresh confirmation, new classifier accuracy or novel-mechanism claim. Query labels are used only to score archived predictions and inaccessible-oracle upper bounds.",
+  "question":"Does frozen source-trained CTX alignment correct errors of the already jointly adapted CoOp+LoRA classifier beyond the same CTX encoder/value head with uniform attention or broken key-value spatial correspondence?",
+  "matching":"Require exact support/query/class order, all75queryIDs, dataset index/manifests and actual image hashes. Native joint logits must be the archived100step model. No image, task or seed selection from outcomes.",
+  "controls":{"ctx":"Archived official source-trained CTX scores","uniform":"Same frozen backbone and learned value head, replace correspondence by uniform weights","broken_mean":"Arithmetic mean of the three individual correction/harm counts for fixed spatial shifts37,73,109; no bestshift or union/score ensemble"},
+  "metrics":["Actual standalone accuracy of each archived model/control","Corrections: jointwrong and observercorrect","Harms: jointright and observerwrong","Privileged oracle upper bound: jointcorrect or observercorrect","Additional oracle correction potential from CTX over uniform and brokenmean","Per-episode and per-query paired outcomes; no oracle decisions supplied to a classifier"],
+  "gates_all_required":{"CTX_oracle_correction_potential_min_pp":5.0,"CTX_minus_uniform_oracle_potential_min_pp":1.0,"CTX_minus_broken_mean_oracle_potential_min_pp":1.0,"paired_CI_lowers_over_both_controls_strictly_positive":true,"minimum_positive_domains_over_uniform":3},
+  "decision":"Only all gates passing would justify a separately designed support-only readout or targeted mechanism test. Positive oracle potential does not establish that support can identify corrections. Failure stops this fixed source-trained alignment evidence candidate without selecting domains or metrics.",
+  "statistics":{"paired_bootstrap_samples":4000,"seed":83440,"unit":"Episode-paired resampling within each dataset, equal-domain macro; multiply counts by3 before bootstrap for exact integer representations of broken-control means."},
+  "budget":{"CPU_threads":2,"CPU_total_seconds_including_smoke_and_audit_max":120,"GPU_seconds":0,"new_inference_forwards":0,"new_neural_fits":0,"downloads":0},
+  "limits":["CTX uses ResNet34/MetaDataset-ImageNet episodic pretraining and full224RGB image field, while jointCLIP uses a different backbone/prior and center-crop field. This is not an architecture-matched method comparison.","Within-CTX alignment/uniform/broken comparisons share encoder, value head, pixels and source checkpoint, so they better isolate the pairing operator than cross-model accuracy alone.","A useful local matching operator does not certify semantic same-role correspondence or medical attribute validity.","Oracle upper bounds use query truths and are unavailable at inference; no model selection, fusion weight or threshold is fitted here.","Reused development episodes; image-level assignment does not establish patient/lesion independence."],
+  "query_label_tuning":false,"target_unlabeled_adaptation":false
+}

@@ -1,0 +1,21 @@
+{
+  "study":"does_support_CE_protection_remove_query_useful_teacher_C_direction",
+  "date":"2026-10-20",
+  "query_run":"experiments/runs/20261019T213141_056123Z_relation_teacher_signal_utility_native",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "scope":"Same8oldtasks,pre-fixed100stepjointCoOp+LoRAcheckpoints. ImportedbaselineincludesCoOp,LoRA,SDR;SDRoff. Only72visualLoRAgradientcomponentmeasured,notfulljointupdate. Newencoderinputs25supportonly,noqueryimages/labels/featuresinnewGPUprocess. QueryCEgradientandteacherCgradientreusedfromauditedlockedparents;querylabelsusedonlyinpriorposthocderivativeevaluation.",
+  "support_gradient":"Mean25supportCEon4*rowunit(rawAMPvisualoutput)@ownnativeTnativeFP16valuescastFP64. Labelsclass-major5each. Samebatch5native-valuedifferentiablemergedforwardassavedteacherVJP. CPUFP64rawgradients,fixedlossscale1024beforeFP16VJP,unscalebatchvectors,pair5batchFP64sum. Nooptimizer,updatesorassigned.grad.",
+  "projection":"RecovergH,gC,gQincurrentLoRA-accessibleweightFrobeniusgeometry,s=2. gC=(gplus+gminus)/2. gSafe=gC-min(0,dot(gC,gH))/norm(gH)^2*gH. Halfspaceprojectionensuresdot(gSafe,gH)>=0. Comparecos(gQ,gSafe)tocos(gQ,gC):sameunit-Frobeniusstepdirectioncomparison;alsoreportrawdot/norm. NotTPKDorDTO-KDreproduction.",
+  "primary_metric":"Queryalignmentloss=cos(gQ,gC)-cos(gQ,gSafe);positive means support protection reduces query helpful direction per equal unit step. DescriptiveCEqueryalignmentandC/CEconflictidentifymechanism.",
+  "gate":{"minimum_joint_failure_tasks":6,"joint_failure":"dot(gC,gH)<0 AND cos(gQ,gH)<0 AND alignmentloss>0","minimum_mean_alignment_loss":0.02,"minimum_positive_domains_alignment_loss":3,"paired_alignment_loss_CI95_lower_positive":true,"all_precision_and_projection_checks":true},
+  "decision":"Allgatesonlysupportalocalfew-shotprotection-objectivemismatchmechanism;notactualAdamWorclassificationgain. Failstopsthisexplanationanddonotsearchteacherdirection/metric/subset. NoautomaticnewtrainingandnofailedB/fixedreferencecandidatepromotion.",
+  "statistics":{"bootstrap_samples":4000,"seed":83810,"unit":"2oldtasks/domain,equal4domainmacro. Noimagepseudo-replication;notindependentconfirmation."},
+  "precision":{"parent_support_raw_bitexact":true,"native_reference_bitexact":true,"maximum_raw_gradient_cast_relative_error":0.002,"fixed_VJP_loss_scale":1024,"maximum_smoke_direct_chain_relative_L2_error":0.0002,"maximum_layer_factor_reconstruction_relative_error":0.0002,"projection_halfspace_relative_tolerance":1e-10},
+  "smoke":"CropDiseases_ep00andChestX_ep00,full25supportVJPplus5one/classdirectchaincheck;reuse2smokeobservationsinfull8states,6new.",
+  "budget":{"GPU_count":1,"GPU_total_phase_wall_seconds_including_smoke":180,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"microbatch":5,"CPU_threads":2,"CPU_total_stage_wall_seconds":210,"CPU_prepare_max_seconds":45,"CPU_summary_max_seconds":45,"CPU_audit_max_seconds":120,"new_training":0,"new_model_or_data_downloads":0},
+  "query_labels_used_for_posthoc_evaluation_only":true,
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["Usespreexistingquerygradientonlyforevaluation;projectioncomputedwithoutqueryinformation. Repeatedoldtasksareexploratory.","VisualLoRAweighttangentmetricandcheckpoint-localderivatives,notactualCoOp/textLoRAAdamWtrajectoryorfiniteclassificationstep.","One-sidedCEhalfspaceprojectionisalreadystandardgradientgeometry;notnewmethodorclaimedreproductionofpapers'fullalgorithms."]
+}

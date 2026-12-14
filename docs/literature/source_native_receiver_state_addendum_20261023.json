@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-23",
+  "frozen_experiment_unchanged": true,
+  "primary_reading": {
+    "title": "Video-OPD: Efficient Post-Training of Multimodal Large Language Models for Temporal Video Grounding via On-Policy Distillation",
+    "venue": "ICML2026",
+    "official": "https://proceedings.mlr.press/v306/li26im.html",
+    "author_method": "https://arxiv.org/html/2602.02994v3",
+    "scope": "Full3.1-3.2 and introductory motivation; official proceedings metadata checked. Appendix sampling implementations and complete experiments not read.",
+    "mechanism": "TVDF validates teacher temporal predictions against per-training-example ground truth and prioritizes teacher-reliable student-disagreement trajectories using reverseKL.",
+    "boundary": "Teacher correctness plus current-student disagreement is direct prior art. Source annotations can audit source training examples; target query annotations cannot be used as the trust oracle in our support-only evaluation. The autoregressive state/exposure-bias explanation is not a demonstrated mechanism for deterministic image classification."
+  },
+  "relation": "The active32task source diagnostic keeps teacher functions/controller fixed and changes receiver program; it neither copies TVDF nor establishes a new on-policyKD method. No new target outcome or loss chosen."
+}

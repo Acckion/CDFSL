@@ -1,0 +1,23 @@
+{
+  "study": "actual_joint_optimizer_coordinate_scaling_and_independent_image_descent",
+  "date": "2026-10-19",
+  "parent": "experiments/runs/20261019T002551_481714Z_source_donor_influence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "baseline": "Unchanged native100step jointCoOp+LoRA,SDRoff. All8fullreplays must match archivedtrainedadapters and25supportlogits bitexactly. Captureactual99->100step andpost100AdamWmoments. CoOpSGD actualstep preserved in everycounterfactual.",
+  "model_state": "Evaluate differentialqualityat theta99 only, beforethepredeclaredlastnativeupdate. Restoreunmerged originalbaseweights andtheta99; useFP32encoders/prompt andFP64cosineCEreadout, dropout/trainingflagsdisabled, all145adaptationparameter tensors. Manualencoders avoidwrapper'sunconditionalFP16autocast. Diagnostic isnotthenative stochastictrainingobjective.",
+  "conditions": ["moment_tensor", "actual", "permuted_denominator", "current_gradient", "moment_modality"],
+  "primary": "For eachLoRAparameter tensor, replacemhat/(sqrt(vhat)+eps) bymhat. Keepactualdecayvector d=lr*wd*theta99. Solvepositivea so||a*mhat+d||=||actualtheta99-theta100||. CoOpvector unchanged. Normalize onlyfullvectors forcosine evaluation; allparameter-tensorstepnorms already matched.",
+  "permuted_denominator": "Same mhat withAdamdenominatorpermutedwithineachtensor, default_rng2162, samefixeddecay andsameper-tensoractualstepnorm. Correctdistribution, wrongcoordinateassignment control.",
+  "current_gradient": "Same construction usingcurrentnative lasttraininggradient in place ofmhat, no adaptivecoordinate denominator. Secondarymomentumdiagnostic, not promotedifprimaryfails.",
+  "moment_modality": "Remove denominator butmatchnorm overwholevisualLoRA andwholetextLoRA blocks, ratherthaneachtensor. CoOpunchanged. Secondarylayerallocationdiagnostic, no winnerpromotion.",
+  "norm_solver": "u=a*q+d. Positivequadraticroot fornormmatching. Ifactualnorm=0 usezero; ifq=0 or no nonnegative root exists keepactualblockandrecordfallback. Interpretationrequiresatleast95%ofLoRAactualupdatesquarednormcovered by nonfallbackblocks forprimary.",
+  "primary_metric": "Mean cosine ofeach candidate descentvector withfulljointCEgradients onseparate25imageB andCgroups attheta99; B/Clabelsenteronlyaftercandidate construction. Notqueryaccuracy. Also reportvisual/text/CoOp contributions, rawsupportAevalgradient and native gradient alignment descriptively.",
+  "gates_all_required": {"primary_minus_actual_min_cosine": 0.03, "primary_minus_permuted_min_cosine": 0.03, "paired_bootstrap_lower_strictly_positive": true, "minimum_positive_domains_vs_actual": 2, "worst_domain_delta_vs_actual_min": -0.02, "primary_mean_heldout_descent_positive": true, "minimum_primary_nonfallback_LoRA_energy_fraction": 0.95},
+  "statistics": {"seed": 2163, "bootstrap_resamples": 4000, "unit": "Taskpairedwithindomain bootstrap,equal4domainmacro;8reuseddevelopmenttasks, not independentconfirmation"},
+  "technical": "CropDiseases/ChestX4stepinstrumentedloop must matchstockloop tensorsbitexactly. Verify actualAdamupdate reconstructionfromsavedmoments onFP32LoRAwithin0.005relativeL2. CoOpisFP16so preserveitsrealizedstep,notanunroundedSGDformula. Fullnative100step replaybitexactbeforeanalysis. SmokeFDofjointmanualgradienthas<=1%relative or0.0002absoluteerror, restoreallparameters exactly.",
+  "budget": {"GPU_count": 1, "GPU_total_seconds_including_smoke": 900, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_max_seconds": 90, "CPU_audit_max_seconds": 180, "formal_baseline_replay_fits": 8, "smoke_fits": 4, "smoke_steps": 4, "new_method_fits": 0, "new_downloads": 0},
+  "original_query_observations_used": false,
+  "target_unlabeled_adaptation": false,
+  "limits": ["Optimizer switching andmomentum/diagonalpreconditioninganalysis areestablished. This diagnosis isnot a noveloptimizer orSWATSreproduction.", "Lastupdatequalitydoesnotexplainall100updates orprovefinite-step/finalaccuracygains. Do notautomaticallyselectalatephase scheduleorchangethewholetrainingtrajectory.", "Fulljointgradientshereremoveonepreviousvisual-onlyconfound, butusecontrolledFP32evalgeometry, notactualtrainingdropout orfirstattentionentropybehavior.", "Fittedtheta99depends onA, so supportfitdoesnotcertifyfresh-imageutility. No Gaussiannoise/populationconvergencetheorem isimported.", "Keepfixedprimary/gates. Asecondarymomentum/layerallocationwinner cannotreplacefailedprimaryafteroutcomes.", "Allrawdatasets/episodeassignments/prompts unchanged. Image-levelholdoutdoesnotcertifypatient/lesiongeneralization."]
+}

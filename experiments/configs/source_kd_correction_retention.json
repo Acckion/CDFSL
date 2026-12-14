@@ -1,0 +1,12 @@
+{
+  "study":"fixed_prediction_accounting_of_source_KD_complementarity_and_retention",
+  "date":"2026-10-23",
+  "parent_run":"experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "status":"posthoc_after_full_accuracy_results_before_cohort_accounting",
+  "failure":"Real source KD improves frozen visual ridge by1.4667pp but final joint text accuracy falls1.45pp;final joint visual ridge also falls1.35pp. Aggregate differences alone do not identify lost complementary knowledge.",
+  "competing_mechanisms":["Frozen ridge improvements may mostly duplicate decisions the original joint baseline already gets right.","Source KD may add correct decisions beyond both baseline joint and baseline frozen ridge,which subsequent adaptation/readout fails to preserve.","Most loss may instead come from breaking already correct baseline decisions,even while new source corrections survive.","Post-adaptation visual ridge may retain a correction that the text readout misses;similar aggregate accuracies do not imply identical errors."],
+  "diagnostic":"Exhaustively partition all6000fixed queries by original joint correctness B,original frozen ridge correctness F,and real source-KD frozen ridge correctness K. For every one of eight cells count real joint text A,real joint visual ridge V,shuffle frozen ridge,and shuffle joint text correctness;also allfour A/V patterns. No new prediction rule,fit,model,feature extraction or selector.",
+  "predefined_named_cells":{"unique_source_opportunity":"B0_F0_K1","source_gain_redundant_with_native":"B1_F0_K1","lost_original_frozen_opportunity":"B0_F1_K0","shared_frozen_opportunity":"B0_F1_K1"},
+  "falsifiers":["If frozen ridge improvements chiefly occur where B is already correct,do not call them additional knowledge beyond the joint baseline.","If A or V already preserves most unique source opportunities but breaks elsewhere dominate,do not frame the main problem as inability to acquire teacher corrections.","If V preserves a correction that A loses,the failure is not loss from every available visual readout.","Outcome-defined cells are descriptive and oracle-conditioned;no deployable selector,causal retention estimate,independent confirmation or universal information-loss conclusion."],
+  "CPU_seconds":60,"GPU_seconds":0,"new_neural_fits":0,"new_classifier_fits":0,"target_query_label_fitting":false,"new_method_claim":false,"goal_complete":false
+}

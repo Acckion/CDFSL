@@ -1,0 +1,84 @@
+{
+  "UTC": "2026-10-26T06:58:34.156823+00:00",
+  "user_request": "Stop autonomous experimental progression;summarize attempts,failures,lessons,and transfer opportunities. No new experiment plan or launch.",
+  "goal_status": "paused_by_explicit_user_request",
+  "sources": {
+    "experiments/results/official_ctx_reference_20261006.json": "0c5a501b93d229fd916f989d8831598e80c405d99e22bd3b1ac9bee5941d43c9",
+    "experiments/results/comparison_questions_pilot_20261008.json": "5a609f69c8a78467e3ead4ba60465dfd09306938ddd41301a518987ae7db7554",
+    "experiments/results/pairwise_rule_audit_pilot_20261010.json": "1de6eef2283291b86942fd0da59692a390750699a5219bfa30abbf16ef5a4bb0",
+    "experiments/results/rotating_rule_audit_pilot_20261012.json": "86d8f8af76360d05eb81782d27d8f8755aed5b3146bbba4643727e496bf03162",
+    "experiments/results/observer_reference_pilot_20261014.json": "ab68d06404e38b899fb720b922ab0ce318f07368dc846e306004314ae1908a87",
+    "experiments/results/carrier_role_pilot_20261014.json": "5f9de7792073892d6cb3c4a5a50901fe62d7665d7a384077a47c2ceb001ace4a",
+    "experiments/results/support_basis_switch_20261016.json": "4d55a5d780a0376fb29d93cf75f630b2e27d484709f49316971065cfe3de0e22",
+    "experiments/results/layer_information_diagnostic_20261016.json": "2b91fdbbb09bdf19621f36bbefe0c880f735fecb8ac84f41b0d75bae03b8c9bf",
+    "experiments/results/source_identity_target_transfer_20261025.json": "7af5376669c05ca853ab97016cf0e323765d6c2fd60bd943bde7faaf6edae5e3",
+    "experiments/results/source_identity_adapter_crossing_interpretation_20261026.json": "dc1266afc8eff56daea5151eb08645e058cb1dc1069e1900834078770885050d",
+    "experiments/results/source_mean_non_target_attempt_20261026.json": "fc840d1c2de2d3cbc1433f9f7d5fc40c20ce7cde83252418075316e522f44e47"
+  },
+  "current_assessment": "Many useful scoped counterexamples,but no independently confirmed method improving all CropDiseases,EuroSAT RGB,ISIC 2018 Task 3,andChestX under the imported jointCoOp+LoRA baseline.",
+  "retract_or_qualify": [
+    "Cosine has no explicit task-specific covariance,but learned features and support adaptation can already change the comparison basis.",
+    "Support-fit,slot diversity,matching stability,semantic correctness,teacher fidelity,and downstream incremental utility are distinct claims.",
+    "Current Qwen teachers are mostly frozen visual features plus ridge,not an audited support-based visual reasoning teacher.",
+    "Source gains disappearing in final adaptation do not uniquely prove forgetting. Final379rescues/370regressions are not a causal teacher-knowledge/error split.",
+    "P still uses teacher true-class mass. N score parameterization is confounded. U was resource-incomplete and has no accuracy outcome.",
+    "Reused core80tasks are development data. Small uncertain pilots constrain implementations or allocation,not entire research ideas."
+  ],
+  "literature_followup": [
+    {
+      "title": "Same or Not? Enhancing Visual Perception in Vision-Language Models",
+      "venue": "CVPR2026,authorprojectverified",
+      "primary": "https://arxiv.org/html/2512.23592v2",
+      "project": "https://glab-caltech.github.io/twin/",
+      "read_scope_this_turn": "Main3.1-3.2,benchmark framing4,selected6limitations,AppendixE.2ICL andFcomparisons;projectoverview. Not all main5results,appendixDfailures,trainingcode or fullpaper.",
+      "facts": "Instance-pair same/different supervision,CLIP-shortlisted human-verified hard negatives,and GRPO with binary outcome rewards. FGVQA includes species/category generalization. AppendixE.2 uses one random positive and one negative TWINpair as ICLexamples;it isnot our5way5shot adaptation protocol.",
+      "bounded_transfer_hypothesis": "A fine-grained difference detector may not know which differences are permissible within the current novel categories. This is not a proven TWINfailure;its category/species transferresults are counterevidence against blanket incompatibility.",
+      "novelty_guard": "Same-class positive pairs,hard negatives,andtask-conditioned metric learning are established. A contribution needs a specific residual failure of the strongjointbaseline,not the general idea of comparisons."
+    },
+    {
+      "title": "Describing Differences in Image Sets with Natural Language",
+      "venue": "CVPR2024;older closest overlap",
+      "primary": "https://arxiv.org/html/2312.02974v2",
+      "prior_record": "docs/literature/verified_comparison_measurements_20261010.json",
+      "reread_scope": "Methods4.1-4.2;proposer20images/set,ranker across larger sets.",
+      "transfer": "Separate proposed descriptions from visual verification. Under5shot,proposal and ranking data overlap and selection precision is weak;this is a protocol-limited risk,not an empirical rejection of VisDiff."
+    },
+    {
+      "title": "RPM-Distill: Physiology-guided Adaptive Cross-modal Distillation for Robust Remote Physiological Measurement",
+      "primary": "https://arxiv.org/html/2606.28089v1",
+      "prior_record": "docs/literature/rpm_distill_learner_feedback_scope_20261025.json",
+      "scope": "Recheckedprimaryintroand3.1-3.2,reuseprevious3.3-3.4and selectedcodeaudit.",
+      "transfer": "A justified shared quantity,cardiac spectrum,comes before loss matching;one virtual learnerstep plus independent labeled validation drives policy. Our image domains do not inherit that physical coordinate system or heldout target supervision."
+    },
+    {
+      "title": "Distilled Pretraining: A modern lens of Data, In-Context Learning and Test-Time Scaling",
+      "venue": "ICLR2026",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3c7435bc2086a5fe2421dfd1dfc6e407-Paper-Conference.pdf",
+      "prior_record": "docs/literature/contextual_teacher_transfer_scope_20261025.json",
+      "reread_scope": "CachedacceptedPDFSection5andFigure6,withpriorreadingof3.1/4.1-4.2.",
+      "transfer": "Fixed-task gains can coexist with impaired copying/needle/counterfactual-context outcomes. Lowest-entropy15percent teacher tokens switch to hardgroundtruth,helping twoICLtasks;30percent harmsstandardoutcomes. No visual induction mechanism or entropygate is established for ourCLIPtask."
+    },
+    {
+      "title": "Meta-DMoE: Adapting to Domain Shift by Meta-Distillation from Mixture-of-Experts",
+      "venue": "NeurIPS2022",
+      "prior_record": "docs/literature/post_adaptation_teacher_objective_scope_20261026.json",
+      "transfer": "Teaching for post-adaptation performance already exists. Merely subtracting a fixed baseline loss from an outer objective changes no gradient."
+    }
+  ],
+  "one_problem_retained_not_a_finished_method": "Whether the learner mistakes permissible within-class variation for disqualifying between-class evidence,under a task-defined comparison standard;the strongbaseline alreadyadapts,so a reproducible residual failure mustfirstbe established.",
+  "competing_explanations_to_keep_distinct": [
+    "Unable to measure the relevant visible difference",
+    "Difference is measured but its task relevance is wrong",
+    "Support does not identify the relevance with available information",
+    "The baseline already uses the same evidence and extra learning is redundant",
+    "Training/teacher errors or interface changes offset useful corrections"
+  ],
+  "route_priority": "Consolidate failure cases and evidence;do not automatically resume U or launch a new comparator,gate,orloss. Retaining an external model at inference is a valid separate resource protocol,not implicitly prohibited by the original task and not a CLIP-only gain.",
+  "new_neural_fits": 0,
+  "new_model_forwards": 0,
+  "new_GPU_seconds": 0,
+  "new_prediction_analysis": false,
+  "new_method_claim": false,
+  "mechanism_causally_identified": false,
+  "goal_complete": false
+}

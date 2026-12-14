@@ -1,0 +1,59 @@
+{
+  "study": "Unchanged response-retention learning at a fixed doubled horizon",
+  "date": "2026-10-22",
+  "parents": {
+    "known_reference": "experiments/runs/20261021T202644_972027Z_reachable_response_control",
+    "external_native": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial"
+  },
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "families": ["known_reference", "external_native"],
+  "four_part_card": {
+    "specific_failure": "The100step compatible-target control endsabove aknownstateinallthreeactualexplicitlosses;twoof4casesmissUresponsefit. Originalexternal-response/native-retention training alsomissesjointfit,soqueryutilityhasnotbeentestedwithafullyrealizedmanipulation.",
+    "distinguishable_prediction": "If finite trainingdose contributes materially,the unchanged200step pathshould reduce continuous S/U acquisition errors andmayjointly meet the existing references. The known-reachable family checks competence atthisdose;the external/nativefamily checks whether that improvement carries to the actual constraint construction. Differenttargetdifficulty remains a competitor.",
+    "targeted_change": "Change onlytheterminalhorizonfrom100to200. Same initialization,optimizers,constantlearningrates,dropout,pointtargets,response/retentionweights,denominator,imagesandviews. PreserveactualoptimizerstateandRNGthroughstep100. Cycle the fixed100 auxiliary schedules once;point RNG continues withoutreset.",
+    "falsification_and_scope": "If the two previously missed known-reference cases still miss after200steps,do not claim200steps provides adequate control competence. A flat orworse continuous response error challenges a simple extra100steps sufficiency claim onthese cases,notalltrainingorallideas. If the control fitsbut external/native doesnot,the latteris harder underthisprocedure;thatdoesnotprove intrinsic incompatibility. Query classification remains separate."
+  },
+  "training": {
+    "steps": 200,
+    "response_weight": 0.05,
+    "anchor_weight": 1.0,
+    "point": "Unchanged0.5nativeFP16hardCE+0.5FP32softCE on25S",
+    "architecture": "PreservedjointCoOp,visualandtextLoRA,SDRoff",
+    "auxiliary": "Unchanged10S+15U,5-imagemicrobatches,twoalternatingviews;functional deterministic auxiliary forward",
+    "schedule_extension": "Repeatthearchived100auxiliaryschedulesonce. Noadditionalimagesorviews. Point permutations/dropout RNG runcontinuously200steps.",
+    "checkpoint_steps": [25, 50, 75, 100, 125, 150, 175, 200],
+    "selection": "Alwaysreport100and200. Noquery-selectedcheckpoint,earlystop,weightsearchorseedreplacement."
+  },
+  "endpoint_references": {"S_point_target_KL": 0.05, "S_response_MSE": 0.05, "U_response_MSE": 0.05, "U_retention_KL": 0.05},
+  "analysis": {
+    "primary": "Per-task200minus100changesinthefourcontinuousS/Uendpointmetrics,reportbothfamiliesandallfourcases. Reportjointreferenceattainmentwithoutturning0.05intoauniversaldefinitionoflearning.",
+    "comparison": "Sameepisode,images,pointtargets,denominatorandseedacrossfamilies. Onlyresponseandretentionreferencefamilydiffers;noinferenceofequalintrinsicdifficulty.",
+    "precision": "Fourdevelopmenttasks/family;no populationCI or broadroute rejection. No100steps-as-independent-tasks inference.",
+    "classification": "NoEforwardorclassification. A laterutilitytestrequiresbudget-matchednativeandshuffledcontrolsandprospectiveexposureaudit."
+  },
+  "technical": {
+    "smokes": "Eachof8task/familycases:unchangedoriginaltrainer2stepsversusnewtrainer1step+serializedoptimizer/RNGrestore+step2. All145adaptedparametersandstoredlogits/lossesmustmatchbyteexact. Samevalidatedimages.",
+    "prefix": "Everyformalstep100checkpointmustmatchitsactualarchived100stepadapterhashbeforecontinuing. Aftertraining,100stepS/Uendpointoutputsalsomatcharchivebyteexact.",
+    "recovery": "Saveadaptedparameters,optimizerstates,allRNGstatesandrecords every25steps. Aresource/technicalfailureisrecordedanddoesnotrefutethehypothesis. Noautomaticbudgetextensionorretry."
+  },
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_count": 1,
+    "total_GPU_seconds_including_failures": 3900,
+    "termination_margin_seconds": 30,
+    "allocator_GiB": 3,
+    "host_memory_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 120,
+    "CPU_audit_seconds": 120,
+    "formal_fits": 8,
+    "formal_optimizer_steps": 1600,
+    "smoke_reference_optimizer_steps": 16,
+    "smoke_resume_optimizer_steps": 16,
+    "total_optimizer_steps_including_smokes": 1632,
+    "automatic_extension": false
+  },
+  "protocol": "Oldep04developmenttasks;Slabels-onlysupervisionandseparatelydeclaredU40unlabeledadaptation. Thisisnotoriginalinductive5shotbenchmarkgain. Importedbaselinepreserved;nomethodnoveltyorqueryaccuracyclaim.",
+  "new_method_claim": false
+}

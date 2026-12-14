@@ -1,0 +1,28 @@
+{
+  "study": "Which archived training condition produces response correspondence?",
+  "status": "protocol_ready_for_registration",
+  "date": "2026-10-22",
+  "correspondence_run": "experiments/runs/20261022T012457_720435Z_response_replay_correspondence",
+  "qualification_run": "experiments/runs/20261022T011022_393256Z_response_target_qualification",
+  "utility_run": "experiments/runs/20261021T231432_749589Z_response_horizon_utility",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "four_part_card": {
+    "condition": "Student100/200 replay depends on observed image-response pairing more than its support-mean/zero-response controls on four reused tasks. That alone does not attribute it to the response loss.",
+    "competing_mechanisms": ["Image-bound class behavior is supplied by mixed teacher point supervision and original-function retention without true response supervision.", "Actual image-response supervision contributes additional correspondence-dependent behavior beyond point/anchor and shuffled-response learning.", "Multiple routes yield similar correspondence behavior;its existence does not imply original-image classification benefit."],
+    "targeted_comparison": "Read cached native,anchor_only and response_shuffled_SU outputs at both fixed100/200steps. Apply the already fixed teacher-S rule and recipient native100context. Use the identical constant/off-diagonal accounting. Compare to real responses measured in the completed correspondence run. Zero new fits or model forwards.",
+    "falsifiers": "A lack of a real-over-anchor/shuffle correspondence advantage on these finite tasks limits attribution to actual response supervision. A consistently stronger real effect would undermine a purely point/anchor account under this archived controlled training setup. Neither pattern is a population equivalence test or a novel-method claim."
+  },
+  "new_conditions": ["native", "anchor_only", "response_shuffled_SU"],
+  "horizons": [100, 200],
+  "primary_horizon": 200,
+  "fixed": "Keep the prior teacher-response S mean,RMS scale,W,native100recipient context and normalized half-weight fusion. No refitting,calibration,weight selection or best-horizon selection. Whole2viewx5response packets move together.",
+  "negative_controls": "Zero response,ownS25mean response,teacherSmean identity,and all34nonzero cyclic E reassignments. Average individual outcomes,not logits/responses.",
+  "primary_comparisons": ["real200 minus anchor200 actual correspondence accuracy", "real200 minus shuffledSU200 actual correspondence accuracy", "(diagonal-minus-offdiagonal)real200 minus (diagonal-minus-offdiagonal)anchor200", "(diagonal-minus-offdiagonal)real200 minus (diagonal-minus-offdiagonal)shuffledSU200"],
+  "secondary": "Report the same100step comparisons and200-minus100changes for every condition;keep allfour tasks andallconditions.",
+  "training_scope": "Native used onlySlabels. Anchor,real and shuffledSU share mixed point supervision,U40retention,initialization and update budget. Real/shuffled change target correspondence;the complete finite training trajectories are not assumed equivalent in difficulty or optimizer state. Old U-onlyshuffle is not substituted.",
+  "analysis_scope": "Outcome-informed continuation registered before new control readouts. Fourolddevelopmenttasks only,no independent confirmation or episodeCI. The difference of correspondence effects is a functional contrast,not a unique causal mediation fraction,semantic certificate or deployable classifier. Teacher-selectedqueryprobes remain privileged input access.",
+  "budget": {"CPU_total_seconds":60,"CPU_threads":2,"host_memory_GiB":1,"GPU_seconds":0,"new_fits":0,"new_model_forwards":0,"automatic_extension":false},
+  "new_method_claim": false,
+  "goal_complete": false
+}

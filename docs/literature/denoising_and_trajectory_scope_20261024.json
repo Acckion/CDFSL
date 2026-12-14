@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-24",
+  "papers": [
+    {
+      "title": "Why Self-Distillation Helps and Hurts: Denoising vs. Signal Forgetting",
+      "authors": ["Mingqi Wu", "Archer Y. Yang", "Qiang Sun"],
+      "venue": "ICML2026,officialPMLR306verified",
+      "primary": "https://proceedings.mlr.press/v306/wu26bs.html",
+      "pdf_sha256": "707c40d96ed378ee31352f09b7c49025f7d32d34f70c7dd43bf750482995aa1c",
+      "read_scope": "Main sections1-6/pages1-9,Algorithm1,Assumptions2.1-2.4/3.1/3.5,Theorems3.2/3.6/4.2/4.3,and neural protocols AppendixB/J. Full theorem proofs and implementation not audited.",
+      "actual_evidence": "Pure recursive linear self-distillation refits minimum-norm students on fresh independent covariates. Repeated row-space projections can remove initial noise and signal. Fixed-design ridgeless reuse is idempotent. Low-noise neural examples may deteriorate immediately; a U-shaped trajectory is not universal.",
+      "limits_for_our_question": "Our one source transfer followed by true-label CoOp+LoRA on a fixed support is not this recursion. Spectral change alone identifies neither noise nor useful corrections. Their iGCV consistency assumptions do not validate a new target stopping rule.",
+      "action": "No source-refresh,stopping-time or spectral-filter intervention selected. Existing finite correction/damage accounting remains necessary."
+    },
+    {
+      "title": "The Bridge-Garden Dilemma in LLM Distillation: Why Mixing Hard and Soft Labels Works",
+      "authors": ["Guanghui Wang", "Kaiwen Lv Kacuila", "Zhiyong Yang", "Zitai Wang", "Jin-Wen Wu", "Longtao Huang", "Qianqian Xu", "Qingming Huang"],
+      "venue": "ICML2026,officialPMLR306verified",
+      "primary": "https://proceedings.mlr.press/v306/wang26cw.html",
+      "pdf_sha256": "0371fa8e1e97f359eaa7ccf757a0119ef87e04f8c5185c808a2e9f8dd1df5c92",
+      "read_scope": "Main sections1-6 including definitions,Algorithms/weighting rules,Tables1-5;AppendixB printed sensitivity-bound proof,selectedD.1/D.2 assumptions and one-step guarantee,andF.2 synthetic protocol/Tables15-16. Remaining appendices and code not audited.",
+      "actual_evidence": "Hybrid teacher-token/teacher-distribution supervision can improve sequence benchmarks despite worse teacher-prefix imitation. Their mechanism concerns student-generated prefix shifts. Hard targets are teacher samples,not new ground-truth labels. Exact override sensitivity is computed in synthetic oracle domains; real-model confidence/entropy weighting uses proxies.",
+      "limits_for_our_question": "Static image classification has no corresponding autoregressive prefix shift. Their hard/soft mixture doesnot reproduce our common-label direction-MSE control. Better endpoint fit doesnot exclude optimization-path explanations. The hybrid proof requires endpoint asymmetries and feasible policy interpolation,not arbitrary finite neural optimization.",
+      "action": "No confidence gate or renamed critical-versus-benign feature method selected. A transferred mechanism would need its own scoped failure and intervention evidence."
+    }
+  ],
+  "own_algebraic_scope_check_not_experiment": {
+    "paper": "wang26cw",
+    "printed_definition": "AppendixB defines kappa(a|s)=Q(s,a)-sum_b piT(b|s)Q(s,b).",
+    "identity": "For each prefix,sum_a piT(a|s)kappa(a|s)=0 exactly.",
+    "restriction": "The printed AppendixB Step4 assumes kappa(a|s)>=0. With the stated positive teacher probabilities,imposing this on all actions forces every kappa to zero. Thus the written restriction doesnot supply a nontrivial general signed-sensitivity bound.",
+    "illustration": "Own two-action arithmetic:piT=(3/4,1/4),Q=(0,1),kappa=(-1/4,3/4);teacher-weighted sum is0.",
+    "claim_boundary": "Do not use that printed theorem as a nontrivial guarantee for CDFSL. This check neither refutes empirical benchmark gains nor rejects counterfactual sensitivity methods. No new empirical result or novel CDFSL mechanism is claimed."
+  },
+  "new_GPU_experiment": false,
+  "partial_target_query_outcomes_opened": false,
+  "goal_complete": false
+}

@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-26",
+  "purpose": "Follow up the user's thinking-only request by checking direct prior art and whether a proposed post-adaptation incremental objective is a substantive method. No new diagnostic is executed.",
+  "papers": [
+    {
+      "title": "Meta-DMoE: Adapting to Domain Shift by Meta-Distillation from Mixture-of-Experts",
+      "venue": "NeurIPS2022;older direct precedent,not a2026paper despite a recent search-index date.",
+      "primary": "https://papers.neurips.cc/paper_files/paper/2022/hash/8bd4f1dbc7a70c6b80ce81b8b4fdc0b2-Abstract-Conference.html",
+      "PDF": "https://proceedings.neurips.cc/paper_files/paper/2022/file/8bd4f1dbc7a70c6b80ce81b8b4fdc0b2-Paper-Conference.pdf",
+      "read_scope": "Main3,4.1-4.3includingAlgorithm1/Eqs1-3;5.1,selected5.2,5.4/Tables8-10,and6limitations. Not full supplement,code or reproduction.",
+      "coverage": "Meta-trains student initialization and expert aggregator. Inner update adapts student features from teacher features on disjoint unlabeled source-domain support;outer supervised source-query CE differentiates through the adapted student. Each sampled domain's expert is masked to mimic unseen domains.",
+      "actual_protocol": "Same source/target label space,multiple domain experts,one unsupervised feature update at test time using24to75unlabeled images depending dataset. Experts are needed at target adaptation,not final per-query student inference.",
+      "boundary": "Already covers teaching for performance after adaptation. It doesnot directly cover novel-class5way5shot100stepjointCoOp+LoRA with source-only teachers;these protocol differences do not themselves create a mechanism or prove novelty.",
+      "limits": "Table8pretrainedaggregator/metastudent74.8versusbothmeta77.2 is an author ablation,not proof that generic meta-training solves our issue. Paper identifies limited episode diversity and per-expert adaptation cost as limitations."
+    },
+    {
+      "title": "Learning with Semantic Priors: Stabilizing Point-Supervised Infrared Small Target Detection via Hierarchical Knowledge Distillation",
+      "venue": "IJCAI2026MainTrack,officialproceedings2010-2018.",
+      "primary": "https://ijcai.org/proceedings/2026/224",
+      "PDF": "https://ijcai.org/proceedings/2026/0224.pdf",
+      "local_pdf": "experiments/runtime/literature_20261026/semantic_priors_IJCAI2026.pdf",
+      "PDF_sha256": "fd5eb5d2eaff9b2088834eeb9658ce5449519d31cec58ef47284d30326a765f5",
+      "read_scope": "Introduction;complete2.1-2.3/Eqs1-8andAlgorithm1;3.1protocol;selected3.2/Tables1and3,and3.3ablationdiscussions. Not fullfigureinspection,alltables,code or reproduction.",
+      "coverage": "FrozenDINOv3ViT-S+/16providesfeatures to a teacher sharing studentCNNweights plus learned semantic affine modulation. Inner loop adapts teacher-side parameters on reweighted training data;outer loop updates student and cluster weights on validation data using task and KD losses.",
+      "objective_detail": "Eqs1-3 use evolving pseudo-masks ytilde in both training and validation expectations. The inner KD detaches student predictions;outer KD detaches teacher predictions. Thus do not describe this as independent dense-ground-truth validation correctness or an exact simulation of our deployment.",
+      "learner_feedback_detail": "Handcrafted intensity/texture/spectral descriptors define clusters;cluster weights and modulation are learned with an approximate gradient-alignment hypergradient. This is existing validation-guided teaching,not a proposed new loss or selector.",
+      "transfer_boundary": "Point-superviseddenseinfraredsegmentation with an evolving pseudo-label process differs from class-disjointfew-shotCLIPclassification. Foreground semantics,sharedteacher/studentweights,and abundanceofvalidationimages cannot be assumed for25supportimages. The paper doesnot establish our regression mechanism."
+    }
+  ],
+  "own_objective_check": {
+    "status": "Elementary analytic observation,not an empiricalexperiment or a new theorem.",
+    "assumption": "A fixed reference baseline B and a learned student C_phi share the same source episodes;B is independent of phi.",
+    "objective": "J_gain(phi)=E[L(C_phi_after_support,Q)-L(B_after_support,Q)].",
+    "identity": "gradient_phi J_gain = gradient_phi E[L(C_phi_after_support,Q)], because the baseline term is constant in phi.",
+    "consequence": "Subtracting fixed baseline loss doesnot change the training objective's optimizer or gradient. Calling it marginal-utility distillation supplies no targeted mechanism by itself.",
+    "variable_baseline_guard": "If baseline shares optimized parameters and is not detached,the subtraction can change gradients,but the gap could be improved by worsening the reference. A claimed absolute improvement needs a fixed and independently evaluated reference.",
+    "prior_art_guard": "Residual targets,student-dependent weights,constraints,andbilevelteaching can change an algorithm but have direct precedents. No such component is selected without identifying the concrete failure."
+  },
+  "clarification_of_previous_synthesis": {
+    "prediction_catch_up": "Both final models correct on an initialX-onlysuccess means the baseline caught up on that prediction. It doesnot prove both learners acquired the same visual cue or that teacher information is semantically redundant.",
+    "constructed_example_not_data": "X may classify using texture while the adapted baseline uses shape. Both can be correct on the same observed images while relying on different evidence.",
+    "prediction_loss": "X correct before and wrong after adaptation records a lost initial success. It doesnot establish irreversible feature-information loss,catastrophic forgetting,or a specific optimizer mechanism.",
+    "proposed16pattern_role": "Existing-prediction transition accounting would locate where relative advantages persist,become shared,vanish or reverse. It is an observational development-data diagnostic,not a causal semantic explanation.",
+    "no_automatic_intervention": "Image masking,featureprojection,gradientgating,teacherfiltering and meta-training are not triggered by a descriptive transition pattern alone."
+  },
+  "route_refinement": {
+    "preserve_single_question": true,
+    "operational_goal": "Establish which teacher-associated distinctions provide extra new-image utility after the actual support-adaptation procedure,and how their costs arise.",
+    "novelty_requirement": "A specific supported failure condition,distinguishable alternative explanations,a modification that actually changes learning in the predicted way,and an observation that would overturn that mechanism.",
+    "current_method_status": "No novel actionable intervention yet selected;the generic after-adaptation objective is prior art and baseline subtraction alone is algebraically inert."
+  },
+  "no_new_experiments": true,
+  "new_neural_fits": 0,
+  "new_GPU_seconds": 0,
+  "new_model_forwards": 0,
+  "new_raw_prediction_analysis": false,
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

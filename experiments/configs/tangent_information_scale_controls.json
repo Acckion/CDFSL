@@ -1,0 +1,14 @@
+{
+  "study":"additional_preanalysis_scale_and_nonlinearity_controls",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261018T200822_697121Z_tangent_information",
+  "timing":"Registered during feature extraction, before inspecting any new tangent readout query outcome. Original primary, kernels, settings and numerical gates unchanged.",
+  "motivation":"Previous task-scale diagnostic showed branch normalization can change effective ridge strength; prevent attributing that to added information.",
+  "controls":["Fscaled: K_F*((v_F+v_T)/(2*v_F)), where v=mean diagonal minus overall mean of25supportkernel; matches primary support-centered trace exactly","Fhalf:0.5*K_F, equivalent to increasedridgepenalty with no newinformation","Fquadratic:0.5*(K_F+unitdiag(K_F*K_F)), genericnonlinearfeature control"],
+  "fitting":"Same support-only centering andlambda1, same25support/75query; no query label or querygroup fitting",
+  "additional_continuation_requirement":"Original gate AND primary minus eachadditionalcontrol>=0.5pp with paired95lower>0. Extra controls only restrict continuation; they cannot rescue an original failedgate.",
+  "statistics":{"bootstrap":4000,"seed":2090,"unit":"paired episode bootstrap within eachdomain, equal-domain macro"},
+  "new_GPU_seconds":0,
+  "new_fits":0,
+  "no_parameter_search":true
+}

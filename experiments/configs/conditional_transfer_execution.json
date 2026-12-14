@@ -1,0 +1,33 @@
+{
+  "study": "Finite execution of conditional transfer versus confidence compensation",
+  "date": "2026-10-21",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [2, 3],
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "raw_run": "experiments/runs/20261020T044707_323698Z_kd_normalization_intervention",
+  "conditions": ["TPKD_direction", "unprojected_conditional", "confidence_compensation"],
+  "data_role": "Eight already inspected development tasks, not independent confirmation. All eight tasks and all three arms fixed before new outcomes; no selection of favorable domains, episodes, conditions or checkpoints.",
+  "four_part_card": {
+    "failure": "External frozen Qwen inference evidence helps joint CoOp+LoRA, whereas support-only full-distribution KD has not established standalone improvement and can change correct native decisions even when actual teacher functions agree. This is a failure of the attempted transfer, not proof that the imported baseline fails to learn from support.",
+    "distinguishable_explanations": [
+      "Full imitation unnecessarily constrains correct-class confidence; separating conditional knowledge may allow useful acquisition.",
+      "Any benefit comes from extra correct-class confidence rather than teacher relationships among alternatives.",
+      "Output-space protection changes the direction, but ordinary parameter learning does not acquire the intended support relationships.",
+      "Support conditional learning succeeds but does not improve unseen-image conditional matching or classification. This would locate a generalization gap rather than establish an optimization failure."
+    ],
+    "targeted_comparison": "Use the known TPKD prescribed direction as a comparator, not a novel method. Same native FP16 hard CE retained in all arms, plus one-half of a detached FP32 direction: (A) projected conditional u; (B) unprojected u; (C) confidence component ell*a0 of the projected direction, recomputed at that arm's own state. Teacher non-target conditional probabilities come from the exact archived RAW support targets. All start from the identical native initial state and train 100 steps; no native checkpoint continuation.",
+    "falsifiers_and_limits": "A versus B tests the finite consequence of projection under this implementation, not a universal margin theorem for AdamW. A versus C tests conditional adjustment beyond confidence compensation; the controls do not match complete future trajectories or update norms. If A does not acquire more support conditional knowledge, do not diagnose a query-generalization failure. If support acquisition improves without query utility, the claim that removing confidence conflict is sufficient fails. If C accounts for gains, do not claim useful teacher relations. Wide eight-task intervals are insufficient evidence, not a broad rejection. No generic projection, decoupled KD or compensation novelty claim."
+  },
+  "objective": "Keep original FP16 hardCE exactly. Add 0.5*mean(sum(stopgrad(direction)*FP32(logits))). Teacher q=t_wrong/sum(t_wrong), student r=softmax(student_wrong). u_y=0,u_wrong=r-q. d=Euclidean star-cone projection of u. ell=-d_y; a0_y=-1,a0_wrong=1/4. TPKD_direction uses d, unprojected uses u, compensation uses ell*a0. This transfers the paper's conditional direction into our native mixed-precision baseline; it is not a reproduction of its CIFAR/CLINC results or an unconditional parameter-space margin guarantee.",
+  "baseline": "Imported baseline includes CoOp, LoRA, SDR; active comparison is joint CoOp plus both-encoder all12-layer qkv LoRA rank16, alpha8/sqrt(r), dropout0.25, four shared context tokens,224px,logit scale4,SDRoff,100steps. Native SGD CoOp and AdamW LoRA settings, initialization, permutations, training-only attention behavior and inference retained.",
+  "teacher": "Exact cached RAW five-fold balanced4shot support targets, ridge0.8 and scale4, same frozen Qwen visual representation. No new teacher forwards, model downloads, source training, teacher query inference or query adaptation. Conditional target removes the teacher GT probability intentionally.",
+  "primary_readouts": ["TPKD_direction minus unprojected_conditional query accuracy", "TPKD_direction minus confidence_compensation query accuracy", "support conditional KL and native-head support CE for all arms"],
+  "secondary_readouts": "Accuracy and rescue/break counts versus archived native, RAW_full and RAW_flat, plus support conditional KL change from the common initial state. All descriptive development evidence, not a confirmatory significance gate. No conditional-query KL needed to decide support acquisition; no query-derived intervention or selection.",
+  "statistics": {"seed": 84231, "bootstrap_samples": 8000, "interval_level": 0.95, "method": "Paired episode bootstrap within each dataset, two episodes per domain, equal domain macro. Descriptive precision only: this small reused dataset cannot establish population equivalence or broad falsification."},
+  "budget": {"physical_GPU": 5, "GPU_count": 1, "GPU_total_seconds_including_smoke": 1800, "GPU_memory_GiB": 3, "minimum_free_GiB": 3.1, "CPU_threads": 2, "CPU_total_seconds": 600, "formal_fits": 24, "replay_fits": 2, "smoke_fits": 6, "smoke_steps": 2, "CUDA_allocator": "expandable_segments:True"},
+  "safety_checks": "Hash/decode800 task assignments; teacher positive normalized probabilities; full independent NumPy projection via exhaustive active subsets; KKT, margin cone, retained conditional direction and autograd checks. Two-task, three-arm smoke, then two archived100stepNORM replays bitexact before formal stage. Save all145 adaptive tensors,100training logit/permutation traces and optimizer step counts. Independent output and loss audit before interpreting outcomes.",
+  "infrastructure": "Previously verified saved-tensor CPU offload for large contiguous FP32 attention tensors only, preserving shape/stride/dtype. No microbatching, recomputation or imported source changes.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false
+}

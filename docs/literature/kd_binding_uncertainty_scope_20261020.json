@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-20",
+  "active_run": "experiments/runs/20261020T092700_841708Z_kd_image_binding",
+  "role": "Related-work boundary during fixed training;no new query accuracy opened andno protocol/method changes.",
+  "papers": [
+    {
+      "title": "Uncertainty-Aware Knowledge Distillation for Multimodal Large Language Models",
+      "method": "Beta-KD",
+      "venue": "CVPR2026 mainconference,pp5585-5595;verifiedofficialPDF",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_Uncertainty-Aware_Knowledge_Distillation_for_Multimodal_Large_Language_Models_CVPR_2026_paper.pdf",
+      "pdf_sha256": "8a2670c60861a35ecbdd91fd09ee5f3247198a935e93ee847a9c6c50557903dd",
+      "read_scope": "Primary3.1-3.2Eq1-15,4.1setup and selected4.2table/4.4entropy discussion. Notofficialcode,allresultsorsupplementproofaudit.",
+      "actual_method": "Gibbsactivationprior;Laplaceapproximation yields CE+beta*alignment-d/2*log(beta). Learnspositiveglobal scalars or input-dependent weights jointly. ScienceQA and2.2Mpair extensions;visionencodersfrozen,languagebackbonefinetuned.",
+      "boundary": "Dynamicweighting is prior art. Positive-definite localHessian andzeroenergyminimum are assumptions. Trainingdiscrepancy-based weight learning doesnot guarantee teacher correctness or heldqueryutility with25images. No Beta-KD implementation launched."
+    },
+    {
+      "title": "Revisit the Essence of Distilling Knowledge through Calibration",
+      "venue": "ICML2024 older direct precedent",
+      "primary": "https://proceedings.mlr.press/v235/fan24d.html",
+      "previous_read": "docs/literature/kd_compatibility_scope_20261020.json",
+      "scope_this_turn": "Rereadofficialabstractandpreviousprimary-readingrecord,not a newfullpaperread.",
+      "boundary": "Calibration sensitivity and DIST/correlation losses are established. Pearson probabilitycorrelation isnot arbitrarymonotone rankinginvariance; no lossreplacement registered."
+    }
+  ],
+  "own_algebra": "Forfixedstudentactivation andpositive discrepancy ell,stationarity of beta*ell-d/2*log(beta) gives beta=d/(2ell). This depends on discrepancy anddoesnotbyitself estimate teacher error or classifierimprovement. The observation is elementary,not a newmethodorrefutationofjointamortizedtraining.",
+  "single_chain_decision": "Finish fixed whole-row binding comparison. Keep confidencebinding,conditionalwrongclassidentity and useful querydecisions distinct. No adaptiveweight,module,teacher,orparalleltrainingarm added.",
+  "recorded_UTC": "2026-10-20T10:00:58.015267+00:00"
+}

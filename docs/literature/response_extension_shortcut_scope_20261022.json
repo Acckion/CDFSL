@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-22",
+  "phase": "Read after split-acquisition results;not claimed as a pre-outcome justification ofthat diagnosis.",
+  "papers": [
+    {
+      "title": "Shortcut-Resistant CAM Distillation for Long-Tailed Recognition",
+      "venue": "ICML2026,PMLR306:124764-124798",
+      "official": "https://proceedings.mlr.press/v306/wan26o.html",
+      "primary": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/wan26o/wan26o.pdf",
+      "local_pdf": "/tmp/cdfsl_srcd_20261022/paper.pdf",
+      "pdf_sha256": "f80a97b6f2f0c7e48d7b43a3193bd3f61c5042791fb3f57bd3d3c5edb6ac5abd",
+      "reading": "Sections3.1-3.4,selectedSection4/theoremformulas,AppendixB.1-B.2limitations,C.3-C.4assumptions,andselected5.1setup. Notall35pages,codeorfull experimentreproduction.",
+      "method": "For tail examples,choose probable head-classCAMs,weightby Laplacian coherence andHoyer concentration,thenstop-gradientL2distilltheaggregatedmap. Frequency-dependentweightingandlate-stageapplication;experimentsincludefrom-scratchandCLIPadaptation,soitisnon-CDFSLbutnotwhollynon-CLIP.",
+      "theory_boundary": "CAM-spacegradientflowcontractstoafixedteacher;lessshortcutmassrequiresareliableteacherandutility-shortcutalignmentassumption. ThisisnotafiniteLoRAparameterguarantee.Smoothness/concentrationandbalanced-referenceCAMsimilarityareimperfectproxies,withfragmented/fine-grainedvalid evidenceexplicitlylimited.",
+      "transfer": "Test the basis of spatial teachingbeforecopying its loss. Our balanced5shotepisodeslackthehead/tail premise,andteacher-rankedmaskregionsarenotground-truthforeground."
+    },
+    {
+      "title": "ShoViR:A Benchmark forEvaluatingVisionShortcutLearninginRadiologyReportGeneration",
+      "status": "arXiv2606.30201v1,2026-06-29;peer-reviewedvenue notverified",
+      "primary": "https://arxiv.org/html/2606.30201v1",
+      "reading": "Sections3.1-3.4,particularlyregiondefinitions,random/pathology/contextocclusionandnoisegeneration;notfullresults/supplementreproduction.",
+      "method": "Use pathology-linked boxes inMIMIC-CXR/PadChest-GR,comparetarget-region,co-disease-regionandrandomocclusion,withmatched-intensitynoiseandfixedseeds. Box/labelmappingandfilteringarepartofthebenchmark.",
+      "transfer": "Differentiate visualcontent from perturbationartifacts using complementarycontrols.",
+      "limits": "OurChestXisNIHsingle-labelbenchmark,notthesedatasets;wedonothavetheirpathologyboxesorreportannotations. Pixel-statistic matchingdoesnotproveinputsarein-distribution. Ourproposedtestcouldidentifytemplate-specificfunctionalextension,notclinicalgrounding."
+    }
+  ],
+  "own_inference": "GoodUandweakEconditionalalignment motivates testingoriginal-imagegeneralization versusmask-templategeneralization. Neitherpaperprovesanoperator shortcut inourmodels. Anotherriskisperturbationseverity:own-templateenergy-reducedcontrolsareneededbeforeswappedtemplateeffectsareinterpreted.",
+  "conditional_plan": "experiments/configs/response_crossed_probe_plan.json",
+  "new_neural_method_selected": false,
+  "new_papers_read": 2
+}

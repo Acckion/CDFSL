@@ -1,0 +1,76 @@
+{
+  "date": "2026-10-20",
+  "purpose": "Review existing preservation/teacher-selection ideas before proposing a new component. Test one missing acquisition-to-utility link using already trained models.",
+  "prior_workspace_audit": {
+    "TPKD": "Already read in docs/literature/support_protection_utility_20261020.json before the later kd_error_overlap reread. The later reading is not a newly discovered or distinct paper.",
+    "old_local_protection_result": "experiments/results/support_protection_utility_20261020.json: old8-task aggregate CE halfspace projection,in LoRA-accessible weight geometry,changed query-gradient cosine from.12318 to.14112; loss of alignment=-.01794,95%CI[-.04156,.00582]. This does not support a harmful-protection claim. It is neither TPKD reproduction nor a finite training/generalization experiment.",
+    "old_geometry_result": "experiments/results/classifier_target_feasibility_20261020.json: broad teacher-alone infeasibility prerequisite failed; mixed-target exact infeasibility was descriptive. Do not infer classification harm or revive this explanation merely from a constraint violation.",
+    "current_missing_claim": "Wrong-class output shape is acquired and class allocations change both corrections and breaks,but usable teacher-specific information in the trained student's decision function is not established by standalone accuracy alone."
+  },
+  "papers": [
+    {
+      "title": "Mitigating Negative Flips via Margin Preserving Training",
+      "venue": "AAAI2026,40(11):8721-8730;official proceedings verified",
+      "primary": "https://ojs.aaai.org/index.php/AAAI/article/view/37825",
+      "pdf": "https://ojs.aaai.org/index.php/AAAI/article/view/37825/41787",
+      "read_scope": "Primary abstract,introduction/negative-flip definitions,method/problemformulation,Equations1-6 margin bias anddouble-source focaldistillation,experimentalsetup andTable1-2 discussion. Not completepaper/codeaudit.",
+      "actual_method": "Class-incremental model updates: introduce a positive training-time logit bias for new classes,remove it at inference; use old and independently trained all-class reference models in focal distillation,upweighting reference-correct training samples.",
+      "transfer": "Preserve useful reference behavior while testing whether an additional learned function carries corrections. Separate positive/negative flips and overall accuracy.",
+      "limits": "Our five episode classes are fixed,with no old/newclass partition. The class-incremental margin-bias term cannot simply be copied. The new diagnostic is fixed score averaging,not MPT reproduction or focal-KD implementation. Negative-flip reduction and dual-source preservation are prior art."
+    },
+    {
+      "title": "In Good GRACES: Principled Teacher Selection for Knowledge Distillation",
+      "venue": "ICLR2026,official proceedings verified",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/59fa5d049b777d880fdcddba2b24738f-Abstract-Conference.html",
+      "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/59fa5d049b777d880fdcddba2b24738f-Paper-Conference.pdf",
+      "code": "https://github.com/abhishekpanigrahi1996/GRACE",
+      "code_commit": "64fc99a10049f79abe05e2be638a178b448985d0",
+      "read_scope": "AcceptedPDFsections1-2.2.1,Eq1-5,Lemma1 andits single-step/preconditioner/noise assumptions,section3.1settings,selected3.3/E.7excerpts;officialGRACE_computation.py andgradient_computation.py. Not full44-page paper,appendixproofs or empiricalreproduction.",
+      "actual_method": "Student-gradient distribution score on teacher-generated autoregressive responses. Cross-validation weights held-split unnormalized gradient secondmoments by inverse normalized-gradient spectrum from other prompts. SmallerGRACE is preferred. Generation-length scaling and random projection are part of the setup.",
+      "implementation_precision": "Released code uses eigenvalue shrinkage(1-c)*lambda+c*mean(lambda),c=.001 bydefault;paper writes additive nu/d. For normalized nonzero gradients they differ by a known global factor and effective nu=c/(1-c). Released gradient code optionally collects LoRA_B gradients; do not silently treat that as our fulljointCoOp/LoRAspace. Paper's512prompts x4responses is materiallydifferent from25images withdeterministicsofttargets.",
+      "theoretical_boundary": "Lemma1 concerns a noisy singleupdate with a specific covariancepreconditioner and leave-one-outCMI,not actual100step AdamW+SGDclassification. A gradient score must be empirically compared with finite training outcomes;it cannot replace them.",
+      "soft_label_boundary": "For categoricalteacherq,mean softCEgradient is J^T(p-q). Teacher-generated hard labels have an additional conditional covariance J^T(diag(q)-q*q^T)J. Atq=p the mean gradient vanishes but the sampled-label secondmoment generallydoesnot. Thus a direct soft-label port changes the gradient distribution used by GRACES. Scalar loss rescaling also rescales its unnormalized-test-moment score quadratically. These are scope/negative-control requirements,not refutations of the original LLM paper.",
+      "decision": "Do not launch a new gradient gate yet. First test whether an already trained student's output supplies matched-control classification information when the native reference is retained. No GRACE score is used to choose any fusion or student in this diagnostic."
+    },
+    {
+      "title": "BIRD: Behavior Induction via Representation-structure Distillation",
+      "venue": "ICLR2026 metadata previouslyverified;primaryv1readingscopedelsewhere",
+      "primary": "https://arxiv.org/html/2505.23933v1",
+      "reuse_scope": "Task-relevance/complementary-knowledge distinction from previousread;not a new read.",
+      "coverage": "Complementary teacher/student evidence and representation probes already exist. The current test is an established functional tool for assessing acquisition,not new methodology."
+    }
+  ],
+  "single_chain": "External inference evidence exists -> actual supportKD may both add corrections and break native successes -> test whether retaining native behavior exposes usable acquired information -> only then justify a learner-relative selector or a retention intervention.",
+  "no_new_idea_claim": "A fixed ensemble,gradient score,margin-projection update or exact-feasibility screen is not by itself a qualifying new idea. A concrete domain failure,distinguishable mechanism,targetedmethod andfalsifiers remain required.",
+  "analytical_negative_control_checks": {
+    "status": "passed",
+    "kind": "synthetic_algebra_and_released_code_checks_not_real_CDFSL_outcomes",
+    "settings": {
+      "dim": 25,
+      "n_gen_per_prompt": 1,
+      "test_fraction": 0.2,
+      "n_splits": 5,
+      "smooth_coeff": 0.001
+    },
+    "released_score_full": 145365.32274856203,
+    "released_score_half": 36341.33068714051,
+    "half_to_full_ratio": 0.25,
+    "epsilon_extended_zero_gradient_score": 0.0,
+    "self_teacher_soft_gradient_norm": 0.0,
+    "sampled_self_teacher_output_gradient_second_moment_trace": 0.5149626098705974,
+    "mean_vs_sampled_moment_max_identity_error": 1.3877787807814457e-17,
+    "training_rows": 20,
+    "dimension": 25,
+    "normalized_gradient_rank": 20,
+    "nullity_at_least": 5,
+    "interpretation": "Loss-scale homogeneity and mean-versus-sampled gradient moments must be controlled in a soft-label port. This is not an accuracy experiment or a refutation ofGRACES.",
+    "code_commit": "64fc99a10049f79abe05e2be638a178b448985d0",
+    "source_hashes": {
+      "GRACE/GRACE_computation.py": "db76b9702ef318895b141bb9eb7140ddb824523baa2dcacb86989a944a941458",
+      "GRACE/gradient_computation.py": "25a4fc12e327bf81080ecee48d57a1015b1c81fb1d35619078e8856ecb7389d2"
+    },
+    "accepted_pdf_sha256": "6e328e93b19d8505ffcee00d87f187be4e6581bb92832c90bc42d03d2f0b48b5",
+    "CPU_seconds": 0.13622199709061533,
+    "GPU_seconds": 0
+  }
+}

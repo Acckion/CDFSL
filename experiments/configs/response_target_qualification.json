@@ -1,0 +1,56 @@
+{
+  "study": "Support-defined class rule on exact responses and fixed-rule replay",
+  "date": "2026-10-22",
+  "status": "protocol_ready_for_registration",
+  "parent_run": "experiments/runs/20261021T231432_749589Z_response_horizon_utility",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "four_part_card_source": "docs/literature/teacher_target_qualification_20261022.json",
+  "research_card": "docs/NATIVE_DECISION_TRANSFER.md: 当前研究卡。This is one diagnostic within the existing evidence chain, not a new method idea or a broad-route stopping test.",
+  "scope": "Samefourolddevelopmenttasks,S25forreadout fitting,E35forevaluation. No newbackbone/teacherforward,neuraltraining,newimages or target-query fitting. Studentsupplyingcachedresponses wasadaptedwithS25+U40;do not claim an originalinductive5shotmethodgain.",
+  "exact_features": {
+    "teacher_response": "For eachview,softmax(teacher_changed-teacher_original)-1/5. Useownheld-outteacherf=i%5forSimagei,andmeanof5functions'probabilityresponses forE. Flattenbothviews into10coordinates. Thisisnotmeanlogitdifferenceorprobabilitydifference.",
+    "student_response": "The same10coordinate operation onactualreal-response model100/200cachedoriginal/changedlogits.",
+    "native_response": "The sameoperation onnative100cachedlogits,usingexactlythesame suppliedviews.",
+    "native_context": "Always originalnative100logits,whichalso definedthehistoricalprobecontext. Do not select100versus200bynativeaccuracy.",
+    "operator_descriptor": "103coordinates:49high-blockindicators/2,49low-blockindicators/2,2finalalphas,3fillRGBvalues/255. Thefourblocksperview areindices0-48on7x7grid,notboundingboxcoordinates. Do notinclude calibration-search statistics,responseenergy,features orlabels.",
+    "operator_scope": "Selectioncanitselfdependonteacherknowledge;descriptor successdoesnotshowteacherknowledgeunnecessary. Itrestrictsattributiontomeasuredresponsevalues. FillRGBalsocontainsordinaryimageinformation;do not callthispuresemanticlocationevidence."
+  },
+  "readout": {
+    "heads": ["teacher_response", "native_response", "operator_descriptor", "shuffled_teacher_response", "student_response200"],
+    "classifier": "Oneclass-balanced linear ridge per task/featurefamily. FitfeaturemeanmuandRMSradiusd on25Sonly;phi=(x-mu)/d,orzeroifd<=1e-12. W=phiS.T@solve(phiS@phiS.T+0.8I,Y-one_fifth). Scores=phiE@W. Nofreeclassprior orEstatistics.",
+    "regularization": "Fixedhistoricalridge0.8 asdiagnosticconvention,noHPO. Notclaimedoptimalforthisrepresentation;negativefindingsremainreadout-specific.",
+    "fusion": "Alwaysreporthead-aloneand .5u(native100)+.5u(head),whereu class-centersandL2normalizes. A zero headcontributeszeroandfusionreducestonative. Weightfrozen;nooracleorquerygate.",
+    "reset": "Refitallheads independentlyper task;do notcarryepisodeadaptationorcoefficientsacrosstasks.",
+    "support_boundary": "NativeandprobeselectionusedallSlabels. Thisisfullsupporttraining,notheld-outsupportvalidation. Neverclaimleave-one-outvalidityfromcachedallSadaptedfeatures."
+  },
+  "fixed_teacher_rule_replay": {
+    "fit": "Fitteacher_responseheadonceonStrueRTandlabels.",
+    "test_inputs": ["true_teacher_response", "native_response100", "real_student_response100", "real_student_response200"],
+    "fixed": "UseidenticalteacherSmean/RMStransformandWforallreplays;keepnative100fusioncontextfixed. Do not refit,recenter orcalibrateusingE.",
+    "calibration_control": "The independentlyS-fittedstudent_response200headhasitsownStransform. Its successwithfailedfixedteacherreplaydoesnotprove absenceoflearnedinformation;itidentifiesa readoutalternative.",
+    "rule_meaning": "ForclassesA/B,thefixedlinearcheckis(W_A-W_B)appliedtothetransformedresponse. ThisisoneexplicitS-definedrule,notallpossiblecomparators."
+  },
+  "measurement_scope_checks": {
+    "aggregation": "The primary uses the exact actual target: S own-held-out function, E mean of five probability responses. Also apply the same teacher-S transform and head to each E teacher response separately; average outcomes, not responses or independent-task counts. This tests sensitivity to aggregation without refitting, choosing a teacher, or changing the primary target.",
+    "rule_subspace": "Use only the teacher-S-fitted W to form an orthogonal projector onto its column space. Decompose E response substitution error into this rule subspace and its orthogonal complement, using the same teacher-S transform. This is descriptive geometry, not an independent causal test or a new target fit.",
+    "fit_budget_unchanged": true,
+    "no_new_neural_intervention": true
+  },
+  "shuffle": {
+    "seed": 20261022,
+    "construction": "UseSHA256(task_id)entropyandfixedseed;nonzerocyclicshiftsseparatelywithinS25andE35.Moveentiretwo-viewresponsepacket;keepnativecontext,operatorandlabelsattachedtotheirownimages.",
+    "scope": "Onefixedcorrespondencecontrol,notapermutationp-valueorindependentreplicates."
+  },
+  "analysis": {
+    "primary_comparisons": ["native_plus_true_teacher_response minus native", "native_plus_true_teacher_response minus native_plus_operator", "native_plus_true_teacher_response minus native_plus_native_response", "native_plus_true_teacher_response minus native_plus_shuffled_teacher_response"],
+    "replay_comparisons": ["true_teacher versus real_student200 underidenticalteacherhead", "real_student200 versus100 underidenticalteacherhead", "real_student200ownhead versusitsfixedteacherheadreplay"],
+    "report": "Allfourtaskaccuracies,pairedpredictioncountsandcontrasts;macrodescriptiveonly,noepisodeCIfromoneperdomain. Showhead-aloneandfixedfusionforallheadsandallreplays;nochoosingbestheadforheadline.",
+    "interpretation": "Ateacheroracleadvantagecanqualifyoneexactresponse/readoutpipelineonthiscohort. Betterfixedstudentreplaywouldrefute the claimthatpooroverallMSEnecessarilymeansabsentusefulbehavior. Failedteacherreadoutdoesnotprovenoinformationorjustifybroadroutestopping. Allprimarycontrolsneededbeforeattributinggainstomeasuredteacherresponses.",
+    "decision": "Usepatternstolocatethenextmissinglink. NoautomaticnewGPUfit,lambda/weightsearch,taskreplacement or confirmationclaim."
+  },
+  "verification": ["Verifyallparentmetadata,sourceinputandNPZhashes;requireall4tasks/no substitutions.", "ExactteacherS/Uresponsesmustreproduceexistingtargetpacketbeforefittingnewheads.", "Syntheticclass-coordinatepermutationequivarianceandzero-headfusionidentity.", "Teacher-on-teacherfixedreplaymustmatchitsownreadoutpredictionsexactly.", "Independentfloat64ridgeandscalarpredictioncounts;preserveallEpredictionsandper-taskresults."],
+  "budget": {"GPU_seconds":0,"new_image_or_teacher_forwards":0,"neural_optimizer_steps":0,"primary_ridge_fits":20,"synthetic_smoke_ridge_solutions":2,"independent_ridge_reconstructions":20,"total_ridge_solutions":42,"CPU_total_seconds":60,"CPU_threads":2,"host_memory_GiB":1,"automatic_extension":false},
+  "new_method_claim": false,
+  "goal_complete": false
+}

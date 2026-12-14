@@ -1,0 +1,33 @@
+{
+  "question": "Does support class contraction make cross-prediction and self-fit objectives redundant, and does the actual joint representation approach that condition?",
+  "papers": [
+    {
+      "title": "Directional Neural Collapse Explains Few-Shot Transfer in Self-Supervised Learning",
+      "venue": "ICML2026, PMLR306:83324-83347, individual official record verified",
+      "url": "https://proceedings.mlr.press/v306/luthra26a.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/luthra26a/luthra26a.pdf",
+      "pdf_sha256": "0a2647acad016cca4278d40f60dd2a8f25a6c989618176dcbb2200f38c46b8e3",
+      "read_scope": "Focusedintroduction,3fixed-representation/independent-support setup,4.1-4.2 directionalCDNV andTheorem4.1 conditions/leadingterm,4.3overview. Not full23page proofs or experimental verification.",
+      "actual_result": "For fixed SSL representations, directional within-class variance along population mean differences is a sharper classifier-error quantity than full within-class variance. Finite-shot centroid-estimation and moment terms remain. Theorem4.1 explicitly takes m>=10, finite fourth moments and positive expected pairwise margins.",
+      "transfer": "Separate full contraction from contraction along class-separating directions; do not treat all within-class variation as either harmful or useful. Inspect which geometric condition a proposed mechanism actually needs.",
+      "limits": "Our5shot adapter depends on these same support labels. Support empirical classmeans and covariance are not the independent fixed-map population quantities, andm5 does not meet this displayed theorem'sm>=10. No population error certificate or claim that support shrinkage hurts generalization is imported."
+    },
+    {
+      "title": "POUR: A Provably Optimal Method for Unlearning Representation via Neural Collapse",
+      "venue": "CVPR2026, official accepted PDF",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Le_POUR_A_Provably_Optimal_Method_for_Unlearning_Representation_via_Neural_CVPR_2026_paper.pdf",
+      "pdf_sha256": "f54b00d7e20234cb4eb1d14cb3f8e6bc09df3bb269452d9098164ce6470cab0c",
+      "read_scope": "Focusedabstract/introduction,3NC/ETF setup and3.2Proposition3.2. Not full3.1proof, algorithms, appendix or experiments.",
+      "actual_result": "Under simplexETF class-direction assumptions, removing one class and orthogonally projecting/renormalizing remaining vertices yields a smallerETF; used for representation unlearning, with projection and distillation variants.",
+      "limits": "Class forgetting and exactETF geometry are not our objective or verified model state. Do not apply its projector to our5classes, assume ETF from low support loss, or call arbitrary shrinkage provably optimal. Our balanced-fold identity does not requireETF."
+    },
+    {
+      "title": "Prevalence of neural collapse during the terminal phase of deep learning training",
+      "venue": "PNAS2020, historical foundational overlap, primary abstract only this turn",
+      "url": "https://doi.org/10.1073/pnas.2015509117",
+      "covered": "Within-class last-layer training features approaching their classmeans after training error vanishes is a longstanding phenomenon, not a new discovery here."
+    }
+  ],
+  "prior_evidence": "The stopped late predictive-objective pilot had mean query-risk alignment .1153 vs matched self-fit .1195. Posthoc parameter-gradient mutual cosine .9497 and relative norm contrast .3067 do not alone prove feature collapse or causality. The current analysis is separately registered before80support-only outcomes.",
+  "lemma_boundary": "The proposed elementary symmetry identity and continuous contraction are diagnostic algebra, not a new general neural-collapse theory, optimization guarantee, query-information theorem or paper contribution. Actual native/frozen contraction and orientation gates must be checked independently. The prior failed method remains stopped."
+}

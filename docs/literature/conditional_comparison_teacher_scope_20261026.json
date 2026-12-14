@@ -1,0 +1,93 @@
+{
+  "UTC": "2026-10-26T09:56:19.946873+00:00",
+  "status": "two_new_primary_methods_read_and_source_annotation_inventory_completed;CDFSLmechanism_unverified",
+  "relation_to_goal": "Qualify a teacher comparison interface before claiming it teaches discriminative class differences. Same main teacher-utility evidence chain;no independent comparator or loss intervention started.",
+  "papers": [
+    {
+      "title": "CLAY: Conditional Visual Similarity Modulation in Vision-Language Embedding Space",
+      "venue": "CVPR2026 officialacceptedPDF verified",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026/papers/Lim_CLAY_Conditional_Visual_Similarity_Modulation_in_Vision-Language_Embedding_Space_CVPR_2026_paper.pdf",
+      "files": {
+        "experiments/runtime/literature_20261026/CLAY_CVPR2026.pdf": "96aabb3da885eb9f6bfae73e4bdfe9c2a62bf210fc4a5c8684016e92629b6691",
+        "experiments/runtime/literature_20261026/CLAY_arxiv2604.11539v2.pdf": "f096407eee8794e7a930c0bc3c878d2b21a3ccdca7ce008fe6ca104d8b1fcced"
+      },
+      "read_scope": "Main introduction,full3.1-3.2,4,5.1;selected5.2 andTables2-3;arxivv2supplementA/E including100prompt construction,twoHouseholder transforms,andAlgorithm1. Not all experiments,figures or authorcode. MainacceptedPDF andlaterarxiv version not claimed byte-identical.",
+      "verified_method": "Explicit text condition ->100LLM-generated value prompts ->frozenCLIP/SigLIPtextfeatures ->logmap at textmean ->top50SVDsubspace. Rotate visual database mean to textmean with twoHouseholder transforms,logmap andproject bothquery/database symmetrically;then cosine. No imageencodertraining.",
+      "transfer_boundary": "Condition is supplied,not inferred from5shotlabels. Large retrievaldatabase mean isavailable. A supervisedCDFSL implementation must declare support-only versus any unlabeledtargetdata used for this mean. Projection cannot recover an attribute missing from the encoder;the paper acknowledges small-object/multiple-object limits.",
+      "coverage": "Text-conditionedmetric modulation is already directCLIPpriorart. Do not present another attribute weighting/projection head as novelty."
+    },
+    {
+      "title": "The Many Senses of Visual Similarity: A Text-Prompted Image Perceptual Metric",
+      "short_name": "TPIPS",
+      "venue_scope": "Author officialREADME marksNeurIPS2026;official conferenceproceedings not independentlyverified. Methods read inarxiv2607.18237v2,17August2026.",
+      "primary": "https://arxiv.org/abs/2607.18237",
+      "code": "https://github.com/adobe-research/TPIPS",
+      "files": {
+        "experiments/runtime/literature_20261026/TPIPS_arxiv2607.18237v2.pdf": "6291b870c9312bf72420e77d1f6bc5f206c570dc74da1d313a7ae1b91249f179",
+        "experiments/runtime/literature_20261026/TPIPS_official_README.md": "5628f97b86b1d390d7f5169954542359de3456080fed9071b7b319a402b944a9"
+      },
+      "README_blob_sha": "718214bb4cb3cf18da690fc36b0a98ce4ea9d4bf",
+      "read_scope": "Main1-2,3.1-3.2,full4,5metrics/methodcomparison and6limitations;selected AppendixB.3modelsize/frozenbackbone ablations;official README API/model/dataset/schema information. Not all appendix derivations,figures or implementationcode.",
+      "verified_method": "Human triplet judgments under multiple free-form aspect questions train a pairwise conditional similarity through an odd-one-out softmax choice loss. Late/mid/earlyfusion are trained;the late model iscacheable peraspect. Humanuncertain answers and vote distributions are substantive data,not hardclasslabels.",
+      "important_limit": "Paper6/Figure10caption identifies concept entanglement withobjectidentity. This doesnot alone demonstrate reversal of the correct aspect ranking;no CDFSLfailure is established bythat illustration.",
+      "availability": "Official README andHFmodel API verify three8Bcheckpointfamilies. Paper2Blatefusionexperiment wasread;released2Bweights notverified. No packageinstalled,weightsdownloaded or neuralforwardperformed.",
+      "coverage": "Learning aspect-conditioned comparisons,including earlycross-imageattention,isalready covered. The open question here concerns useful class-specific evidence beyond the adaptedbaseline,not generic model conditioning."
+    }
+  ],
+  "existing_counterevidence": {
+    "support_basis_switch": "experiments/results/support_basis_switch_20261016.json:jointbaseline alreadychanges query-only comparison ranks withsupport grouping. Do not revive task-insensitivebaseline premise.",
+    "grouped_source_audit": {
+      "file": "experiments/results/grouped_questions_pilot_20261008.json",
+      "sha256": "3997150914b1acc7ed7beb648fc69f74dc66390d108bb950aaf46942132f3f84",
+      "finding": "Union questions give0predictionchanges undermixedgrouping on1000sourcequeries;grouped gives3,with1rescue and1harm. Question/vector diversity didnot establish useful task dependence."
+    },
+    "earlier_directVLM": "docs/literature/decomposed_image_comparison_20261019.json andcross_field_comparison_followup_20261019.json already cover DeCoDe,Bongard,andfull-Qwen binding probes. A failed20imagecontext isnot evidence that all pretrained2imagecomparison is impossible."
+  },
+  "source_annotation_audit": {
+    "result": "experiments/results/conditional_teacher_annotation_inventory_20261026.json",
+    "sha256": "1dfcf365151ae4a7e49100a037261f985fff7499abe1f99980b34d43091ab923",
+    "revision": "7cb263583a36a39a473c8fcf1482153050c1965f",
+    "triplets": 185,
+    "non_overall_conditions": 1762,
+    "switch_triplets": 176,
+    "switch_pairs": 3088,
+    "uncertain_conditions": 24,
+    "tied_top_conditions": 213,
+    "purpose": "Identify same-visual-input cases whose correct comparative answer actually changes withthequestion. This qualifies a test interface;it isnot a new benchmarkcontribution or modelresult.",
+    "source_test_used": false,
+    "images_loaded": 0,
+    "new_classification_model_results": 0,
+    "reference_guard": "Annotation-derived56.39percent fixed-choice versus81.56percentper-condition vote-choice references are not observed model accuracies or gains. Do not quote them as a teacher or baseline improvement.",
+    "schema_recovery": "InitialstrictCPUvalidator rejected24explicituncertain zero-massrows. Preservefailedregistration/source;finalaudit countsuncertain andties separately without relabeling or normalizing."
+  },
+  "analytical_counterexample": {
+    "file": "experiments/results/conditional_teacher_measurement_scope_20261026.json",
+    "sha256": "5bb03b279a7b2048aefae1ba311c5f3f40c7f74ed2fe9fc6541b561f90b61d08",
+    "purpose": "Separate harmless nuisance dependence from nuisance strong enough to reverse the class-evidence ordering;an elementary possibility proof,not an empiricalmechanism."
+  },
+  "four_part_research_card": {
+    "status": "specific hypothesis,not a validatedCDFSLidea or selectedintervention",
+    "specific_failure_condition": "Even withthe intended comparison aspect specified,a pretrainedteacher may rank an aspect-wrong but content-similar alternative abovean aspect-right but content-different alternative. Ifthis occursin class-discriminative cases,support-onlyfitcan rewardthe wrongreason whenaspect andcontentare confounded.",
+    "distinguishable_mechanisms": [
+      "The relevantaspect wasnotidentifiedfromsupport.",
+      "Thecorrectaspectwasidentified,butteachermeasurementstillfollowsnuisancecontent.",
+      "Measurement iscorrect,butthejointbaselinealreadyusesit orsupportcannot estimateitsconditionalvalue."
+    ],
+    "targeted_principle_if_supported": "Teach orcalibrate comparisonsusing sameaspect/differentcontent anddifferentaspect/samecontent controls. Requireappropriateanswerchanges underquestionchangesonfixedimages. Ground theseconstraints in independent sourceannotations;do not blindlysubtractoverall similarity or fabricate targetattribute labels.",
+    "falsifiers": [
+      "Adequately precise nuisance-conflict checks show teacher preserves correct aspect ordering:the assertedmeasurementfailure isunsupported inthatscope.",
+      "Wrongorderingdisappears when the correct question is supplied:studyquestionidentificationratherthanrepairing the metric.",
+      "Qualified measurements supplyno useful increment overtheactualjointbaseline:extra teacher information remainsunestablished.",
+      "A correction changesauxiliaryscores butdoesnotimprove independentnew-imageclassification,or a matchedgeneric/source-labelcontrol explainsit."
+    ],
+    "novelty_guard": "Known conditionalmetrics,hardnegative training,teacherselectivity,andmeta-learningalreadyexist. The generic principle isnot claimednew. Four-domain residual failures and remedies remainunverified."
+  },
+  "decision": "Retain one measurement-and-task-relevance question. No automaticrestart ofU,no newmodule,no GPUbudgetrequest before a concrete faithful inference design.",
+  "new_GPU_seconds": 0,
+  "new_model_forwards": 0,
+  "new_neural_fits": 0,
+  "new_target_query_prediction_analysis": false,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

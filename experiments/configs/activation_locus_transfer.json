@@ -1,0 +1,28 @@
+{
+  "study": "activation_locus_support_to_query_first_order_transfer",
+  "date": "2026-10-20",
+  "support_run": "experiments/runs/20261019T214427_788021Z_support_protection_utility",
+  "query_run": "experiments/runs/20261019T213141_056123Z_relation_teacher_signal_utility_native",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "scope": "8 reused development tasks, native100step joint CoOp+LoRA checkpoints, SDRoff. Freeze all model parameters and own native text vectors. Measure visual update families only, not the full joint optimizer. No new optimizer step, network fit, accuracy intervention or query-dependent selection.",
+  "adapter": "At each of12visual blocks, h -> h + U_l R_l h, same per-token linear bottleneck at either MLP output or whole residual-block output. rank16, R_l=default_rng(83880+l).standard_normal((16,768))/sqrt(768), FP32constant; U_l=zeros((768,16)) FP32leaf. Native FP16autocast. Down matrices shared exactly between loci. Only147456 U coordinates have nonzero initial tangent; parameter count is not matched to native884736visual LoRA coordinates.",
+  "gradient": "Reuse locked FP64 raw visual-output CE cotangents:25support meanCE(batch5),75query meanCE(batch10, starts20with5zero support cotangents). Loss scale1024 thenFP16VJP, unscale and sum microbatch vectors inFP64. Query labels used only in previously audited posthoc derivatives. Neither query labels nor text/names enter encoder or adapter definition.",
+  "QKV_control": "Reuse raw native LoRA factor gradients from the exact same parent support/query derivatives. Euclidean factor-coordinate SGD direction, not weight-Frobenius tangent geometry or actual AdamW. No claim of parameterization-invariant optimization.",
+  "primary_metric": "gamma=(g_query dot g_support)/(g_support dot g_support). It predicts query CE decrease per infinitesimal unit support CE decrease for the registered Euclidean gradient direction. Cancels a uniform global coordinate scale, not arbitrary parameter reparameterizations. Report cosine and norms as secondary. No finite-step or accuracy claim.",
+  "primary": "post_block",
+  "controls": ["post_MLP", "native_QKV"],
+  "gates": {
+    "minimum_primary_mean_gamma": 0.05,
+    "minimum_gamma_advantage_vs_each_control": 0.05,
+    "paired_CI95_lower_positive_vs_each_control": true,
+    "minimum_positive_domains_vs_each_control": 3,
+    "worst_domain_delta_vs_each_control_min": -0.05
+  },
+  "statistics": "Exact paired stratified bootstrap all256 ordered resamples of2episodes/domain, equal4domain macro, linear quantiles. Conditional pilot, not fresh confirmation.",
+  "checks": "Zero adapter forwards must equal cached native values at their original batch sizes, repeated forward exact, all model/adapter parameters unchanged, no assigned parameter.grad. Support gradient cast relativeerror<=.002, query<=.002. CropDiseases direct-versus-chain rawCE VJP relativeerror<=.0002. Independent saved latent/output-cotangent matrix product versus U-gradient relativeerror<=.002. All source/data/weight/command/environment hashes retained.",
+  "budget": {"GPU_count": 1, "GPU_total_wall_seconds_including_smoke": 600, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_seconds": 90, "CPU_summary_audit_seconds": 120, "new_neural_fits": 0, "new_downloaded_weights_or_data": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "stop": "Any failed scientific gate closes these fixed locus/rank/basis candidates. No layer, rank, seed, coefficient or late-checkpoint search, and no promotion of a winning control. A pass only motivates separately registered finite-step and fresh-task testing."
+}

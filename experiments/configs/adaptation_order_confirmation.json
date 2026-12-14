@@ -1,0 +1,17 @@
+{
+  "study": "conditional_fixed_additional_episode_confirmation_of_prefix_visual_pause",
+  "registered": "2026-10-19 before inspecting development query outcomes; development execution already running",
+  "development_run": "experiments/runs/20261018T193919_106985Z_adaptation_order_diagnostic",
+  "required_condition": "Development completed with independently audited continue_gate_met=true; otherwise do not run",
+  "datasets": {"CropDiseases":"CropDiseases", "EuroSAT RGB":"EuroSAT", "ISIC 2018 Task 3":"ISIC", "ChestX":"ChestX"},
+  "episode_ids": [200,201],
+  "manifest": "episodes_5shot_seed0.json",
+  "conditions": ["joint","prefix","tail","spread"],
+  "training": "Exactly unchanged100steps,20visualpause schedule, optimizers/dropout/attention retained, all25support labels, no query adaptation; identical per-episode init/RNG acrossarms",
+  "primary": "Prefix native accuracy, no ensembles or setting selection",
+  "gates": {"prefix_minus_joint_min_pp":1.0, "prefix_minus_tail_and_spread_min_pp":0.5, "all_paired_lower_positive":true, "minimum_positive_domains_vs_joint":2, "worst_domain_vs_joint_min_pp":-1.0},
+  "statistics":{"bootstrap":4000,"seed":2090,"unit":"paired episode within domain, equal-domain macro"},
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":1200,"GPU_memory_GiB":5,"CPU_threads":2,"formal_fits":32,"new_weights_or_data_downloads":0},
+  "query_label_tuning":false,
+  "limits":["Conditional budget separate from current900second development cap", "Fixed additional assignments from same image pool, not patient/lesion-disjoint holdout", "Check prior exposure and report it; do not assert untouched images/classes", "If development gate fails, do not execute or replace candidate with a winning control", "Success remains an optimization-order finding, not a novel warm-up principle"]
+}

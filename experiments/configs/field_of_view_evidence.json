@@ -1,0 +1,41 @@
+{
+  "study":"field_of_view_visibility_before_comparison_modeling",
+  "date":"2026-10-19",
+  "hypothesis":"The default resize257-square/center224 preprocessing may remove observable target structure before any local, intermediate, extra-observer or comparison model can use it. Same-FOV448 experiments did not test the excluded image ring.",
+  "stage0":{
+    "reference_run":"experiments/runs/20261015T052429_401729Z_reference_attribute_panel",
+    "reference_status":"external_dermatologist_reviewed",
+    "dataset":"ISIC 2018 Task 3",
+    "expected_unique_images":119,
+    "annotation_provenance":"datasets/raw/reference_annotations/HAM10000_segmentations_lesion_tschandl_kaggle_v1.provenance.json",
+    "measurement":"Convert original author mask to L then nearest resize257x257. Retain pixels16:240 in both axes, exactly the native center-crop field. Measure outside-mask-pixel fraction and outside-original-boundary-pixel fraction. Boundary is mask minus 3x3 erosion, padding outside image with background. No disease labels, classifier outcomes, support/query group or per-image selection used.",
+    "continue_gate":"At least20% of all119fixed images lose at least5% of total visible author lesion-mask area. This only demonstrates visible-region loss, not loss of class-discriminative evidence.",
+    "minimum_lost_area_fraction":0.05,
+    "minimum_affected_image_fraction":0.2,
+    "CPU_wall_seconds_max":120,
+    "GPU_seconds":0
+  },
+  "conditional_stage1":{
+    "only_after_stage0_pass":true,
+    "source_run":"experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+    "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+    "episode_ids":[0,1],
+    "setting":"Same5-way5-shot15queries/class, archived initial/trained jointCoOp+LoRA states, SDRoff. No new neural fitting or text changes. Reused development tasks, not confirmation.",
+    "views":{
+      "native":"Original resize257square,center224; exact archived native feature/logit replay required.",
+      "full":"Original RGB bilinear resize224square, no crop. All views use224pixels and196visionpatches.",
+      "center_only":"Copy full view but set outside [14:209,14:209] to normalized zero (CLIP mean). Identical central pixels/scale/positions to full; rounded operational approximation of the old FoV.",
+      "reflected":"Copy the identical195x195center from full, reflect-pad14top/left and15bottom/right. No original outer-ring pixels; same central pixels/scale/positions as full. Not a perfectly naturalness-matched counterfactual."
+    },
+    "primary":"Support-centered ridge lambda1 on equal concatenation of unit adapted_native and unit adapted_full, divided by sqrt2. All25support labels only, unpenalized class intercept.",
+    "controls":["native joint classifier","adapted_native ridge lambda1","adapted_native ridge lambda2 (matched native kernel coefficient)","same concat with adapted_center_only","same concat with adapted_reflected","duplicate adapted_native identity"],
+    "secondary":"Initial frozen full versus native features, and individual adapted-view ridge, descriptive only; no winner promotion after failed primary.",
+    "gates_all_required":{"gain_over_joint_and_native_ridge_min_pp":1.0,"gain_over_each_outer_removed_concat_min_pp":0.5,"paired_CI_lower_strictly_positive":true,"minimum_positive_domains_vs_joint":2,"worst_domain_vs_joint_min_pp":-1.0},
+    "statistics":{"paired_bootstrap_within_dataset_equal_macro":true,"bootstrap_samples":4000,"seed":83410},
+    "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":600,"GPU_memory_limit_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":120,"CPU_audit_max_seconds":120,"downloads":0,"new_neural_fits":0},
+    "stop":"If the fixed screen fails, no crop size, scale, border filling, fusion weight, checkpoint or dataset selection from query labels. Full-image preprocessing is an established control and not novel by itself."
+  },
+  "limits":["Author masks are privileged diagnostic evaluation annotations, not training data or deployment prompts.","Mask coverage does not certify clinical discriminability, same-role measurement reliability or classify omitted signs.","Skin-lesion visibility does not establish missing useful information in CropDiseases, EuroSAT RGB or ChestX.","The cropped-away border can contain artifacts, irrelevant background or disease evidence; positive full-image classification alone cannot distinguish these.","A failure stops this precise visibility/inference-view candidate, not every training-view or field-of-view method.","Original raw images, imported baseline, original preprocessing and manifests remain unchanged; all alternate views are a separately versioned diagnostic."],
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false
+}

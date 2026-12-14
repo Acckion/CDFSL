@@ -1,0 +1,31 @@
+{
+  "study": "fixed_frozen_visual_observer_replication",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261018T210624_336457Z_class_scope",
+  "image_registry": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis/images.json",
+  "pilot_run": "experiments/runs/20261019T113028_467488Z_vlm_head_evidence",
+  "model_folder": "experiments/weights/Qwen3-VL-2B-Instruct_89644892e4d8",
+  "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "development_episode_ids": [0, 1],
+  "replication_episode_ids": [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "scope": "Replication of two preexisting ordinary controls, both retained as co-primary; not a new comparison method or a fully untouched test set. The pilot query results motivated this evidence-source check. The remaining72episodes have not evaluated this observer/readout combination, but baseline outcomes and other methods were previously studied, and images can overlap across episodes.",
+  "information": "Same individual224pximages as nativeCLIP; no class names, text conditioning, generated descriptions, query-batch adaptation, query labels, new datasets or model downloads. Extra pretrained visual capacity and provenance differ from CLIP and must be reported.",
+  "visual_features": "Exactly oldTC_V/DC_V: nativeBF16Qwen visual merger output,49tokens/image, FP32mean overtokens. No language-layer forward required. Unit-normalize float64 before readout. Direct visual forward must match archivedTC_V exactly on first5support images of one pilot task per dataset.",
+  "preprocessing": "Immutable original Resize257square bilinear/CenterCrop224RGB; nativeQwen processor normalization and14x14patchgrid,49merged tokens; batches5. No resolution, prompt, pooling, precision or crop search.",
+  "readouts": {
+    "ridge": "Existing ordinary_scores: support-centered RMS normalization, ridge lambda1, uniform balanced full-support targetmean.",
+    "GDA": "Existing ordinary_scores: D*(RTR+trace(RTR/24)*I)^-1 with within-class centeredR, empirical balancedpriors, softmax temperature10.",
+    "fusion": "Existing fused: class-center and L2normalize each individual scorevector, then equalmean with nativejoint logits. GDA fuses probabilities as in pilot, not newly substituted logits.",
+    "controls": ["native", "duplicate_native", "F0_ridge", "F0_GDA", "J_F0_ridge", "J_F0_GDA", "V_ridge", "V_GDA", "J_V_ridge", "J_V_GDA"]
+  },
+  "support_validation": "Frozenfeatures only, fixed balanced5fold: hold kthimage of eachclass, train20(4/class), no empirical-prior imbalance. BothVandF0/readouts reported without selecting a winner or changing query eligibility. No jointfeature heldout claim.",
+  "co_primary": ["J_V_ridge", "J_V_GDA"],
+  "gates_per_primary": {"gain_over_native_min_pp": 1.0, "gain_over_matched_J_F0_min_pp": 0.5, "both_family_CI975_lowers_positive": true, "positive_domains_vs_native_min": 3, "worst_domain_vs_native_min_pp": -1.0},
+  "statistics": {"bootstrap_samples": 4000, "seed": 83486, "unit": "Pairedepisodes stratified by4domains;18replicationepisodes/domain. Two co-primary Bonferroni97.5% intervals. Also95% intervals and dataset results. Episode0/1descriptive only, never in continuation gates."},
+  "budget": {"GPU_count": 1, "GPU_total_seconds": 900, "GPU_memory_limit_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_max_seconds": 180, "CPU_analysis_max_seconds": 120, "CPU_audit_max_seconds": 240, "new_neural_fits": 0, "model_downloads": 0},
+  "seeds": {"model": 2122, "bootstrap": 83486},
+  "limits": ["Episodic image-level benchmark, no patient/lesion disjointness claim.", "Extra observer fusion is an established method class. A passed gate establishes a reproducible evidence source, not novelty or a causal explanation of CLIP failure.", "Failure stops these fixed readouts; no target-query tuning or automatic prompt/model/readout sweep.", "No claim that feature dimensions measure reliable clinical attributes or support-derived comparison criteria."],
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false
+}

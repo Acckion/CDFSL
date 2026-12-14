@@ -1,0 +1,44 @@
+{
+  "date":"2026-10-23",
+  "purpose":"Localize failure in the actual source relation KD chain before another neural intervention. Exact task-function analysis is a diagnostic,not novelty.",
+  "papers":[
+    {
+      "title":"Dataset Distillation using Neural Feature Regression",
+      "method":"FRePo",
+      "venue":"NeurIPS 2022",
+      "primary":"https://arxiv.org/html/2206.00719",
+      "official":"https://papers.neurips.cc/paper_files/paper/2022/hash/3fe2a777282299ecb4f9e7ebb531f0ab-Abstract-Conference.html",
+      "read_scope":"Introduction, complete sections2.1-2.2 including equations1-3 and model-pool discussion. Full experiments/appendices not audited.",
+      "inspiration":"Treat a small labeled set through the resulting predictor K_QS(K_SS+lambdaI)^-1Y rather than assuming matching aggregate feature statistics preserves its task function.",
+      "boundary":"Optimizes synthetic data and model pools. Our fixed-cache two-block substitution is elementary kernel algebra,not FRePo reproduction or a new meta-learning method. KRR behavior does not prove nonlinear CoOp/LoRA training behavior."
+    },
+    {
+      "title":"Continual Distillation of Teachers from Different Domains",
+      "method":"SE2D",
+      "venue":"CVPR 2026",
+      "primary":"https://arxiv.org/html/2605.04059",
+      "read_scope":"Previous full sections3.1-3.4 and5.1-5.3 reading reused.",
+      "inspiration":"Acquisition and subsequent retention require separate measured endpoints.",
+      "boundary":"Does not establish that support inverse geometry causes our failure;no external-data replay or new teacher sequence is added."
+    },
+    {
+      "title":"Knowledge Distillation With the Reused Teacher Classifier",
+      "method":"SimKD",
+      "venue":"CVPR 2022",
+      "primary":"https://openaccess.thecvf.com/content/CVPR2022/html/Chen_Knowledge_Distillation_With_the_Reused_Teacher_Classifier_CVPR_2022_paper.html",
+      "read_scope":"Previously read section3.2 and opening4.2 reused;no new full-paper reading.",
+      "boundary":"Teacher classifier reuse is established. Here coefficients are over shared support-image identities,not teacher feature axes;even a successful hybrid is not by itself publication novelty."
+    },
+    {
+      "title":"Streamlined Knowledge Distillation",
+      "venue":"CVPR 2026",
+      "primary":"https://openaccess.thecvf.com/content/CVPR2026/papers/Jeong_Streamlined_Knowledge_Distillation_CVPR_2026_paper.pdf",
+      "read_scope":"Earlier sections3.1-3.4 andAlgorithm1 reading from support_relation_interface_overlap_20261020.json reused.",
+      "boundary":"Relational residual covariance whitening and task-logit kernels already have precedent. Our fixed support label coefficient inverse is a different operation;do not claim generic variance-aware relational KD is new."
+    }
+  ],
+  "new_experiment_config":"experiments/configs/source_kd_kernel_factorization.json",
+  "claim_scope":"All old source/target tasks are development data. Hybrids using teacher query relations are diagnostics only. Student-query/teacher-support coefficients need teacher support features only but are not selected using query labels.",
+  "new_method_selected":false,
+  "goal_complete":false
+}

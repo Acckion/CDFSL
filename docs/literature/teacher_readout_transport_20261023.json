@@ -1,0 +1,11 @@
+{
+  "date":"2026-10-23",
+  "previous_goal_turn_classification":"progress: completed and independently audited the honest native receiver-context control, curated all five prior studies and verified Page sequence261. No active job remains from that turn.",
+  "primary_prior_reading_reused":[
+    {"title":"Calibrating Conditional Risk","status":"2026 arXiv v1, accepted venue unverified","url":"https://arxiv.org/html/2604.20409","scope":"Prior section2 reading from reference_conditional_value_20261023.json reused.","relevance":"Risk is conditional on a specified prediction/action function. Changing the teacher program can change both the candidate and the event whose risk is predicted; this is a scope distinction, not a new risk estimator."},
+    {"title":"Consistent Learning-to-Defer with Expert-Conditional Advice","status":"2026 arXiv v6, accepted venue unverified","url":"https://arxiv.org/html/2603.14324","scope":"Prior sections3 and4.1-4.3.4 reading reused.","relevance":"Keep the existing RCC decoder and distinguish its fixed action contract from changes in teacher evidence. No consistency or transfer guarantee is imported to CDFSL."},
+    {"title":"Teaching Invariance Using Privileged Mediation Information","status":"TMLR January2026 publication verified by official indexed paper; method-reading access limited this turn","url":"https://openreview.net/attachment?id=8ZLhuo32Kz&name=pdf","scope":"Official indexed abstract,introduction andrelated-work text; full attachment download returned403. Older author-version indexed section5.3 was located but not treated as a full reading of the2026 revision.","relevance":"Causal mediator teachers and cross-fitting are existing topics. Their privileged mediator assumptions are not established for our four datasets; no invariance claim, method or theorem is used in this experiment."}
+  ],
+  "own_scope":"The current intervention follows directly from the audited single-head support versus ensemble-query protocol. It is a finite readout-program diagnosis, not a new aggregation method or proof that teacher averaging causes all observed transfer failures.",
+  "new_method_claim":false,"goal_complete":false
+}

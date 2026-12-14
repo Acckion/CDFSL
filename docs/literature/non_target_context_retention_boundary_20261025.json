@@ -1,0 +1,82 @@
+{
+  "UTC": "2026-10-25T07:07:56.079143+00:00",
+  "kind": "Own elementary mathematical scope check;constructed scores,not measured teacher/CLIP outcomes.",
+  "purpose": "Make the retained candidate-context dependence of the existing P control explicit;no new training or method.",
+  "assumptions": "Same image/true class,5candidate classes;constructed scores differ because one candidate changes from a weak to a close competitor. Use the actual centered,unit-direction teacher score gain4. Uniformly permute the four non-target coordinates while fixing the true coordinate.",
+  "scenarios": {
+    "weak_competitors": {
+      "raw_scores": [
+        2,
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "centered_unit_direction_times4": [
+        3.5777087639996634,
+        -0.8944271909999159,
+        -0.8944271909999159,
+        -0.8944271909999159,
+        -0.8944271909999159
+      ],
+      "teacher_probabilities": [
+        0.9563049320200789,
+        0.010923766994980174,
+        0.010923766994980174,
+        0.010923766994980174,
+        0.010923766994980174
+      ],
+      "true_class_probability": 0.9563049320200789,
+      "non_target_permutations": 24,
+      "retained_true_probability_range": [
+        0.9563049320200789,
+        0.9563049320200789
+      ]
+    },
+    "one_close_competitor": {
+      "raw_scores": [
+        2,
+        1.9,
+        -1,
+        -1,
+        -1
+      ],
+      "centered_unit_direction_times4": [
+        2.252240674335265,
+        2.128491186734426,
+        -1.460243953689897,
+        -1.460243953689897,
+        -1.460243953689897
+      ],
+      "teacher_probabilities": [
+        0.5110249781102606,
+        0.45154226661927216,
+        0.012477585090155726,
+        0.012477585090155726,
+        0.012477585090155726
+      ],
+      "true_class_probability": 0.5110249781102606,
+      "non_target_permutations": 24,
+      "retained_true_probability_range": [
+        0.5110249781102606,
+        0.5110249781102606
+      ]
+    }
+  },
+  "max_true_probability_roundoff": 0.0,
+  "reasoning": "For a fixed true-class coordinate y, q_y is an exact statistic retained by every permitted permutation. It depends on all candidate logits through the softmax denominator and direction normalization. Thus deleting non-target coordinate assignment need not delete all class-composition-dependent comparison information. In the two constructed scenarios, retained q_y distinguishes the scenarios.",
+  "interpretation_guards": [
+    "This does not establish the frequency,size or usefulness of retained context information in actual data.",
+    "The toy does not measure information incremental to student inputs or knowledge;the support itself exposes candidate content.",
+    "P remains a valid control for additional utility of the specific non-target coordinate assignment conditional on retained confidence and shape.",
+    "Even if X and P ultimately perform similarly,that does not prove all class relationships are unnecessary or all gains are teacher-free regularization.",
+    "No new source or target arm,no target-query outcome inspection,no setting changed."
+  ],
+  "active_run": "experiments/runs/20261025T063307_458422Z_source_identity_target_transfer",
+  "CPU_seconds": 0.08228362910449505,
+  "CPU_cap_seconds": 10,
+  "GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_method_claim": false,
+  "goal_complete": false
+}

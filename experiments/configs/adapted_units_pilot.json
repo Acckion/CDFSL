@@ -1,0 +1,18 @@
+{
+  "study": "strict_joint_CoOp_LoRA_predictive_units",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episodes_per_domain": 2,
+  "shot": 5,
+  "query_per_class": 15,
+  "seed": 0,
+  "steps": 100,
+  "adaptation": "joint imported CoOp+LoRA; SDR disabled as in prior joint comparison; preserve baseline_options(5) including logit scale for all folds",
+  "fold_protocol": "five rotations: 3 images/class train adapter and discover units; 1 selects unit only; 1 outer test never enters training/selection",
+  "features": "visual resblock index 7 output patches; final projected image encoder output for global prototypes",
+  "units": "unchanged predictive_units rules: 12 centers, discovery-only kmeans, top3 candidates, >=4 patches in all discovery images",
+  "ensemble": "average five-fold pair votes with global tie-break; Joint3 averages native logits; fused methods average row-standardized native logits plus row-standardized local votes with fixed coefficient 1",
+  "controls": ["Global4", "Fisher1", "RandomTop3", "RandomAll", "Top3Mean", "AllMean", "Validation1", "Joint3", "Joint5_reference", "Fused_each_local_and_Global4"],
+  "baseline_reference": "separate fresh model adapted on all 5 support images/class; same initialization/adaptation seeds, optimizers, steps, prompts, preprocessing",
+  "query_supervision": "labels used only in reporting; no query adaptation, thresholds, method selection or coefficient search",
+  "budget": "at most 8 episodes, 48 fresh fits, GPU 3 preferred, 6 GiB allocation cap, 3600 seconds including external timeout; real smoke excluded"
+}

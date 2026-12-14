@@ -1,0 +1,14 @@
+{
+  "study": "Audit source binary target reassignment with original conditional KL weight",
+  "date": "2026-10-24",
+  "source_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "evidence": "experiments/results/source_teacher_binding_mechanism_note_20261024.json",
+  "question": "Can the binary teacher mass be reassigned while preserving the original conditional relation distribution and loss weight,without changing the mass-shuffled arm's unconstrained pointwise optimum?",
+  "definition": "L=CE(y,p)+KL(Ber(a_donor)||Ber(p_y))+(1-a_original)*KL(r_original||p_non_y_conditional). No new coefficient,temperature,model or data.",
+  "scope": "Source target and loss algebra only. No new model forward,fit,validation prediction or target input.",
+  "audit": "Exact KL correction identity,gradient identity through the existing centered-unit score map,closed-form probability optimum equal to previous mass-shuffled target,positive correct-class ranking,permutation-invariant fixed-score-sphere swap argument plus finite numeric witnesses.",
+  "limits": "Pointwise probability/ranking facts do not establish shared-network realizability,finite optimization,teacher knowledge acquisition or new-image accuracy. Known DKD decomposition is prior art.",
+  "budget": {"CPU_seconds": 90,"CPU_threads": 2,"GPU_seconds": 0,"new_fits": 0},
+  "new_method_claim": false,
+  "goal_complete": false
+}

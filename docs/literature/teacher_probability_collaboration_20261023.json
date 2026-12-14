@@ -1,0 +1,52 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Late literature reconciliation after the frozen Brier tie-break diagnostic; no intervention or setting changed.",
+  "paper": {
+    "title": "Narrowing the Collaboration Gap, Probably",
+    "primary": "https://arxiv.org/html/2610.19215v1",
+    "posted": "2026-10-13",
+    "venue_status": "Both author websites list NeurIPS2026; official proceedings not independently verified here.",
+    "author_sources": ["https://people.csail.mit.edu/ncollina/", "https://www.surbhigoel.com/research"],
+    "read_scope": "Reused prior main sections1-5 reading; rechecked Definitions2.1-2.3, chained-parity assumptions/Theorem3.2-3.3, full4/Theorem4.1,5.2R3-R4 and AppendixG. Not all proofs, code or full prompt appendix.",
+    "findings": "Actions can discard evidence encoded in probability magnitudes. Merely reporting probabilities is insufficient. Joint calibration conditions on the previous forecast. Its ideal recovery theorem requires invertible distortion, sufficient predictor class and a population proper-loss optimum. The maze calibrator uses100 labeled mazes; evaluation uses30 fixed mazes and10 rollouts. Correct actions are97percent right/down; a marginal-frequency control explains much of one model's gain.",
+    "boundary": "Not CDFSL, five-shot learning or single-student distillation. Our fixed Brier tie-break is not their protocol; its failure does not falsify conditional calibration. Their success does not establish that25 target labels suffice."
+  },
+  "existing_controls_to_preserve": [
+    "experiments/results/teacher_receiver_context_20261023.json",
+    "experiments/results/source_teacher_state_coverage_20261023.json",
+    "experiments/results/teacher_risk_transport_20261023.json",
+    "experiments/results/native_fold_query_transport_20261023.json"
+  ],
+  "research_implication": "Raw score availability, useful conditional decision information, honest finite-label estimation and student execution are distinct. Source-trained joint teacher/native risk controls already exist locally; a new calibrator would need a specific mechanistic distinction and matched controls. No calibrator selected.",
+  "selective_imitation_reading": {
+    "title": "Learning When to Stop: Selective Imitation Learning Under Arbitrary Dynamics Shift",
+    "primary": "https://arxiv.org/html/2605.09183v2",
+    "posted_and_revision": "2026-05-09 and2026-05-16",
+    "venue_status": "Author research page lists NeurIPS2026; official proceedings not independently verified here.",
+    "read_scope": "Introduction,full problem2,deterministic3.1-3.2.2,3.3opening,stochastic4.2-4.3,misspecification5.1-5.2 and proof-of-concept6. Not full proofs,full stochastic construction or implementation code.",
+    "findings": "Training-consistent competing policies validate a base policy; unlabeled target expert trajectories help construct validator sets. Guarantees control imitation regret before stopping, with training-side completeness, not automatically target coverage. Misspecification adds approximation error. Efficient stochastic and agnostic oracle implementation remains open; the experiment replaces it with posterior-sampling and greedy adversarial selection, using30 labeled and30 unlabeled trajectories over20 trials.",
+    "transfer_boundary": "Imitating a possibly wrong visual teacher is not classification correctness. Our disjoint novel categories,25 image labels and baseline fallback do not satisfy the theorem automatically. Query-pool-driven validator construction would be declared unlabeled target adaptation,not silent supervised-protocol reuse. Version-space disagreement is established selective-learning prior art."
+  },
+  "candidate_mechanism_card": {
+    "status": "research hypothesis only; no intervention,validator class or tolerance selected",
+    "specific_failure": "Highly overlapping4-shot heads can agree incorrectly under the same fitting criterion. Completed reference-budget controls showed that adding independent reference images can correct some such common errors. Soft action selection has not established a remedy.",
+    "distinguishable_mechanisms": [
+      "Bootstrap/deletion heads may undersample practically plausible alternative class rules despite high mutual agreement.",
+      "The pretrained representation may itself lack the distinction,or contrary rules may exist but have no independently validated predictive advantage.",
+      "A broad challenger family may challenge nearly every image,including beneficial teacher corrections;that is vacuous uncertainty,not useful qualification."
+    ],
+    "targeted_modification_if_supported": "Replace agreement among a few refits with a test of whether materially different class-pair conclusions remain compatible with support labels and an independently justified prior. Rejecting uncertified guidance would preserve native behavior. This is a conditional design implication,not a selected gate or new-method claim.",
+    "what_would_overturn_it": [
+      "A source-defined plausible challenger family does not expose shared teacher errors beyond original head confidence,disagreement,coverage-matched and random controls.",
+      "Exposed ambiguity equally removes useful corrections at matched intervention rate,or flags almost every image.",
+      "Results require evaluation labels to define the plausible set or its tolerance,or merely exploit unconstrained null-space directions.",
+      "Any useful qualification fails to become actual finite student gains on new images;small imprecise pilots alone do not refute the general principle."
+    ],
+    "prior_counterevidence_to_preserve": "teacher_reference_span_20261023 showed many concrete corrections persist inside the old support span. Do not revive missing-null-space directions as their dominant explanation. Existing PCA-rule counterexample audits,GP/Bayesian uncertainty and deferral remain direct overlap controls.",
+    "critical_missing_step": "Specify a non-vacuous,source-justified alternative-rule family before using challengers. Support-label fit alone in a high-dimensional linear class permits arbitrary query decisions and cannot certify correctness. Prior transfer under medical-domain shift remains unproved."
+  },
+  "new_training_or_forward": false,
+  "GPU_seconds": 0,
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,32 @@
+{
+  "timing": "Read while the pre-registered fixed-state diagnostic was running. Does not change its conditions, gates, seeds or budgets.",
+  "papers": [
+    {
+      "title": "Dropout Prompt Learning: Towards Robust and Adaptive Vision-Language Models",
+      "venue": "AAAI2026, verified official proceedings",
+      "official_url": "https://ojs.aaai.org/index.php/AAAI/article/view/39083",
+      "method_url": "https://arxiv.org/html/2512.07234v1",
+      "reading": "Direct Methodology: IWTD multimodal importance eq5-11, bridge tokens eq8-9, Residual Entropy Regularization eq12-15. Also implementation-facing inference paragraph. Did not validate appendix proofs or reproduce code.",
+      "overlap": "Already identifies random token removal disrupting VLM alignment; combines class/self/cross-modal attention scores to adapt dropout probability, preserves global tokens, adds entropy regularization to residual class scores. Generic preserve-important-tokens/dropout-aware CLIP adaptation is covered.",
+      "limits": "Their whole-token masking differs from our LoRA input-coordinate masking. Uniform predictions under a fixed text classifier do not in general prove all class information is absent; no general information-theoretic guarantee imported. The displayed lambda annealing expression and accompanying range/monotonicity description appear inconsistent; code would need checking before implementation. No method run authorized by this reading alone."
+    },
+    {
+      "title": "D2-LoRA: A Synergistic Approach to Differential and Directional Low-Rank Adaptation",
+      "status": "February2026 arXivv1; current accepted venue unverified",
+      "url": "https://arxiv.org/html/2602.14728v1",
+      "reading": "Direct dual-path equations2-3, Why add deltaW twice, Algorithm1, merge equivalence paragraph, matrix-dropout ablation prose. Focused reading only.",
+      "overlap": "A signed pair of low-rank branches and norm-controlled directional projection plus residual-path input dropout. Algebraic merging evaluated with dropout off.",
+      "limits": "Not proof native activation-dropout training is systematically harmful. Our imported baseline does not have its signed/directional double path. No model change or reproduction planned."
+    },
+    {
+      "title": "Mixed Precision Training",
+      "venue": "ICLR2018; historical numerical foundation, not2026novelty",
+      "url": "https://arxiv.org/html/1710.03740",
+      "reading": "Direct Implementation3.1-3.3, especially3.2 loss scaling and unscaling before weight updates; no experiment reproduction.",
+      "finding": "Loss scaling prevents loss of small backward values in FP16; master weights address a separate update-precision issue.",
+      "application": "Fixed1024 same-forward diagnostic only. No theorem of accuracy improvement and no claim of a new CLIP method."
+    }
+  ],
+  "interpretation": "Even if a local train/eval discrepancy survives averaging, it is only a diagnosis. Any follow-up needs measurable fresh-image classification benefit, access-matched regularization controls, and a specific distinction from existing modality/token-aware dropout work.",
+  "numerical_followup": "experiments/results/gradient_loss_scaling_20261019.json"
+}

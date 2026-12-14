@@ -1,0 +1,98 @@
+{
+  "date_utc": "2026-10-20T02:24:47Z",
+  "role": "Supplementary primary-paper reading during the running fixed replication; not a protocol amendment or a new method registration.",
+  "active_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "outcome_access": "Only fit counts and live process status inspected. No formal query accuracies or partial comparisons opened.",
+  "protocol_changes": [],
+  "readings": [
+    {
+      "title": "CLIP-RD: Relational Distillation for Efficient CLIP Knowledge Distillation",
+      "version": "arXiv:2603.25383v4",
+      "url": "https://arxiv.org/html/2603.25383v4",
+      "venue_status": "2026 preprint; conference acceptance not independently verified.",
+      "read_scope": "Main sections 3.1-3.6, experimental setup 4.1, selected main result and ablation tables, gap-vector analysis 4.4. Appendix not fully checked; no reproduction.",
+      "actual_method": "Combines horizontal cross-modal relation KL, within-modality mixed teacher/student contrastive and KL terms, and symmetric mixed cross-modal distribution matching, together with feature distillation and interactive contrastive learning. Main student is trained on millions of image-caption pairs.",
+      "coverage": "Transferring full similarity distributions, adding relational consistency, and using mixed teacher/student geometry are established prior art. Our soft cross-entropy is not a new relational-distillation loss.",
+      "important_limit": "Its joint orthogonal transformation of both student encoders preserves all within-student image/text scores. That gauge ambiguity alone cannot prove classification harm. Its empirical gains and gap-vector statistics do not establish our target few-shot failure mechanism; the complete objective also includes feature alignment.",
+      "transfer_to_current_chain": "Separate matching teacher/student geometry from learning query-useful decisions. Do not substitute better alignment for classification evidence or add another alignment loss before the fixed replication finishes."
+    },
+    {
+      "title": "DARK: Diagonal-Anchored Repulsive Knowledge Distillation for Vision-Language Models under Extreme Compression",
+      "version": "arXiv:2603.05421v3, 2026-05-07",
+      "earlier_title": "MobileFetalCLIP: Selective Repulsive Knowledge Distillation for Mobile Fetal Ultrasound Analysis (v1/v2)",
+      "url": "https://arxiv.org/html/2603.05421v3",
+      "venue_status": "2026 preprint; no verified conference acceptance.",
+      "read_scope": "v2 sections 3.1-3.6; latest v3 sections 3.1-3.4 and 4.1-4.5, including principal strategy/schedule ablations and geometry analysis. Selected appendix passages on evaluation and linear probing; not a full appendix/code audit.",
+      "actual_method": "Decomposes image-caption contrastive soft cross-entropy into matched diagonal and nonmatched off-diagonal contributions. Keeps diagonal imitation positive while annealing off-diagonal weights from positive to negative. Studies a roughly 26-fold visual capacity gap with 246349 ultrasound image-caption pairs, not a target 25-image support set.",
+      "coverage": "Teacher non-target relations used as directional supervision, diagonal/non-target separation, and attractive versus repulsive training are prior art. Neither preserving target alignment nor distinguishing structured guidance from entropy regularization is new in itself.",
+      "important_limit": "The main reported comparison uses one large teacher and a different compact architecture. Architecture-specific confusion is the authors' explanation, not experimentally established for our CLIP student. Geometry changes, task gains and one fixed confidence-penalty control do not isolate architecture causality or exhaust matched regularization alternatives. Do not infer a need to reverse our loss.",
+      "transfer_to_current_chain": "The sign and utility of teacher similarity are empirical questions: a teacher's large wrong-class response could describe ambiguity to retain or a hard negative to separate. The current experiment tests the already fixed attractive objective only. No repulsive arm, schedule or parallel route is added."
+    },
+    {
+      "title": "Enriching Knowledge Distillation with Cross-Modal Teacher Fusion",
+      "method_name": "RichKD",
+      "version": "arXiv:2511.09286v1",
+      "url": "https://arxiv.org/html/2511.09286v1",
+      "venue_status": "Initial preprint 2025. A CVPR 2026 Findings claim was encountered, but no official proceedings record was verified; do not label it a verified CVPR main-conference paper or a new 2026 preprint.",
+      "read_scope": "Main sections 3.1-3.5, section 4 setup and selected principal tables; appendix and implementation not reproduced.",
+      "actual_method": "Fuses task-specific teacher logits/features with frozen multi-prompt CLIP logits/features; trains a conventional student with hard-label cross-entropy plus softened logit KL and feature loss. Uses full CIFAR-100/ImageNet supervised training rather than support-only target adaptation.",
+      "coverage": "Complementary teachers, semantic non-target distributions and ensemble-teacher distillation are established. A proposal to fuse our native and Qwen teacher outputs and distill them would need a specific new mechanism, not just a change of teacher names.",
+      "important_limit": "The bias/variance motivation is conditional on teacher error relationships and does not guarantee improved classification from nonzero teacher disagreement. Different pretraining data and encoder capacity remain material differences. No fusion weight from this paper is imported.",
+      "transfer_to_current_chain": "A positive Qwen result would be an empirical foothold about this support interface, not originality of external-teacher fusion or dark knowledge."
+    },
+    {
+      "title": "PromptKD: Unsupervised Prompt Distillation for Vision-Language Models",
+      "venue_status": "CVPR 2024, official CVF record verified; historical direct overlap, not a recent-paper substitute.",
+      "url": "https://openaccess.thecvf.com/content/CVPR2024/html/Li_PromptKD_Unsupervised_Prompt_Distillation_for_Vision-Language_Models_CVPR_2024_paper.html",
+      "read_scope": "Official abstract and primary PDF indexed introduction/method overview only in this follow-up. Not a full methods/appendix reading.",
+      "actual_method": "Few-shot adaptation of a large CLIP teacher, sharing its precomputed text class vectors with a smaller visual student; student prompt distillation uses extensive unlabeled target-domain images and KL-aligned logits.",
+      "coverage": "Domain-specific CLIP prompt distillation with few-shot teacher supervision is prior art. Our use of support-only targets without teacher class vectors at inference is a protocol difference, not sufficient proof of a novel research contribution.",
+      "important_limit": "Its additional unlabeled target pool and shared teacher text vectors differ from this study. Do not silently use those resources or call our protocol a reproduction."
+    },
+    {
+      "title": "Self-Distillation as Instance-Specific Label Smoothing",
+      "venue_status": "NeurIPS 2020, official proceedings verified; historical direct precedent.",
+      "url": "https://arxiv.org/html/2006.05065v2",
+      "official_url": "https://papers.nips.cc/paper/2020/hash/1731592aca5fb4d789c4119c65c10b4b-Abstract.html",
+      "read_scope": "Primary sections 3.1, 4.1-4.3, 5.1-5.3, 6 and main experimental setup/results 7.1-7.2; not a full appendix or implementation audit.",
+      "actual_method": "Interprets teacher predictions as input-dependent Dirichlet priors and compares distillation, uniform smoothing and EMA-confidence-ranked Beta smoothing. Separates mean predictive uncertainty from diversity of ground-truth confidence across instances.",
+      "coverage": "Input-dependent soft targets, confidence diversity and a matched average ground-truth probability comparison are established. Merely describing our teacher as a sample-dependent prior or label smoother is not a new contribution.",
+      "important_limit": "Its MAP derivation introduces an additional sample weight that is then omitted empirically; it is an interpretation rather than proof that generic KD is exactly Bayesian inference. Associations between confidence diversity and accuracy do not certify our failure mechanism. Its control matches average confidence, whereas the current frozen controls preserve each support row's ground-truth probability; that tighter matching is a diagnostic detail, not sufficient novelty.",
+      "transfer_to_current_chain": "Ground-truth confidence diversity is identical across Qwen, flat and permuted targets. A difference between them therefore cannot be attributed solely to changing that target statistic, although downstream trajectories and confidences can diverge."
+    },
+    {
+      "title": "Revisiting Knowledge Distillation via Label Smoothing Regularization",
+      "venue_status": "CVPR 2020 official title/record verified; focused reading uses arXiv:1909.11723v3, a later revision.",
+      "url": "https://arxiv.org/html/1909.11723v3",
+      "official_url": "https://openaccess.thecvf.com/content_CVPR_2020/html/Yuan_Revisiting_Knowledge_Distillation_via_Label_Smoothing_Regularization_CVPR_2020_paper.html",
+      "read_scope": "Primary section 2.2 poorly-trained-teacher experiments, section 3 equations 1-6 and section 4 teacher-free objectives/virtual teacher, selected main setup/results. Official PDF fetch failed; no full supplement reproduction.",
+      "actual_method": "Analyzes KD as learned smoothing; tests weak or undertrained teachers and self-distillation, plus a virtual teacher assigning high probability to the observed correct label and uniform mass to other classes, with temperature-scaled student KD.",
+      "coverage": "A student improving under a weaker teacher does not on its own prove useful semantic class relations. Convex hard/soft target mixing and teacher-free smoothing are established prior art.",
+      "important_limit": "Its exact mixed-label identity is stated for student temperature one; general temperature-scaled KD is not identical to ordinary label smoothing by merely substituting a teacher. The paper does not show non-target relations are universally useless, and its observations do not reject our fixed candidate.",
+      "transfer_to_current_chain": "Current student is untempered, so the hard/soft objective has the real-arithmetic mixed-target identity. Thus native improvement alone is inadequate evidence for transferred comparison knowledge; matched flat/permuted controls remain essential."
+    },
+    {
+      "title": "Tailoring the Training: Difficulty-Aware Learning Strategy Allocation for Large Language Models",
+      "method_name": "DALSA",
+      "venue_status": "ICML 2026, official PMLR volume 306 verified.",
+      "url": "https://proceedings.mlr.press/v306/zhou26bs.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhou26bs/zhou26bs.pdf",
+      "pdf_sha256": "6cfa5aeace275497768d79b967c48f5331eaf32efac2e42f380ef3e43c944ad3",
+      "read_scope": "Primary sections 3.1-3.3, including allocator features, alternating max-min objective, anti-curriculum weighting, adversarial smoothing and Theorem 3.1 statement; section 4.1 setup. Full theorem proof/appendix and results not audited.",
+      "actual_method": "Allocates SFT, RL or discard using margin/perplexity/entropy/reward/logit-norm/length signals and a two-layer allocator optimized alternately with the LLM. Adds difficulty weighting and inverse-prediction label perturbations. Main full-finetuning setup has 46000 demonstrations and GRPO reward feedback.",
+      "transfer_to_current_chain": "Distinguish knowledge not available through the current student interface from knowledge present but poorly used. The relevant analogy is the distinction of failure causes, not importing an allocator because it has that interpretation.",
+      "important_limit": "Our 25 support images provide neither reasoning rollouts/reward feedback nor independent evidence that prediction confidence measures missing knowledge. An allocator selecting underperforming training objectives is not automatically an estimator of query transferability. A smooth policy-gradient stationarity result is not a classification-generalization guarantee. No difficulty gate, adversarial smoothing or new route is introduced."
+    }
+  ],
+  "control_interpretation": {
+    "what_is_held_fixed": "Qwen, flat and wrong-class-permuted targets preserve each support row's ground-truth probability and total non-target mass. Permutation additionally preserves the full sorted target values, entropy and norm. These are target invariants, not equal training gradients or trajectories.",
+    "gradient_identity": "For fixed target t and student softmax p, soft cross-entropy has logit gradient p-t. KL(t||p) differs only by constant teacher entropy. At a shared student state, the Qwen-minus-flat loss gradient is exactly flat_target-Qwen_target on the wrong coordinates and zero on the ground-truth coordinate; later states need not coincide.",
+    "mixed_target_identity": "In real arithmetic, 0.5 CE(e_y,p)+0.5 CE(t,p)=CE(0.5 e_y+0.5 t,p). Its effective ground-truth target is at least 0.5 and each other coordinate at most 0.5. This explains why a lower-accuracy teacher need not override observed support labels. The actual registered implementation retains original FP16 hard CE and FP32 soft CE; this algebra is not a claim of bit-exact equivalence to a rewritten loss, and the loss implementation is unchanged.",
+    "why_all_controls_matter": "Beating permutation alone could reflect damage from incoherent supervision rather than useful information over flat targets. Flat and permutation jointly distinguish more explanations than either alone, but they do not equalize gradient norms, optimize every smoothing baseline or identify human-readable semantic attributes.",
+    "class_relation_vs_image_specific_rule": "A positive result against both flat and permutation could still arise from class-dependent asymmetric smoothing: all support images of class A might receive essentially the same allocation among B/C/D/E. The current controls alter wrong-class identities but do not separately remove image-to-target binding while retaining class-conditional relationships. Consequently, they cannot establish that the student learned image-specific comparison questions or interpretable attributes. This is a pre-outcome claim limitation, not an added arm or post-hoc selection criterion.",
+    "hard_labels_vs_pretraining": "Hard-label cross-entropy already couples all class scores and operates on image content; it does not imply that a baseline cannot learn class relations. The external teacher adds pretrained visual knowledge and a particular support-derived supervision interface. Any gain must not be described as creating comparison ability from nothing or proving relations are absent from the baseline.",
+    "acquisition_vs_utility": "Query wrong-class shape alignment can increase without correct-class margins or accuracy improving. It is a retrospective, label-assisted measurement, never deployed prediction, a causal mechanism proof or a selection gate.",
+    "inference_boundary": "Even consistent gains over all four controls would not yet show that support identifies reliable semantic rules, isolate the role of teacher capacity/pretraining, or supply independent confirmation. All 72 replication tasks remain development data."
+  },
+  "single_chain_status": "Finish the exact registered attractive-KD replication with its original controls before changing the objective or broadening the route. Preserve uncertain findings as uncertain; a precise negative result would constrain this interface/objective, not all teacher-assisted comparison."
+}

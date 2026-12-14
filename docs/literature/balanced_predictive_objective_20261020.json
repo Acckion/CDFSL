@@ -1,0 +1,39 @@
+{
+  "question": "At the already fitted joint100 checkpoint, does cross-predicting support labels produce more useful off-support feature changes than fitting the same ridge heads' training labels?",
+  "papers": [
+    {
+      "title": "Selective, Regularized, and Calibrated: Harnessing Vision Foundation Models for Cross-Domain Few-Shot Segmentation",
+      "method": "HERA",
+      "venue": "CVPR2026, verified official accepted PDF; related earlier ICLR under-review version is not acceptance evidence",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Ma_Selective_Regularized_and_Calibrated_Harnessing_Vision_Foundation_Models_for_Cross-Domain_CVPR_2026_paper.pdf",
+      "pdf_sha256": "c39ec2e9479f7d5986680dadd310d330a4e3cdf3ca2020af4c31dda58aad7f63",
+      "read_scope": "Previously3.1-3.3; now focused reread3.2.2-3.2.3 Eq1-3 andAlgorithm1 adaptation. Not whole proofs/appendices or code reproduction.",
+      "actual_method": "Support images/masks rotate as pseudoqueries; form prototypes without the held image/mask, estimate layer transfer risk, then adapt selected MLP.FC or fusionMLP.FC with leave-one-out BCE, other parameters frozen.",
+      "overlap": "Optimizing support cross-prediction at test time is already present, so neither leave-one-out loss nor pseudoquery adaptation is a new contribution.",
+      "limits": "Dense binary segmentation masks, routed DINO layers and selectedMLP adaptation differ from25image labels and jointCoOp+LoRA. Its success does not guarantee useful image-classification gradients. Layer-selection candidates remain closed."
+    },
+    {
+      "title": "Excess Description Length of Learning Generalizable Predictors",
+      "venue": "January2026 arXivv1; peer-reviewed acceptance not established",
+      "url": "https://arxiv.org/html/2601.04728v1",
+      "pdf_sha256": "53a9c8aa467d5abe70377d2c94540292919270ff365c79044b1b6d4377d69bf1",
+      "read_scope": "Focused2.1-2.3 and3.1-3.4, Definition3.2/Eq7-8 and4properties overview; not all proofs/toys. Separate author short manuscript first page inspected only.",
+      "actual_definition": "Prequential first-exposure label codelength minus n times final population/test loss, explicitly operational and algorithm-dependent predictive compression.",
+      "transfer": "Distinguish re-explaining already observed labels from predicting labels before their use; train-set loss alone is not evidence of new predictive information.",
+      "limits": "EDL needs a population/independent test-loss reference. It cannot be estimated by substituting a training loss from a network already fitted on the same25labels. Our cross-prediction loss is not an EDL estimator, information-theoretic certificate or new theory. Do not call the author-uploaded EDL_ISIT_full.pdf verified ISIT acceptance."
+    },
+    {
+      "title": "Meta-learning with differentiable closed-form solvers",
+      "method": "R2D2",
+      "venue": "ICLR2019, historical direct overlap, not a new2026paper",
+      "url": "https://arxiv.org/html/1805.08136v2",
+      "pdf_sha256": "67ba38e23c4f17cd06f58383763a5e03f19fde213f5e470ee31d99775cba3c8c",
+      "read_scope": "Focused3.1 Eq1-2 and3.2 Eq3-6. Not all experiments/appendices.",
+      "actual_method": "Differentiate episode test loss through a closed-form ridge fit, use Woodbury for few-shot feature dimensions, learn encoder and ridge/output calibration hyperparameters across source episodes.",
+      "overlap": "Differentiable ridge, support-conditioned classification rules and optimizing predictive representations already exist.",
+      "limits": "Its independent source tasks/meta-tests are not equivalent to rotation of25target supports already used for feature adaptation. We fixlambda/scale rather than learning them or claiming a reproduction."
+    }
+  ],
+  "evidence_and_boundary": "Earlier support selection/replication and local-information candidates failed; a late bottleneck-locus change also failed. Baseline demonstrably uses support. This pilot tests objective-specific transfer with the readout family controlled, not a claim that support held-outs are independent after full encoder adaptation.",
+  "novelty_status": "Crowded episodic/meta-learning literature. A positive query-gradient comparison could support a targeted optimization diagnosis, but would require finite-step utility, fresh tasks and further overlap review before a paper claim."
+}

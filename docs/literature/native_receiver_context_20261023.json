@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "progress: primary-source teacher landscape and explicit coverage boundaries recorded in teacher_methods_question_review_20261023.json. No experiment ran in that literature-answer turn.",
+  "papers": [
+    {"title": "Calibrating Conditional Risk", "status": "April 2026 arXiv v1; accepted venue unverified", "url": "https://arxiv.org/html/2604.20409", "reading": "Current abstract/formulation reread; prior full section 2 reading in reference_conditional_value_20261023.json reused.", "lesson": "Conditional action risk and predictive confidence are different estimands. Adding a measured receiver covariate to an established risk model is a diagnostic, not a new method or guarantee under domain shift."},
+    {"title": "Consistent Learning-to-Defer with Expert-Conditional Advice", "status": "2026 arXiv v6; accepted venue unverified", "url": "https://arxiv.org/html/2603.14324", "reading": "Previously recorded full sections 3 and 4.1-4.3.4 reading reused; no new complete-paper claim.", "lesson": "Keep the established RCC targets/decoder and separate already-existing risk regression from claims of new teacher knowledge acquisition."},
+    {"title": "Learning to Defer to a Population: A Meta-Learning Approach", "venue": "AISTATS 2024", "url": "https://arxiv.org/html/2403.02683", "reading": "Current abstract/introduction reread; prior section 3.3/4 context method reading reused.", "lesson": "Few demonstrations can characterize expert behavior; new-expert conditioning is already prior art. Demonstrations used to profile an expert need not be the same images used to fit that expert. Our honest adaptation folds are important to this distinction."},
+    {"title": "Identity-Free Deferral For Unseen Experts", "venue": "ICLR 2026", "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4cddc8fc57039f8fe44e23aba1e4df40-Paper-Conference.pdf", "reading": "Existing primary sections 4.1-4.4 and Appendix D.3 reading reused. OpenReview fetch was challenged this turn; no additional technical claims inferred from secondary notes.", "lesson": "Role-indexed states and support competence profiles are already covered. This experiment does not propose either as novelty."}
+  ],
+  "scope": "One finite covariate diagnostic in the existing source-to-target evidence chain. Source frozen readouts, target native adaptation, and teacher ensemble inference remain different programs. No scalar competence causality, CDFSL method novelty or single-student improvement claimed.",
+  "no_new_neural_method": true,
+  "goal_complete": false
+}

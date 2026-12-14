@@ -1,0 +1,23 @@
+{
+  "study": "native_gradient_to_finite_displacement_calibration",
+  "date": "2026-10-20",
+  "query_run": "experiments/runs/20261019T213141_056123Z_relation_teacher_signal_utility_native",
+  "support_run": "experiments/runs/20261019T214427_788021Z_support_protection_utility",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "scope": "Eight reused development tasks at their unchanged joint CoOp+LoRA100 checkpoints, SDRoff. Calibrate a diagnostic, not a new classification method. No optimizer steps, checkpoint selection or query-selected direction/radius. Does not reopen failed prior candidates.",
+  "directions": "Only support-derived visual72factor gradients in the same884736 Euclidean coordinates: H=25support CE, C=(g_plus+g_minus)/2, B=(g_plus-g_minus)/2 from audited teacher support relationships. Normalize each to unit full-factor L2 before seeing new finite outcomes. Never construct a query-gradient perturbation.",
+  "relative_radii": [0.001, 0.01],
+  "displacement": "h=r*L2norm(current72visualLoRA factors); independently evaluate theta+h*u and theta-h*u, always from the original saved factors. Fixed two radii, neither selected as a method. Restore all tensors exactly after each condition; save every raw output.",
+  "native_function": "Actual imported eval() FP16 merged LoRA, AMP FP16 visual forward in original batches10 over100images. Zero forward must equal audited parent raw bitexactly. Smooth evaluation head: normalize rawFP64 then4*cosine with fixed native FP16 text vectors castFP64;75query mean CE. This is exactly the previous diagnostic head, not a claim of native half-precision full-head equivalence.",
+  "FP32_reference": "Always run separately labeled reference after native. Same saved numerical weight values castFP32, no autocast, differentiable FP32 merge, fixed same text values and FP64 head. Compute its own query gradient. Require own independent actual merged FP32 zero forward parity. Reference changes forward AND backward arithmetic; cannot replace native baseline or by itself isolate rounding from backward error.",
+  "metrics": "predicted slope=gQ dot u. Central slope=(Lplus-Lminus)/(2h); normalize absolute slope error by norm(gQ). Descent normalized error=abs((Lminus-Lzero)/h+predicted_slope)/norm(gQ). Report even response=(Lplus+Lminus-2Lzero)/(2h*norm(gQ)), separate central slope accuracy from one-sided nonlinearity. No accuracy improvement claim.",
+  "gates_each_precision_and_each_radius": {"median_central_normalized_error_max": 0.02, "p90_central_normalized_error_max": 0.1, "minimum_sign_agreement": 0.8, "sign_eligibility_min_abs_predicted_cosine": 0.02, "minimum_eligible_cases": 8},
+  "finite_descent_gate": "Same thresholds applied separately to descent normalized error and one-sided loss-change signs. Native central calibration passes only if BOTH radii pass, and one-sided predictivity is reported independently. No retrospective adjustment of gates or best radius.",
+  "interpretation": "Native failure with FP32 pass supports precision sensitivity of this diagnostic on these tasks, not a CLIP training-failure theorem. Central pass with descent failure indicates finite nonlinear/even response. Both pass rules out the proposed numerical explanation on these tested directions/radii only. A technical parity failure stops the experiment without a scientific conclusion.",
+  "checks": "Strict792raw-image hashes/decodes and preprocessing, same100positions/task. Native and FP32 zero repeats exact; source parameter metadata identical. Actual displacement relative error<=.001; all unperturbed tensors exactly preserved; all factor/base/buffer tensors restored; no assigned gradients. FP32 direct-vs-chain query VJP on5images smoke relativeerror<=.0002. Source direction arrays locked and hashed before GPU outcomes.",
+  "budget": {"GPU_count": 1, "GPU_total_wall_seconds_including_smoke": 600, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_seconds": 90, "CPU_summary_audit_seconds": 180, "new_neural_fits": 0, "new_downloaded_weights_or_data": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "stop": "Complete all registered conditions unless technical/resource failure; no precision/radius/direction/checkpoint search, no winning-control promotion, no training or target accuracy intervention in this study. Conclusions remain conditional on reused8tasks and fixed late100states."
+}

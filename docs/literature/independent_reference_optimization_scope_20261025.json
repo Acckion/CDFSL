@@ -1,0 +1,30 @@
+{
+  "date":"2026-10-25",
+  "purpose":"Clarify the finite-training interpretation while the registered independent-reference controls run. No optimizer,schedule,target or analysis change.",
+  "paper":{
+    "title":"Two Mathematical Models of Knowledge Distillation",
+    "authors":["Audrey Xie","Ludwig Schmidt","John Duchi"],
+    "venue":"AISTATS2026,PMLR300:4726-4734",
+    "official":"https://proceedings.mlr.press/v300/xie26b.html",
+    "PDF":"https://raw.githubusercontent.com/mlresearch/v300/main/assets/xie26b/xie26b.pdf",
+    "PDF_sha256":"59f64d37e3ff3b13a1456fb9173249d5fd17e48dc932eea10f33a20a3659c0d0",
+    "previous_reading":"docs/literature/relation_losses_20261019.json covered introduction,2.2-2.3 and3.1statements;this is an extended rereading,not a newlydiscovered paper.",
+    "current_read_scope":"Complete3.1-3.2,Theorems3.1-3.4;AppendixB.2-B.3proofs,C.1martingale-difference construction,C.2proof and openingC.3concentration argument. Complete4.1statements/Lemmas4.1.1-4.1.2/Theorems4.1-4.2;not full AppendixDproofs,all empirical results or code.",
+    "actual_conditions":[
+      "GLMteacher uses full covariates x and student fixed subspace v=Pi*x. In population,the wellspecified teacher gives E[Y|x]. Finite-data equality uses an empirical maximum-likelihood teacher's first-order moment equation on the same dataset.",
+      "The fixed-dataset SGD theorem draws samples independently and uniformly with replacement. The proof explicitly uses zero conditional-mean gradient noise. Iterates are averaged and step sizes satisfy diminishing-step conditions.",
+      "The covariance comparison is asymptotic;the finite-dataset extension needs sufficientlylarge sample size,concentration and a positive conditional-label-variance gap. A good teacher's measured accuracy isnot those assumptions.",
+      "The separate rank1PSDmatrix model preserves the leading eigenspace. Its finite-speed comparison has spectral,initialization and dimension/tolerance conditions;it isnot a universal claim that spectral filtering improves classification."
+    ],
+    "transfer_boundary":"Our Qwen5reference ridge/softmax teacher isnot an empiricalCEteacher fit on the samequery rows;CLIPvisualLoRA changes the representation and taskhead;we use hardCE+KD,constant-rate AdamW,paired repeated queries and finalcheckpoints. The paper doesnot certify equal optima,lower gradient noise or new-class accuracy here. Conversely,unverified assumptions are not proof that a teacher must fail."
+  },
+  "own_interpretation":[
+    "At a fixed parameter state,independentteacher/reference draws yield an expected cross-entropy target equal to the conditional probability mean,up to teacher-only constants for KL. This is an expectation identity,not equality of finite optimization trajectories.",
+    "The current protocol uses the same two reference sets and query images in two consecutive swapped updates. The first update's parameter and AdamWmoment states can depend on information used in the second. Independent initial support sampling therefore doesnot establish independent gradients or a martingale-difference property.",
+    "A validbinary-softlabel logistic example has independent signs A,C,teacher q1(S)=0.5+delta*S/2 andstudent p1= sigmoid(theta*S). At theta=0,the A->q(C) andC->q(A) gradients are both -delta*A*C/2. Thus they are perfectly correlated despite independent support signs. This is a logical counterexample,not a model of actualLoRAgradients.",
+    "The finite training comparison remains valid and unchanged under its registered paired schedule. A positive result establishes a finite recipe effect;it doesnot uniquely identify independent-gradient variance reduction. No new ordering or optimizer arm follows automatically.",
+    "Common optima can hold beyond a linear-subspace model when suitable conditional teacher moments are correct. Lack of a literal Pi mapping alone isnot proof of objective disagreement;the needed moment relation has not been established for this teacher/interface."
+  ],
+  "active_run":"experiments/runs/20261025T040249_017306Z_source_independent_support_control",
+  "new_experiment":false,"new_method_claim":false,"goal_complete":false
+}

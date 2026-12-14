@@ -1,0 +1,7 @@
+if [ "${LD_LIBRARY_PATH+x}" = "x" ]; then
+    _CDFSL_CONDA_LD_WAS_SET=1
+    _CDFSL_CONDA_OLD_LD="$LD_LIBRARY_PATH"
+else
+    _CDFSL_CONDA_LD_WAS_SET=0
+fi
+unset LD_LIBRARY_PATH

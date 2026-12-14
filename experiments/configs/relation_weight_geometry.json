@@ -1,0 +1,20 @@
+{
+  "study":"factor_coordinate_control_of_instance_relation_gradient_sensitivity",
+  "date":"2026-10-20",
+  "self_run":"experiments/runs/20261019T205843_385483Z_relation_interaction_vjp_exact",
+  "anchor_run":"experiments/runs/20261019T210806_604375Z_relation_fixed_reference",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "scope":"Saved25support-onlyLoRAfactorVJPsandinitial/native100stepcheckpoints. Primaryselfkernelinitial/native16states;secondaryfixedinitialreference8nativestates. Noquerydata,newneuralforward,gradientbackward,optimizationorparameterupdates.",
+  "geometry":"ForW=W0+sBA,s=2,recoverminimumFrobeniuscompatibleweightgradientG_T=PB*G+G*PA-PB*G*PAfromfactorgradsgA=sB.TGandgB=sGA.T. SVDthinbasisB=U Sb Vb.T,A=Ua Sa V.T;E=diag(1/Sb)Vb.TgA/s,F=(I-UU.T)(gB/s)Ua diag(1/Sa);G_T=U E+F V.T,orthogonalcoordinateblocks. Samecurrentpointtangentprojection,includingB=0initialrank0. Knowngeometry,notnewtheorem.",
+  "precision":{"SVD_relative_rank_cutoff":1e-8,"maximum_aggregate_factor_reconstruction_relative_error":0.0002,"maximum_gauge_invariant_metric_absolute_error":1e-10,"maximum_independent_dense_compact_Gram_relative_error":1e-8},
+  "gauge_controls":"FixedA*=4or.25,B/=4or.25 leavesBAunchanged;gA/=factor,gB*=factor. Recomputedweight-spacecontrastmustremainunchanged. Factor-coordinatecontrastreporteddescriptivelywithoutselectingagaugeorchangingmodels.",
+  "metric":"||G_Tplus-G_Tminus||F/(||G_Tplus||F+||G_Tminus||F),concatenateall36qkvweighttensorswiththeirnaturalFrobeniusmetric,nolayerreweighting. NotAdamWupdate,functionaloutputmetricorclassificationaccuracy.",
+  "primary_gate":{"native_over_frozen_weight_contrast_maximum":0.5,"minimum_attenuated_episodes":6,"minimum_positive_domains":3,"paired_frozen_minus_native_CI95_lower_positive":true,"all_reconstruction_and_gauge_checks":true},
+  "decision":"Passsupportssensitivityattenuationinaccessibleweightgradientbeyondfactorcoordinates. Failstopscallingfactorcontraststrongsuppressionafunctionalparameter-invariantmechanism;supportfeature/trainingtrajectoryfactsremain. Secondaryanchorresultsneverreopenfailedfixedreferencecandidate. Nonewtrainingautomaticallyauthorized.",
+  "statistics":{"bootstrap_samples":4000,"seed":83790,"unit":"paired2oldtasks/domain,equal4domainmacro"},
+  "budget":{"CPU_threads":2,"CPU_total_stage_wall_seconds":240,"CPU_prepare_max_seconds":45,"CPU_compute_max_seconds":75,"CPU_audit_max_seconds":120,"GPU_seconds":0,"new_training":0,"new_model_or_data_downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["RiemannionICLR2026andGDLoRA2026preprintalreadycoverproduct-space/tangentgeometry. Noclaimofnewoptimizer.","ProductFrobeniusgeometryisfactor-gaugeinvariantbutnotinvarianttoallnetworkreparameterizations. ItsnegativegradienttangentdirectionisnotactualAdamWorqueryoutputchange.","TeacherBusefulnessforclassificationstillunproven;evenrobustgradientattenuationneednotbeharmful."]
+}

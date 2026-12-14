@@ -1,0 +1,23 @@
+{
+  "study": "Training-input acquisition versus held-out extension ofthe fixed response rule",
+  "date": "2026-10-22",
+  "status": "fixed_before_split_results",
+  "parent_run": "experiments/runs/20261022T032549_907593Z_response_analytic_replay",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4, 8, 12, 16],
+  "conditions": ["native", "point_only", "real_response", "shuffled_response", "anchor_only", "real_response_anchor", "shuffled_response_anchor"],
+  "four_part_card": {
+    "failure": "The actualteacher response decoder provides a positiveChestXworkingcase,butstudent aggregatealignment improveswithout anincrease inunnormalized held-out covariance overanchor. Thisdoesnot distinguish acquisitionfailure,extensionfailure,orachangeofoutputvariation scale.",
+    "mechanisms": "Hfit: additionalimageconditionalalignmentisweakalreadyonU40. Hextend: it isacquiredonU40butnotonE35. Hscale: covariancefallispartlyconcentrationofdirectionsanddoesnotmeanlowernormalizedcorrespondence. Susesown-heldoutteacherwhileU/Eusemeanprobability,soU-Eisprimarymatched-targetcomparison.",
+    "targeted_test": "Usingonlyalready saved100rowdecodedvectors,report rawandunit-direction mean/variance/covariance andnormalizedtracecorrelation onS25/U40/E35. Compare realanchor versusanchor,realversuspoint,andrealanchor versusU-onlyshuffledanchor within eachsplit;then compare Uincrement minusEincrement.",
+    "falsifiers": "StrongUandweakErelativealignment supportsascope-specificextensiongap,not capacityimpossibility. WeakUandEdoesnotjustifycallingitgeneralizationfailure. SimilarpositiveU/Eincrementsweakenanextension-onlyaccount. PositiveEnormalizedcorrelationdespitefallingcovariancewithdrawsanyunscaled-covariance-basedclaimofnoadditionalcorrespondence. Wideintervalsremaininsufficient evidence."
+  },
+  "metrics": "Centerdecodedvectorsacrossimagesseparatelyineachsplit. PairedMSE=bias+VarS+VarT-2Cov. Tracecorrelation=Cov/sqrt(VarS*VarT),undefinedwhenvarianceiszero;retainmissingstatuswithoutdroppingtasks. OffdiagonalMSEidentity2n/(n-1)Cov. Raw androw-classcenteredunit vectors bothreported;no labelused.",
+  "statistics": "Primarydirection-space U-minus-Eincrement contrasts;rawsecondary.8000domain-stratified pairedepisodebootstrapdraws,seed20261022,descriptiveonly. All16olddevelopmenttasks/all4domains. Ifanycontrastundefined,reportundefinedratherthanresampleasmallercohort.",
+  "verification": "Hash-pinnedparentvectors/sources;336rawanddirection split-cells perrepresentation,exactMSE/covarianceidentitychecks;previousEaccounting reproducedfor112states andbothspaces. Strictsplitdisjointness,per-tasksourceidentity,andn25/40/35. No newclassificationmetrics,readoutfits,hyperparameterselection orEmeanadaptation.",
+  "scope": "Sfiguresarediagnostics oftrainingimages,notheldoutvalidation. Uisactuallyusedduringresponse/anchoradaptation;Eisheldoutfromthoseupdatesbutalltasksaredevelopmentdata. Splitcompositionmaydiffer;within-splitmatchedcontrolsandnormalizedcorrelationmitigatescalecomparabilitybutdonotproveacausalmechanism.",
+  "budget": {"CPU_stage_wall_seconds": 120, "CPU_threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_model_forwards": 0, "new_classification_metrics": 0, "new_readout_fits": 0, "new_neural_fits": 0, "automatic_extension": false},
+  "literature": "docs/literature/response_split_acquisition_20261022.json",
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,47 @@
+{
+  "study": "Fixed-state actual stochastic objective comparison for a reachable positive control",
+  "date": "2026-10-22",
+  "parent_run": "experiments/runs/20261021T202644_972027Z_reachable_response_control",
+  "prior_attempts": ["experiments/runs/20261021T211905_272497Z_reachable_stochastic_objective"],
+  "technical_recovery": "The first attempt stopped after1initial smoke with0formal states. Release the functional forward closure after its context so it cannot retain a previous model;verify CUDA allocated bytes below128MiB after smoke cleanup. Preserve failed artifacts andcount its24.102390718879178seconds in the unchanged900second cumulative cap. Targets,sampling,metrics andcheckpoints unchanged.",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "four_part_card": {
+    "specific_failure": "Two of four fixed100step positive-control fits miss Uresponse,although a verified same-parameter-family witness dominates allfour inference endpoint losses.",
+    "competing_mechanisms": "The finite stochastic point plus deterministic auxiliary objective may prefer the learned state despite inference endpoint domination;alternatively,the actual finite training result may remain worse even under that objective. A same-S output gap does not identify this distinction.",
+    "targeted_diagnostic": "Hold each witness and learned checkpoint fixed;evaluate the unchanged nativeFP16 point loss,own-response loss and retention loss under all100archived support permutations andauxiliary schedules. Use matched stochastic RNG streams inboth states. No parameter update ormethod change.",
+    "falsifier": "A lower actual objective at the learned state overturns a simple claim that it failed to reach a better point under this finite operator. A lower witness objective supports finite-operator suboptimality only;it doesnot identify an optimizer mechanism orprove original external-target reachability. Technical mismatch invalidates the comparison ratherthan the research idea."
+  },
+  "states": ["known_RAW_full_witness", "learned_RAW_self_reference"],
+  "operator": {
+    "point": "Unchanged .5*nativeFP16hardCE+.5*FP32softCE on25S;model.train,existing LoRA input dropout andimported attention branch preserved.",
+    "auxiliary": "Unchanged functional_evaluation,10S+15U perstep,5-image microbatches,alternating high/low views;response_weight0.05,retention_weight1,original denominator.",
+    "sampling": "All100archived support permutations and auxiliary schedules;reset same optimizer_seed for each fixed state. Store before/after RNG hashes and verify exact matching across states.",
+    "primary": "Per-task mean100 J_actual(witness)-J_actual(learned),including the same point/response/anchor terms. Report components and inference endpoint comparison separately.",
+    "statistics": "Fixed finite operator onfour olddevelopmentcases;no population CI,no mask-as-episode pseudoreplication,noqueryaccuracy orcheckpoint selection.",
+    "numerical_comparison_tolerance": 0.00001
+  },
+  "technical": {
+    "smoke": "Before formal comparison,each of thefour initial states must reproduce its archived step0 stochastic point logits byteexact;all100support permutations are independently regenerated onCPU before GPU. Check one five-image functional microbatch pair,no RNG change,finiteoutputs andunchanged model state.",
+    "checkpoints": "All initial andtrained adapted tensor hashes verified against archived checksums;frozen tensors andfull model state unchanged after evaluation;all gradients remainNone.",
+    "audit": "CPU independent reconstruction of all800point/response/retention records,matched sampling/RNG,actual loss identities,input hashes andresource totals. No independent backward reproduction isclaimed."
+  },
+  "budget": {
+    "CPU_prepare_seconds": 120,
+    "physical_GPU": 6,
+    "GPU_count": 1,
+    "total_GPU_seconds_including_failures": 900,
+    "termination_margin_seconds": 20,
+    "allocator_GiB": 3,
+    "host_memory_GiB": 6,
+    "CPU_threads": 2,
+    "initial_state_smokes": 4,
+    "fixed_state_evaluations": 8,
+    "evaluations_per_state": 100,
+    "new_fits": 0,
+    "optimizer_updates": 0,
+    "automatic_retry_or_extension": false
+  },
+  "protocol": "Only Slabels;U40 remains separately declared unlabeled adaptation evidence. Eimages are never forwarded orclassified. Same existing developmenttasks. This measures a fixed stochastic training operator,not its global optimum ornewimagegeneralization.",
+  "new_method_claim": false
+}

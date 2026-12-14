@@ -1,0 +1,77 @@
+{
+  "date": "2026-10-25",
+  "role": "Focused non-CDFSL literature reading that refines identification of teacher-information utility. No new method, training arm, target-prefix analysis or resource extension.",
+  "papers": [
+    {
+      "title": "What Does Privileged Information Add to On-Policy Self-Distillation?",
+      "primary": "https://arxiv.org/html/2609.20612v1",
+      "status": "17 September 2026 arxiv v1 preprint; accepted venue not verified.",
+      "local_html": "experiments/runtime/literature_20261025/arxiv_2609.20612v1.html",
+      "html_sha256": "defb273e1779282d9bf43e0380e9b279eb877462f042364c752d90c3507606ec",
+      "read_scope": "Main introduction and methods 2.1-2.4, main results 3-5 and Tables 1-2; selected Appendix C.1-C.3 seed/evaluation-mode checks; complete Appendix D.4; selected Appendix E.1 and complete E.3. Not full remaining appendices, repository implementation or empirical reproduction.",
+      "control_design": "Same-backbone frozen thinking-enabled teacher scores student-generated prefixes. Reference-free control retains thinking-enabled teacher versus direct-response student asymmetry; it is not teacher-free training. Six reference views share a canonical answer. Additional other-problem controls replace both reasoning and answer.",
+      "verified_results": [
+        "Qwen step100 thinking-enabled evaluation: reference-free gain over base +1.80pp; Clean Solution +3.10pp. Its paired +1.30pp [0.20,2.41] advantage is unadjusted and does not survive Holm correction across six views.",
+        "SmolLM3 Full Trace minus reference-free at step50 is +2.00pp [0.82,3.17] with thinking-enabled evaluation and -10.63pp [-13.19,-8.07] in direct-response evaluation. These are reported LLM outcomes, not CDFSL measurements.",
+        "Two length-matched other-problem reference interventions reduce accuracy by about two points against genuine reference views. Thus reference-free gains do not establish reference-content irrelevance.",
+        "Changing training rollouts from short direct-response to long thinking-enabled trajectories reverses gains in tested settings. Reasoning mode, horizon and coverage of the inherited first1024-token loss window change jointly, so the comparison does not isolate one internal reasoning mechanism.",
+        "Removing/downweighting sampled correction-marker loss does not materially change marker use or improve accuracy in their one-seed edits.",
+        "Most of an apparent roughly4pp gain from broader loss windows is explained by checkpoint choice; same-step advantage at step25 is below1pp, and paired intervals include zero. This is insufficient evidence at that precision, not a general impossibility result."
+      ],
+      "analytical_boundary": "Appendix D.4 gives a fixed-response exponential-reweighting identity and a shared-parameter counterexample: two teachers with equal aggregate correctness alignment and mean KL induce opposite first-step changes in expected sampled correctness. Expected sampled correctness is not deterministic argmax accuracy. This is the authors' elementary construction, not a new result measured in our workspace.",
+      "utility_for_our_chain": "Teacher-output diagnostics and total gains over a base model cannot separately identify the marginal benefit of extra teacher class information. Evaluate the matched finite student and its actual use protocol. This supports the purpose of the already fixed X/P/N comparison without making any new target claim.",
+      "analogy_limit": "Their teacher and student share backbone parameters and differ in reasoning mode and privileged text. Our frozen visual teacher and CLIP student are different encoders of the same RGB images; no cross-mode reasoning transfer or hidden-reference dependence has been established here."
+    },
+    {
+      "title": "From Self-Distillation to Self-Practice: Privileged Information for Multi-Turn Agents",
+      "primary": "https://arxiv.org/html/2609.29051v1",
+      "status": "24 September 2026 arxiv v1 preprint; accepted venue not verified.",
+      "local_html": "experiments/runtime/literature_20261025/arxiv_2609.29051v1.html",
+      "html_sha256": "58e9f95dbc5140d203458d9913bc7d5203923018fd05d7f42bb633107863d4bb",
+      "read_scope": "Introduction, sections2.3-4.3 and Proposition1, Appendix B proof; selected C.1-C.2 analyzer/reference construction and D.4-D.5 training-view/gradient checks. Abstract/main benchmark table read selectively. Not full experimental appendix, code or reproduction.",
+      "method": "For groups with poor observed success, an analyzer reads student attempts and reference trajectories, writes a short instruction, and the student resamples under that instruction. Guided samples remain conditioned on the instruction during ordinary group-relative reward training. There is no cross-view imitation term. The analyzer and environment outcome supply substantial training resources.",
+      "transfer_boundary": [
+        "Success under an instruction and generalization without it are distinct outcomes. The paper motivates using teacher information to improve learning experiences, in addition to using it as an output target; this is prior art rather than a selected new CDFSL method.",
+        "Proposition1 is a local same-trajectory log-likelihood expansion for a plain gradient step. It does not guarantee finite AdamW trajectories, new-task accuracy, nor100-step joint CoOp+LoRA gains.",
+        "The claimed positive irreducible information gap requires positive conditional mutual information. If sigma is a deterministic function of the complete student input X, then I(Y;sigma|X,prefix)=0; computational difficulty or limited representation can still remain. Same RGB input with different pretrained encoders does not by itself establish a missing-input-information impossibility.",
+        "Equal action probabilities under two contexts do not mathematically imply aligned parameter gradients. Empirical gradient findings in their agent model cannot be promoted into that universal implication."
+      ],
+      "own_elementary_scope_counterexample": {
+        "status": "Analytic construction, not data, model fitting or a reproduced paper experiment.",
+        "model": "A shared scalar-parameter binary model uses z(theta,c)=(1-2c)*theta for contexts c=0 and c=1.",
+        "evaluation": "At theta=0, both positive-class probabilities are1/2, so their sampled-positive log-probability difference is0.",
+        "gradients": "The two positive-class log-probability gradients are+1/2 and-1/2; their scalar cosine is-1.",
+        "implication": "Output agreement at one state does not identify equality of learning responses. This does not contradict the authors' empirical gradient measurements or their elementary Taylor identity."
+      }
+    }
+  ],
+  "implications_for_registered_comparison": {
+    "primary_question_preserved": "Which real U-teacher class changes yield useful new-image corrections beyond the matched student under shared support supervision,and which teacher errors or fixed-readout effects offset those benefits? Preserve one evidence chain before selecting another intervention.",
+    "identification_points": [
+      "P removes assignment among the four non-target classes but preserves per-image teacher true-class probability and sorted output shape. X approximately P does not establish absence of all teacher task information.",
+      "P also changes gradient noise and class-dependent coupling to supervised CE. X minus P is not a unique causal estimate of semantic knowledge.",
+      "N has a different objective geometry from X and P. Their gains over N cannot by themselves isolate sample difficulty, teacher knowledge, label smoothing or regularization.",
+      "Teacher-correct/wrong endpoint accounting quantifies where gains and harms occur, not which training mechanism caused them and not a deployable selector.",
+      "Initial-text, frozen-ridge, joint-text and joint-ridge endpoints can expose a readout/adaptation interaction. A reversal alone cannot distinguish text alignment, finite optimization, teacher-error transfer and nontransferable source distinctions.",
+      "A stronger teacher or a larger teacher-student discrepancy does not supply a universal ranking of teaching utility. Generic student-aware gating, source feedback/meta-distillation and teacher-guided sampling have precedents.",
+      "No loss, router, memory architecture, source sampling recipe or additional fit is selected before the incomplete fixed comparison is resolved."
+    ]
+  },
+  "experiment_status": {
+    "completed_target_fits": 212,
+    "registered_target_fits": 240,
+    "missing_target_fits": 28,
+    "continuation": "experiments/runs/20261025T102347_297957Z_source_identity_target_transfer_continuation",
+    "continuation_approval_file_absent": true,
+    "new_target_query_outcomes_opened": false,
+    "new_neural_fits": 0,
+    "new_GPU_seconds": 0,
+    "literature_download_wall_seconds": 5.176967639941722,
+    "scientific_settings_unchanged": true,
+    "complete_target_analysis_executed": false
+  },
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

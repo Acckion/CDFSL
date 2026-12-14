@@ -1,0 +1,46 @@
+{
+  "study": "fixed_encoder_reference_rule_variation",
+  "registered_date_local": "2026-10-21",
+  "status_at_registration": "Existing full25-reference outcomes and previous4shot pairing outcomes are known; new singleton-reference-family outcomes have not been computed. Exploratory mechanism diagnosis only.",
+  "parent_run": "experiments/runs/20261020T152226_742622Z_crossed_reference_roles",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "training_pools": ["A", "B", "C"],
+  "reference_pools": ["A", "B", "C"],
+  "baseline": "Imported CoOp/LoRA/SDR code, joint CoOp+both-encoder LoRA active,SDRoff. Reuse exact24archived100step5shot states and the initial frozen features. No model changes.",
+  "data_role": "Eight repeatedly inspected development tasks,600queryassignments. Nineencoder/reference cells reuse the same75queries/task and are not independent images.",
+  "idea_card": {
+    "specific_failure": "Previous same25label4shot-encoder pairing lost13.33to14pp on ISIC2018Task3 even against equal5head controls; simple reference exclusion didnot improve classification consistently.",
+    "distinguishable_explanations": [
+      "Reference-image choice introduces appreciable prediction dispersion, so a one-image/class rule can be unreliable even with an otherwise useful representation.",
+      "After averaging the observed reference-family predictions, a shared finite prediction error remains; random reference variation alone doesnot describe the errors.",
+      "The point-head family is inadequate but a full25reference ridge on the same representation recovers errors. This is finite readout accessibility, not evidence of representation erasure or a new learning method."
+    ],
+    "targeted_diagnostic": "Keep each encoder and reference pool fixed; split that pool into five predetermined1/classreference groups. Refit the exactsame centeredridge1 head on eachgroup. Quantify exact finite Brier-loss dispersion and actual classification before and after fixed probability averaging. Compare with the alreadyknown full25ridge and frozen pseudoencoder control.",
+    "conditional_modification": "None promoted. A noise-specific intervention would need to reduce measured reference-estimation error under a fixed label budget while retaining useful adapted class structure. Persistent finite-family errors motivate identifying the learned rule, not automatically adding a loss or another encoder.",
+    "falsification": "Small dispersion or persistent error after averaging limits the pure reference-fluctuation account for this fixed family. Same-state full25head corrections limit an all-readouts-shared-error claim. A large Brier dispersion alone doesnot explain0/1error; accuracy must be reported separately. Mixed effects leave the mechanism conditional, not a rejection of all comparison learning."
+  },
+  "readout": {
+    "lambda": 1,
+    "center": "Each reference group's mean",
+    "scale": "Parent's single initialfrozen75support RMS, fixed across all encoder/reference/group conditions",
+    "targets": "onehot minus fixeduniform.2; adduniform.2 intercept",
+    "groups": "R_l={pool[c*5+l]:c=0..4},l0..4. Allfive groups used once; no search or regrouping from outcomes.",
+    "aggregation": "Equal arithmetic mean of five softmax score distributions, fixedtemperature1",
+    "full25control": "Reconstruct the parent's all25reference ridge with lambda1 and verify every score against its saved output. This is an established readout with different sample-count/effective-regularization behavior, not a pure variance intervention."
+  },
+  "measurements": {
+    "Brier_identity": "mean_l sum_c(p_l-e_y)^2 = sum_c(mean_l p_l-e_y)^2 + mean_l sum_c(p_l-mean_l p_l)^2; exact pointwise finite-family identity, no iid or Bayes truth assumed",
+    "primary_terms": ["Mean individual-head Brier loss", "Brier loss of the fixed probability mean", "Finite reference-head dispersion"],
+    "classification": ["Each head's correct count", "Fixed5head probability-mean correct count", "Known full25head correct count", "Mean-head versus full25 rescued/broken counts", "Allfive heads wrong count", "Allfive heads choose the same wrong class count"],
+    "role_contrasts": "Balance3x3 encoder/reference roles as in parent. Report independent-minus-own for each Brier term and accuracy. Finite identity: loss contrast equals mean-prediction-error contrast plus dispersion contrast. No latent semantic causal interpretation.",
+    "frozen_control": "Repeat the identical frozen features for three pseudoencoder rows. Each balanced rolecontrast must be zero.",
+    "scope": "Empirical dispersion over these five fixed class-balanced reference groups is not population estimator variance; residual mean-prediction error is not Bayes bias or irreducible error. No0/1additive variance identity is claimed."
+  },
+  "supervision_scope": "Every groupfamily/full25head uses the same25reference labels. Diagonal encoder+reference conditions use25distinct labels; offdiagonal50; all75supportimages enter the initialRMS. This extra-reference diagnostic isnot a fair5shot improvement. No query statistics or labels enter fitting.",
+  "training_regime_limit": "The reusable banks are full5shot fits, whereas the prior samebudget pairing used4shot fits. This diagnostic tests the candidate mechanism in related fixedbaseline states, not an exact causal decomposition of the earlier13.33pp loss.",
+  "statistics": "Exact finite-task/domain averages and counts. Two development tasks/domain do not support population equivalence or broad rejection. No bestgroup, pool, lambda, temperature, seed or method chosen from query outcomes.",
+  "preflight": "Verify source hashes, parent audit, image order, classbalance, source feature finiteness, repeated frozen pseudo-role identity and firsttask full25score parity before alltask analysis.",
+  "budget": {"GPU_seconds": 0, "CPU_threads": 2, "CPU_prepare_seconds": 60, "CPU_smoke_seconds": 60, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 120, "new_neural_fits": 0, "model_downloads": 0},
+  "no_automatic_method_search": true
+}

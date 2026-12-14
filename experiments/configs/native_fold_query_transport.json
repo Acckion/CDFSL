@@ -1,0 +1,24 @@
+{
+  "study":"fixed_checkpoint_native_fourshot_query_transport",
+  "date":"2026-10-23",
+  "native_fold_run":"experiments/runs/20261016T123409_403476Z_frozen_evidence_audit",
+  "score_run":"experiments/runs/20261022T195436_687513Z_support_value_observability",
+  "readout_run":"experiments/runs/20261022T215510_163870Z_teacher_readout_transport",
+  "receiver_context_run":"experiments/runs/20261022T214002_167869Z_native_receiver_context",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "four_part_card":{
+    "failure":"In the prespecified ISIC episode1, honest four-shot support fusion harms four images, whereas every individual teacher helps the full five-shot student on query. Teacher aggregation alone does not explain this reversal. Student fitting-family change and held-support/new-image estimation remain distinguishable explanations.",
+    "mechanisms":"Four-shot and five-shot adaptation may yield different decision functions on the same images; alternatively the same four-shot functions already have substantially different measured performance on their five held support images and the balanced query images. Both can contribute. This is not an isolated LoRA, optimization-seed or one-extra-image causal effect.",
+    "targeted_diagnostic":"Restore all forty preexisting four-shot native adapter checkpoints, never fit. Reproduce their five held-support scores before using their query outputs. For each exact checkpoint evaluate all75 existing query images with no labels passed to forward. Compare native4/native5 times corresponding-single/probability-mean teacher on the same query assignments. Contrast fold-aligned support versus query for native4/single teacher; record the full two-by-two query interaction and both decomposition paths.",
+    "falsifiers":"If native4 query keeps the support ordering and native5 changes it, the adaptation-family explanation is supported for that finite case. If native4 query already reverses the support ordering, the four-to-five-shot change is not necessary for that reversal. Failure to reproduce saved held-support logits invalidates inference before scientific analysis. Eight old tasks cannot establish population-wide failure or independently confirm a remedy."
+  },
+  "weights":"experiments/weights/ViT-B-16.pt",
+  "weights_sha256":"5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "restore":"Unchanged imported CLIP, CoOp and both-encoder LoRA, SDR off. Use recorded fold options, class order and initialization. Restore the full frozen initial state before each trained adapter state, because LoRA eval/train merges can otherwise accumulate half-precision roundoff. All145 trained tensor names and their parameter hash must match. No optimizer, loss or label-conditioned forward.",
+  "smoke":"First restore fold0 for each of the four datasets. Verify raw image hashes, manifest assignments, initial/trainable hashes and held-support scores at atol1e-6,rtol1e-6 with identical top1. All forty folds repeat held-score verification; abort on a failure rather than relaxing the tolerance. Smoke forwards are retained, not repeated in formal extraction.",
+  "assessment":"All8 tasks and40 folds,200 held-support evaluations and3000 query/head assignments on600 query images. Native4 query results are averages of individual fixed heads, not a selected or ensembled native checkpoint. Native5 query logits are archived and identical for all five fold comparisons. Teacher scores/profiles remain archived; no new teacher or risk training.",
+  "statistics":"Stratified paired task bootstrap4000draws,seed20261023,two tasks/domain,for native4 versusnative5 query accuracy and fusion-gain differences under each teacher readout. The support-to-query decomposition is an exact finite bookkeeping identity with both paths; different image sets and fitting functions do not yield a unique causal decomposition. Old tasks remain development data.",
+  "budget":{"GPU_count":1,"physical_GPU":6,"GPU_total_wall_seconds_all_attempts":600,"torch_allocator_GiB":2,"process_GPU_GiB_cap":3,"minimum_free_GiB":3,"host_memory_GiB":4,"CPU_threads":2,"evaluation_batch_size":10,"CPU_prepare_seconds":120,"CPU_analysis_seconds":120,"CPU_audit_seconds":120,"new_training_steps":0,"new_checkpoints":0,"planned_existing_checkpoint_forwards":40,"new_images":0},
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,"additional_labeled_target_images":0,"confirmation":false,"new_method_claim":false,"goal_complete":false
+}

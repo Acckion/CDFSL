@@ -1,0 +1,21 @@
+{
+  "date":"2026-10-23",
+  "previous_goal_turn_classification":"progress: exactpoolingmechanismauditedon112functionsand6800queryassignments;simplepoolingrepairsmall,butposthoc241actualheadfusioncorrectionsbeyondbothnativeandpoolidentifiedwithoutclaimingsupportobservability.",
+  "prior_control_review":{
+    "crossed_reference_roles":"Already held encoder/reference marginals fixed across3x3,but independent cells used extra labels. Not a pure sharedsupport-bias causal estimate.",
+    "within5shot_reference_pairing":"Held-reference singleton pairing underperformed seen references on the same25labelinventory. Does not refute cross-fitting generally; noisy one-shotreference and adaptation geometry remained confounded.",
+    "current_distinction":"KeeptheAstudentandAteacherheadsfixed. B/Clabels only evaluate/select among these alreadydefinedfull-classactions. Neither the encoder nor its teacher reference set is swapped. This tests independently evaluable action persistence,not whethernewteacher trainingdatahelps."
+  },
+  "primary_reading":[
+    {"title":"In Good GRACEs: Principled Teacher Selection for Knowledge Distillation","venue":"ICLR2026,authorofficialrepositoryandhomepageverified","url":"https://arxiv.org/html/2511.02833v3","official_author_repo":"https://github.com/abhishekpanigrahi1996/GRACE","scope":"Full2.2/2.2.1,selected2.1baselineexplanations,and5Discussion;not fullproofappendix/benchmarkreproduction.","coverage":"Teacher-student compatibility,gradientcrossvalidation,spectralcoverageandstabilityarepriorart.Globalteacherqualityisnotalone theteachingcriterion.","boundary":"TheirCMIconnectionisforasinglepreconditionednoisyupdate,not100-stepjointLoRAorourquery-routingcorrectness. Per-promptselectionisdifferentiatedfromglobalteacherselection;theirverification-freecriteriondoesnotgiveusN=5conditionalcorrectnessguarantees."},
+    {"title":"OxEnsemble: Fair Ensembles for Low-Data Classification","venue":"MIDL2026","url":"https://arxiv.org/html/2512.09665v2","official":"https://proceedings.mlr.press/v315/rystrom26a.html","scope":"Methods3.1,andopening3.2.3validation-sizecaveat. Introandabstractalso read;no fullfairnessproofaudited.","coverage":"Fold-specificheldoutvalidationanddata-efficientensemblingalreadyaddressvalidation/trainingreuseinlowdata.","boundary":"Protectedgroups,binaryrecallconstraintsandcompetence/independenceassumptionsarenotourfive-wayreferenceheadsetting. Minoritydemographicgroupsarenotminorityensemblevotes. Do notimporttheirfairnessguaranteesorchoosearecallthresholdfromourquerylabels."}
+  ],
+  "research_card":{
+    "specific_failure":"Actualpooledteacher/nativefailurescanhavecorrectsingle-reference-headfusionactions,usuallyaminority. Their oracleavailabilitydoesnotestablishastablerule.",
+    "competing_mechanisms":["Aclasspair-specificcomparisonrulepersistsacrossnewimages;headchoicesmadefromBshouldbeatglobalandmatched-action-frequencycontrolsonCandQ.","Someheadsaregloballybetter,butpairassociationhasnoadditionalvalue.","Scarceauditlabelsproducewinnerselectionnoise;BfitimproveswithoutC/Qbenefit.","Per-queryoraclecorrectnessismostlychanceorrequiresfinerdistinctionsnotcapturedbyaclasspairselector. NegativecoarseERMresultsdonotdistinguishallthesecases."],
+    "targeted_intervention":"Fixedsevenactions,ordinaryglobalandclasspairauditERM,tworeverseddirectionsandmatched-frequencyrandomassignment. No newneuralmoduleorloss.",
+    "continue_or_refute":["PositiveindependentCandQexcessoverbothglobalandmatchedrandomunderfixedruleswouldsupportfurtherstudyoftransferableconditionalcomparisonknowledge,butnotoriginalsupport-onlyselection.","Gainsmatchingglobal/frequencycontrolsdonotestablishlocalrules.","AuditfitwithoutheldoutbenefitdeprioritizesthisparticularclasspairERMqualification;do notdenyoracleavailabilityorbroadercomparativelearning.","Eightoldtaskshavelimitedprecision;reporteachdirectionandtask,avoidautomaticnegativeconclusionsfromCIsacrosszero.","ExtraB/Clabelsorquery-timeQwenmustnotbepresentedassinglestudent/fair5shotgain. Queryoracleceilingisnotadeployableresult."]
+  },
+  "new_method_claim":false,
+  "goal_complete":false
+}

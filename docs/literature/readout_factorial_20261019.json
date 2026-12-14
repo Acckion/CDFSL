@@ -1,0 +1,27 @@
+{
+  "date":"2026-10-19",
+  "papers":[
+    {
+      "title":"Multimodal Classification via Total Correlation Maximization",
+      "method":"TCMax",
+      "venue":"ICLR2026 verified officialproceedings",
+      "url":"https://proceedings.iclr.cc/paper_files/paper/2026/hash/4ab56e2e7ea64ff654d28bc0fcaee108-Abstract-Conference.html",
+      "method_url":"https://arxiv.org/html/2602.13015v1",
+      "html_sha256":"74a40afd968d84eb431d2a0237a98bf661126fae0efbd2e2845afd119b7106f0",
+      "focused_read":"Sections3.1-3.3: joint/unimodalobjectives,totalcorrelationdecomposition,TCNEboundandTCMaxloss; notfullproofreproduction orallbenchmarks.",
+      "finding":"A shared training objective can neglect a harder modality; totalcorrelation combines single-modalitylabel information and conditionalcross-modal alignment.",
+      "boundary":"Oursecond-bankfeatures are frozen andridgeis solvedexactly. Theirencoderoptimizationmechanism andoptimaldensity-estimatorinterpretation do notautomaticallyexplain ourreadoutgap. No TCestimation,TCMaxtraining orgradientmodulation is beingimplemented."
+    },
+    {
+      "title":"What Makes Training Multi-Modal Classification Networks Hard?",
+      "venue":"CVPR2020,historicaloverlap",
+      "url":"https://openaccess.thecvf.com/content_CVPR_2020/html/Wang_What_Makes_Training_Multi-Modal_Classification_Networks_Hard_CVPR_2020_paper.html",
+      "reading_scope":"Officialabstractonly. BrowserPDFfetchfailed; no completepaper/methodreadingclaim.",
+      "finding":"Identifiesoverfitting anddifferentgeneralizationratesacrossmodalities;gradientblendingisalreadyanestablishedresponse.",
+      "boundary":"Genericjoint-versus-separatelearningfailure isnotnovel. Needisolateheadchoice,scorenormalization,regularizationandadaptationhistorybefore assertinga specificmechanism."
+    }
+  ],
+  "hypothesis":"WithnativeAalreadyadaptedtoall25supportlabels andVindependentlyfrozen,asubsequentjointreadoutmaymodifyusefulVdirections. It remainsunproven;previouslatefusionvsearlyfusionfiguresconfoundheadsandnormalization.",
+  "control_logic":"A2x2fitmode/score-normalizationcomparison withsharedfeaturebanks,per-blockpriormatching andduplicate-vieweffective-penaltycontrol;nativeheadswap andA/F0endpoints areseparatefactors. Allchoicesfixedbeforethisdiagnostic'soutcomes.",
+  "stop_rule":"Ifnormalizedseparatefitsdonotbeatbothnormalizedjointpenalties,oradaptation-specificdifference/componentVswapdonotsupportthehypothesis,stopreadoutsuppressionroute. ExistingpositiveQwenridgefusionremainsastandaloneregisteredresult."
+}

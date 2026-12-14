@@ -1,0 +1,19 @@
+{
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "context_run": "experiments/runs/20261020T152226_742622Z_crossed_reference_roles",
+  "target_feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "independent_qwen_run": "experiments/runs/20261022T230800_318925Z_teacher_independent_audit",
+  "origin_run": "experiments/runs/20261023T002923_731939Z_teacher_correction_origin_transport",
+  "pooling_run": "experiments/runs/20261023T014019_959281Z_teacher_pooling_order",
+  "literature": "docs/literature/minority_comparison_persistence_20261023.json",
+  "actions_in_tie_priority": ["pooled_teacher_fusion", "native", "head0_fusion", "head1_fusion", "head2_fusion", "head3_fusion", "head4_fusion"],
+  "directions": ["B_to_C", "C_to_B"],
+  "selector_rules": {
+    "global": "Maximize correct audit classifications over all25 audit images; ties follow action priority.",
+    "pair": "For each of ten class pairs, maximize correct full-five-class action predictions on audit images with true label in that pair (ten images). At inference select the action by the native top2 unordered pair. Never use evaluation truth to choose its pair or action."
+  },
+  "matched_random_control": "Permute the selected per-image action assignments within the same task,direction,evaluation pool. This preserves its exact action-frequency histogram. Exact expected correct count is histogram(action)/N dot each-action correct count. Independently generated2000permutations provide a conditional randomization reference,not a population CI.",
+  "statistics": {"seed":20261023,"permutations":2000,"bootstrap_draws":4000,"family_comparisons":6,"alpha":0.05},
+  "budget": {"CPU_prepare_seconds":180,"CPU_analysis_seconds":180,"CPU_audit_seconds":300,"host_memory_MiB":2048,"GPU_seconds":0,"new_visual_forwards":0,"new_neural_fits":0},
+  "protocol": "Only the8old ep0/1 tasks. A25 images train the archived joint student and reconstruct its five frozenQwen4shot heads. B25/C25 are extra labeled audit images,disjoint fromA/Q within each task. B chooses and C evaluates,then reverse. Each direction also evaluates the originalQ75 without changing selection. Q results average the two policies' correctness,not their scores and not the better direction. Extra audit labels make this a mechanism diagnostic,not a fair5shot method. No prompt,model,temperature,checkpoint,threshold or choice class selected fromQ."
+}

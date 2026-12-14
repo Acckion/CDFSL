@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-21",
+  "role": "Deeper reading of an existing reference while the fixed finite intervention runs; no new research branch or experimental change.",
+  "paper": "Fisher-Informed Recalibration for Feedback-Based On-Policy Self-Distillation of LLMs",
+  "url": "https://arxiv.org/html/2609.34009v1",
+  "publication": "27 September 2026 preprint; accepted venue not verified",
+  "previous_read_scope": "Main methods and setup, as recorded in response_operating_point_20261021.json; this is not a newly discovered paper.",
+  "additional_read_scope": "Appendix F.2–F.8, equations16–46; Appendix A.4, Table3 and its learning-rate setting. No code replication or full empirical audit.",
+  "evidence": [
+    "F.3: Fisher trace equals expected hard-label gradient energy for labels sampled from the current student distribution.",
+    "F.5: Geometric target mixing combines reverse-KL output gradients; attribution alone need not reduce their norm.",
+    "F.7: The local output-logit bound does not directly bound parameter updates, next-token KL or convergence.",
+    "A.4: Component-removal comparisons use three runs; 1.5B settings deliberately increase learning rates. Average gains are not uniform task gains."
+  ],
+  "inference_for_this_chain": "Fixed support labels and mixed targets are not on-policy labels; paired MSE is not reverse KL. Norm control distinguishes output strength, without proving parameter equivalence or native preservation. Influence alone does not establish harmful supervision.",
+  "action": "Keep the registered two-arm intervention unchanged. Require its acquisition, classification and regression evidence separately. No FIRE routing, Fisher radius, projection or hyperparameter imported."
+}

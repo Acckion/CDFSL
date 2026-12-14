@@ -1,0 +1,18 @@
+{
+  "study": "fixed_reference_omission_replication_on_existing_new_tasks",
+  "date": "2026-10-19",
+  "stage_A_result": "experiments/results/support_reference_omission_20261019.json",
+  "confirmation_result": "experiments/results/support_subbagging_confirmation_20261019.json",
+  "confirmation_run": "experiments/runs/20261018T181837_735691Z_support_subbagging_confirmation",
+  "episode_ids": [100, 101],
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "features": "Unchanged imported CLIP frozen_F: normalize final image_encoder512D output in float32, before any target training; build from same official checkpoint and exactly replay each task's archived initial adapters.",
+  "input": "Unchanged TransformLoader224 augFalse; use exact original100images in support25/query75 order",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "analysis": "Repeat StageA reference definitions, double-centered query and class/fold fixed-effect OLS, farthest-reference and1000within-class query-owner permutations, thresholds and4000paired episode bootstrap unchanged.",
+  "gates": {"nearest_NLL_penalty_min": 0.05, "nearest_minus_farthest_min": 0.05, "both_paired_lower_positive": true, "permutation_one_sided_p_max": 0.05, "minimum_positive_domains": 2, "all8tasks_estimable": true},
+  "statistics": {"bootstrap": 4000, "bootstrap_seed": 2090, "permutations": 1000, "permutation_seed": 84219},
+  "budget": {"GPU_count": 1, "GPU_total_seconds": 180, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_summary_audit_seconds": 120, "batch": 15, "new_fits": 0, "downloads": 0},
+  "limits": ["Macro classification outcomes on these tasks have already been seen; this is an exploratory mechanism replication, not untouched confirmatory evidence", "Every submodel drops one image in every class; fixed effects do not eliminate every confound", "True query class used only to diagnose reference role, not an inference rule", "No positive-weight or query-conditioned selection method has been justified or tested by this association alone", "No changes to earlier failed3subset candidate or its stop decision"]
+}

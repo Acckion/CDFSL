@@ -1,0 +1,43 @@
+{
+  "study": "carrier_semantics_then_geometric_roles",
+  "date": "2026-10-14",
+  "seed": 1660,
+  "reference_run": "experiments/runs/20261014T025432_364402Z_observer_reference",
+  "clip_weights": "experiments/weights/ViT-B-16.pt",
+  "clip_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "carrier_prompts": {
+    "CropDiseases": {
+      "positive": ["a photograph of a complete plant leaf", "a close-up of the body of a leaf"],
+      "negative": ["a photograph of the background behind a leaf", "a photograph of an empty backdrop", "a photograph of a small fragment of a leaf"]
+    },
+    "EuroSAT RGB": {
+      "positive": ["a satellite image of a land cover region", "a satellite image of water, vegetation or terrain"],
+      "negative": ["an empty image border", "a blank uniform background", "a narrow strip at the edge of an image"]
+    },
+    "ISIC 2018 Task 3": {
+      "positive": ["a dermoscopic image of a skin lesion", "a close-up of a skin lesion"],
+      "negative": ["a photograph of normal surrounding skin", "a black image border", "a photograph of a ruler or hair on skin"]
+    },
+    "ChestX": {
+      "positive": ["a chest X-ray showing a lung field", "a close-up of lung tissue on a chest X-ray"],
+      "negative": ["the black background outside the body in a chest X-ray", "a blank dark corner of an X-ray image", "a close-up of shoulder bones in a chest X-ray"]
+    }
+  },
+  "semantic_gate": "mean_positive_cosine_minus_max_negative_cosine_strictly_greater_than_zero",
+  "clip_view": "mask retained pixels, neutral gray outside mask, tight bounding box plus 10 percent padding, aspect preserving fit to gray 224 square",
+  "generation_support_position": 0,
+  "audit_support_position": 1,
+  "candidate_bank_changed": false,
+  "new_sam_or_dino_forward": false,
+  "roles": ["core", "boundary", "context"],
+  "role_radius": 5,
+  "min_role_pixels": 8,
+  "role_descriptor": "coverage-weighted mean of saved normalized 14x14 DINO patch descriptors",
+  "methods": ["unconstrained", "carrier", "carrier_free_roles", "carrier_typed_roles"],
+  "attributes": ["luminance_contrast", "edge_energy_contrast", "carrier_area_fraction"],
+  "audit": "generation position 0 versus held-out position 1 class-pair direction agreement; reporting only; no candidate selection from this metric",
+  "budget": {"cpu_threads": 2, "gpu_devices": 1, "max_gpu_allocated_gib": 4, "smoke_seconds": 300, "panel_seconds": 900, "replay_seconds": 180, "download_bytes": 0},
+  "training": false,
+  "query_images_loaded": 0,
+  "target_hyperparameter_selection": false
+}

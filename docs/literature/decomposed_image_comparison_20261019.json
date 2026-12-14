@@ -1,0 +1,13 @@
+{
+  "date":"2026-10-19",
+  "primary":"https://arxiv.org/html/2607.00125v1",
+  "title":"Decompose, Compare, and Decide: Multimodal LLMs are Implicit Few-Shot Learners",
+  "venue":"ECCV2026 verified author repository https://github.com/yunhanwang1105/DeCoDe",
+  "focused_rereading":["3.3-3.5","4.4-4.5","Appendix0.A.5/Table10","Appendix0.A.7"],
+  "important_update":"Earlier notes correctly identified the main Qwen3VL8B model but omitted the appendix2B/32B scale tests. Table10 reports2Banonymous average28.7 for monolithic1shot versus85.4 for decomposed1shot on their six datasets. Do not infer the20support-image failure establishes2Bpairwise incapacity. Their native image processing/precision and datasets differ from ourNF4/224pxmedicalsetup.",
+  "method":"Independently ask whether support and query belong to the same category, rawYeslogit averaged over all Ksupport images per class. Anonymous/domain-worded variants remove category names. Yes-minus-No and rawYes are similar in their Qwen2.5VL ablation, which does not guarantee equivalence for our model.",
+  "current_transfer":"Fixed one-medoid-per-class symmetric2image contrast with strong same-observer independent readouts. This is explicitly a bounded prerequisite probe, not a faithful5shotaveraging reproduction or new method. Both image orders are averaged before looking at labels.",
+  "novelty_boundary":"Neither two-image comparison, anonymous classes, domain prompting nor the yes/no scorer is novel. A positive result only justifies studying what joint processing uses beyond unary features. It does not establish support-derived class-pair rules or clinically meaningful attributes.",
+  "already_covered_limits":"Appendix domain-wording and query-first experiments show prompt order/context effects. Authors explicitly call autoregressive-attention explanation a plausible, untested mechanism. Do not claim their result proves that mechanism in our model.",
+  "same_information_control":"SourceHECstudy ordinary visual+GDA fusion71.50 versus native67.83 over8developmenttasks. Compare against that observer and the selected/all-head controls, not only CLIPcosine. No class-name information added to the comparison interface."
+}

@@ -1,0 +1,21 @@
+{
+  "study": "balanced_cross_prediction_objective_transfer_at_joint100",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261019T232333_241736Z_activation_locus_transfer",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "scope": "Same8old5way5shot tasks and native100step joint CoOp+LoRA checkpoints, SDRoff. Freeze own text vectors. Measure72visual LoRA factor VJPs only. No new neural fits or optimizer updates. This tests a fixed late-checkpoint training objective, not all from-initialization predictive training.",
+  "folds": "5balanced folds j=0..4, held={5*c+j:c=0..4}, fit on remaining20support. Known uniform5class prior. Every support label enters the overall objective across folds; the encoder checkpoint already saw all25labels. This is a training loss, NOT held-out validation, an unbiased risk estimate or encoder cross-fitting.",
+  "readout": "Per-image unit raw visual feature; center on fold training rows; divide all rows by one training RMS=sqrt(mean training squared centered L2norm). Centered ridge lambda1, onehot minus.2, add uniform.2 intercept; full differentiation through row normalization, training mean/RMS and solve. Fixed CE logit scale4. No per-coordinate variance normalization or hyperparameter fit.",
+  "primary": "cross_predictive: mean5fold CE evaluated on the5held support rows per fold",
+  "controls": ["self_fitted: same5fold classifiers but meanCE on their20fit rows, average5folds", "native_CE: cached original25support CE with native text"],
+  "evaluation": "Primary query CE: same ridge algorithm fitted on all25support, scored on75queries. Its evaluation-only raw gradient includes both the support-fit and query-feature paths. Combine exact cached support batch5 raw with query batch10 raw. No query labels enter training-objective construction, no query statistics enter fitting. Native text-head query alignment is descriptive secondary only.",
+  "metric": "Cosine of each candidate visualLoRA factor gradient with the primary query-risk gradient. Same72factor coordinates for all candidates, no comparison across parameter families; not the actual AdamW step or parameterization-invariant geometry. Raw-feature gradient statistics are descriptive only.",
+  "gates": {"minimum_primary_mean_query_cosine": 0.03, "minimum_cosine_advantage_vs_each_control": 0.03, "all_paired_CI95_lower_positive": true, "minimum_positive_domains_vs_each_control": 3, "worst_domain_advantage_vs_each_control_min": -0.02},
+  "statistics": "Exact paired bootstrap all256ordered resamples of2episodes/domain, equal4domain macro, linear95%quantiles. Conditional8task pilot, not fresh confirmation.",
+  "checks": "Source support/query raws and original cached gradients hash-locked. Native-value differentiable LoRA merge with exact batch5/batch10 forward replay. FP64 local loss gradients, scale1024thenFP16VJP; castrelativeerror<=.002. Independent NumPy primal-SVD ridge/CE finite differences step1e-4, one fixed Gaussian unit direction per task/objective; absoluteerror<=1e-8 or relativeerror<=1e-5. Smoke direct-vs-chain LoRA VJP relativeerror<=.0002. All parameters unchanged and no assigned.grad.",
+  "budget": {"GPU_count": 1, "GPU_total_wall_seconds_including_smoke": 600, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_seconds": 90, "CPU_summary_audit_seconds": 120, "new_neural_fits": 0, "new_downloaded_weights_or_data": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "stop": "Any failed scientific gate stops this fixed joint100/lambda1/scale4/balanced5fold objective candidate. No late-checkpoint, fold, lambda, scale, coefficient or head search and no winning-control promotion. Passing only motivates separately registered finite-step/fresh-task testing."
+}

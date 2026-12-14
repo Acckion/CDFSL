@@ -1,0 +1,22 @@
+{
+  "study": "Separate teacher-reference and student-readout changes in conditional fidelity",
+  "date": "2026-10-25",
+  "source_scope_run": "experiments/runs/20261024T220713_136764Z_source_lora_support_scope",
+  "matrix_run": "experiments/runs/20261024T215146_430940Z_source_support_resampling_control",
+  "matched_support_run": "experiments/runs/20261024T213638_436029Z_source_matched_support_transfer",
+  "four_part_card": {
+    "failure_under_review": "Actual sourceLoRA Keep-over-CE fidelity advantage decreases under support replacement,while its absolute conditionalKL improves and the matched CE reference improves more. A matched-frame contrast alone does not identify student-side loss of acquired relations.",
+    "mechanisms": ["Measured advantage loss is mainly attributable to changing the teacher's contextual relation target.", "Changing the student/comparator support readout mainly accounts for the loss.", "Both changes and their interaction matter;the numerical partition does not uniquely establish neural memorization or unreliable teacher knowledge."],
+    "diagnostic": "Cross two valid teacher targets and two valid student/comparator predictions for identical classes/query images. G_ts=KL(r_teacher_t||p_comparator_s)-KL(r_teacher_t||p_method_s). Evaluate all four cells;exact entropy cancellation gives G_ts=sum r_t*log(p_method_s/p_comparator_s). No mixed feature kernel or new classifier is constructed.",
+    "interpretation": ["Teacher-only changes compare targets while both student/comparator predictions stay fixed. Student-only changes fix the teacher target. Report both orders,interaction,and a symmetric allocation that splits interaction equally.", "The symmetric allocation is a declared bookkeeping convention,not a uniquely causal fraction or proof of teacher noise. Support legitimately affects the teacher.", "Primary pair is actual originalKD versus original source visual features. Keep-versus-CE,Keep-versus-original,and two matrix pairs are descriptive scope checks,chosen after inspecting the prior development audit.", "Report the same382original teacher-error allocations and all12800query allocations separately. Selecting the original teacher-error stratum may emphasize atypical original teacher references;do not generalize its effect to all samples.", "No resampling/weight/module intervention or target-model training follows automatically. Crossed targets and student supports are diagnostic reference conditions,not deployment methods or same-context accuracy evidence."]
+  },
+  "protocol": {"ways": 5, "support_per_class": 5, "query_per_class": 5, "episodes": 512,
+    "pairs": ["actual_R_vs_original", "actual_Keep_vs_CE", "actual_Keep_vs_original", "matrix_fixedKeep_vs_identity", "matrix_resampledKeep_vs_identity"],
+    "student_probability": "Common rawgain8conditional softmax over the four non-ground-truth classes;teacher conditional distribution from original contextual q,unchanged class identities",
+    "teacher_error_stratum": "Same382rows defined by original teacher/support,not relabeled after crossing",
+    "bootstrap": "4000draws,seed20261115,query images within64classes,same draws for all cells and both strata;fixed models/supports/classes",
+    "source_only": true, "new_outputs": "Derived existing-score statistics only", "new_fits": 0},
+  "verification": "All diagonal gains replay prior audits;direct scalar KL-difference checks;pointwise total equals both ordered paths and symmetric teacher+student allocations;all bootstrap intervals independently frequency-replayed.",
+  "budget": {"CPU_total_seconds": 90, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "new_fits": 0, "new_visual_forwards": 0, "new_target_fits": 0},
+  "new_method_claim": false, "independent_confirmation": false, "major_progress_claim": false, "goal_complete": false
+}

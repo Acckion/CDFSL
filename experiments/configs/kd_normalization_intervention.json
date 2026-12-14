@@ -1,0 +1,37 @@
+{
+  "study": "Finite teacher-score normalization intervention with matched smoothing controls",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "confidence_run": "experiments/runs/20261020T042923_283970Z_kd_teacher_confidence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "conditions": ["RAW_full", "RAW_flat"],
+  "archived_conditions": {"NORM_full":"Qwen", "NORM_flat":"Qwen_flat"},
+  "data_role": "All72 tasks are previously inspected DEVELOPMENT tasks,18/domain. No fresh-image, patient/lesion, or independent-confirmation claim. All original support/query assignments and seeds retained. Historical baseline/NORM outcomes already known; new RAW query outcomes remain unopened until all144 formal fits complete.",
+  "four_part_hypothesis": {
+    "specific_failure": "External Qwen evidence improves cached score fusion, yet the fixed support-only KD candidate lowers native-head accuracy on72development tasks despite greater output-shape agreement. The added teacher interface normalizes every centered ridge-score row to the same norm. Frozen held-out support analysis showed worse NLL/Brier on ISIC 2018 Task 3 and ChestX, but better scores on CropDiseases and EuroSAT RGB. This is a candidate defect in our added interface, not an established intrinsic baseline failure.",
+    "distinguishable_mechanisms": "(A) Imposing equal evidence strength is a causal contributor to medical-domain student loss; (B) gains instead come from altered generic instance-dependent smoothing/confidence, with no utility of wrong-class identities; (C) teacher proper-score improvement is insufficient for useful student transfer, owing to discrimination, optimization or readout limitations. The existing readout check narrowed but did not eliminate the native accuracy deficit. Confidence distortion cannot uniformly explain all domains because EuroSAT RGB proper scores improved while student accuracy decreased most.",
+    "targeted_modification": "Change ONLY teacher q=softmax(4*r/||r||) to q=softmax(4*r), with r the same balanced-heldout ridge scores centered by row. Fixed scale4,lambda.8 and all training settings. RAW_flat preserves each RAW_full ground-truth probability and total wrong-class mass, distributing that mass uniformly across the four wrong classes. Reuse audited historical NORM_full/NORM_flat; replay NORM_full at100steps on CropDiseases_ep02 and ChestX_ep02 before formal fits.",
+    "overturning_results": "No meaningful medical improvement, or a medical effect no larger than the natural-domain effect, weakens the predicted normalization-specific explanation. If teacher NLL/Brier improve but student accuracy does not, do not identify teacher probability quality with utility. If RAW_flat explains the RAW_full change, do not claim identity-specific knowledge transfer. A RAW improvement that remains below native is a partial interface repair, not a successful baseline improvement. A narrow interval whose upper bound is below+1pp rules out a+1pp medical rescue for this exact intervention; an interval crossingzero while retaining useful gains is inconclusive, not broad-route rejection. No single check can refute all distillation or all support-derived rules."
+  },
+  "baseline": "Unchanged imported joint CoOp+both-encoder12layerqkvLoRA,r16,alpha8/sqrt(r),dropout.25,4sharedtokens,scale4,224px,SDRoff.100steps,CoOpSGD.002/momentum.9/wd.0005,LoRAAdamW.0002/wd.01. Same initialization/optimizer seeds, support permutations, attention mode, input processing and native inference. Imported source containsCoOp,LoRA,SDR; preserved verbatim.",
+  "objective": "EXACT existing helper:0.5 original FP16 hardCE +0.5 FP32 teacher softCE. Algebraic mixed target keeps GT as its mode, even when the teacher argmax is wrong. Do not substitute a rewritten CE implementation. No gradient/trajectory norm matching claim; normalization changes target confidence and possibly gradient magnitude.",
+  "teacher": "Only the25support images/labels in five balanced4shot folds; frozen Qwen2048 features, per-fold train-only row-unit/mean/RMS/ridge.8,knownuniformprior.2. Exact RAW4 probabilities from audited confidence check; exact historical NORM targets for replay. No Qwen forward calls, teacher query features, source training, or teacher at inference.",
+  "evaluation": "Native student head only after100steps; no checkpoint/head/hyperparameter selection. All144 formal fits must complete before opening new query accuracy. Each query is processed independently of other query images; no unlabeled-target adaptation.",
+  "statistics": {
+    "bootstrap_samples":8000,
+    "seed":84007,
+    "primary":["medical_RAW_full_minus_NORM_full", "medical_effect_minus_natural_effect"],
+    "interval_level_each":0.975,
+    "method":"Paired episode bootstrap, independently resample18tasks inside each dataset, equal dataset weight inside each prespecified group. Medical=ISIC 2018 Task 3+ChestX; natural=CropDiseases+EuroSAT RGB. Two97.5% intervals for nominal family95. Development reuse is not corrected. Macro/per-domain and native comparisons descriptive95% only.",
+    "secondary":"Fixed2x2 functional interaction (RAW_full-NORM_full)-(RAW_flat-NORM_flat), plus each full-flat contrast. This is a target/training interaction, not a unique causal mediation or parameter-branch decomposition. No RAW_permuted arm; no unique identity-specific transfer claim from full-flat alone.",
+    "practical_medical_rescue_reference_pp":1.0,
+    "selection":"No automatic keep/kill gate, best-domain selection, temperature sweep, or promotion of the controls. A fixed intervention can fail without refuting the broader research question."
+  },
+  "budget": {"GPU_count":1,"physical_GPU":5,"GPU_total_seconds_including_smoke":3900,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":240,"CPU_summary_max_seconds":120,"CPU_audit_max_seconds":300,"CPU_total_seconds":900,"formal_fits":144,"replay_fits":2,"smoke_fits":4,"smoke_steps":4,"teacher_encoder_forwards":0,"downloads":0},
+  "smoke": "Four-step RAW_full/RAW_flat fits on CropDiseases_ep02 and ChestX_ep02. Verify all image hashes/decoding, finite losses/gradients,145adaptive tensors, unchanged frozen weights and repeated-forward equality. Then100-step NORM_full replays must match archived145adaptive tensors/logits/features bitexact; technical failure stops the formal stage and is not a scientific rejection.",
+  "audit": "Pin old source/weights/data/model/manifest/config/environment hashes; independent SVD reconstruction of360Qwen balanced folds and RAW/full-flat target invariants, historical target parity; all training losses/permutations/optimizer steps/checkpoint hashes and finite outputs; bitexact NORM replay; independent paired accuracy/bootstrap and budget replay. No complete second neural rerun claim.",
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "new_paper_idea_claim":false
+}

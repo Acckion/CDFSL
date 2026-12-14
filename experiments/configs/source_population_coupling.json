@@ -1,0 +1,41 @@
+{
+  "study": "complete_source_query_population_state_coupling_control",
+  "date": "2026-10-23",
+  "factorial_run": "experiments/runs/20261022T205619_412722Z_source_shot_factorial",
+  "literature": "docs/literature/source_population_coupling_20261023.json",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "four_part_card": {
+    "failure": "The strictcommon-change matchedcohort misses many harmfulT1R4 recommendations. Its meanvalue+.627train and+.497validation contrasts with-.334outsidecommonvalidation. Thusmatched-cohort refitdoesnottestgeneralizationtoallcandidateactionsadequately.",
+    "mechanisms": "Couplingteacher/receiverreferencesize canmakeoverallcompetenceproxyreceiveropportunity. Alternativelyconditionalfeaturecorrelations,selectionor readoutcapacityexplainnegativecoefficientsanddecouplingdoesnotrepairit.",
+    "targeted_intervention": "Preserveall32000sourcequery-foldcasesandall4states(128000rows). Cdiagonal/Xcrossed rawqueryweights match imageandstate marginals beforeeligibility. For knownRCCfit,maskA!=B separatelyperstate,thenrescaler/c lossmasses82/65. Same13features,class/priorcontrols,sourcevalidationallchangedqueries. Thisretainsnegativeadvicecasesexcludedbythecommonintersection;notargetevaluation.",
+    "falsifiers": "Ifcomplete-querycoverageandcrossedstates stilldo notproduceheldsourceactiondiscrimination beyondprioronly,do notpromotethisfixedriskmodel. Thecommon/fullpopulationcomparisonscharacterizecase-selectioncoverage;C/Xchangespost-treatmenteligiblepopulationsaspartofthestateintervention. No uniqueoldRCCcauseorCDFSLgainclaim."
+  },
+  "training": "All32000trainquery-foldcasesfromthefixedsourcepool,4states/case. RawCweights[.5,0,0,.5],X[.25,.25,.25,.25]. ImageandstatemarginalsmatchexactlyBEFOREA!=Beligibility;effectivechanged-eventmarginalsneednotmatchandmustnotbedescribedasmatched. Eligibilityispartoftheprogramoutcome. ZerochangeactionsalwaysretainA;noqueryimageisdiscardedbeforecomputingthefullstate-table. r/cfitsuseeligibleevents,unmodifiedknownRCCtargets.",
+  "features": "Exactlyrole11plusOOFteacheraccuracyandclassskilllogodds,13features. Queryscoresarefromindividualfoldteachers/receivers;OOFcontextprofilesafittingfamily,notasinglefixedhead. Sourceeligible-eventweightedCmean/stdusedforbothC/X. Prioronlyusesintercepts. No pairfeature,interactionsearchornewrepresentation.",
+  "model": "SameknownRCCtwoL2logisticheads,weightedBCE+.5coefficientL2,unpenalizedintercept;gain=r*c-(1-r),acceptiffpositive. All4modelsandpredictionsfrozenbeforevalidationoutcomerecount. Sourcequerylabelsfitmeta-riskonly,neverfrozenimageheads.",
+  "assessment": "Bothsourcevalidationmodes/all4cells;allchangedquery-foldevents. Reportthree-outcomeBrier,NLL,correct/rescue/break/acceptanceandtaskmatchedrandomselectionexcess. Correctcount=auditedsourcebaselinecorrect+rescues-breaks;all125queryrecords/task retainedin denominator. Alsoreportfittedoverallcompetencecoefficients. No targetmetricsinthisunit.",
+  "statistics": "X_classminusC_classpaired4000focalclassclusterbootstrap,16validationclasses,all6taskrepeatsretained,seed20261023;accuracyppandthree-outcomeBrier foreachmode/cell. Descriptivefixed-source-pool intervals;classes/images repeatedacrosscompetitors,notindependentconfirmation.",
+  "budget": {
+    "CPU_wall_seconds": 120,
+    "CPU_audit_seconds": 120,
+    "CPU_threads": 2,
+    "host_memory_MiB": 512,
+    "GPU_seconds": 0,
+    "real_risk_heads": 8,
+    "new_teacher_heads": 0,
+    "new_receiver_heads": 0,
+    "new_visual_forwards": 0,
+    "new_neural_fits": 0
+  },
+  "query_label_tuning": false,
+  "target_query_outcomes_read": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false,
+  "matched_cohort_parent_run": "experiments/runs/20261022T210654_405982Z_source_coupling_refit"
+}

@@ -1,0 +1,89 @@
+{
+  "study": "Finite common-reference response intervention with output-gradient-norm control",
+  "date": "2026-10-21",
+  "status": "design_complete_not_running",
+  "parent_response_run": "experiments/runs/20261020T235315_646862Z_evidence_response_replication",
+  "measurement_run": "experiments/runs/20261021T042939_177781Z_response_reference_measurement",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4, 8, 12, 16],
+  "selection": "Fixed stride in the characterized64task inventory,chosen for resource scope,not by accuracy/response outcomes. All tasks are development data.",
+  "four_part_card": {
+    "specific_failure": "Existing responsefits supportbutqueryMSEexceedszeroeveninthelabel-conditioned commonreference andlogodds audit. Originalfiniteprobabilitygainshifts2.233whilecenteredlogitenergygrows1.236.",
+    "mechanisms": "State-dependentprobabilitycoordinatesmayinducea poorlygeneralizing weighting ofevidencechanges. Competing explanations areoverallauxiliarygradientmagnitude,remainderlogitextrapolation,andnativefunctiondamage. Uniformreadoutnumericalgainisnotitselfa manipulationtest.",
+    "targeted_intervention": "Same mixedteacherendpoints,originalpointloss,views,initialization,optimizers and100steps. Change onlyauxiliarycoordinate,withafixed-block output-gradient-normmatched probabilitycontrol.",
+    "falsifiers": "A change onlyinthenewmetric cannotestablishclassificationmechanism. Ifnormmatchedprobabilitycontrolreproducesbenefit,overallstrength/classblockweighting remainsasufficientcompetitor. Ifownsupportfitfails,themanipulationisnotestablished. Preciseabsenceofpracticalgainonlyboundsthisfinitecandidate. Wideintervalsarenotfailure,equivalenceorbroadrouterejection. Noautomaticexpansionorvariantselection."
+  },
+  "conditions": ["common_reference", "probability_normmatched"],
+  "archived_references": ["native", "RAW_full", "response"],
+  "teacher_targets": {
+    "q0": "Original RAW4 image-excludedteacherfold i%5",
+    "qv": "Samefold on cachedhigh/lowview",
+    "m0": ".5onehot(support_y)+.5q0",
+    "mv": ".5onehot(support_y)+.5qv",
+    "R_probability": "mv-m0=.5(qv-q0)",
+    "R_common": "softmax(log(mv)-log(m0))-.2",
+    "denominators": "Mean squaredteacherresponse over25support images,two views,fiveclasses ineachcoordinate,flooredat1e-4. Noqueryfitting."
+  },
+  "student_responses": {
+    "probability": "softmax(zv)-softmax(z0)",
+    "common_reference": "softmax(zv-z0)-.2"
+  },
+  "training": {
+    "point_loss": ".5FP16hardCE+.5FP32softCEwithoriginalq0",
+    "auxiliary_weight": 0.05,
+    "steps": 100,
+    "auxiliary_microbatch": 5,
+    "microbatch_order": "Original canonicalsupportorder;eachfixed5imageblockcoincideswithoneclass. Noquery orpredictionselection.",
+    "view_schedule": "Alternatehigh/low50steps each,originalpointpermutations andRNG preserved",
+    "common_loss": "mean((R_student_common-R_teacher_common)^2)/D_common",
+    "normmatched_loss": "Detached kappa timesoriginalprobabilityresponseMSE; kappa=norm(g_common)/norm(g_probability),bothoutput-logitgradients computedatthiscontrolmodel'scurrentpairedlogits foreachfixedmicrobatch.",
+    "norm_scope": "Matchesauxiliaryoutput-gradientnormpercanonicalblock againstthecounterfactualcommonloss atthesamecontrolstate. Doesnotmatchparametergradientnorms,optimizerdisplacementsorcounterfactualtrajectories. Italsomatchesclassblockstrengthpatterns,notonlyoneglobal scalar.",
+    "zero_norm_policy": "Ifbothnormszero,kappa=1. Ifprobabilitynormexactlyzeroandcommonnormnonzero,technicalfailure,nosilentfallback. Noquery-chosenclipping orcoefficient.",
+    "architecture": "Preserved jointCoOp+bothencoderLoRA recipe,SDRoff. Noimportedbaseline edits. No newencoderorhead."
+  },
+  "evaluation": {
+    "primary": ["Common_reference-minus-native originalqueryaccuracy", "Common_reference-minus-probability_normmatched originalqueryaccuracy"],
+    "secondary": "Common_reference-minus-archivedresponse/RAW;fixednativeplusstudentreadoutretains twoCLIPfunctions. No equal-costcompressionclaim.",
+    "acquisition": "Allthreeunchangedmeasurementcoordinates,eachwithitsownzeroreference. Bothnewmodelsandarchivedreferencesareevaluatedinthesamecoordinates. Relative-logodds/common teacherreferencesconditiononoriginalquerytruth ONLYforevaluation,neveradaptation.",
+    "manipulation": "Ownsupporttargetfit,querycommon/logodds prediction error,gainoverzero,originalpointfit,actualoriginalstateprobabilitygain,nativebreaks/rescues. Uniformmetricinvariancecannotbepresentedasatraining-inducedmechanismrepair.",
+    "classification": "OnlyoriginalCLIPquerylogits;noqueryteacherinferenceusedforclassification,routingoradaptation."
+  },
+  "statistics": {
+    "seed": 84361,
+    "bootstrap_samples": 8000,
+    "episodes_per_dataset": 4,
+    "primary_interval": 0.975,
+    "other_interval": 0.95,
+    "practical_gain_reference_pp": 0.5,
+    "scope": "Pairedwithin-domainepisodebootstrap,equalfour-domainmacro;twoprimary97.5percentintervals.16developmenttaskscharacterizemanipulation/range,notindependentfourdomainconfirmation. Fourepisodes/domaincannotpreciselyadjudicatesmalleffects."
+  },
+  "technical_checks": [
+    "CPUexacttargetequivalence,class-biasinvariance,andanalyticoutput-gradientversusautogradchecks.",
+    "One2stepsmokepernewarmonCropDiseasesep04andChestXep04,finitegradients,RNG/statepreservation.",
+    "Two100stepzero-auxreplaysmustmatcharchivedRAW145tensorsandoriginal100logitsbitexact.",
+    "Two100steporiginalresponsepositiveweightreplaysmustmatcharchivedresponsebitexactbeforeformalnewarms.",
+    "Newlossvalue/gradientnorms,all100stepstates/permutations/optimizercounts,source/data/weightshashes,andper-episodeoutputsaudited."
+  ],
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_count": 1,
+    "GPU_total_seconds_including_smoke_replay_full": 7200,
+    "GPU_memory_GiB": 3,
+    "minimum_free_GiB": 3.1,
+    "host_memory_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 600,
+    "CPU_analysis_seconds": 240,
+    "CPU_audit_seconds": 300,
+    "formal_fits": 32,
+    "smoke_fits": 4,
+    "smoke_steps": 2,
+    "complete_replay_fits": 4,
+    "basis": "Prior170-190seconds/100stepfit;32formalabout5700s,4fullreplaysabout720s,smoke/loading/auditmarginwithin2h. No sweep."
+  },
+  "query_label_tuning": false,
+  "query_images_used_for_adaptation": false,
+  "target_unlabeled_adaptation": false,
+  "new_teacher_forwards": 0,
+  "new_method_novelty_claim": false
+}

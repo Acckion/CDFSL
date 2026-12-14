@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Read a non-CLIP counterpart to the distinction between teacher task accuracy and value of teacher guidance. No new experiment selected.",
+  "paper": {
+    "title": "Towards Distillation-Resistant Large Language Models: An Information-Theoretic Perspective",
+    "status": "2026 preprint; v3May6. Accepted venue not verified; ICML keywords alone are not acceptance evidence.",
+    "primary": "https://arxiv.org/html/2602.03396v3",
+    "version_record": "https://arxiv.org/abs/2602.03396v3",
+    "PDF": "experiments/papers/2026/anti_distillation_2602_03396v3.pdf",
+    "PDF_sha256": "7ff9b2ad48867ea18df5d21bf350f26fca70367529e70ffb35f327037255afc9",
+    "actual_read_scope": "Version3 notation/background, complete4.1-4.2,5.1-5.2, AppendixA proofs,B.2,D algorithm,E limitations. Not all ablations, figures or code reproduced; initialv1 discovery is not the analysis version.",
+    "method": "Freeze teacher; learn an identity-plus-low-rank logit transformation using label CE and disagreement between proxy-student gradients. Evaluate actual student distillation as well as teacher utility.",
+    "theory": "Conditional data processing gives nonincrease of I(X;Z|Y). The information-bottleneck identity uses Y-to-X-to-Z conditional independence. Neither result ensures strict decrease or a gain/loss in downstream accuracy.",
+    "limitations": "AppendixE acknowledges no rigorous equivalence between the gradient surrogate and mutual information. Teacher accuracy is not exactly preserved everywhere: MATH53.8to50.4. Main comparisons train shared-tokenizer LLM families, not CDFSL; no new-class visual adaptation theorem follows."
+  },
+  "our_mathematical_caution_not_a_paper_claim": {
+    "fixed_lookup_example": "On a finite discrete dataset, if deterministic Z identifies X within each label, H(X|Z,Y)=0 and I(X;Z|Y)=H(X|Y). Any fixed bijective reassignment of distinct outputs within each label preserves this value, although it changes which target is attached to an input.",
+    "scope": "This is a conditional algebraic example, not an injectivity audit or MI estimate of our repeated-image, episodic teacher cache. A freshly randomized donor distribution and one fixed permutation are different statistical objects.",
+    "implication": "Our frozen class-shuffle is an operational binding control. It must not be described as a measured reduction of CMI to zero. A teacher can also carry class-level soft-label structure, so lack of a real-versus-shuffle gain does not rule out every teacher benefit over matched label-only training.",
+    "utility_boundary": "Input identity or nuisance variation can carry conditional information without useful transferable rules. More information, changed gradient direction, successful acquisition and new-image accuracy remain distinct claims."
+  },
+  "connection_to_current_evidence_chain": [
+    "Teacher utility and teaching utility need distinct measurements. The current original/repair real/shuffle and matched raw label-only arms already provide the required controls; no matrix or gradient-alignment objective is added.",
+    "The verified obstruction belongs to our old auxiliary norm-four score family. This paper studies a different output transformation and does not establish that obstruction in CLIP, or prove our raw-score intervention will improve classification.",
+    "Read the pending seven-arm results jointly: actual source acquisition, exact new-image corrections/errors and incremental benefit beyond matched supervision. Neither a gradient nor an information proxy will replace them."
+  ],
+  "registered_experiment_unchanged": "experiments/configs/source_raw_score_repair_control.json",
+  "new_GPU_or_target_inference": false,
+  "new_method_claim": false,
+  "new_theorem_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

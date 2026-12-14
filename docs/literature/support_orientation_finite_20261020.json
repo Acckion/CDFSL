@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-20",
+  "scope": "One finite intervention on the support-identifiability candidate characterized in support_rule_identifiability_20261020.json; no new parallel mechanism.",
+  "recent_primary_reading": "See docs/literature/support_rule_identifiability_20261020.json: focused primary methods/theory reading of ICML2026 Rashomon, BOIF, ICLR2026 NuSA-CL (v1 explicitly), CVPR2026 ORION (v1 explicitly). No new blanket novelty claim.",
+  "numerical_reference": {
+    "title": "A Generalized Solution of the Orthogonal Procrustes Problem",
+    "author": "Peter H. Schonemann",
+    "year": 1966,
+    "DOI": "10.1007/BF02289451",
+    "primary_academic_PDF": "https://engineering.purdue.edu/~bethel/schonemann_orth_proc.pdf",
+    "PDF_sha256": "7cd2ac6ef547e7d35909d488fbda5df334d14b25739005accc89a889fcf34b91",
+    "read_scope": "Sections1-2, objective/sufficient optimum and rank-deficient nonuniqueness. Not the entire paper or a new2026 paper.",
+    "relevance": "Rank-deficient cross-product admits arbitrary orthogonal null completions. Choosing a full SVD completion without a fixed rule would make the finite inverse control depend on an unmotivated orientation.",
+    "our_explicit_tie_rule": "Work only in union of off-support centered trained/initial text row spaces; identity elsewhere. Among primary minimizers maximize trace(Q), using polar(U0^T V0). This is a numerical canonicalization, not a claimed new learning method or uniqueness theorem. Record residual singular ties.",
+    "matched_inverse_identity": "For any row x and orthogonal R, ||xR-x||^2 = 2||x||^2-2xRx^T = ||xR^T-x||^2. Applies to each class and each class-pair vector. Does not imply equal prior distance or equal accuracy."
+  },
+  "claim_boundary": "Preserving full trained text Gram distinguishes this counterfactual from improving text separation. Fixing all support scores distinguishes it from improving support fit. It remains a functional endpoint intervention; it does not establish accessibility by CoOp/LoRA or the optimizer's origin mechanism. Initial text may be a bad prior for an adapted visual encoder."
+}

@@ -1,0 +1,20 @@
+{
+  "study": "conditional_balanced_five_member_mechanism_control",
+  "date": "2026-10-19",
+  "source_confirmation_run": "experiments/runs/20261018T181837_735691Z_support_subbagging_confirmation",
+  "authorization_condition": "Do not execute unless all primary3member confirmation gates and its independent audit pass. Never use5members to rescue a failed3member primary.",
+  "registration": "Fixed before calculating the new-episode3member accuracy outcomes",
+  "episode_ids": [100, 101],
+  "added_conditions": [{"kind": "full", "seed": 3}, {"kind": "full", "seed": 4}, {"kind": "subset", "fold": 3}, {"kind": "subset", "fold": 4}],
+  "historical_conditions": "Reuse all3full-seed and3subset fits from confirmation, with exact assignment, initial-state and checkpoint hashes",
+  "primary_diagnostic": "Equal probability mean of all5support-subset models versus all5full-support seed models",
+  "mechanism": "Threefold exposure is unequal: ordinals0/1/2 occur2times,3/4 occur3times. Fivefold omission exposes every support image exactly4times and each class exactly20times. Average per-image CE weight over the five20image losses equals1/25, eliminating unequal expected CE exposure.",
+  "mechanism_limits": ["Uniform expected per-image CE exposure is not equality of finite Adam trajectories, dropout noise, or other regularization", "All5subsets still depend on cross-class fold grouping", "Same8new assignments as confirmation, not a second fresh test set", "This is an intervention on exposure balance and ensemble size jointly, using a matched5model full-support control", "Failure cannot uniquely prove unequal exposure caused the3model gain", "No1-shot extension or novel bagging theorem claimed"],
+  "settings": "Keep all source confirmation settings,100steps, batch15query evaluation, both-encoder LoRA, CoOp, SDRoff, same images/prompts/preprocessing. No search.",
+  "initialization_seed": "1000000*seed+episode_id for full, episode_id for subsets",
+  "gates": {"five_subset_minus_five_full_seed_min_pp": 1.0, "five_subset_minus_seed0_min_pp": 1.0, "five_subset_minus_mean_subset_member_min_pp": 0.5, "all_paired_lower_positive": true, "minimum_positive_domains_vs_seed0": 2, "worst_domain_vs_seed0_min_pp": -1.0},
+  "statistics": {"bootstrap": 4000, "seed": 2090, "unit": "paired episode within dataset, equal-domain macro"},
+  "budget": {"GPU_count": 1, "GPU_total_seconds": 900, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_summary_audit_seconds": 120, "new_formal_fits": 32, "smoke_fits": 4, "smoke_steps": 3, "downloads": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false
+}

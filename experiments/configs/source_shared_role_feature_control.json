@@ -1,0 +1,67 @@
+{
+  "study": "Single shared image-feature table in both source support and query roles",
+  "date": "2026-10-25",
+  "parent_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "target_file": "experiments/runs/20261024T170632_059776Z_source_relation_preserving_repair_audit/conditional_control_targets.npz",
+  "prior_evidence": "experiments/results/source_joint_target_compatibility_mechanism_note_20261025.json",
+  "literature_scope": "docs/literature/source_shared_role_feature_control_scope_20261025.json",
+  "four_part_card": {
+    "failure_condition": "Actual raw-score Keep training suppresses copied teacher errors but restores only11.36%of PS-excess original conditional KL. Fixed-support/shared-query conflicts do not explain weak acquisition on194strict-feasible teacher-error comparisons.",
+    "competing_explanations": [
+      "One representation per image across support/query roles may obstruct acquisition even after relaxing the image encoder.",
+      "A shared representation may acquire the target; the finite LoRA encoder, training trajectory or budget may be restrictive instead.",
+      "The full CE+KD objective may permit low aggregate loss while important conditional relations remain weak."
+    ],
+    "targeted_diagnostic": "Optimize one unit512Dfeature per source image, shared in every support and query appearance, through the actual support-normalized ridge readout. Use the same full repaired teacher probabilities and CE+KL objective, rewritten as2KL((onehot+q_keep)/2||p) to remove only a parameter-independent loss floor.",
+    "falsifiers_and_interpretation": [
+      "Any archived-score, independent readout, shared-gradient, finite-difference, self-target or objective-equivalence control failure is technical failure.",
+      "A strong approximate witness requires mean original conditional KL on382source teacher-error comparisons<=0.1 AND reversal of>=50%of the PS-excess conditional KL AND<=8copied original-teacher errors AND mean full effective-target KL<=0.01. This is a diagnostic reference, not exact feasibility or validation accuracy.",
+      "Success would rule out an inherent shared-role obstruction at this approximate acquisition level on this finite source schedule. It would not distinguish encoder restrictions from finite training, or prove new-image usefulness.",
+      "Failure or a mixed result of one finite projected-Adam run is inconclusive about global attainability, not rejection of relational knowledge or an automatic optimizer sweep."
+    ]
+  },
+  "fixed_protocol": {
+    "images": 2048,
+    "feature_dimension": 512,
+    "episodes": 512,
+    "support_per_class": 5,
+    "query_per_class": 5,
+    "ways": 5,
+    "initialization": "raw_ce_kd_relation_preserving_repair canonical deployment train features; normalized to unit rows",
+    "teacher_target": "corrected_mass_original_relations from the already archived FP64 target audit",
+    "effective_target": "(source onehot + archived repaired q)/2",
+    "objective": "2*mean_over_episode_queries KL(effective_target||softmax(8*center(raw_ridge_score)))",
+    "same_exact_real_arithmetic_objective": "CE+KL(q_keep||p) up to a parameter-independent constant. Original source fitter used FP32 and1000overall multiplier; this diagnostic uses FP64 and multiplier1. Finite optimization is not a trajectory replay.",
+    "gain": 8,
+    "ridge_lambda": 1,
+    "prior": 0.2,
+    "support_center_and_RMS": true,
+    "support_detached": false,
+    "optimizer": "Adam followed by row projection to the unit sphere",
+    "lr": 0.001,
+    "betas": [0.9, 0.999],
+    "eps": 1e-8,
+    "weight_decay": 0,
+    "updates": 512,
+    "episode_batch": 32,
+    "episode_order": "fixed archived schedule, cyclic;32passes,16384episode exposures; not matched to512single-episode source encoder updates",
+    "seed": 20261025,
+    "dtype": "float64",
+    "endpoint_selection": "Final512update endpoint only; no best checkpoint, validation, target outcomes or hyperparameter selection",
+    "source_labels_used": true,
+    "target_or_validation_data_opened": false,
+    "new_image_inference": "Unavailable: lookup-table relaxation is only a source attainability control."
+  },
+  "verification": {
+    "score_atol": 1e-12,
+    "gradient_atol": 1e-11,
+    "finite_difference_h": 1e-5,
+    "finite_difference_atol": 1e-7,
+    "unit_norm_atol": 1e-12,
+    "independent_endpoint": "All512numpy dual readouts and32primal readouts; scalar source-error KL/count recomputation"
+  },
+  "budget": {"CPU_total_seconds": 240, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "new_encoder_fits": 0, "new_visual_forwards": 0, "new_target_fits": 0},
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

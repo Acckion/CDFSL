@@ -1,0 +1,82 @@
+{
+  "study": "Fixed-student evaluation on recorded-image-disjoint source validation",
+  "date": "2026-10-24",
+  "exposure_run": "experiments/runs/20261024T120826_418452Z_source_validation_exposure",
+  "ce_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "self_run": "experiments/runs/20261024T111846_727971Z_source_native_self_teacher_control",
+  "qwen_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "evidence": "experiments/results/source_student_competition_transport_interpretation_20261024.json",
+  "project_target_identifiers": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "The held-source similar-context focal diagnostic contains only three allocations where original CLIP and CE-labels fail but Qwen succeeds. Repeated tasks from the same256-image source pool cannot establish useful extra acquisition or its absence. Earlier source experiments also used other validation images, so excluding only256 would not make a new image pool disjoint.",
+    "competing_explanations": [
+      "The fixed Qwen-distilled student generalizes useful extra decisions, but the small reused query-image pool masks them.",
+      "The apparent benefit is mainly original-CLIP retention; new images show fewer broken native successes without more useful corrections beyond matched CE-labels/self/shuffle.",
+      "Teacher information is available on new images but not acquired or not useful under this fixed source student/readout. Limited optimization and capacity remain competing causes; this evaluation cannot separate them.",
+      "Teacher-only opportunities remain scarce even with more images; that is a measurement limitation, not rejection of teacher learning."
+    ],
+    "targeted_diagnostic": "Hold all six feature models, their final checkpoints, preprocessing and the5shot ridge interface fixed. Evaluate4096 newly reserved validation images whose pixel identities avoid all audited recorded cohorts. Separate anchor/support/query pools; retain all uniform/similar contexts. This is a measurement expansion, not another source fit or new method.",
+    "interpretation_and_falsifiers": [
+      "A reliable real-teacher increment needs both registered real-minus-self and real-minus-CE-labels improvements, with exact corrections/damage and shuffle comparison reported. Lower teacherMSE or higher teacher agreement alone is insufficient.",
+      "A gain confined to native successes is retention evidence, not automatically teacher-exclusive knowledge acquisition. Report all eight B/L/T cells and unique query images as well as repeated allocations.",
+      "If opportunities are present but the fixed student has no useful net increment with sufficient conditional precision, restrict the claim to this checkpoint/readout/source setting. Do not reject KD, student capacity or cross-domain transfer broadly.",
+      "Intervals spanning zero and meaningful effects remain inconclusive. Do not select a different context, threshold, checkpoint, temperature or new image sample after outcomes.",
+      "A positive source result supports a separately registered target-adaptation investigation; it is not a jointCoOp+LoRA four-domain improvement. No automatic target run, training sweep or repeat."
+    ]
+  },
+  "images": {
+    "candidate_manifest": "experiments/runs/20261024T120826_418452Z_source_validation_exposure/candidate_images.json",
+    "manifest_sha256": "c39bd21ae309439bdaf766ff70bd5f8a9012178341ab6391fa5e82d7abbbac71",
+    "classes": 16,
+    "per_class": 256,
+    "roles_in_frozen_per_class_order": {"anchor": [0, 4], "support_pool": [4, 32], "query_pool": [32, 256]},
+    "unique_anchor_images": 64,
+    "unique_support_pool_images": 448,
+    "unique_query_images": 3584,
+    "source_test_classes_used": false,
+    "classes_previously_exposed": true,
+    "pretraining_exposure_unknown": true,
+    "disjoint_scope": "Zero pixel/array-ID overlap with validation identities in44auditedJSONartifacts and6tensorcaches;1568previouslyrecorded images excluded. This doesnot establish absence of unrecorded external use or pretraining exposure."
+  },
+  "tasks": {
+    "focal_classes": 16,
+    "repeats_per_focal_class": 12,
+    "paired_task_count": 192,
+    "contexts": ["uniform", "similar"],
+    "way": 5,
+    "shot": 5,
+    "query_per_class": 224,
+    "support_seed": 20261109,
+    "competitor_seed": 20261110,
+    "local_order_seed": 20261111,
+    "supports": "For each of12repetitions presample5support rows for every class from its28-image pool. Reuse the same supports for each shared class across uniform/similar and across focal tasks in that repetition. All224query images/class stay fixed and outside all supports/anchors.",
+    "competitors": "Uniform uses4other classes sampled independently of model outcomes. Similar uses4highest cosines between originalCLIP mean-of-four-unit-anchor prototypes; ties by canonical class index. No teacher/student/query feature selects competitors. Same per-task local permutation in both contexts.",
+    "focal_query_allocations_per_mode": 43008,
+    "full_query_allocations_per_mode": 215040,
+    "all_384_contexts_reported": true
+  },
+  "banks": ["baseline", "Qwen", "ce_labels", "ce_kd_real", "ce_kd_shuffle", "ce_kd_self"],
+  "model_contract": "Reuse final-step512 canonical source checkpoints, originalCLIPViT-B/16 and the exact original rawQwen3-VL-2B NF4 visual-merger mean teacher. No source or target network update. Imported baseline containsCoOp,visual/textLoRAandSDR;SDRoff. Evaluated source checkpoints changed visualLoRAonly. These are frozen visual classifiers, not final targetjoint results.",
+  "readout": "Full5shot support-only ridge lambda1; unit image vectors,support-only mean/RMS,known balanced5way prior0.2. Same as completed CE/self source controls. Query batch independence checked. No teacher-at-query fusion into any student prediction.",
+  "preprocessing": "Exact existing center resize257/crop224. CLIP uses imported TransformLoader224 without augmentation and existing mixed-precision normalized encode. Qwen uses the same RGB crop, fixed50176pixels,49merged visualtokens,2048-dimensional mean,unchangedNF4loader andmodel revision. Must replay oldsource reference feature batches before new images.",
+  "statistics": {
+    "primary_scope": "Uniform-context focal accuracy, averaged over12fixed support/class contexts for each unique query image and then equally over16classes.",
+    "primary_contrasts": ["ce_kd_real_minus_ce_kd_self", "ce_kd_real_minus_ce_labels"],
+    "primary_bootstrap": "4000paired stratified query-image-block draws,seed20261112. Within each fixed source class,resample its224unique query-image IDs; retain all12contexts and paired methods. Two97.5percent conditional descriptive intervals. This conditions on the16classes,support sets and trained checkpoints.",
+    "class_sensitivity": "Separately report4000paired focal-class-block bootstrap draws,seed20261113,as descriptive class heterogeneity,not a replacement primary or training-seed uncertainty.",
+    "secondary": "All six banks, both contexts, all-query and focal accuracy, real-minus-shuffle and context interaction; all8B/L/Tcells,B=originalCLIP,L=CElabels,T=rawQwen; exactwins/losses/native-errorrescues/native-successdamage. Report unique-image counts and per-image mean correction rates so repeated query appearances are explicit.",
+    "independence_limit": "3584newquery images,not43008independent observations per mode. Validation categories and method-design history were already exposed. This is a fixed-model new-image diagnostic,not fresh-class,patient-level,training-seed or four-domain confirmation."
+  },
+  "audits": [
+    "Independent exposure-family and selection replay already passed; pin the full candidate/exposure/audit hashes and recheck selected raw pixel integrity.",
+    "Freeze roles, uniform tasks, support indices, class-order seeds, model hashes and this scientific protocol before new model outputs. Finalize similar tasks deterministically from anchor-only originalCLIP features and freeze them before correctness accounting.",
+    "Before full extraction,replay10oldsource feature rows for every CLIPbank and two old five-image Qwenbatches bitexactly. Verify original Qwenparameter hash,unquantizedvisual tower and unchanged preprocessing. A mismatch is a technical failure; no tolerance relaxation or silent substitution.",
+    "Freeze all new feature banks and all classifier scores before correctness joins. Independently primal/SVD-reconstruct all2304classifier solutions, replay both primary image-bootstrap contrasts with an independent scalar calculation, and retain every per-task output.",
+    "Hash all canonical models and feature outputs; record actual commands,code snapshots,Gitcommit,dirtydiff,seeds,Python/PyTorch/CUDA/driver/GPU,dependencies,memory,runtime and any failure. Reset all episode readouts;no adaptation state exists."
+  ],
+  "budget": {"GPU_count": 1, "GPU_physical_index": 6, "GPU_total_seconds": 1500, "GPU_allocator_GiB": 2.25, "GPU_process_cap_GiB": 2.75, "minimum_free_GiB": 3.125, "host_RSS_GiB": 6, "CPU_threads": 2, "CPU_prepare_seconds": 180, "CPU_analysis_seconds": 300, "new_neural_fits": 0, "new_classifier_solutions": 2304, "feature_images_per_bank": 4096, "downloads": 0, "no_automatic_extension_or_retry": true},
+  "new_target_fits": 0,
+  "target_inputs_opened": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

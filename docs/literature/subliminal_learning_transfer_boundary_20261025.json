@@ -1,0 +1,37 @@
+{
+  "UTC": "2026-10-25T06:45:18.679914+00:00",
+  "role": "Deeper primary-paper reading during the fixed target-transfer job; no protocol amendment or new experimental branch.",
+  "paper": {
+    "title": "Language models transmit behavioural traits through hidden signals in data",
+    "venue": "Nature2026,652:615-621; published15April2026",
+    "primary": "https://www.nature.com/articles/s41586-026-10319-8",
+    "prior_reading": "docs/literature/native_consensus_transfer_20261021.json covered abstract/introduction only. This is an extended reading, not a newly discovered paper.",
+    "read_scope": "Primary main text,Methods theory setup,Lemma1/Eqs1-2 proof,Theorem1 proof and assumption remarks; complete MNIST-MLP method and ablations; statistical-analysis and limitations passages. Remaining detailed LLM prompt/filter inventory and code not fully audited.",
+    "method": "Nearby teacher from one gradient step; student at identical initialization imitates its logits on arbitrary inputs. Auxiliary-output MNIST demonstration separately tests shared initialization and behavioral matching.",
+    "theorem_scope": "One expected gradient step,nearby teacher,shared parameterization and identical initialization,MSE or softmax CE with positive-semidefinite mixed output Hessian. Improvement is in the teacher objective,not guaranteed accuracy on all new distributions.",
+    "empirical_boundary": "Authors explicitly distinguish multi-step sampled/filtered LLM experiments from the theorem assumptions. Cross-model behavior matching is empirical; matching outputs does not prove matching Jacobians."
+  },
+  "own_mathematical_restatement": {
+    "notation": "J(x) is the output Jacobian at the shared initial parameter; M is the mixed-output curvature and v the teacher parameter displacement.",
+    "leading_alignment": "The leading student/teacher update inner product is epsilon*v.T*E[J.T*M*J]*v,nonnegative because M is PSD. MSE gives2diag(weights);softmax CE gives the categorical covariance.",
+    "limits": "The PSD argument is lost when the initial teacher/student points or parameterizations are unmatched. Initial imitation gradients may be nonzero even without the teacher displacement. AdamW,additional hard CE and the subsequent100step target program are outside this one-step proof."
+  },
+  "application_to_active_chain": {
+    "active_run": "experiments/runs/20261025T063307_458422Z_source_identity_target_transfer",
+    "specific_interpretation_guard": "P still retains the teacher true-class probability and sorted output shape. Removing non-target class names is not removal of all image-dependent teacher information. Similar X/P results cannot establish that teacher knowledge or all class comparisons are useless.",
+    "no_imported_mechanism": "Our teacher is frozen Qwen visual-merger features plus a support ridge head; student is CLIP. They do not share parameterization/initialization. X/P/N sharing their own student initialization does not satisfy the theorem teacher/student assumption.",
+    "what_current_experiment_can_resolve": "Whether correct non-target assignment adds finite four-domain final-joint utility beyond the existing P control,and whether X exceeds strong N and original native. It does not diagnose hidden-trait transmission.",
+    "no_changes": [
+      "No auxiliary head",
+      "No behavioral cloning",
+      "No new source fit",
+      "No optimizer/gradient intervention",
+      "No partial query-accuracy inspection",
+      "No extra target arm"
+    ]
+  },
+  "new_method_claim": false,
+  "new_neural_fits": 0,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

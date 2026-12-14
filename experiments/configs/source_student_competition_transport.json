@@ -1,0 +1,36 @@
+{
+  "study": "Fixed students under paired source competitor changes",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T111846_727971Z_source_native_self_teacher_control",
+  "ce_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "paired_tasks_run": "experiments/runs/20261019T175942_599809Z_source_comparison_coverage",
+  "qwen_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "evidence": "experiments/results/source_native_self_teacher_mechanism_accounting_20261024.json",
+  "four_part_card": {
+    "failure": "Random source contexts have near-ceiling accuracy and only 13 held-source allocations where original CLIP and CE-labels both fail but Qwen succeeds. The inconclusive real/self contrast cannot establish either useful acquisition or its absence in harder class comparisons.",
+    "competing_mechanisms": [
+      "The current full-shot readout does not expose a learned Qwen-specific advantage until the same focal images face similar competing classes.",
+      "Hard-label training already resolves most useful comparisons; harder contexts increase teacher opportunities but not student improvements over matched labels/self/shuffle.",
+      "Harder source contexts also worsen teacher errors, and added student rescues can be offset by damaged native successes. Source context stress need not resemble medical-domain shift."
+    ],
+    "targeted_diagnostic": "Evaluate six frozen banks on BOTH existing uniform/similar source task contexts. Identical focal support and query images, same local class position, preexisting excluded-CLIP-anchor competitor selection. No new sampler, feature forward, network update, threshold or validation selection.",
+    "falsifiers_and_limits": [
+      "Similar-context teacher availability without real-student advantage does not establish useful acquisition; wide intervals remain inconclusive and do not reject all KD.",
+      "A real/self advantage without improvement over matched CE-labels and shuffle is not sufficient evidence for extra teacher-specific classification utility.",
+      "A positive same-focal interaction is a finite context-dependent behavior, not a unique neural mechanism, new curriculum, independent confirmation or four-domain result.",
+      "If paired focal assignments or uniform legacy scores fail replay, stop this diagnostic as a technical failure. Do not change samples or tolerances.",
+      "No automatic training expansion, hard-task curriculum or target evaluation follows these outcomes."
+    ]
+  },
+  "banks": ["baseline", "Qwen", "ce_labels", "ce_kd_real", "ce_kd_shuffle", "ce_kd_self"],
+  "tasks": "All224 fixed pairs:128 train and96 held-source-class development pairs. Report same-five-focal-query primary results and all25query secondary results separately. Nonfocal images/classes differ.",
+  "readout": "Identical to completed CE/self source comparison: full5shot support-only ridge lambda1, row unit features, support mean/RMS, fixed class prior0.2. No image augmentations or probability ensembling. The older coverage study used balanced4shot/ridge0.8; its outputs are not substituted here.",
+  "primary": ["validation_similar_focal_real_minus_self", "validation_focal_real_minus_self_similar_minus_uniform"],
+  "secondary": "All six banks and two modes, teacher availability, real-minus-labels/shuffle, native rescue/damage and all8B/L/T cells with exact paired wins/losses. All contexts retained; no selected hard subset.",
+  "statistics": "4000 paired focal-class-block bootstrap draws seed20261107. Report two97.5percent descriptive primary intervals; source training and held-source classes separate. Six repeats per16held-sourceclasses and two per64trainingclasses. Reused overlapping images are not independent confirmation or training-seed replicates.",
+  "audit": "Pin parent completed receipts, source feature arrays, tasks/cohorts and original code. Validate exact same focal support/query, shared-class assignments, anchor exclusion and local labels. Independently SVD-solve all2688new heads, replay all1344uniform archived score arrays and outcomes, freeze scores before new correctness joins, scalar-replay both primary intervals. No target files opened.",
+  "budget": {"CPU_total_seconds": 180, "CPU_threads": 2, "host_RSS_GiB": 1.5, "GPU_seconds": 0, "new_neural_fits": 0, "new_visual_forwards": 0, "new_target_fits": 0},
+  "source_validation_exposed": true,
+  "new_method_claim": false,
+  "goal_complete": false
+}

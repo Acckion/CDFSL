@@ -1,0 +1,159 @@
+{
+  "UTC": "2026-10-26T11:12:52.957165+00:00",
+  "status": "primary_methods_read_and_constructed_boundary_checked;no_CDFSL_failure_established",
+  "main_evidence_chain": "Teacher class-related utility beyond jointCoOp+LoRA. Ucontrol remains unchanged andawaitsnewGPUbudget. No agreementgate ornewmethod isselected.",
+  "papers": [
+    {
+      "title": "SelecTKD: Selective Token-Weighted Knowledge Distillation for LLMs",
+      "venue": "CVPR2026 officialacceptedPDF verified",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026/papers/Huang_SelecTKD_Selective_Token-Weighted_Knowledge_Distillation_for_LLMs_CVPR_2026_paper.pdf",
+      "sha256": "ee1fd0184e943c9f48469ff54adb7319e9a77c09aff6d0809a2274fc5100f57e",
+      "read_scope": "Mainintroduction,complete4.1.1-4.2 includingEqs6-13,theoremassumptions;selected5.1and5.4.2. MainAlgorithm1openingread. SupplementEproof,allbenchmarks andcode notread orreproduced.",
+      "method": "Stop-gradient per-token verification weights gate the entire distribution divergence. Greedy checks studentargmax in teachertopk. Non-greedy drawskiid studentproposals,acceptseachwithmin(1,p/q),andfullyweights thepositionifanyaccepted;otherwise beta.",
+      "transfer_boundaries": [
+        "Foriidproposals andindependentacceptanceuniforms,expectedfullacceptance=1-TV(p,q)^k. This isdistribution overlap,not correctness orpostadaptation utility. The identity iselementary,notanewtheorem.",
+        "Applying its defaultgreedyk5to5-wayclasses acceptseveryproposal. A tokenposition weight isnot a class-coordinate mask.",
+        "ThemainTARmonotonicity statement requires acceptedpositions nottorevert. Itdoesnot guaranteenew-imageaccuracy. We havenotverifieditsproof orclaimedthetheoremfalse."
+      ]
+    },
+    {
+      "title": "EgoForesight: Effectively Scaling Policy Learning with Noisy Egocentric Actions",
+      "status": "arxiv2610.31845v1,22October2026;acceptedvenueunverified",
+      "primary": "https://arxiv.org/html/2610.31845v1",
+      "sha256": "63a0dd849d09b8163f304ca47fcaaae064180b272496b50a25368e93bf63c174",
+      "read_scope": "Mainintroduction,3.1-3.4 andselected4.1,4.4/Table2;AppendixBteacherconstruction andselectedD.3reliabilitydiscussion. Notallprotocols,proofs,figuresorcode.",
+      "method": "Source-level reliabilitypriors change action-corruption density andweightdirectactionloss. Aclean-futureEMAteacher supervises earlier studentactionfeatures throughprojection/cosine. Representationdistillation isnotreliabilityweighted. Bothinitializefromhigher-qualityfirst-stagetraining.",
+      "transfer_boundaries": [
+        "Reliability isacoarse sourceprior,not discoveredfrom5shotexamples. Their observedfuture isrealprivilegedtrainingevidence absentatCDFSLtargettest.",
+        "Corruptedlabel supervision andprivilegedrepresentation transfer areseparatecomponents. This supports distinguishing weak/noisy supervision from conditional measurement quality;itdoesnot establish either failure inourCLIPpipeline.",
+        "Largeinternalpretrainingcorpuslimitsdirectreproduction;nofoundationmodeldownloadorrobotexperimentinitiated."
+      ]
+    }
+  ],
+  "constructed_example": {
+    "kind": "Analytical5-class softmaxlogit learner witness,notCLIPweights,anempiricalteacher,orareproductionofSelecTKDtraining",
+    "correct_class": 0,
+    "student_probability": [
+      0.2,
+      0.65,
+      0.06,
+      0.05,
+      0.04
+    ],
+    "student_wrong_prediction": 1,
+    "teachers_share": "Samecorrectargmax,trueclassconfidence,entropy,andcompleteprobabilitymultiset;onlytwoincorrect-classcoordinatesexchanged.",
+    "row_results": [
+      {
+        "teacher": "A",
+        "probabilities": [
+          0.55,
+          0.32,
+          0.08,
+          0.03,
+          0.02
+        ],
+        "true_class_probability": 0.55,
+        "entropy_nats": 1.0789248096086907,
+        "TV_student_teacher": 0.37,
+        "Spec1_expected_acceptance": 0.63,
+        "Spec5_expected_acceptance_iid": 0.9930656043,
+        "greedy_Top2_weight_beta001": 1.0,
+        "ungated_KD_corrective_margin_derivative": 0.68,
+        "ungated_CE_plus_KD_corrective_margin_derivative": 2.13,
+        "ungated_single_logit_SGD_update": {
+          "probabilities": [
+            0.3951184068563309,
+            0.44267704251753004,
+            0.06537975669218608,
+            0.05367198243817979,
+            0.043152811495773276
+          ],
+          "prediction": 1,
+          "correct_vs_current_wrong_logit_margin": -0.11365499634164611
+        },
+        "Top2gated_KD_plus_same_CE_update": {
+          "probabilities": [
+            0.3951184068563309,
+            0.44267704251753004,
+            0.06537975669218608,
+            0.05367198243817979,
+            0.043152811495773276
+          ],
+          "prediction": 1,
+          "correct_vs_current_wrong_logit_margin": -0.11365499634164611
+        }
+      },
+      {
+        "teacher": "B",
+        "probabilities": [
+          0.55,
+          0.03,
+          0.08,
+          0.32,
+          0.02
+        ],
+        "true_class_probability": 0.55,
+        "entropy_nats": 1.0789248096086907,
+        "TV_student_teacher": 0.64,
+        "Spec1_expected_acceptance": 0.36,
+        "Spec5_expected_acceptance_iid": 0.8926258176,
+        "greedy_Top2_weight_beta001": 0.01,
+        "ungated_KD_corrective_margin_derivative": 0.97,
+        "ungated_CE_plus_KD_corrective_margin_derivative": 2.42,
+        "ungated_single_logit_SGD_update": {
+          "probabilities": [
+            0.4165176592906218,
+            0.40366440671364656,
+            0.06892066466627936,
+            0.06540734093296442,
+            0.04548992839648804
+          ],
+          "prediction": 0,
+          "correct_vs_current_wrong_logit_margin": 0.03134500365835402
+        },
+        "Top2gated_KD_plus_same_CE_update": {
+          "probabilities": [
+            0.3272450780923535,
+            0.5126095072198097,
+            0.06375748316590353,
+            0.05346434608115901,
+            0.04292358544077418
+          ],
+          "prediction": 1,
+          "correct_vs_current_wrong_logit_margin": -0.44880499634164606
+        }
+      }
+    ],
+    "loss": "OneunscaledCE(y)+KL(p_teacher||softmax(z)) step. TeacherKDis eitherungatedorweightedbythegreedyTop2gate;CEretainedineverycase. No1000factor,ridgeJacobians,LoRA,AdamWoradaptationtrajectoryclaim.",
+    "step_size": 0.5,
+    "step_size_rationale": "Aconstructedexistencewitness:chooseeta0.5betweentheanalyticcorrect-vs-class1crossingthresholds1.17865/2.42and1.17865/2.13. Norealdataoutcomewasusedtochooseit.",
+    "finding": "TeacherBhasloweroverlap/acceptancebutlargercorrectiveclass0-vs-class1margin. AnungatedsinglelogitstepwithBcorrectstheconstructedmistake;Top2KDgatingdownweightsBandremovesthisparticularcorrection.",
+    "falsifier_boundary": "This rulesoutidentifyingacceptancewithcorrectionvalueingeneral. ItdoesnotshowthatSelecTKDfailsempirically,CDFSLhasthisfailure,oragatingremedyworks."
+  },
+  "conditional_research_card": {
+    "failure_to_test_later": "Astudent-confusion-specificteachercorrectionmayhave lowglobalagreementandthereforebe filteredas unreliable.",
+    "competing_mechanisms": [
+      "Lowagreementreflectscorrectandattainablecorrection.",
+      "Lowagreementreflectsteachererrororunlearnableconstraint.",
+      "Measurementsorlearnercapacityareincorrectlyspecified."
+    ],
+    "targeted_principle_if_empirically_supported": "Assesswhichclass-pairconstraintscorrectstudentconfusionsonindependentsourceimages,withmatchedteacherconfidence andgenericcontrols;do notuseagreementincreasealoneasevidenceofusefultransfer.",
+    "would_overturn_the_hypothesis": "Atadequateprecision,observedlow-agreementconstraintsarenotusefulunderactualfinitelearners,orappropriatematchednonselectivecontrolsexplainallbenefit. Anegativeone-stepgradientdoesnotrejectfulltraining.",
+    "novelty_guard": "Difficulty-awareKD,student-awareselection,andmeta-utilitytrainingalreadyexist. No new algorithm ornoveltyclaim;actualCDFSLbaselinefailure andindependentclassificationgainremainnecessary."
+  },
+  "connection_to_U": "Uintegratesanonymousnon-targetvariationwhilekeepingteacherqy. Itscompletednew-imageaccuracycontrastwouldaddressoneunresolvedsignalquestion. ThiswitnessneitherchangesUsettingsnorjustifiesclaimingthatitsfiniteAdamWresultisknown.",
+  "previously_read_not_new": [
+    "RethinkingDatasetDistillation:HardTruthsAboutSoftLabels",
+    "StreamlinedKnowledgeDistillation",
+    "DistillingBalancedKnowledgefromaBiasedTeacher",
+    "MaskingTeacherandReinforcingStudent"
+  ],
+  "CPU_scalar_calculation_seconds": 0.006291975034400821,
+  "new_neural_forwards": 0,
+  "new_training_fits": 0,
+  "new_target_outcomes": 0,
+  "GPU_seconds": 0,
+  "new_method_selected": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

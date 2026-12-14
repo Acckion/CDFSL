@@ -1,0 +1,156 @@
+{
+  "review_date": "2026-10-10",
+  "question": "Infer pairwise discriminative rules from labeled support, then check each query under those rules.",
+  "scope": {
+    "datasets": [
+      "CropDiseases",
+      "EuroSAT RGB",
+      "ISIC 2018 Task 3",
+      "ChestX"
+    ],
+    "baseline": "Imported CLIP includes CoOp,LoRA,SDR; joint CoOp+LoRA is active baseline.",
+    "reading_level": "Focused reading of primary-paper methods and selected experiments/limitations;no reproduction or full-proof verification.11 focal papers plus2 classic overlap checks.",
+    "experiments_launched": false
+  },
+  "readings": [
+    {
+      "title": "Accurate predictions on small data with a tabular foundation model",
+      "venue": "Nature 2025",
+      "url": "https://www.nature.com/articles/s41586-024-08328-6",
+      "read_scope": "Principled in-context learning;architecture;synthetic causal-model priors;qualitative analysis",
+      "mechanism": "Pretrain a learning algorithm across synthetic datasets; predict labels from examples in context; approximate prior-dependent posterior prediction.",
+      "transfer_limit": "Tabular columns are not latent CLIP coordinates; priors and sample regimes differ; causal synthetic generators do not imply causal identification at inference."
+    },
+    {
+      "title": "TabICL: A Tabular Foundation Model for In-Context Learning on Large Data",
+      "venue": "ICML 2025",
+      "url": "https://arxiv.org/html/2502.05564v1",
+      "read_scope": "Sections3-4, selected experiment settings",
+      "mechanism": "Separate distribution-aware column embeddings, row feature interactions and dataset-level labeled-context prediction.",
+      "transfer_limit": "Large-data scalability is not our bottleneck; one/five support images per class are outside the demonstrated central training regime."
+    },
+    {
+      "title": "TabICLv2: A Better, Faster, Scalable, and Open Tabular Foundation Model",
+      "venue": "ICML 2026",
+      "url": "https://arxiv.org/html/2602.11139v1",
+      "read_scope": "Sections3-5,7-8, attention-fading experiment",
+      "mechanism": "Inject support target embeddings before feature compression; diverse synthetic function priors; query-aware scalable softmax.",
+      "transfer_limit": "Label-conditioned feature interaction already exists; long-context fading not established for our small supports; no guarantee under cross-domain image feature shift."
+    },
+    {
+      "title": "Abstractors and relational cross-attention: An inductive bias for explicit relational reasoning in Transformers",
+      "venue": "ICLR 2024",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/file/6b070264f20d25fbd1488de8ea51575f-Paper-Conference.pdf",
+      "read_scope": "Sections2-3;selected relational experiments",
+      "mechanism": "Replace content values with abstract reference symbols, retaining relational patterns while restricting sensory content leakage.",
+      "transfer_limit": "Strict relational bottleneck can discard medically relevant intrinsic appearance; symbolic binding/order need set-compatible handling."
+    },
+    {
+      "title": "Disentangling and Integrating Relational and Sensory Information in Transformer Architectures",
+      "venue": "ICML 2025",
+      "url": "https://arxiv.org/html/2405.16727v3",
+      "read_scope": "Sections2-4 and selected architectural comparisons",
+      "mechanism": "Separate ordinary sensory attention and relational attention whose values encode learned pairwise comparisons; integrate both.",
+      "transfer_limit": "Explicit relation values and their separation from appearance already exist; applying them to CLIP alone is not novelty."
+    },
+    {
+      "title": "Bongard-OpenWorld: Few-Shot Reasoning for Free-form Visual Concepts in the Real World",
+      "venue": "ICLR 2024",
+      "url": "https://arxiv.org/html/2310.10207v2",
+      "read_scope": "Sections2-4;caption/interactive/neurosymbolic methods",
+      "mechanism": "Infer a distinguishing concept from positive/negative image sets; captions, targeted questions and logical concept combinations tested.",
+      "transfer_limit": "Our broad problem formulation is already studied; benchmark was curated for identifiable concepts, unlike arbitrary clinical class pairs."
+    },
+    {
+      "title": "Reasoning Limitations of Multimodal Large Language Models. A Case Study of Bongard Problems",
+      "venue": "ICML 2025",
+      "url": "https://arxiv.org/html/2411.01173v2",
+      "read_scope": "Sections3-5,contrastive/descriptive procedures and table1",
+      "mechanism": "Compare description, iterative reasoning, cross-group contrast and classification; paired verbal differences do not consistently outperform descriptions.",
+      "transfer_limit": "Asking a VLM to compare more deeply is not an established solution; natural-language perception can omit decisive evidence."
+    },
+    {
+      "title": "Bongards at the Boundary of Perception and Reasoning: Programs or Language?",
+      "venue": "2026 arXiv preprint;acceptance not confirmed",
+      "url": "https://arxiv.org/html/2602.03038v1",
+      "read_scope": "Method,hypothesis generator/verifier,parameter fitting,verification/solution results",
+      "mechanism": "Generate multiple candidate rules; parameterized programs fit thresholds on examples; verify and combine program execution with language reasoning.",
+      "transfer_limit": "Verification task is supplied with ground-truth rules; full rule induction reported separately; geometric programs and curriculum/RAG inputs do not transfer automatically."
+    },
+    {
+      "title": "INDUCTION: Finite-Structure Concept Synthesis in First-Order Logic",
+      "venue": "ICML 2026",
+      "url": "https://arxiv.org/html/2602.18956v1",
+      "read_scope": "Sections2-4;held-out-world and bloat diagnostics",
+      "mechanism": "Synthesize compact formulas; construct informative contrastive NO worlds that eliminate shortcut hypotheses; distinguish finite fit from held-out concept recovery.",
+      "transfer_limit": "World-level NO means failure to match a target extension, not simply a negative class image; exact known symbolic facts differ from uncertain visual predicates; compactness findings are associations in this benchmark."
+    },
+    {
+      "title": "Mind the GAP: Glimpse-based Active Perception improves generalization and sample efficiency of visual reasoning",
+      "venue": "ICLR 2025",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d50110d749bb4b1a92baec3481655512-Paper-Conference.pdf",
+      "read_scope": "Section2 including saliency,glimpse sensors and what/where branches;selected OOD experiments",
+      "mechanism": "Acquire salient local contents with locations using winner-takes-all and inhibition of return, then reason on both.",
+      "transfer_limit": "Original saliency acquisition is not driven by A/B support or expected information gain; those are proposed extensions requiring training."
+    },
+    {
+      "title": "Learning Like Humans: Analogical Concept Learning for Generalized Category Discovery",
+      "venue": "CVPR 2026",
+      "url": "https://arxiv.org/html/2603.19918v1",
+      "read_scope": "Section3,pseudo-GCD,label knowledge base,analogical embedding losses",
+      "mechanism": "Learn to generate text-space embeddings for unseen samples from labeled visual-textual references, then fuse and train GCD.",
+      "transfer_limit": "It uses CLIP,so is an adjacent-domain bridge rather than non-CLIP evidence; textual concept here is an embedding,not necessarily an explicit verbal rule; GCD adapts on unlabeled pools."
+    }
+  ],
+  "overlap_checks": [
+    {
+      "title": "Meta-Learning with Differentiable Convex Optimization (MetaOptNet)",
+      "venue": "CVPR 2019",
+      "url": "https://arxiv.org/html/1904.03758v2",
+      "read_scope": "Section3.3",
+      "covered": "Learn discriminative classifiers from support and optimize source-query generalization; classifier fitting/episodic heldout supervision itself is not new."
+    },
+    {
+      "title": "Few-Shot Learning via Embedding Adaptation with Set-to-Set Functions (FEAT)",
+      "venue": "CVPR 2020",
+      "url": "https://arxiv.org/html/1812.03664v5",
+      "read_scope": "Section4",
+      "covered": "Use support context to co-adapt task-specific embeddings; putting support in a Transformer is not independently new."
+    }
+  ],
+  "research_hypotheses": [
+    {
+      "direction": "Candidate pairwise rule induction plus falsification",
+      "proposal": "Generate small complementary low-capacity rules from labeled A/B support; test against same-class variation and opposing-class counterexamples; retain uncertainty among rules rather than force one; evaluate each query with shared A/B evidence.",
+      "distinct_from_prior_pilot": "Previously fixed comparator and hand-summary statistics predicted12 slot accuracies averaged across10pairs. Proposed change learns rule representation and its application,retains A/B identity,uses signed/relational evidence and tests contradictory support.",
+      "unconfirmed": "Could reduce to ordinary learned metric or hypernetwork; must compare with ridge/SVM,FEAT-style context and parameter-matched attention."
+    },
+    {
+      "direction": "Explicit relation values with label-conditioned rule formation",
+      "proposal": "Feed same-class and cross-class relation tensors rather than only attention-pooled appearance; retain image features in a parallel branch.",
+      "unconfirmed": "Dual relational/sensory attention already exists; semantic usefulness and cross-domain transfer need independent evidence."
+    },
+    {
+      "direction": "Learn a prior over rule families and infer uncertainty from support",
+      "proposal": "Across source tasks teach tolerance to irrelevant change and sensitivity to class-changing evidence; infer task-specific small nonlinear rules or mixtures from support.",
+      "unconfirmed": "PFN priors may mismatch visual domains;1-shot cannot identify within-class variation from one image;miniImageNet source lacks clinical structure."
+    },
+    {
+      "direction": "Rule-guided additional evidence acquisition",
+      "proposal": "When A/B candidate rules disagree or evidence is missing,select a local/multiscale observation to check;same rule for both candidates;preserve uncertainty if inconclusive.",
+      "unconfirmed": "GAP is saliency-driven;support-conditioned information-gain selection is an extension,not demonstrated by cited paper."
+    }
+  ],
+  "prior_result_context": {
+    "record": "experiments/results/transferable_differences_pilot_20261010.json",
+    "finding": "True utility weighting86.9%,uniform87.2%,shuffled86.9%;weak correlation advantage.",
+    "interpretation": "Does not establish cause or rule-learning infeasibility;discourages another generic episode-level summary-to-slot-weight fit."
+  },
+  "minimum_evidence": [
+    "Novel source-query images for held-out rule utility;target query labels never train or select.",
+    "Sensitivity to A/B grouping beyond class-label renaming;set-order invariance and A/B reversal consistency.",
+    "Generalization when source distractors change,with real or controlled valid examples rather than blind image edits.",
+    "Parameter-matched comparator and regularized discriminative classifier controls.",
+    "Retain1-shot rule ambiguity;do not interpret augmentation views as independent class variation."
+  ]
+}

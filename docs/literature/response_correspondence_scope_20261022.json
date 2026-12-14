@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-22",
+  "single_chain": "Qualify what supplies the apparent utility of a fixed support-defined response rule before another learning intervention.",
+  "previous_goal_turn": "Progress: exact-response qualification completed and independently audited;20support heads and4060predictions. It weakens an undifferentiated acquisition-failure account but does not identify the source of replay gains.",
+  "additional_primary_reading": [
+    {
+      "title": "SYNPRED: A Synergistic Approach to Multimodal Learning for Clinical Prediction",
+      "venue": "MICCAI2026",
+      "PDF": "https://papers.miccai.org/miccai-2026/paper/2011_paper.pdf",
+      "entry": "https://papers.miccai.org/miccai-2026/1029-Paper2011.html",
+      "scope": "Extended the previously recorded methods reading to section3/3.1,Tables1-2,section4,andthe public review/rebuttal discussion distinguishing multimodal training benefit from inference-time synergy. Not a reproduction or PID estimate.",
+      "usable_principle": "A predictive gain and a benefit from having jointly paired inputs at inference are different claims. Representation-transfer gains need not identify an irreducible interaction between evidence sources.",
+      "boundary": "Paired MRI/RNA and task-conditioned generative training differ from frozen CLIP response caches. Its table ablations are not a causal certificate for our response rule. No VAE, latent decomposition, missing-modality training or synergy theorem is imported."
+    },
+    {
+      "title": "A Functional Perspective on Knowledge Distillation in Neural Networks",
+      "version": "arXiv2510.12615v2,16March2026;venue acceptance remains unverified",
+      "url": "https://arxiv.org/html/2510.12615v2",
+      "scope": "Rechecked operational definitions and controls in sections3-3.3;the existing fuller interpretation remains docs/literature/functional_transfer_interpretation_20261022.json.",
+      "usable_principle": "Compare behavior against counterfactual controls rather than interpret accuracy or imitation improvement by itself as knowledge transfer.",
+      "boundary": "Our inference-time response reassignment is not their uniform-target training control or SIDDO. A permutation diagnostic does not estimate their teacher-specific learning effect."
+    }
+  ],
+  "new_algebraic_audit_not_a_paper_claim": "The existing head is g(R)=(R-mu_S)W/d. Zero response R=0 generally gives a nonzero constant score -mu_SW/d. Therefore the existing zero-HEAD fusion smoke is not a zero-RESPONSE classifier control. Normalized half-weight fusion can amplify this fixed class direction;no outcome about the actual cohort is inferred from the algebra alone.",
+  "four_part_card": {
+    "failure_condition": "Student response replay scores91/140 vs native89 and teacher85 on four old tasks,despite poor overall response MSE. These counts alone cannot establish image-correspondent evidence as the source of the difference.",
+    "competing_mechanisms": ["Fixed class offset or mean-response calibration accounts for replay behavior.","Correct image-response correspondence supplies class-relevant evidence beyond response marginals.","Both effects coexist;the current fixed decoder can still damage more native decisions than it corrects."],
+    "targeted_intervention": "Keep the teacher-S rule,native context and fusion fixed. Compare true correspondence with zero response,own-support-mean response,and every nonzero cyclic reassignment of the exact E response packets. No new head or neural training.",
+    "falsifiers": "A clear same-image advantage over the complete off-diagonal pairing average and support-mean control would contradict a purely static calibration explanation on this cohort. Similar performance after removing correspondence would undermine attribution of the replay advantage to image-bound rules. Neither outcome alone identifies semantic causality,response-training causality,or a broad route verdict."
+  },
+  "scope": "All four old ep04development tasks. Exact enumeration is finite-cohort accounting,not independent episodes or a valid randomization p-value under an asserted exchangeability model.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

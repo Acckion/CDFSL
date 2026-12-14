@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-20",
+  "main_question": "Can different class-comparison rules agree exactly on scarce support, while their unobserved orientations affect new images?",
+  "papers": [
+    {
+      "title": "The Double-Edged Nature of the Rashomon Set for Trustworthy Machine Learning",
+      "venue_verified": "ICML2026 PMLR306:44452-44490",
+      "url": "https://proceedings.mlr.press/v306/hsu26a.html",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/hsu26a/hsu26a.pdf",
+      "local_PDF": "/tmp/cdfsl_rule_identifiability_20261020/rashomon.pdf",
+      "PDF_sha256": "18aee688b962f7415a693c5d8aba8d4beb19107bb8c589a95b54cd7c9a13ae05",
+      "read_scope": "Focused introduction,section3 formal empirical/population Rashomon sets,section5.1 margin comparison and5.2 Theorems5.4-5.5. Not all privacy proofs/experiments.",
+      "actual_content": "Many near-optimal models may rely on different boundaries. Empirical sets are defined relative to empirical optimum; population sets are different. Distribution-shift stability theorem assumes boundedloss, unchanged label conditional and a sufficiently small KL shift.",
+      "transfer": "Support compatibility does not identify one unique comparison rule. Construct an exact restricted family with identical support scores rather than treating arbitrary seeds as an enumerated Rashomon set.",
+      "limits": "Our family need not be globally near-optimal, and a frozen visual readout is not the entire CoOp/LoRA hypothesis space. No claim of population Rashomon membership, transferable clinical semantics or the paper's small-shift guarantee."
+    },
+    {
+      "title": "Memory-Free Continual Learning with Null Space Adaptation for Zero-Shot Vision-Language Models",
+      "method": "NuSA-CL",
+      "venue_verified": "ICLR2026,official proceedings",
+      "venue_URL": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ad217e0c7fecc71bdf48660ad6714b07-Abstract-Conference.html",
+      "read_version": "Primary arXiv2510.21175v1,Oct2025; do not equate every v1 equation with accepted final version",
+      "url": "https://arxiv.org/html/2510.21175v1",
+      "local_HTML": "/tmp/cdfsl_rule_identifiability_20261020/nusa.html",
+      "HTML_sha256": "ec1c7671046a59b9b960280c7f4d55f64c712e78eca82259f61451bc5a212e21",
+      "read_scope": "Sections2.2-2.3,3.1-3.3 actualSVD construction,4.1-4.2 stated bounds and5.1 protocol. Not full final-version proof audit.",
+      "actual_method": "Identify low-energy left/right singular vectors of current weight matrices; keep those bases fixed while learning an intermediate M; merge updates per continual task.",
+      "overlap": "Null-space constrained PEFT and prior preservation already exist.",
+      "difference": "Our candidate is the exact null space of the current SUPPORT VISUAL ROWS for a classifier, not a low-energy WEIGHT subspace. The finite support-score invariant follows from S R=S, not from a parameter Frobenius interference bound. Do not import v1 interference/generalization bounds."
+    },
+    {
+      "title": "Bayes-inspired Integration of Pretrained Priors and Few-Shot Evidence for Few-Shot Classification",
+      "method": "BOIF",
+      "venue_verified": "ICML2026 PMLR306:166253-166269",
+      "url": "https://proceedings.mlr.press/v306/zhou26bh.html",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhou26bh/zhou26bh.pdf",
+      "local_PDF": "/tmp/cdfsl_rule_identifiability_20261020/boif.pdf",
+      "PDF_sha256": "eac5beb8b59063bbc30345bf13a29214cb831c6cdc8bf632c87b1e87f1d4928b",
+      "read_scope": "Sections3.1-3.3.4,Assumptions1-4,Eq2-13; not all appendices/experiments.",
+      "actual_method": "Posterior factorization under conditional-independence and weak-prior approximations motivates additive logits. Practical prior path uses multilevel feature conversion; support cache is trainable with tanh similarities.",
+      "overlap": "Combining pretraining priors with support evidence is not new. This is not a proof that pretrained text directions are correct after joint visual adaptation.",
+      "difference": "No exact restriction preserving support logits and complete current text Gram in that displayed implementation. Our investigation must explain a conditional error, rather than rename Bayesian prior integration."
+    },
+    {
+      "title": "ORION: ORthonormal Text Encoding for Universal VLM AdaptatION",
+      "venue": "CVPR2026 per prior verified official record; current CVF HTML returned403, primary author arXiv methods accessible",
+      "venue_URL": "https://openaccess.thecvf.com/content/CVPR2026/html/Chakraborty_ORION_ORthonormal_Text_Encoding_for_Universal_VLM_AdaptatION_CVPR_2026_paper.html",
+      "url": "https://arxiv.org/html/2602.19530v1",
+      "local_HTML": "/tmp/cdfsl_rule_identifiability_20261020/orion.html",
+      "HTML_sha256": "5677d03ffab286eae3c8c4785dc6c35f3a480202a92d1045a81074c639e5fe9d",
+      "read_scope": "Focused reread3.1-3.4,Eq1-4,including hardProcrustes alternative and its limitation. Prior record:lora_intruder_presence_20261019.json.",
+      "actual_method": "Text-LoRA minimizes deviation from initial prototypes plus a soft Gram-to-identity penalty. Hard nearest-orthogonal prototype alternative uses SVD and changes the prototype spectrum/Gram.",
+      "overlap": "Text geometry regularization and Procrustes are established.",
+      "difference": "Candidate intervention instead preserves the ENTIRE CURRENT text Gram and all current support logits, changing only orientation in data-unconstrained directions. It cannot claim benefit from increasing class angular separation. The generic orthogonal solve is not new."
+    }
+  ],
+  "decision": "One mechanistic candidate, not parallel new methods. First characterize existing SUPPORT records and mathematical invariants; no new query score, accuracy, training or model download in this turn.",
+  "novelty_status": "Support underdetermination, Bayesian anchoring, null spaces and Procrustes are established. Potential contribution requires evidence that a specific support-invisible orientation change causes a meaningful subset of joint-baseline errors, and a controlled intervention plus independent confirmation. No novelty or efficacy established yet."
+}

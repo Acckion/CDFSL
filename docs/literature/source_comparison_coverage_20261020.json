@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-20",
+  "previous_goal_turn": "Progress: independently audited nonwinner score intervention on80cached tasks. PrimaryQwen dependency gates passed; DINO random-permutation effect replicated but frozenCLIP-reranking effect did not. No new method or four-domain gain established.",
+  "papers": [
+    {
+      "title": "Streamlined Knowledge Distillation",
+      "venue": "CVPR2026 main",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Jeong_Streamlined_Knowledge_Distillation_CVPR_2026_paper.pdf",
+      "pdf_sha256": "2495b25dc1137608f2bb6262de2a80ff1069e99b44def93eeed90bcd92cbdea7",
+      "focused_read": "Abstract, methods3.2-3.3 including normalized-logit Gram, error-row covariance, Tikhonov/Cholesky stabilization and whitened-norm equivalence. No full proof/experimental review or official-code reproduction.",
+      "method": "Combine ordinary instance KL with a loss on normalized-logit Gram differences. Covariance is estimated from rows of the STUDENT-minus-TEACHER Gram difference; regularization stabilizes a whitened relational loss.",
+      "overlap": "Directional logit relations and covariance-aware distillation are established; matching class-comparison structure is not by itself new.",
+      "limits": "Fixed supervised label coordinates and within-batch relations. Episodic class coordinates must be aligned within each task; arbitrary different-episode label slots cannot be interpreted as shared global classes. No SKD implementation proposed here."
+    },
+    {
+      "title": "HieRD: Hierarchical Relational Distillation for Vision-Language Embedding Models",
+      "venue": "ICML2026, official PMLR306",
+      "url": "https://proceedings.mlr.press/v306/le26b.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/le26b/le26b.pdf",
+      "pdf_sha256": "c7aac00265ff2e275b2fb994184491d38a423f6ddc377df58b3c698cfabcaa80",
+      "focused_read": "Abstract/overview, methods3.2 and opening3.3 through intra-modal group distance objectives. Not self-attention theorem proofs, full cross-modal objectives or experiments.",
+      "method": "Teacher visual tokens grouped by DBSCAN using cosine and spatial distances; student correspondence uses image-plane coverage. Parsed text spans and teacher-attention-weighted group summaries support multi-granularity relational losses.",
+      "overlap": "Global feature MSE can omit finer structure; hierarchical group relations and teacher-student correspondence already used for embedding distillation.",
+      "limits": "Grouping does not certify clinical anatomical roles, and this model's phrase/token supervision is not supplied in five-shot episodes. No new model downloaded. Initial gh-pages PDF URL returned404; used official main-branch link and recorded successful PDF hash."
+    },
+    {
+      "title": "RankDistil: Knowledge Distillation for Ranking",
+      "venue": "AISTATS2021; direct historical overlap, not a new2026paper",
+      "url": "https://proceedings.mlr.press/v130/reddi21a.html",
+      "pdf_sha256": "b437b6ac1d5e1f4573f18a174d126906f92a08192fc31dbbc86163ead71bfa7d",
+      "focused_read": "Problem/compatibility and focused-distillation definitions, section3 through lossEq2, Algorithm1 and opening3.1. No consistency proof reproduction.",
+      "method": "Preserve top-p teacher order and penalize large student scores on remaining candidates. Sample negatives then mine high student scores for scalable ranking. Teacher-top candidates are positive in its ranking terminology, not necessarily ground-truth classes.",
+      "transfer": "A ranking loss requires a candidate set that exposes meaningful comparisons. Investigate whether standard source tasks supply those comparisons before adding another loss.",
+      "limits": "Retrieval with many items differs from five-way classification. Hard-negative mining, top-k ranking KD and listwise/softmax losses are prior art."
+    },
+    {
+      "title": "FS-BAN: Born-Again Networks for Domain Generalization Few-Shot Classification",
+      "status": "Read historical primary arXivv2 datedAugust2022; accepted venue not verified in this review",
+      "url": "https://arxiv.org/html/2208.10930v2",
+      "focused_read": "Introduction, sectionIV episodic BAN and sectionV-A through mutual regularization; no full result audit.",
+      "method": "Use task support to adapt teacher/student, distill soft predictions on source query images with source CE. Discuss overfitting, high-quality secondary class information, mismatched teacher domains and meta-controlled temperature.",
+      "overlap": "Episodic distillation, class slots varying between tasks, secondary-class information and domain generalization have direct prior art. A support-conditioned ranking loss alone is not sufficient innovation.",
+      "limits": "Paper employs specified source domains and matching networks. Does not establish that our cached source image pool supplies enough complementary target-relevant comparisons."
+    },
+    {
+      "title": "Few-Shot Learning of Compact Models via Task-Specific Meta Distillation",
+      "venue": "WACV2023",
+      "url": "https://openaccess.thecvf.com/content/WACV2023/papers/Wu_Few-Shot_Learning_of_Compact_Models_via_Task-Specific_Meta_Distillation_WACV_2023_paper.pdf",
+      "focused_read": "Indexed official abstract/method summary only; direct HTML403. No full methods read or implementation derived from it.",
+      "overlap": "Meta-train an easily adaptable teacher and student; task-specific teacher adaptation distills to the student. Further prior-art obstacle to a generic episodic-distillation proposal."
+    }
+  ],
+  "action": "CPU-only source opportunity diagnostic on existing frozenCLIP/DINO embeddings. Uniform and similar-class source episodes share exact focal support/query images; four anchor images per class used only to choose competitors and excluded from every evaluated support/query set.",
+  "novelty_status": "Hard-task sampling is established. This is a prerequisite study of which information is available for future training, not an algorithm contribution. No claim that harder source tasks necessarily transfer to medical or satellite datasets."
+}

@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "progress: fixed-reference moment factorial localized seven harmful pair repairs to the centered-class-mean block, while showing damage and separating teacher pair repairs from final-fusion corrections.",
+  "papers": [
+    {
+      "title": "Bias, Consistency, and Alternative Perspectives of the Infinitesimal Jackknife",
+      "publication": "Statistica Sinica36(2026),561-582;firstarXiv2021",
+      "official": "https://www3.stat.sinica.edu.tw/statistica/J36N2/J36N203/J36N203.html",
+      "author_version": "https://arxiv.org/html/2106.05918",
+      "read_scope": "Author version introduction and Section2;Section3.2 and3.3 through sample-mean Example1/Eqs28-29;opening4.1. Official publisher verifies2026publication. Remaining examples,theorems/proofs,4.2-4.3 and author code not read.",
+      "use": "Separates conditional resampling variation, finite ensemble MonteCarlo bias and sampling variation of the estimator. The sample mean illustrates finite-n corrections explicitly. This motivates checking the estimand before treating reference-head spread as sampling uncertainty.",
+      "limits": "No theorem is imported for five correlated balanced leave-one-per-class neural/ridge heads. The mean identity used here is an elementary exact calculation,not a new2026result or IJ application guarantee."
+    },
+    {
+      "title": "The Infinitesimal Jackknife and Combinations of Models",
+      "primary": "https://arxiv.org/html/2209.00147",
+      "status": "Author2022version read;search returned a2026StatisticalScience record, but publisherDOI was inaccessible, so final2026publication not relied on for method claims.",
+      "read_scope": "Introduction,Section3generalIJ and3.1M-estimator setup,Section5.1 model-comparison covariance construction. Remaining proofs,simulations and neural-network section not read.",
+      "use": "Predictions from two estimators trained on the same data can be correlated;uncertainty of their combination/difference needs covariance,not separate variances alone.",
+      "limits": "Our native CoOp+LoRA was fit on the original support and remains fixed. Its support-sampling uncertainty is not available merely by refitting a readout on already adapted features. No model-comparison significance or joint uncertainty guarantee claimed."
+    }
+  ],
+  "prior_local_scope": [
+    "within5shot_reference_pairing_20261020 and support_subbagging_readout_control_20261019 already compare correlated support variants;do not repeat their adaptation or call five heads independent.",
+    "composition_checked_evidence_20261020 explicitly warns that existing balancedfold heads are neither ordinary one-observation jackknife fits nor exchangeable calibration/test data.",
+    "This study checks class sample means only,not uncertainty of the full fitted classifier or calibrated correctness."
+  ],
+  "exact_mean_algebra": "For n=5 vectors and mean m, leaveoneoutmeans m_-j=(5m-xj)/4. Their samplecovariance is S/16,where S is the unbiased covariance of the five vectors. The iid plug-in covariance of m is S/5. Jackknife variance4/5*sum_j(m_-j-m)(m_-j-m)' equals S/5. Thus the two trace estimands differ by16/5,exactly. It is not a correction factor for arbitrary logit-head disagreement.",
+  "class_pair_scope": "With independent within-class sampling,the covariance of meanA-meanB is(SA+SB)/5. Sum per-class covariances rather than imposing an artificial covariance from pairing classA's j-th image with classB's j-th image. Actual reused references neednot be independent population samples.",
+  "important_non_solution": "A uniform16/5rescaling cannot improve ranking of pair risk scores. Even an accurate covariance trace does not prove query-specific classification utility or supply a new teacher mechanism.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

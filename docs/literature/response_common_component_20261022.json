@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-22",
+  "previous_goal_turn": "Progress:64fixedsupport readouts and64SVDreconstructions completed;known original evidence survives the same ridge inaggregate,response coordinate gains do not generalize to per-function evaluation. Current task localizes what original-score evidence the difference constraint leaves unspecified.",
+  "paper": {
+    "title": "Large Scale Diffusion Distillation via Score-Regularized Continuous-Time Consistency",
+    "venue": "ICLR2026,official accepted proceedings",
+    "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0534abc9e6db91683d82186ef0d68202-Abstract-Conference.html",
+    "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0534abc9e6db91683d82186ef0d68202-Paper-Conference.pdf",
+    "reading_scope": "AcceptedPDF sections2.2,3.1selected Equations4-5,3.3.1-3.3.2,4.1Equation6 androllout,4.2stability and5.1setup;not complete proofs,alltables orcodeaudit.",
+    "method": "Consistency models enforce an explicit t=0 boundary. The paper analyzes late-time self-feedback/error accumulation and adds on-policy DMD score regularization to offline continuous-time consistency. It alternates student/fake-score training,uses stop-gradients,andstabilizes time derivatives. Quality/diversity tradeoffs involve distinct sampling distributions anddivergences.",
+    "transfer": "Test whether a local behavioral constraint preserves final decision evidence,before adding a regularizer.",
+    "limits": "Their failure is not a missing boundary condition. CLIP has no denoisingtrajectory,JVPfeedback oron-policygenerated density here. Do not import their error-accumulation mechanism,mode-seeking claim,theorem orloss. This reading motivates a scoped evidence check,not an rCM reproduction."
+  },
+  "existing_scope": "CSD andresponse_anchor_contract already distinguish input differences from class differences andshow native anchors fix observed-U original probabilities. Repeated proof of offset invariance is not a new finding. The new empirical question is where this particular teacher's useful classification increment resides.",
+  "own_linear_algebra": "For class-centered three-view endpointsZ,C=mean_viewZ andD=Z-C are orthogonal inview space. ||Z||F^2=3||C||^2+||D||F^2. Both view differences are unchanged by replacingC,butz0=C+D0 can change classification. C neednotbe physically stable,causal orbackground. Its predictive role must be measured ratherthan inferredfromenergy.",
+  "plan": "experiments/configs/response_common_component.json",
+  "new_method_claim": false
+}

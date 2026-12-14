@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-18",
+  "status": "Literature review and proposed diagnostic only; no experiment, model inference, training, installation, model download or Page edit performed",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "reading_scope": "ATHA main analysis, method, experiments, appendices7-9 and official TIR selector/transformer/text-feature code inspected; focused methods and relevant ablations for the other papers, with exceptions explicitly identified. No reproduction, theorem verification or exhaustive novelty clearance claimed.",
+  "papers": [
+    {
+      "title": "Addressing Exacerbated Attention Sink for Source-Free Cross-Domain Few-Shot Learning",
+      "venue": "CVPR2026, also identified by the official implementation README",
+      "paper": "https://arxiv.org/html/2605.25799",
+      "code": ["https://raw.githubusercontent.com/shuaiyi308/TIR/main/clip/model.py", "https://raw.githubusercontent.com/shuaiyi308/TIR/main/coop_lora_trainer.py", "https://raw.githubusercontent.com/shuaiyi308/TIR/main/options/options_coop_lora.py", "https://raw.githubusercontent.com/shuaiyi308/TIR/main/README.md"],
+      "read": "Main sections2-4, appendices7-9, TIR.forward/forward_amplify/forward_suppress, Transformer.forward, TextEncoder.forward and CustomCLIP.forward, option defaults",
+      "facts": [
+        "Sum counts membership in per-class top30-percent patch lists within each individual image. It is not an across-support reproducibility statistic.",
+        "The mask is recomputed on both support and query forwards from that image's features and current episode text features; support masks are not transferred spatially to query.",
+        "For5classes the full linear rule gives Sum0..5 weights [1,2,1.5,1,0.5,0]. Removing only Sum1 enhancement must preserve all other weights, including Sum2 and Sum4.",
+        "Official code inserts TIR before zero-indexed visual blocks8 and10. It uses final visual ln_post/projection to score intermediate patches; cls is excluded from the selector/scaling.",
+        "Official selector text features default to text-block index10 EOT features after ln_final and text_projection, refreshed each forward. They are not simply the final classification text features.",
+        "The main paper reports LoRA(Vision), with additional CoOp, LoRA(Text) and MaPLe results in its appendix. The public trainer defaults to both-encoder LoRA and CoOp. Paper tables and the current workspace's joint baseline must not be silently equated.",
+        "The paper already evaluates held-out image classification and reports average improvement. It also performs sink masking/boosting and CKA diagnostics. It is incorrect to claim it never tests transfer or interventions.",
+        "Inspected analyses do not separately establish that an individual Sum1 token has reliable positive classification utility on independent images, or independently audit support-conditioned token reliability.",
+        "Relative top-k membership does not imply greatest absolute similarity to the uniquely assigned class, visual foreground, semantic purity or causal class evidence. These are logical distinctions, not experimental counterexamples to ATHA."
+      ],
+      "limitations": "Main-branch code read on this date, not yet pinned to a commit. Pin source hashes before any implementation. CVF HTML fetch failed; full arXiv HTML and official code were accessible."
+    },
+    {
+      "title": "Training-free Discriminative Patch Mining for Robust Few-Shot Recognition with CLIP (CDPS)",
+      "venue": "ECCV2026, confirmed by university and publisher records",
+      "paper_record": "https://www.research.ed.ac.uk/en/publications/training-free-discriminative-patch-mining-for-robust-few-shot-rec/",
+      "publisher": "https://link.springer.com/chapter/10.1007/978-3-032-37429-5_5",
+      "code": "https://raw.githubusercontent.com/VICO-UoE/CDPS/main/cdps_classification.py",
+      "read": "Author/publisher abstract and official construct_cdps_feats, compute_patch_logits and grid_search implementation; author/publisher PDF retrieval failed, so no full-paper reading claim",
+      "overlap": "Explicit same-class cross-image consistency minus confusing-class ambiguity for patch selection already exists. A support nearest-patch replication score in our diagnostic is an existing-method-inspired probe, not a novel selector.",
+      "audit_detail": "The inspected implementation mines its bank from all support and masks a training image's own saved patches during scoring. That is not a fully refitted independent audit; this observation does not imply query-label leakage."
+    },
+    {
+      "title": "Hold-One-Shot-Out (HOSO) for Validation-Free Few-Shot CLIP Adapters",
+      "venue": "CVPR Findings2026, not main CVPR",
+      "paper": "https://arxiv.org/html/2603.04341",
+      "read": "Sections4,5,7,8 and supplementary cache-size/overfitting analysis",
+      "overlap": "Train the adapter on K-1 shots/class and learn its mixture strength on a separate1shot/class cache. Independent support auditing and controlling adaptation strength are established, including attention to the cost of withholding training data.",
+      "limit": "Its generic blended adapter is not ATHA's token selection; an episode-level strength selector alone would be HOSO-like and insufficient novelty."
+    },
+    {
+      "title": "Spotlighter: Revisiting Prompt Tuning from a Representative Mining View",
+      "venue": "Findings of EMNLP2025",
+      "paper": "https://arxiv.org/html/2509.00905",
+      "read": "Sections3.2-3.3 and appendicesH-K, including recomputed activation and chosen-token ablations",
+      "overlap": "Image-text activations plus a class semantic memory bank and prototype matching already refine token representativeness. Its top-versus-bottom/removal tests already assess token selection functionally.",
+      "limit": "These are not the same as an independent support-to-new-image conditional-utility audit of ATHA. Generic prototype-guided token selection is not new."
+    },
+    {
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "venue": "CVPR2026",
+      "paper": "https://arxiv.org/html/2603.13341",
+      "read": "Sections4.1-4.3, method overview and cross-modal intervention analysis revisited",
+      "overlap": "Improved visual separability or reduced training objective need not improve cross-modal classification. The study already supports testing actual downstream effects rather than interpreting discriminability as sufficient.",
+      "limit": "Does not prove that Sum1 reinforcement fails in our joint baseline. Do not automatically add visual contrastive objectives or alignment penalties."
+    },
+    {
+      "title": "UniRefiner: Teaching Pre-trained ViTs to Self-Dispose Dross via Contrastive Register",
+      "venue": "CVPR2026, author project record",
+      "paper": "https://arxiv.org/html/2605.19622",
+      "project": "https://congpeiqiu.github.io/UniRefiner/",
+      "read": "Sections3-4: fixed-pattern, global-proxy, attention-hijackee definitions, filtering and contrastive-register refinement",
+      "transfer": "Distinguish a token's proposed property from an easy proxy such as high norm. Test the property before prescribing a filter.",
+      "limit": "Spurious means spatially misaligned for dense prediction in this paper. A contextual/global token may still aid image classification. Its filter is not assumed valid for disease recognition and will not be added to this diagnostic."
+    },
+    {
+      "title": "Few-shot Learner Parameterization by Diffusion Time-steps (TiF)",
+      "venue": "CVPR2024; older direct-overlap reference",
+      "paper": "https://arxiv.org/html/2403.02649",
+      "read": "Sections3.1,3.3,4.1-4.2, explicit limitations of the diffusion-scale prior",
+      "overlap": "Prominent class-correlated support attributes need not be defining class attributes; an external inductive bias can be required. The broad problem is established.",
+      "limit": "Its prior assumes nuisance variation has coarser/larger pixel impact than defining differences; fine-grained nuisance and coarse class attributes are limiting cases. No diffusion model is proposed for our initial diagnostic."
+    }
+  ],
+  "research_assessment": {
+    "broad_claim": "Support-specificity need not generalize is established and is not a contribution.",
+    "narrow_candidate": "Under large domain shift and joint CoOp+LoRA, per-image text-relative exclusivity can be a miscalibrated proxy for the incremental classification benefit of token reinforcement. Establish whether this failure is repeated, functionally consequential and partly identifiable from independent support evidence.",
+    "not_yet_established": ["The failure exists in our baseline", "It explains baseline residual errors", "A support reliability statistic can identify it", "Correcting it improves all four datasets", "The candidate gap is novel after exhaustive related-work review"],
+    "avoid": ["Spatial support-query mask IoU", "Calling all shared tokens background", "Calling text response semantic ground truth", "Treating support100percent fit or feature norm as classification utility", "A fixed weaker weight presented as a novel reliability mechanism", "Testing TIR only at inference on a model never trained with it and claiming a training failure"]
+  },
+  "proposed_minimal_diagnostic": {
+    "status": "Proposal only; do not launch",
+    "primary_question": "Can Sum1 reinforcement help fitted support while harming independent images, and can support-based cross-image evidence identify which reinforcement is useful beyond an equal overall strength change?",
+    "stage_A_tasks": "Original episodes0 and1 in each domain,8tasks; these are development tasks, not new test data",
+    "stage_B_tasks": "Only if stage_A passes, predeclare original manifest episodes20 and21 in each domain,8new tasks for this diagnosis; record exact assignments/hashes before outcome inspection",
+    "support_partition": "From the original5 support/class, reserve the first manifest-listed image/class solely for independent audit. Train on remaining4/class. Evaluate held audit and75queries with the very same4shot model, never refit5shot after auditing. All competitors have the same5-label/class budget and4-shot training. Cached full5shot baseline is descriptive, not the primary training-budget-matched comparator.",
+    "baseline": "Imported joint CoOp+LoRA, SDR off, both encoders, official OpenAI ViT-B/16,100steps and all previous optimizer/preprocessing settings. Retain imported n_shot option5 to preserve logit scale4 while explicitly recording actual4shot training. Reuse exactly matching cached fold0 baseline adapters in stage_A after hash/seed/subset checks; no silent cache substitution.",
+    "TIR": "Port the official rule separately without editing imported baseline. Fix topk0.3, temper0.5, injection before zero-indexed visual blocks8/10, selector text-block index10 with official normalization/projection. Preserve code-paper differences explicitly; do not claim reproduction of published aggregate numbers under our different joint/preprocessing protocol.",
+    "stage_A_training": "Only8new full-TIR4shot fits, with real-data identity/forward smoke first. Existing pooled B caches do not contain the required raw patch tokens; adapters/raw images must be forwarded again. No new encoder/observer or auxiliary supervision.",
+    "stage_A_frozen_probes": {
+      "scope": "After full-TIR training, freeze all parameters. Primary intervention is only the last insertion, before zero-indexed block10. The first TIR insertion remains intact. Reuse identical pre-intervention tokens and mask across counterfactual suffixes, isolating weight effects without two-layer mask cascades.",
+      "full": "Original full TIR weight rule",
+      "no_amplify": "Set only Sum1 weight2->1; preserve Sum0/2/3/4/5 weights, CLS and all other operations",
+      "support_high_half": "Among Sum1 tokens retain enhancement on exactly floor(n1/2) with highest support replication score, leaving others at1",
+      "support_low_half": "Same retained count, lowest replication score; descriptive contrast only",
+      "replication_score": "For a token's unique top-k-list owner c, mean over the4 fitting support images of c of their maximum patch cosine, minus mean of corresponding per-image maxima across other classes. Features are from the same frozen current-model pre-intervention layer. For reporting on fitted support exclude the image itself from its reference bank. Held audit and queries never enter the bank; their labels never enter this score. This is a CDPS-inspired control, not a novel rule or a semantic correspondence claim.",
+      "uniform_strength_control": "Give all Sum1 tokens one common enhancement coefficient so that sum over token L2 norms of additive token changes equals that of support_high_half on that image. This matches actual total perturbation magnitude instead of only nominal token counts.",
+      "random_control": "20fixed seeds, all reported and prediction scores averaged for the primary random comparison. Retain the same number of enhanced tokens as support_high_half within each owner-class and predeclared token-norm tertile stratum; rescale only the additive enhancement to match its total sum-L2 change. No seed selection. This matches count, owner distribution, approximate norm distribution and exact total perturbation magnitude.",
+      "empty_cases": "If Sum1 is empty or retained count is0, all corresponding probes equal no_amplify; retain the image in all denominators and report intervention coverage. No selective sample removal."
+    },
+    "measurements": ["Training-support versus independent-audit versus query classification accuracy and NLL", "Per-image correct-class margin change as a secondary metric, not a loss surrogate for accuracy", "Corrections/harms between fixed probes", "Support replication-score strata versus independently observed intervention effects", "Intervention coverage and total perturbation magnitude", "All paired statistics clustered at episode, never patch/image treated as independent tasks"],
+    "stage_A_continue": "Require high-half-full query macro gain>=1pp with paired95lower>0; high-half must also beat both equal-magnitude uniform and mean-random probes by>=0.5pp with paired95lower>0, with positive high-half-full gain in>=2domains and no domain below-1pp. Independently held audit NLL must favor high-half over full and give the same direction as query; support-trained fit alone never passes. These are research-continuation thresholds, not significance of a finished method. Wide intervals or near-zero intervention coverage stop without automatic expansion.",
+    "stage_B_training": "Only after passing stage_A:8new tasks, fit joint baseline, full TIR, TIR with Sum1 enhancement disabled, and TIR with Sum1 weight1.5 (all other weights unchanged) from matching initialization for100steps on the same20 fitting images:32newfits. Repeat the frozen last-insertion probes using the prespecified rule unchanged. Independent-audit images remain excluded from all encoder training and support banks.",
+    "stage_B_continue": "The high-half advantage over full, uniform and mean-random must replicate under the same stage_A thresholds on new tasks. Additionally compare trained full/no-amplify/half-strength arms: a frozen-probe result alone is not evidence of harmful learning. To pursue a training-mechanism paper require a positive full-versus-no-amplify improvement of fitted-support NLL with paired95lower>0 but at least1pp negative query accuracy transfer with paired95upper<0 in>=2domains. If only frozen probes pass, restrict any continuation to inference-weight calibration, not training harm. If a single globally weaker setting explains all gains, stop the proposed conditional-reliability mainline; it is ordinary strength calibration.",
+    "statistics": "Paired episode bootstrap4000draws, within-domain resampling, equal-domain macro, seed2090, percentile95 intervals. Only2episodes/domain per stage: conditional pilot evidence, not a broad population or publication result. No best-domain/subset/layer/seed claims. Planned comparisons form a conjunctive gate; descriptive low-half and score strata cannot replace failed primary endpoints.",
+    "resources": "Proposed maximum one GPU,5GiB allocator cap,45GPU wall minutes total including smoke, stage_A and conditional stage_B;40new adaptations maximum. CPU preparation/statistics/audit<=10minutes,2threads. No downloads. If limit reached preserve partial results and stop, without automatic extension.",
+    "stop_rules": ["No reproducible support-to-independent effect mismatch", "Sum1 reinforcement benefits independent images as expected", "High-half does not beat matched random or uniform strength", "A single weaker reinforcement explains the phenomenon", "Only one target domain benefits", "Uncertain pilot or insufficient intervention coverage", "New-task confirmation fails"],
+    "interpretation_limits": "Token interventions identify computational dependence on a representation weight, not physical-region causality or medical semantics. Passing only establishes a narrow actionable failure to investigate; CDPS/HOSO overlap still prevents claiming a simple consistency selector or holdout mechanism as novel. No new CDFSL method or four-domain improvement is established."
+  }
+}

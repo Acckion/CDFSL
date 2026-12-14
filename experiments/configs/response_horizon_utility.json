@@ -1,0 +1,75 @@
+{
+  "study": "Budget-matched classification after improved response acquisition",
+  "date": "2026-10-22",
+  "parents": {
+    "horizon": "experiments/runs/20261021T220804_358218Z_response_fixed_horizon",
+    "factorial": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial"
+  },
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "conditions": ["native", "anchor_only", "response_shuffled_SU", "response_real"],
+  "new_training_conditions": ["native", "anchor_only", "response_shuffled_SU"],
+  "reused_condition": "response_real",
+  "four_part_card": {
+    "specific_failure": "At100steps all four actual external-response/native-retention cases missed the joint acquisition reference. At200steps every continuous S/U metric improved and two cases passed. Query classification at200 has not been evaluated,so improved acquisition is not established decision utility.",
+    "competing_mechanisms": [
+      "Extra training of the ordinary baseline or point/retention objectives explains the apparent benefit.",
+      "Real image-response correspondence produces extra acquisition and new-image utility beyond target-distribution regularization.",
+      "S/U acquisition improves but E response execution or E original-decision preservation fails to generalize.",
+      "E execution/preservation improves but this response information does not increase original-image classification accuracy."
+    ],
+    "targeted_change": "Freeze terminal200steps and complete the missing native,point-plus-retention and fully response-shuffled controls on the same four tasks. Reuse all four actual real-response200step states. No curriculum,weight search,new component or task replacement.",
+    "counterevidence_and_decision": "If matched controls account for the accuracy change,the claim of a real-correspondence-specific benefit is unsupported on these tasks. If acquisition improves but E execution/preservation does not,the next unresolved link is generalization. Better execution without accuracy benefit challenges extra-dose sufficiency for useful transfer. Four development tasks cannot establish population superiority,equivalence or rejection of the broader idea. Any promising pattern needs a prospective precision/replication decision;no automatic expansion or longer-horizon sweep."
+  },
+  "training": {
+    "steps": 200,
+    "response_weight": 0.05,
+    "anchor_weight": 1.0,
+    "native": "Unchanged joint CoOp+visual/textLoRA hard CE on25S,SDRoff,200continuous steps.",
+    "other_conditions": "Unchanged .5nativeFP16hardCE+.5FP32teacher-softCE on25S;native100Uanchor weight1;real/shuffled response weight.05;anchor_only response weight0.",
+    "auxiliary": "Same10S+15U,5image microbatches,two alternating views;cycle the fixed100 schedules once. Point permutations/dropout RNG continue withoutreset.",
+    "checkpoint_steps": [25, 50, 75, 100, 125, 150, 175, 200],
+    "selection": "Always evaluate100and200,allfourtasks. No E label used for fitting,checkpoint choice,seed or task replacement.",
+    "budget_matching": "Optimizer updates and support exposure matched. Native has no external teacher/Uaccess and less auxiliary computation;do not claim equal wall time or equal external data. Anchor/shuffled/real conditions share point targets,Uaccess,optimizers and auxiliary computation."
+  },
+  "shuffle": {
+    "seed": 20261022,
+    "scope": "Separate label-free derangements within25S and40U. Move the entire two-view five-class response packet together. Point targets and original-native retention targets remain attached to their own images.",
+    "construction": "SHA256(task_id) entropy with fixed seed;draw nonzero cyclic shifts separately for S and U. Preserve each group's exact response multiset and energy.",
+    "historical_boundary": "The old shuffled_response_anchor condition shuffled U only. This new S+Ucontrol is separately registered;its100stepstate is not claimed to reproduce that old control."
+  },
+  "evaluation": {
+    "rows": "The existing35E disjoint from S25 and U40;all4tasks remain development because historical E outcomes informed research.",
+    "order": "Complete all new fits before any new E forward. Then frozen inference at100and200 for four conditions;no teacher forward or target adaptation.",
+    "primary": ["E accuracy:real200minusnative200", "E accuracy:real200minusanchor_only200", "E accuracy:real200minusshuffled_SU200"],
+    "mechanism": ["S/Ureal-response fit", "Emean-teacher-response error and teacher-disagreement floor", "Unative100retentionKL", "Enative100retentionKL and decision breaks/rescues", "100to200 accuracy changes and real-versus-control horizon interactions"],
+    "statistics": "Four per-task paired counts and percentage-point differences;macro only descriptive. One task per dataset gives no estimable episode-level CI. Do not treat images,views or training steps as independent episodes.",
+    "unchanged_reference": "Original .05acquisition references and external-response denominator retained for continuity;continuous errors remain primary acquisition description."
+  },
+  "technical": {
+    "smoke": "Every task/newcondition:original unchanged trainer2steps versus checkpointed1+serialized resume+1;all145adapted parameters and recorded logits/losses must agree. Native uses original base.train_support as reference. All4image/view hashes rechecked.",
+    "prefix": "Native100andanchor_only100parameters must match actual archived states in all4tasks. Every100frozen output must match its applicable archive;real100/200S/Uoutputs also match the completed horizon study. New fully shuffled control has no archived100state.",
+    "recovery": "Full optimizer/RNG checkpoints every25steps;terminal technical/resource failure is recorded. No automatic retry or budget extension."
+  },
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_count": 1,
+    "total_GPU_seconds_including_failures": 4500,
+    "termination_margin_seconds": 30,
+    "allocator_GiB": 3,
+    "host_memory_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 180,
+    "CPU_analysis_seconds": 180,
+    "new_formal_fits": 12,
+    "new_formal_optimizer_steps": 2400,
+    "smoke_actual_optimizer_steps": 48,
+    "total_actual_optimizer_steps": 2448,
+    "frozen_evaluation_states": 32,
+    "automatic_extension": false
+  },
+  "endpoint_references": {"S_point_target_KL": 0.05, "S_response_MSE": 0.05, "U_response_MSE": 0.05, "U_retention_KL": 0.05},
+  "literature": ["docs/literature/response_horizon_scope_20261022.json", "docs/literature/vold_dependency_scope_20261022.json"],
+  "protocol": "Old four ep04 development tasks;25labeledS and separately declared40unlabeledtargetU for auxiliary conditions. Native is labeledSonly. No independentconfirmation or originalinductive5shotgain claim. Importedbaseline preserved.",
+  "new_method_claim": false
+}

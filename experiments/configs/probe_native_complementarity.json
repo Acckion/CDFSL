@@ -1,0 +1,22 @@
+{
+  "study": "Do the high/low probes remove evidence useful in a fixed combination with native?",
+  "date": "2026-10-21",
+  "source_run": "experiments/runs/20261020T232411_375088Z_probe_recovery_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "members": ["original", "fixed_high", "fixed_low", "refit_high", "refit_low"],
+  "four_part_card": {
+    "failure": "The response-trained student has no established original-query benefit beyond joint CoOp+LoRA. The64task probe/readout experiment now shows high-removal reduces original-class prediction more than low-removal,including after refitting. That does not establish that the removed evidence adds anything to native.",
+    "competing_mechanisms": ["Hcomplement: the high-removal intervention reduces useful complementary decisions in the fixed native/teacher readout more than low removal.", "Hredundant: teacher-only impairment largely concerns information already covered by native or retained elsewhere,so the fixed native/teacher advantage need not selectively fall.", "Hdecoder: score normalization and the chosen combination can mask or exaggerate changes; this test concerns one fixed decoder,not all possible information."],
+    "targeted_diagnostic": "Reuse only archived original native logits and the five actual teacher-function logits from the completed64task recovery run. Apply the historical equal-weight average of separately class-centered,row-L2-normalized scores. Each teacher is evaluated separately before accuracies are averaged. No fitting,new image,encoder forward,coefficient or candidate selection.",
+    "falsifiers": "If native-plus-high and native-plus-low retain equivalent performance to adequate precision under this decoder,the teacher-only gap does not establish lost native-complementary utility. A persistent selective fusion gap supports a useful target for further acquisition research,but does not prove compression feasibility or semantic causality. Wide intervals mean insufficient precision. No broad route rejection or new method claim."
+  },
+  "readout": "u(z)=(z-mean_class(z))/L2(z-mean_class(z)); assert every denominator>1e-12. F=.5u(native)+.5u(member). Native sees original images. The teacher member sees the registered original or changed image and uses its original or refitted head. This retains external Qwen query inference and is not a compressed student.",
+  "primary": ["fixed_low_minus_fixed_high", "refit_low_minus_refit_high", "fixed_gap_minus_refit_gap"],
+  "secondary": "Each combination minus native and original-teacher combination; per-domain/task accuracy and raw fold-level rescue/break counts. Counts across5functions are averaged outcomes,not5independent query sets.",
+  "statistics": {"seed": 84381, "bootstrap_samples": 8000, "confidence_level": 0.95, "reference_effect_pp": 0.5, "method": "Paired16episodes/domain,equal4domain macro. Reused development data;original teacher-only outcomes motivated this check. No independent-confirmation or population equivalence claim."},
+  "budget": {"GPU_seconds": 0, "new_fits": 0, "CPU_threads": 2, "CPU_prepare_seconds": 60, "CPU_analysis_seconds": 60, "CPU_audit_seconds": 60, "host_memory_GiB": 2},
+  "data_role": "Same64developmenttasks,episodes4-19/domain. All25support labels may influence the archived selector. Query labels only evaluate the fixed combination. Original8task pilot is not pooled.",
+  "limits": ["This is a fixed-readout diagnostic,not conditional-mutual-information estimation or proof that all decoders lack information.", "Mask selection requires original teacher inference;altered-view policies can cost extra inference. No equal-deployment-cost gain is claimed.", "Altered views are scored for their original labels,without verified clinical counterfactual truth.", "Imported baseline includes CoOp,LoRA,SDR;active native comparisons are SDRoff."],
+  "new_method_claim": false,
+  "query_label_tuning": false
+}

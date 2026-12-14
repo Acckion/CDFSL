@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn": "progress: soft-score diagnostic completed,independently replayed,action-space bounds added and Page274verified. Goal still unmet.",
+  "papers": [
+    {
+      "title": "When Does Model Multiplicity Affect Prediction Intervals? A Sharp Phase Transition",
+      "venue": "UAI2026,PMLR337:4873-4889,official publication verified",
+      "official": "https://proceedings.mlr.press/v337/nguyen26c.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v337/main/assets/nguyen26c/nguyen26c.pdf",
+      "local_pdf_sha256": "2d32b3ed0b29b5630f920fb90c69a02454e971244f12f26eb070b85c42ed6838",
+      "read_scope": "Full sections3-4 and6including Theorem3,Algorithm1,Theorem6;phase-transition setup and assumptions5;selected computational discussion7. Not fullproofs,all experiments orcode.",
+      "coverage": "Ridge near-optimal objectives form ellipsoids with exact anisotropic prediction ranges. A raw model range is not a label-coverage interval. Their conformal bridge needs separate exchangeable labeled calibration. Gaussian-design phase-transition assumptions do not describe our frozen visual features.",
+      "boundary": "The ellipsoid and normalized-margin algebra are prior art,not our method novelty. Our source reference-excess quantile is not their conformal calibration or a certified target-label confidence set."
+    },
+    {
+      "title": "Learning When to Stop: Selective Imitation Learning Under Arbitrary Dynamics Shift",
+      "primary": "https://arxiv.org/html/2605.09183v2",
+      "read_scope": "Reuse exact main-section reading recorded in teacher_probability_collaboration_20261023.json.",
+      "inspiration": "Competing explanations are deliberately validated,rather than assuming a few sampled fits cover all ambiguity.",
+      "boundary": "Expert imitation regret,unlabeled expert trajectories and source completeness do not establish target classification correctness,coverage or single-student gains here."
+    }
+  ],
+  "existing_counterevidence": ["teacher_reference_span_20261023:many genuine corrections remain inside the old support span.", "teacher_reference_moments_20261023:class-contrast changes both rescue and damage predictions.", "teacher_soft_audit_20261023:many action-ID changes do not yield class corrections.", "teacher_receiver_context_20261023:source-trained joint risk models need not transfer."],
+  "diagnostic_not_novel_method": "Fix the comparison family before outcomes. Restrict to the observed support span,check concrete witnesses against all support labels,and compare with raw and normalized margin controls at matched rejection counts. Prediction-range stability and teacher correctness remain different claims.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

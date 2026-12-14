@@ -1,0 +1,61 @@
+{
+  "study": "Decision use of learned conditional evidence on fixed candidate pairs",
+  "date": "2026-10-21",
+  "binding_run": "experiments/runs/20261020T181109_898655Z_conditional_transfer_binding",
+  "conditional_run": "experiments/runs/20261020T173417_406922Z_conditional_transfer_execution",
+  "seed_run": "experiments/runs/20261020T075310_328379Z_kd_seed_ensemble_control",
+  "teacher_run": "experiments/runs/20261020T120915_327273Z_teacher_function_consistency",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episode_ids": [
+    2,
+    3
+  ],
+  "data_role": "Eight reused development tasks; all original classifiers and previous query summaries already inspected. Newly fixed execution policies are retrospective diagnostics,not independent validation. No new training,raw image reads or teacher/student forwards.",
+  "four_part_card": {
+    "specific_failure": "Original conditional supervision fits support and has a suggestive query conditional-KL advantage over withinclass reassignment,without a classification advantage. It remains unknown whether useful comparisons between confusable classes exist in the learned outputs but lose to another class,or whether the learned relations fail to improve those comparisons.",
+    "competing_mechanisms": "Hexecution: useful candidate-pair decisions are present and sometimes overruled by a third class. Hacquisition: teacher helps on the actual confusable pair,but the conditional learner does not acquire this decision evidence. Hensemble: any two-model gain is generic aggregation,not specific to teacher-input binding. Existing common-feature-ridge evidence already rules out treating every earlier KD loss as only native-head failure.",
+    "targeted_intervention": "Choose the native model's two highest classes per query using scores only,stable index tie order. For each fixed second model,compare ONLY its two corresponding raw logits;choose runnerup b iff S_b>S_a,else keep native winner a. Also report second-model full argmax and the exact existing .5/.5centered-row-L2 score fusion. Second models: original unprojected conditional learner,sameclass-shuffled learner,confidence compensation,and one archived teacher-free native seed. This changes execution using an additional native function;it is not a one-model decoder,feature acquisition proof or new reranking idea.",
+    "falsifiers": "If pairing cannot recover native accuracy or loses useful full-model corrections outside the pair,do not claim that masking competitors solves transfer. Gains shared with shuffled or ordinary seed controls do not establish teacher-specific knowledge. If actual teachers can improve the fixed pair but students cannot,an only-readout account is insufficient. If candidate restriction helps original and beats controls,it supports this finite functional opportunity,not a unique semantic mechanism or population guarantee. Wide eight-task intervals are inconclusive;no candidate-count/weight/head search or automatic larger run."
+  },
+  "policies": {
+    "pair": "a,b=stableargsort(-native)[:2]; pred=b if second[b]>second[a] else a. No labels or teacher scores used to choose candidates or student policy.",
+    "mean": "0.5*normalize(native)+0.5*normalize(second),normalize=classcenter/rowL2 with floor1e-12. Use argmax with first-index tie rule. No weight selection.",
+    "teacher_reference": "Apply all four fixed policies independently to each of the actualfive4shotteacher functions,and average accuracies,not predictions. Teacher uses extra frozenQwenquery features only as a diagnostic reference.",
+    "mean_pair": "Use the same .5/.5five-class-normalized score sum as mean,then choose only nativea/b;tie keeps nativea. This completes fixed2x2 execution factors: candidate scope(all5/pair2) x score source(secondalone/native+second). Report all four policies,not a best-policy search."
+  },
+  "primary": [
+    "original_pair_minus_original_full_pp",
+    "original_pair_minus_native_pp",
+    "original_pair_minus_shuffle_pair_pp",
+    "original_pair_minus_seed_pair_pp"
+  ],
+  "secondary": "All policies/conditions,teacherpair expected accuracy,native trueclass top2coverage,exact rescue/break partitions. For each full-model native-break,partition: runnerup wins;outsideclass wins but pairkeeps native;outsideclass wins and pairselects runnerup. Separate strict outside dominance from ties. Count full-model corrections lost outside pair and due to conservativepair ties. Teacherpairvote groups unanimousnative/unanimousrunnerup/mixed use scores only;query labels evaluate afterward. Also report candidate-scope effects before/after fixedfusion and their interaction. Positive teacher-reference pairfusion matters for interpreting missing student gains;weak teacher-alone pair performance cannot alone establish absent decision information.",
+  "statistics": {
+    "seed": 84257,
+    "bootstrap_samples": 8000,
+    "interval_level": 0.95,
+    "method": "Paired two-episode/domain bootstrap,equal4domain macro. All intervals descriptive due development reuse and low task count;no uncorrected confirmatory significance or equivalence claims."
+  },
+  "budget": {
+    "GPU_seconds": 0,
+    "CPU_threads": 2,
+    "CPU_total_seconds": 600,
+    "prepare_seconds": 120,
+    "analysis_seconds": 180,
+    "audit_seconds": 240,
+    "memory_GiB": 1,
+    "new_neural_fits": 0,
+    "raw_image_reads": 0,
+    "downloads": 0
+  },
+  "novelty": "Candidate restriction,reranking and score fusion are established;this diagnoses use of existing functions. PRO motivates identifying a decision-stage failure,but its beam-pruning theorem does not apply to CLIP. No new classifier training or representation change.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "design_refinement_before_registration": "Fixed2x2 scope-by-fusion comparison added before prepare or newpolicy outcome reads,so candidate restriction is not conflated with two-model score combination. No candidatecount,coefficient or checkpoint selection."
+}

@@ -1,0 +1,81 @@
+{
+  "study": "ProbabilityShift by image-binding source mechanism control",
+  "date": "2026-10-24",
+  "status": "scientific_plan_fixed_no_neural_run_launched",
+  "project_target_identifiers": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "evidence": "experiments/results/source_seen_comparison_audit_20261024.json",
+  "literature": "docs/literature/source_seen_error_transfer_scope_20261024.json",
+  "parent_source_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "schedule_run": "experiments/runs/20261024T060733_351499Z_source_shared_label_kd",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "four_part_card": {
+    "failure": "RealKD learns teacher-directed relations but gives up correct CE-label decisions,including choosing the same wrong teacher class. The exact seen source pattern and new-image pattern are now accounted.",
+    "mechanisms": [
+      "Erroneous image-linked source targets causally contribute to inherited errors and obscure useful image-linked relations.",
+      "A benefit of repaired targets comes mainly from stronger correct-label supervision regardless ofimagebinding.",
+      "The observed teacher-wrong agreement reflects shared decision difficulty or other feature/readout changes;source-error correction willnot consistently improve the prespecified correction/retention balance."
+    ],
+    "intervention": "Use known ProbabilityShiftonlyon source teacher-top1errors:swap q_y andq_argmax. Keep all correctrows and other3entries fixed;preserve sorted probability values andentropy. Apply the identical existing same-class donor permutations in the paired repairedshuffle arm. Keep CE,KL,source schedule,4unit score normalization,seed,optimizer512updates andfinal deployment/checkpoint policy unchanged.",
+    "falsifiers": [
+      "No specificbinding interaction after repair weakens attribution to image-linked erroneous content. A main effect sharedby shuffled andreal can be usefulbut isnot evidence of teacher-specificincremental knowledge.",
+      "Reduced same-wrong-classmatches accompaniedby equally costly teacher-correct losses leaves the centraltradeoff unresolved.",
+      "Failure at wide conditional intervals is evidence insufficiency,not no-effect or rejection of allteacher methods."
+    ]
+  },
+  "arms": {
+    "reused": [
+      "ce_kd_real",
+      "ce_kd_shuffle"
+    ],
+    "new_if_implemented": [
+      "ce_kd_probability_shift",
+      "ce_kd_probability_shift_shuffle"
+    ]
+  },
+  "source": {
+    "steps": 512,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "score_scale": 4,
+    "precision": "sameFP32sourceforward andcanonicalmixeddeployment",
+    "model_seed": 20261023,
+    "dropout_seed": 20261024,
+    "seed_contract": "Reuse parentregistration seeds and exactsource_schedule.npz bytes;do not invent replacementseeds."
+  },
+  "evaluation": {
+    "primary_scope": "Existinguniform-contextfocalnew-imageaccuracy on the same4096exposeddevelopmentimages;3584uniquequeries and192fixedcontexts.",
+    "primary_contrasts": [
+      "probability_shift_real_minus_original_real",
+      "(probability_shift_real_minus_probability_shift_shuffle)_minus_(original_real_minus_original_shuffle)"
+    ],
+    "statistics": "Same4000paired stratifiedunique-imageblock draws and two97.5%conditional descriptive intervals;independent scalar replay. No newquery selection,checkpointselection or training-seeduncertainty claim.",
+    "secondary": "Bothcontexts,full/focal,all8B/L/Tcells,exactwin/loss,same-wrong-teachermatches,teacherexclusive and CE-label repairretention. Allfixedbefore newoutputs."
+  },
+  "budget_if_launched": {
+    "single_GPU_physical_index": 6,
+    "total_GPU_process_seconds": 1800,
+    "GPU_process_GiB": 2.75,
+    "GPU_allocator_GiB": 2.25,
+    "host_RSS_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_analysis_seconds": 300,
+    "new_neural_fits": 2,
+    "new_target_fits": 0,
+    "automatic_extension": false
+  },
+  "prerequisites": [
+    "Verify target repair invariants and same-class permutation commutation on all12800source targets.",
+    "Pin implementation and input/manifest hashes before formal training.",
+    "Bitexact2update originalreal/shuffle replays;finite2update newarm andcanonicaldeployment smoke.",
+    "Verify GPUavailability and enforce cumulative1800sprocess cap includingreplays,newsmokes,fits,and2newfeatureextractions."
+  ],
+  "not_selected_as_novel_method": true,
+  "independent_confirmation": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,41 @@
+{
+  "study": "native_error_fixed_readout_and_kernel_operator_accounting",
+  "date": "2026-10-20",
+  "role": "Retrospective finite-function accounting on previously inspected development tasks; no method candidate, fresh confirmation or semantic causal conclusion",
+  "cohort_result": "experiments/results/native_error_cohorts_20261020.json",
+  "cohort_run": "experiments/runs/20261020T143559_297745Z_native_error_cohorts",
+  "support_seed_run": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "readout_run": "experiments/runs/20261019T141558_046873Z_readout_factorial",
+  "readout_result": "experiments/results/readout_factorial_20261019.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episodes_per_dataset": 20,
+  "ways": 5,
+  "shots": 5,
+  "query_per_class": 15,
+  "main_group": "Exactly the14 ISIC 2018 Task 3/ChestX query assignments already found to be wrong under A0/B0/C0/A1/A2 and correct under fixed F0_ridge. No new case selection.",
+  "background_groups": ["All80 tasks", "Native-wrong/F0-correct", "Native-correct/F0-wrong", "Both-correct", "Both-wrong"],
+  "identity_requirements": ["All8 reference native initial and adapted parameter hashes match layer feature extraction exactly", "Ordered support/query/class identities and image record hashes agree", "New endpoint ridge scores reconstruct archived A_ridge1 and F0_ridge1", "Reconstructed F0 agrees with prior fixed witness predictions", "Original A0 native logits used on old8 tasks; cached layer native used elsewhere"],
+  "feature_processing": "Each512D final-global feature row is normalized in float64; subtract25-support mean and divide by support RMS. Frozen and adapted banks processed separately using only the same supportA. Identical to audited readout-factorial endpoints.",
+  "fixed_readout": {"ridge": 1.0, "targets": "onehot minus uniform.2", "intercept": 0.2},
+  "operators": {
+    "definition": "For state s=0 frozen/1 adapted: K_s=Z_s,S Z_s,S^T; k_s=Z_s,Q Z_s,S^T; alpha_s=(K_s+I)^-1Yc. Score T_ij=k_i alpha_j+.2. T00 and T11 are actual fixed ridge endpoints; T01 and T10 are algebraic hybrids.",
+    "hybrid_scope": "Support identities provide a common25-coordinate basis. A mixed train/cross kernel need not be a coherent positive-semidefinite image kernel. These are finite operator substitutions, not deployable models, re-encoded images, unique causal mediation or network interventions.",
+    "main_patterns": ["T11 correct: adapted fixed ridge supplies a native-head readout rescue", "T11 wrong,T10 wrong,T01 correct: changing query-support links alone suffices for this hybrid failure", "T11 wrong,T10 correct,T01 wrong: changing support coefficients alone suffices", "T11 wrong,T10 wrong,T01 wrong: either isolated substitution suffices", "T11 wrong,T10 correct,T01 correct: combined substitutions required for this argmax failure"],
+    "fixed_margin": "True-class minus original native predicted wrong class on native errors; true minus highest-native-wrong competitor on native-correct rows. Query labels are reporting only.",
+    "two_factor_accounting": "link=.5[(m10-m00)+(m11-m01)]; coefficients=.5[(m01-m00)+(m11-m10)]; exact sum equals m11-m00. Two-factor Shapley arithmetic is established, not a new attribution method. Report signed effects on harmful and beneficial outcome strata together."
+  },
+  "primary": "Exact pattern counts on the14 fixed witnesses, including head-rescued cases and reverse controls across all80 tasks",
+  "secondary": "Per-task/domain endpoint and hybrid correct counts, normalized pair-margin link/coefficient contributions and endpoint transitions; no coefficient selection, query-label fitting or model promotion",
+  "interpretation_tests": {
+    "head_explanation": "If adapted ridge also fails on a frozen-correct case, this fixed linear readout provides no evidence of a head-only rescue. This does not rule out every nonlinear head or latent information.",
+    "support_coefficient_explanation": "If T01 remains correct while T10 fails, a coefficient change is not necessary for that finite hybrid failure; the link substitution suffices under frozen coefficients. Reverse the statement for the opposite pattern.",
+    "generic_change_control": "If link/coefficients also account for useful endpoint changes, do not claim that preserving frozen links unconditionally improves adaptation.",
+    "falsification_scope": "These are exact conditional distinctions on cached functions. Small-group absence, mixed effects or a failed continuation criterion cannot refute broad support-rule learning. An image-semantic failure mechanism and independently validated support-only identification remain unproved."
+  },
+  "checks": ["Duplicate banks make allfour operators identical", "Independent orthogonal rotations leave kernels and outputs unchanged", "Simultaneous support permutation and labels preserve allfour scores", "Single-query prediction independent of other query rows", "Two-factor margin contributions sum exactly to endpoint change", "Independent primal-SVD ridge endpoint replay and scalar hybrid/attribution audit"],
+  "statistics": "Exact finite counts and means per task/domain, keeping development cohorts explicit; no population intervals from the14 selected examples or pooled image-independence claim",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "budget": {"threads": 2, "CPU_smoke_wall_seconds": 60, "CPU_full_wall_seconds": 60, "CPU_audit_wall_seconds": 60, "CPU_total_stage_wall_seconds": 180, "GPU_seconds": 0, "new_neural_fits": 0, "model_downloads": 0},
+  "prior_work_guard": ["Existing80task joint frozen/adapted readout and readout-factorial studies already cover standard head swaps and fusion", "Prior cross-prediction-collapse study does not establish that support contraction damages query accuracy", "Directional Neural Collapse,ICML2026 separates decision-axis variance from overall variance for fixed independent representations; its displayed m>=10 theorem does not certify our adapted5shot features", "Mind the Discriminability Trap,CVPR2026 already studies visual discriminability versus cross-modal alignment; this accounting is not a new broad conflict claim"]
+}

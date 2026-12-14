@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-22",
+  "paper": "DTO-KD: Dynamic Trade-off Optimization for Effective Knowledge Distillation",
+  "status": "ICLR2026 publication verified on the official proceedings",
+  "primary_urls": {
+    "abstract": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e546ce4230c15bc422a500bb47b341ea-Abstract-Conference.html",
+    "paper": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e546ce4230c15bc422a500bb47b341ea-Paper-Conference.pdf",
+    "supplement": "https://proceedings.iclr.cc/paper_files/paper/2026/file/e546ce4230c15bc422a500bb47b341ea-Supplemental-Conference.pdf"
+  },
+  "PDF_sha256": {"paper":"d606560b33482052ac49a6d86f6addc5bbaa46d3e1d8bd6f8a3bf3e0b15cffee","supplement":"209e71a8ba9d9bc4451f9be706e230494c14f7c8e8668f4d8a836712708a0654"},
+  "read_scope": "Introduction;method3 including relative improvement,log-loss gradients,closed-form claims,Algorithm1 and practical amortization;experimental setup4 and selected tables;all3supplement pages. Supplement page2 rendered and visually checked. No author-code audit or benchmark reproduction.",
+  "access": "Official web PDF parse first succeeded;later targeted reads timed out. Downloaded the same official PDFs and used local PDF extraction/rendering. No secondary paper notes used as method evidence.",
+  "relevance": "Distinguish parameter-gradient conflict from magnitude imbalance. The paper uses two losses and normalized gradient geometry;our saved scalar loss histories do not identify either phenomenon. Generic dynamic weighting/projection is direct prior art,not a new CLIP idea.",
+  "transfer_limits": "Their large supervised classification/detection setup and approximate adaptive optimizer do not establish simultaneous acquisition/preservation in100-step CoOp+LoRA adaptation. Local descent properties do not certify finite Adam updates or target-image classification benefits. No method is imported.",
+  "own_analytic_checks_not_CDFSL_results": {
+    "constant_offset": "grad log(L+c)=grad L/(L+c). A constant target-entropy term changes relative-loss normalization despite leaving the ordinary gradient unchanged. Preserve our actual loss definitions;do not assume numerical weight equality means equal training pressure.",
+    "simplex_boundary": "For g1=(1,0),g2=(2,0),the printed affine closed form yields pi=(2,-1). It satisfies sum=1 but not simplex nonnegativity. This restricts importing that expression as an unconditional simplex solution;the practical paper uses renormalized approximate weights,whose behavior is not audited here.",
+    "lower_bound": "For unit g1=(1,0),g2=(-1/2,sqrt(3)/2),the printed closed form gives equal weights and norm(g*)=1/2,below min(norms)/sqrt(2). Thus the printed general lower-bound claim needs additional conditions/correction. The rendered supplement uses a numerator missing the squared inner product and an inequality incompatible with negative inner products. This check does not refute the reported empirical results or rule out useful multiobjective methods.",
+    "purpose": "Audit applicability of a proposed borrowed guarantee,not announce a new CDFSL mechanism or substitute an external-paper issue for our research objective."
+  },
+  "next_evidence": "First account for already recorded S/U losses under fixed weights,with all interpretation limits. No parameter-gradient claim or new training follows automatically."
+}

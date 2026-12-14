@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-20",
+  "role": "Additional primary reading during already registered control execution;no protocol,seed,budget oranalysischange.",
+  "paper": {
+    "title": "ELODI: Ensemble Logit Difference Inhibition for Positive-Congruent Training",
+    "version": "arXiv2205.06265v3,2024-04-20;firstpreprint2022,acceptedvenue notverified inthisreading",
+    "primary": "https://arxiv.org/abs/2205.06265",
+    "pdf_sha256": "a686f69bddd3c516d61f650c0edd5b4a9182aebd0fca31032f5f291846ffaa23",
+    "read_scope": "Primaryabstract/introduction,section3.1logitdisplacement andensemblemean/covariancediscussion,3.2toyexplanation,4.1-4.2Eq6-9 andAlgorithm1;selected5.1setupopening. Notallproofs,mainexperimentsorcodeaudit.",
+    "method": "Trainhomogeneousensembles permodelversion,distilltheirlogitsintoeachdeployedversion;LDImatcheslogits onstudenttopKclasses,p2,K10default. Foranexistingoldmodel,additionaloldreferenceLDItermused.",
+    "transfer": "Ordinaryensemblediversitycanreducepredictiondisplacementwithoutteacher-specificnewknowledge. A matchedindependentseedjointcontrolisnecessarybeforeattributingourtwo-functiongain.",
+    "limits": "Samearchitecturealone doesnotimplyequalexpectedfunctions whenobjectivesdiffer. TheirCLT/lazylinearization arguments areconditionalandnotquantitativeguaranteesfor2five-shotCLIPmodels. Inour5classsettingK10wouldcoverallclasses. FullsupervisedensembleKDsuccessdoesnotcertifysupport-onlyknowledgeacquisition orsinglemodelretention. NoLDIloss,weightmergeorensemblecompressionlaunched."
+  },
+  "current_control": "Onefixedseedoffset104729,all72developmenttasks,exact100stepnativeadaptation andidentical.5scoreaveraging;notELODIreproduction."
+}

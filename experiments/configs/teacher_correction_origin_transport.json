@@ -1,0 +1,43 @@
+{
+  "study": "cached_source_target_teacher_correction_origin_and_opportunity_accounting",
+  "date": "2026-10-23",
+  "source_run": "experiments/runs/20261022T235058_627754Z_source_native_receiver_state",
+  "target_feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "target_profile_run": "experiments/runs/20261022T195436_687513Z_support_value_observability",
+  "target_risk_run": "experiments/runs/20261022T211907_145961Z_source_population_target_transfer",
+  "literature": "docs/literature/teacher_correction_origin_transport_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure": "In32actual source joint validation functions,22/24teacher rescues restore an initial-text-CLIP correct prediction. Their fixed value controller did not deteriorate. Whether target corrections have a different origin is unknown; raw source fractions may merely reflect97percent initial accuracy. The32source functions were NOT used to train the existing controller.",
+    "competing_mechanisms": [
+      "Target teacher value relies more on corrections missed before adaptation,while source actual-joint validation largely measures restoration.",
+      "Different proportions of initial/current errors mechanically change rescue-origin fractions even if conditional teacher success is unchanged.",
+      "Initial text CLIP underuses already available frozen visual information; a support-fitted frozen ridge reference may explain apparent new knowledge.",
+      "A simple retained-prior fusion may explain teacher gains; retained-teacher fusion is not single-student acquisition.",
+      "Teacher domain quality and scarce-support readout estimation can change conditional error rates independently of correction origin. A cohort contrast is not the cause of the existing controller's fitted coefficients."
+    ],
+    "targeted_diagnostic": "Reuse every existing32source and80target task. Keep teacher/native/readout functions and fixedX13model unchanged. Decompose actual teacher and X13 class changes relative to BOTH initial text CLIP and frozen support-ridge CLIP. Add only prespecified equal-unit-score fusion controls J+initial,J+frozenridge,initial+teacher;retain existing frozenridge+teacher and J+teacher. Freeze all decisions before outcome accounting; no fitting,weight search,teacher forward or target adaptation.",
+    "falsifiers": [
+      "If target teacher rescues also predominantly restore either available prior and simple prior fusions reproduce the teacher benefit,the stronger claim of teacher-specific complementary correction is unsupported.",
+      "If origin-fraction differences are accounted for by opportunity composition at fixed source conditional rates,do not infer an origin-specific transfer failure from raw fractions.",
+      "If changing reference from text to frozen-ridge eliminates the difference,do not call it unavailable visual knowledge.",
+      "If conditional strata are sparse or intervals broad,the result is uncertainty,not rejection of teacher learning or a reason to start an origin-aware loss.",
+      "Even positive teacher-specific correction does not establish support identifiability,student acquisition,or a novel preservation/learning framework;these are separate links."
+    ]
+  },
+  "scope": "Source:all32previous miniImageNet validation functions,S25/Q25. Target:all80olddevelopment episodes0-19,S25/Q75,exact CropDiseases,EuroSAT RGB,ISIC 2018 Task 3,ChestX identifiers. No fresh confirmation;source/target image repetition and prior outcome exposure declared. Imported baseline contains CoOp/LoRA/SDR;current J uses CoOp+visual/textLoRA100steps,SDRoff.",
+  "references": "Initial=archived zero-effective-LoRA/text-context initialization logits. Ridge=archived full25frozenCLIP ridge. The latter learns labels from support but keeps encoder fixed. Both are available classification functions,not an exhaustive information-theoretic measure of CLIP knowledge. Preserve original recorded score dtype before class centering and float64 unit normalization to exactly replay historical actions.",
+  "methods": ["initial", "ridge", "joint", "teacher", "joint_teacher", "joint_initial", "joint_ridge", "initial_teacher", "ridge_teacher", "X13"],
+  "fusion": "Existing equal class-centered L2-unit-score sum;teacher is log of probability mean of the original five balanced4shot Qwen visual heads. All weights fixed. X13target probabilities reuse archived r/c,source reuse archived three-outcome probabilities. Zero utility threshold unchanged. Teacher-at-query and extra CLIP-state inference are explicitly retained ensembles,not a new single-model method.",
+  "strata": "For each reference R and joint J,all query assignments form four disjoint truth-defined diagnostic strata:[Rwrong/Jwrong,Rwrong/Jcorrect,Rcorrect/Jwrong,Rcorrect/Jcorrect]. Report full denominators,teacher actions,rescues,breaks,X13accepted/rejected effects and conditional risk scores. Query truth defines analysis groups only,never model/guidance selection.",
+  "incremental_controls": "Count J+teacher rescues missed by both initial and frozen-ridge individual predictions,and separately missed by BOTH J+initial/J+ridge fixed fusion controls. These are observed decision complementarities,not proof of unique information or deployable oracle gating.",
+  "opportunity_standardization": "Use source per-stratum teacher rescue/harm rates and actual target stratum counts to form a descriptive expected target count under unchanged source conditional rates. Report observed-minus-standardized counts and rescue-origin fractions. This is arithmetic standardization,not causal transport identification. Zero source denominators are missing;do not silently substitute zero. Source role was validation probe,not controller training data.",
+  "statistics": "4000paired bootstrap draws,seed20261023. Target sample20tasks within each of4domains;source sample16focal classes keeping uniform/similar pair together. Report teacher fusion minus J+initial and minus J+ridge accuracy,raw origin shares and conditional rescue rates. For standardized estimates bootstrap source focal pairs;report undefined draws separately. All intervals descriptive;shared images/classes and repeated development preclude independent confirmation.",
+  "audit": "Pin source/target scores,full-output logits and manifests. Check initial/native arrays and exact J+teacher/sourceX13/targetX13 action replay. Freeze predictions before joining truth. Independent scalar image-loop reconstructs all4strata,allmethod counts,source22/24,source32andtarget80 totals,standardization denominators and fixed-control decisions. Recompute declared bootstrap summaries independently.",
+  "budget": {"CPU_prepare_seconds": 120, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 120, "CPU_threads": 2, "host_memory_MiB": 768, "GPU_seconds": 0, "new_fits": 0, "new_visual_forwards": 0, "new_images": 0},
+  "target_query_labels_for_fitting": false,
+  "target_unlabeled_adaptation": false,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

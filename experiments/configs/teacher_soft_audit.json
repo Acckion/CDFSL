@@ -1,0 +1,27 @@
+{
+  "context_run": "experiments/runs/20261023T031655_359539Z_teacher_audit_context",
+  "score_run": "experiments/runs/20261023T021836_249352Z_minority_comparison_persistence",
+  "literature": "docs/literature/teacher_soft_audit_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "action_priority": ["pooled_teacher_fusion", "native", "head0_fusion", "head1_fusion", "head2_fusion", "head3_fusion", "head4_fusion"],
+  "probability_link": "Reconstruct each original action's complete five-class logits:n+p_pool,n,n+h0,...,n+h4,using centered unit native and teacher vectors. Center and unit-normalize EACH complete action vector,then softmax at FIXED temperature1. This positive scaling preserves every original hard prediction and equalizes action vector norm. It is a declared measurement link,not proven calibration or a fitted temperature.",
+  "selection": {
+    "regions": "Native top2 unordered class pair for BOTH audit and invocation,as in the matched-context control.",
+    "hard_eligibility": "Only actions with maximal number of correct audit classifications in the region remain eligible. No policy may overturn this observed hard preference. Empty region uses pooled action.",
+    "hard_priority": "Among eligible actions retain original priority.",
+    "brier_tie": "Among the SAME eligible actions minimize sum_i[1-2p_a(y_i|x_i)+||p_a(x_i)||^2].",
+    "shuffle_expected_tie": "Among the SAME eligible actions minimize n+sum_i||p_a(x_i)||^2-2 sum_c n_c*mean_i p_a(c|x_i). This is EXACT expected audit Brier under label permutation WITHIN the region,not expectation of a selected policy. Retains regional label counts,all probability vectors,and actual hard eligibility;removes only their extra soft within-region label-to-image association. It is not information-free or an exchangeable test.",
+    "numeric_tie_absolute_tolerance": 1e-12
+  },
+  "protocol": "Original8old ep0/1 tasks. StudentA25 and five Qwen4shot heads remain fixed. B25 selects,C25 evaluates,then reverse. Q75 secondary evaluates each frozen policy and averages their correctness,not scores or the better direction. Each direction has25extra audit labels;not a fair original5shot method. No Qtruth fitting,no query adaptation,no neural/readout fit,no visual forward or GPU.",
+  "primary_comparisons": ["brier_tie-minus-hard_priority", "brier_tie-minus-shuffle_expected_tie", "brier_tie-minus-pooled"],
+  "diagnostics": ["classification rescues and breaks relative to hard priority", "hard-information-zero regions versus other regions", "audit counts,eligibility and complete Brier vectors", "exact Brier/shuffle/covariance decomposition", "heldout and Q Brier separately from accuracy", "matched action-frequency random expectation", "number of extra soft choices and where audit labels are constant"],
+  "statistics": {"seed": 20261023, "bootstrap_draws": 4000, "family_comparisons_per_evaluation_pool": 3, "alpha": 0.05, "scope": "8oldtaskcluster bootstrap,stratified2/domain;primaryheldout andsecondaryQ separate descriptive families,not independent confirmation."},
+  "four_part_card": {
+    "failure": "Hard audit usually has few paired correctness differences,and chooses many regional actions on one audit win. This does not show the images or their soft score vectors lack information.",
+    "competing_mechanisms": ["Coarsening into correct/incorrect discards useful label-linked score differences inside hard ties.", "Soft scores add apparent variation but primarily encode confidence or regional class priors,rather than new-image decision value.", "Small audit groups or a misspecified fixed score-to-probability link can make soft comparisons unreliable too."],
+    "targeted_change": "Use one declared Brier tie-break within the unchanged hard-optimal action set;compare with original priority and exact within-region label-shuffle expected score. No new classifier/module/KDloss.",
+    "falsifiers": ["Lower audit Brier without heldout net correction does not establish the coarsening explanation as the operative remedy.", "Gains matched by the shuffle-expectation control cannot be attributed to within-region image-label soft binding.", "No old-eight-task outcome proves general impossibility,independent validity or student acquisition."]
+  },
+  "budget": {"CPU_prepare_seconds": 180, "CPU_analysis_seconds": 180, "CPU_audit_seconds": 240, "host_memory_MiB": 2048, "GPU_seconds": 0, "new_neural_fits": 0, "new_readout_fits": 0, "new_visual_forwards": 0}
+}

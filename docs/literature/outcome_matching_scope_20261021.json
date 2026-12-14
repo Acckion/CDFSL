@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-21",
+  "paper": "Dataset Distillation by Influence Matching",
+  "venue_evidence": "CVPR2026 official index and indexed proceedings PDF metadata",
+  "primary_sources": [
+    "https://openaccess.thecvf.com/content/CVPR2026/papers/Tan_Dataset_Distillation_by_Influence_Matching_CVPR_2026_paper.pdf",
+    "https://arxiv.org/html/2607.16859v1",
+    "https://arxiv.org/pdf/2607.16859v1"
+  ],
+  "read_scope": "Sections3-4,Eq1-7,Algorithm1,selected5.1/5.4. Arxiv11pagePDF checked against HTML. Official direct fetch403;indexed official metadata available. Theorems read,not re-proved;no appendix proof read.",
+  "method": "Optimizes synthetic images and soft labels using estimated final parameter influence from a real-data SGD trajectory and Hessian-vector products.",
+  "borrowed_question": "Does matching an intermediate surrogate preserve the eventual training outcome?",
+  "transfer_limits": [
+    "Requires real training data and reference trajectories;our25support lack a fully supervised target-domain reference.",
+    "SGD estimator doesnot cover joint SGD-momentum andAdamW without derivation.",
+    "Estimated parameter displacement is not a classification guarantee;approximation andfunctional utility require separate checks."
+  ],
+  "research_action": "Retain current finite training replication. No influence loss,synthetic image generation,optimizer change or new experiment.",
+  "separate_own_derivation": "Response residual equals altered-endpoint error minus original-endpoint error. Equal loss values at zero original error do not imply equal gradients;original-branch coupling must be separated from additional endpoint supervision.",
+  "current_training_results_opened": false
+}

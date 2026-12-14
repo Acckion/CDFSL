@@ -1,0 +1,34 @@
+{
+  "study": "Acquisition and fixed-context use of class-assignment information",
+  "date": "2026-10-22",
+  "parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "status": "post_outcome_development_accounting_registered_before_new_calculations",
+  "why": "Primary intervention lowered teacher KL on U and E in all four tasks but classification gains were mixed. Lower total KL alone does not show image-conditional class correspondence or useful new corrections.",
+  "question": "Does the controlled training difference acquire image-dependent teacher class assignments, and can its predictions supply useful increments in the already used fixed native context?",
+  "acquisition": {
+    "teacher_difference": "qTeacher minus the same probability values assigned in native rank order, independently extended to E for evaluation only",
+    "student_difference": "pTeacherReference minus pNativeRankTeacherConfidence",
+    "splits": ["U", "E"],
+    "metrics": "Mean-bias/variance/covariance accounting and image-centered trace correlation, raw differences and unit class-centered difference directions; report zero target differences. No E means used to adapt predictions.",
+    "limit": "A conditional correlation is behavioral transfer, not correctness or a uniquely identified semantic mechanism. Confidence-only control still uses teacher probability values and is not teacher-free."
+  },
+  "usage": {
+    "fixed_rule": ".5 native original probabilities plus .5 source original probabilities; unchanged weight for all tasks and sources",
+    "sources": ["teacher_reference", "native_rank_teacher_confidence", "point_only", "teacher"],
+    "primary_comparison": "native+teacher_reference minus native+native_rank_teacher_confidence; native and native+actual teacher give context, native+point_only controls an existing S-only teacher learner",
+    "metrics": "Per-image and per-task correct/rescue/break counts, same teacher-opportunity/risk groups as primary analysis",
+    "no_search": "One fixed probability mixture, no other readout, weights, normalization or checkpoint choice. Do not select a winning fusion by labels.",
+    "limit": "Two-state inference with native plus student; extra compute, not a new single-model improvement. Failure of this readout is not proof of no extractable information."
+  },
+  "falsifiers": [
+    "If only mean bias changes while image-centered correspondence is absent, the claim of acquired image-dependent class assignments is unsupported.",
+    "If teacher-reference mixture does not exceed matched native-rank mixture, useful class-assignment transfer through this fixed context remains unestablished at this precision.",
+    "If actual-teacher mixture also lacks increments, do not blame student acquisition alone for this particular readout/population.",
+    "All four episodes remain adaptively reused development data. No broad rejection or new-method confirmation from this accounting."
+  ],
+  "budget": {"CPU_seconds": 120, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0},
+  "new_fits": 0,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

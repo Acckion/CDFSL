@@ -1,0 +1,49 @@
+{
+  "UTC": "2026-10-25T04:59:27.530212+00:00",
+  "title": "DiVE-k: Differential Visual Reasoning for Fine-grained Image Recognition",
+  "authors": [
+    "Raja Kumar",
+    "Arka Sadhu",
+    "Ram Nevatia"
+  ],
+  "venue": "ICLR 2026",
+  "status_evidence": {
+    "arxiv_comments": "ICLR 2026",
+    "author_project": "https://raja-kumar.github.io/projects/dive-k.html",
+    "OpenReview_forum": "https://openreview.net/forum?id=flE6M5zFL6",
+    "OpenReview_read_limit": "Browser verification prevented forum/review inspection; venue corroborated by author project and arXiv metadata."
+  },
+  "primary": "https://arxiv.org/html/2511.18305v2",
+  "version": "v2, 2026-01-27; first submitted 2025-11-23",
+  "local_pdf": "experiments/runtime/literature_20261025/DiVE_k_ICLR2026_v2.pdf",
+  "pdf_sha256": "4b65de90de2fd320acde48cd5aa00d4284019fd53d4a4a65a9ed2fe7ebe31b90",
+  "actual_read_scope": [
+    "Section 3, equations 1-4 and inference",
+    "Sections 4.1-4.3: setup, Tables 1-7, candidate mining, component and two-stage ablations",
+    "Section 5 limitations",
+    "Appendix A.1.1-A.1.2 implementation, generation settings, prompts and evaluation"
+  ],
+  "not_read": [
+    "Repository implementation",
+    "Full visualizations and all remaining appendices",
+    "OpenReview reviews"
+  ],
+  "method_facts": [
+    "预训练Qwen2.5-VL-7B自行采样20次，按频率取至多5个候选；训练时补入真类、打乱选项，剔除只产生正确单一类别的简单样本。",
+    "GRPO奖励由选项正确性和格式组成；推理仍先产生候选、再重新提问，推理时不补入真类。它不是教师向小学生蒸馏的方法。",
+    "论文分别核查候选召回和候选内选择。随机/文本相似候选弱于自身混淆候选，但不构成任意候选策略上的最优性证明。",
+    "训练使用三张48GB A6000；类别名称和LLM预训练知识可用。四样本训练并非我们的跨域5-way episode支持适配。",
+    "作者将推理内容的事实正确性和图像依据核验列为未来工作。分类收益不直接证明语言解释中的属性实际驱动决策。"
+  ],
+  "connection_to_single_chain": [
+    "“先找混淆，再比较”已有直接先例，不能单独作为创新；此前TSD-KD也已有学生提出比较候选。",
+    "我们需要区分学到教师对support的响应、学到正确新图判断、以及比强标签程序多出的收益。本论文的分阶段诊断支持这种区分，但不解释现有蒸馏交换效应。",
+    "候选名称来自模型知识，不能证明任意新标签和极少support能产生可靠差异。其未来工作边界也不能直接当作我们的已证实失效或新颖性。",
+    "本次仅补充相关工作与机制边界；不引入候选筛选、强化学习、解释生成或新比较头，不改变正在运行的三组对照。",
+    "本链的Qwen教师使用冻结视觉merger平均特征及support岭回归；没有调用语言解码器进行候选比较或生成理由。因此这些实验检验的是该教师接口的迁移效用，不能扩展为对推理型教师能力或语言比较蒸馏的裁决。DiVE-k的组件消融也没有直接检验这种蒸馏接口。"
+  ],
+  "registered_experimental_settings_changed": false,
+  "new_GPU_work": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

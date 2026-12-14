@@ -1,0 +1,78 @@
+{
+  "study": "Matched source CE+KL objective-form control on unchanged unit task scores",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T060733_351499Z_source_shared_label_kd",
+  "pixel_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "source_teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "evidence": "experiments/results/shared_label_critical_comparisons_interpretation_20261024.json",
+  "four_part_card": {
+    "failure": "Undercommon source labels,thecustomdirectionMSE realteacher reduces teacherMSE on50native-wrong/teacher-correct validationallocations versuslabels,but doesnotimprove theircriticalpairMSE and has27versus35correct. Endpoint accounting doesnot identify whether the unusual objective form contributes.",
+    "competing_mechanisms": [
+      "The normalized-directionMSE objective encourages teacher matching without sufficient classification-relevant comparison learning;CE+KL may alterthis balance.",
+      "The remaining acquisition/generalization limit persists under a common classification loss;thecustomMSE alone is insufficient as an explanation.",
+      "An effect ofchangingthelabel objective,teacher binding,or protection ofexistingnative successes can be mistaken fornew useful teacher acquisition."
+    ],
+    "targeted_modification": "Keep originalCLIP,source data,schedule,unit task score,trainablevisualLoRA,optimizer,seeds,presentation budget and finalcheckpoint rule. Replaceonly theobjective family by CEonhardlabels,CE+KLreal,CE+KLwithinclassshuffle. Compareall3newarms andall7archivedbanks with identical fixed source readouts.",
+    "falsifiers_and_limits": [
+      "Improvement overold MSEwithout improvement overmatchednew CElabels and CEshuffle isnot teacher-specificaddedvalue.",
+      "Improved teacher fidelity without useful correction onteacher-only opportunities leaves acquisition-to-usefulness unresolved;do notlaunch a margin loss automatically.",
+      "CE+KL also failing toshow useful correction doesnot disprove allKD,student capacity,or source/target transfer. Same unit normalization remains fixed;this is not a complete conventionalKD recipe replication.",
+      "Finite differences can be inconclusive;old development outcomes and overlappingimages preclude independent confirmation. No targetadaptation automatically follows this source comparison."
+    ]
+  },
+  "source": {
+    "train_images": 2048,
+    "train_classes": 64,
+    "validation_images": 256,
+    "validation_classes": 16,
+    "steps": 512,
+    "way": 5,
+    "support_per_class": 5,
+    "query_per_class": 5,
+    "schedule_seed": 20261029,
+    "derangement_seed": 20261030,
+    "model_seed": 20261023,
+    "dropout_seed": 20261024,
+    "conditions": ["ce_labels", "ce_kd_real", "ce_kd_shuffle"],
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "optimizer": "AdamW",
+    "score_scale": 4,
+    "score_scale_origin": "Fixed4same across allnewarms;common existing teacher score scale in this workspace. Not selected from validation or target outcomes.",
+    "loss": "1000*[CE(4*u(zS),y)+KL(softmax(4*u(zT))||softmax(4*u(zS)))];omitKLonlyfor ce_labels. u isunchanged rowcenter/L2. Temperature1,equal CE/KL coefficients,KLbatchmean,common CE coefficientunchanged.",
+    "score_preprocessing": "Keep theold differentiable full5shot ridge(lambda1),uniform prior.2,supportmean/RMS and rowcenter/L2. Only objective form changes;normalization isnot removed.",
+    "training": "Same originalCLIPViT-B/16,only72existingvisualqkvLoRA parameters(all12blocks,r16,alpha8,scaling2,dropout.25). CoOp,textLoRA,baseweights frozen. SourceFP32 withoutAMP;exact canonicalmixedprecision deployment and checkpointed chunks5 reused.",
+    "checkpoint": "Finalstep512only;no target outcomes or validationcheckpointselection.",
+    "teacher": "Archived rawQwenvisualmean full5shot unit directions from same512tasks;no newteacherfitorforward. Shuffleusesexactold withinclassnonidentity permutations and leaveshardlabels fixed.",
+    "pixels": "Byte-identical archived source train/validation pixels and sourceindices. Noaugments,newimages,promptchangesor targetimages."
+  },
+  "analysis": {
+    "source_tasks": "All128train and96held-source-class development tasks,notnew independentvalidation.",
+    "comparisons": "All3newarms and7oldbanks;primarynewreal-minus-newlabels andnewreal-minus-newshuffle,sourcevalidation separatelyfromtraining. Counts,teacher-only rescues,damage to native successes,all4B/Tcells,teacherMSE,CEandKL,margins. Sameunit source score andsupport-onlyridge.",
+    "statistics": "Paired task results;4000fixed focal-class-group bootstrap draws,seed20261104. Allmethodmeans95percent descriptive intervals;two newreal-minus-newlabels/newshuffle contrasts97.5percent descriptive intervals. Sourceclasses/images overlap across taskcontexts;these are not independent confirmation intervals. Scalarreplay both primary intervals. No gate based only on crossingzero.",
+    "audit": "Baselinefirst10featuresbitexact;checkpointed/plainforwardgradientparity;2updatesallarmsfinite andcanonicalmergereplaybitexact. Independentlysolveall672newsource ridgeheads inprimal form and replayall1568legacycount/MSEcells. Freezeallscoresbeforecorrectnessjoin.",
+    "source_success_interpretation": "Only improvement overbothmatchednewcontrols with usefulteacher-onlycorrections andreportednative-damagecost warrants teacher-specific acquisition followup. Precisionlimitations remain explicit;no automatic broadrejection,step/lr/scale sweepor four-target training."
+  },
+  "budget": {
+    "GPU_count": 1,
+    "GPU_physical_index": 6,
+    "GPU_total_seconds": 2400,
+    "source_stage_seconds": 2400,
+    "GPU_memory_GiB": 2.25,
+    "GPU_process_cap_GiB": 2.75,
+    "minimum_free_GiB": 3.125,
+    "host_RSS_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 180,
+    "CPU_analysis_seconds": 180,
+    "source_fits": 3,
+    "source_smoke_steps_per_arm": 2,
+    "target_fits": 0,
+    "downloads": 0,
+    "boundary": "New separatelyregistered smallfixedsourcecontrol underactive research authorization;not unusedtimefromcompleted25mincheckpointdiagnostic. IncludesallnewGPUsmokes and3fits. No automatic extension or retry."
+  },
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

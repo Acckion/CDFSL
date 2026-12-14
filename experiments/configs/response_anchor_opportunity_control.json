@@ -1,0 +1,21 @@
+{
+  "study": "Matched archived anchor-off/on controls for fixed native/teacher opportunity groups",
+  "contract_run": "experiments/runs/20261022T020246_619235Z_response_anchor_contract",
+  "factorial_run": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+  "status": "protocol_ready_for_registration",
+  "scope": "Outcome-informed addendum after the contract audit;register before opening new no-anchor subgroup predictions.16old100steptasks,notfreshvalidation.",
+  "conditions": ["point_only", "real_response", "anchor_only", "real_response_anchor"],
+  "groups": {
+    "all": "AllU40orE35rows",
+    "native_wrong_teacher_correct": "Fixednative100incorrect,meanof5teacheroriginalprobabilitiescorrect",
+    "native_correct_teacher_wrong": "Fixednative100correct,teachermeanincorrect",
+    "both_correct": "Bothfixedreferencepredictionscorrect",
+    "both_wrong": "Bothfixedreferencepredictionsincorrect"
+  },
+  "contrasts": ["anchor_on-minus-off withrealresponse:real_response_anchor-minus-real_response", "anchor_on-minus-off withoutresponse:anchor_only-minus-point_only", "differenceofthesetwoanchor effects"],
+  "interpretation": "Ifwithout-anchorrealresponsealsofailstocorrectthefixedUopportunities,retentionisnotnecessaryforthatfailure. Ifaddinganchorremovesexistingcorrectionswhileprotectingnativecorrectcases,thetradeoffisactiveinthisfinitecontrolledsetup. Neitherpatternestablishesauniquesemanticmechanism orauthorizesaquerytruthgate.",
+  "truth_scope": "Truthonlydefines evaluation strata AFTER reference functions were fixed;neverfits,targets,gates,samplersorcheckpointselection. The native and teacher defining groups are unchanged across compared models.",
+  "budget": {"CPU_total_seconds":30,"CPU_threads":2,"host_memory_GiB":1,"GPU_seconds":0,"new_fits":0,"new_model_forwards":0,"automatic_extension":false},
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-25",
+  "previous_goal_turn": "progress: shared-support/query free feature table met the fixed approximate acquisition reference, independently verified; no live worker.",
+  "paper": {
+    "title": "Dataset Distillation for Memorized Data: Soft Labels can Leak Held-Out Teacher Knowledge",
+    "authors": ["Freya Behrens", "Lenka Zdeborova"],
+    "venue": "ICLR 2026, verified official proceedings",
+    "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ff16a9219e0e6bc5f30c1ed58262addd-Paper-Conference.pdf",
+    "read_scope": "Section3 notation/setup; Section5.1 pseudo-inverse and identifiability threshold; Section5.3 discussion of soft-label memorization versus functional teacher matching and smallest-probability removal; Section6 limitations; AppendixD.1 metric definition and selected setup. Full proofs, full experiments and author code not audited.",
+    "finding": "In controlled random/structured memorization settings, fitting observed soft labels and recovering a teacher function are different regimes. A linear input-logit map can be identified when the input matrix has sufficient rank. For nonlinear models, memorizing soft labels and functionally matching the teacher can yield different held-out behavior.",
+    "not_transferred_as_theorem": "Their matched teacher/student architectures, random inputs, linear logits and sample-complexity thresholds do not apply to our contextual ridge classifier, different pretrained encoders, repaired CE+KD targets or CDFSL. They explicitly do not analyze regularization/optimization dynamics in realistic deep systems.",
+    "local_inference": "A free feature-table witness should be followed by a restriction to a shared input-conditioned function, with source acquisition and held-out-image behavior measured separately. This is a diagnostic analogy, not their method reproduction or a new learning-theory claim."
+  },
+  "duplicate_checks": [
+    "docs/literature/source_relation_metric_identifiability_20261023.json already records full official SKD.py reading; official full PDF remains403, so no new full-paper reading claim.",
+    "experiments/configs/source_teacher_mapping.json fitted a source CLIP-to-DINO feature predictor with three source-validation regularizers; it did not optimize the current full repaired contextual CE+KD objective.",
+    "docs/literature/source_kd_damage_frame_scope_20261023.json considered orthogonal coordinate repair; an orthogonal map preserves the current visual ridge scores, whereas the present diagnostic permits one shared dense metric change."
+  ],
+  "scope": "No novelty is claimed for a linear map, Mahalanobis metric, class-preserving shuffle or label-only control. The measured question is whether the current source learning gap persists when per-image freedom is removed, and whether acquiring the teacher's image-specific target helps disjoint source validation classes beyond matched controls.",
+  "precision_alternative": "FP32 training versus mixed-precision deployment remains a competing explanation. Reading old stochastic online losses cannot identify an endpoint precision effect; no precision conclusion is drawn and no new visual forward is authorized here.",
+  "new_method_claim": false,
+  "independent_confirmation": false
+}

@@ -1,0 +1,23 @@
+{
+  "study":"support_teacher_probability_feasibility_under_normalized_CLIP_head",
+  "date":"2026-10-20",
+  "teacher_run":"experiments/runs/20261019T184305_859804Z_support_negative_class_distillation",
+  "head_run":"experiments/runs/20261019T191457_477095Z_support_kd_branch_diagnostic",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "head_kinds":["joint","Qwen"],
+  "teacher_kinds":["Qwen","Qwen_flat","Qwen_permuted","CLIP"],
+  "input_scope":"Same8old5way5shot tasks. Read only cached Tnative and first25 Vnative support rows for self-control. Existing teacher soft targets depend on support only. No query rows, labels, gradients, accuracy or outcomes in computation. No new training, weights, neural forward or GPU.",
+  "student":"Original joint CoOp+LoRA with SDR disabled; scale4, unit image features, stored FP16 normalized text values cast FP64 without an extra normalization. Own Qwen-KD head uses exact old full100step model, no checkpoint selection.",
+  "test":"D=4*(I-11^T/5)@T. For strictly positive target p, z=log(p)-mean(log(p)). Minimum preimage x0=pinv(D)@z, rank threshold1e-12 relative. Exact match by some unit512vector exists iff ||x0||<=1 and residual0; fill norm with null(D). This is a known linear-algebra identity, not model or optimizer trainability.",
+  "targets":"For each saved teacher p, test p and actual oldKD objective target .5onehot+.5p. Self-control probabilities use smooth4*unit(Vnative_support)@storedT.T. No hard-onehot exact-feasibility claim; onehot is excluded because finite logits cannot realize it.",
+  "primary":"Strong infeasibility fraction: min preimage norm>1.05 for Qwen-alone and Qwen-mixed targets, each under own learned Qwen-KD head. Native head and other saved teacher targets are descriptive controls, never promoted.",
+  "gate":{"minimum_fraction_each":0.25,"minimum_domains_each_at_fraction":3,"minimum_tasks_both_at_fraction":6,"all_numeric_and_constructive_checks":true},
+  "precision":{"numerical_feasibility_norm_tolerance":1.002,"strong_infeasibility_norm_threshold":1.05,"maximum_centered_logit_residual":1e-10,"maximum_SVD_vs_Gram_norm_error":1e-10,"minimum_nullspace_dimension":507,"rank_relative_threshold":1e-12},
+  "smoke":"Synthetic nonuniform text head: planted preimage norms .5,.99,1.01,2; construct exact unit preimages for feasible cases. Check constant-logit-shift and class-permutation invariance. Real cached support self-predictions must be feasible in all16heads before full teacher analysis.",
+  "statistics":"Fractions per25support first aggregated at task, then equal2tasks/domain and equal4domain macro. This is deterministic feasibility accounting, not a confidence interval for population classification accuracy.",
+  "decision":"Fail stops this fixed output-feasibility explanation. No temperature/head/teacher/projection/source-subset search, no re-opening failed oldKD or auxiliary-image candidates. Pass is prerequisite only, not proof infeasibility harms accuracy or causes historical KD failures.",
+  "budget":{"CPU_threads":2,"CPU_total_stage_wall_seconds":120,"CPU_prepare_max_seconds":40,"CPU_compute_max_seconds":30,"CPU_audit_max_seconds":50,"GPU_seconds":0,"new_training":0,"downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false
+}

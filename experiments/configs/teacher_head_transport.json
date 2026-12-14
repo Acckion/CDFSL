@@ -1,0 +1,45 @@
+{
+  "study": "Exact teacher-head transport control for the observed new-image comparison gap",
+  "date": "2026-10-22",
+  "prior_goal_turn": "progress: completed audited pair retention and a matched-angle privileged repair, locating13E misses at native/challenger comparisons while U execution was mostly successful",
+  "parent": "experiments/runs/20261022T062032_359661Z_decision_function_accessibility",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "pair_result": "experiments/results/decision_pair_retention_20261022.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "tasks": "The same four ep04 development tasks; all E outcomes have been used for exploration. No confirmation claim.",
+  "failure_condition": "The finite teacher-supervised student executes20/22 teacher-proposed native changes on U,but10/23 on E. Existing U-only ridge on teacher mean-log-probabilities loses teacher classifications even with teacher features,so its approximate-fidelity gate does not certify decision competence.",
+  "hypothesis": "Finite image-output constraints may fail to identify the support-dependent teacher class-comparison functions. Provide their actual per-fold affine logits and test whether support anchors identify them in a competent teacher-space control and whether any of this transfers through existing CLIP features.",
+  "competing_explanations": {
+    "coverage": "Adding support anchors restores actual teacher decision functions where U-only transport leaves them underdetermined. This is a teacher-coordinate witness; a CLIP improvement would be additional accessibility evidence,not actual optimizer causality.",
+    "feature_family": "With exact teacher-space recovery,CLIP recovery can still be weaker under this fixed linear mapping. Negative results bound this sample/linear protocol,not all information in CLIP.",
+    "native_score_recalibration": "The same result is achieved from five native logits alone. Extra useful visual content is then not uniquely established.",
+    "probe_failure": "If support-anchored teacher-space recovery is not exact,stop negative information claims and diagnose the probe rather than changing the classifier or regularizer after E outcomes."
+  },
+  "feature_families": ["frozen_CLIP_F", "native_CLIP_F", "native_centered_logits", "teacher_Qwen_V"],
+  "constraints": ["S25", "U40", "S25_U40"],
+  "target": "All five existing teacher heads' class-centered affine logits,concatenated into25columns. Retain the actual historical factor4. This is not the mean of teacher logits and is not equivalent to the previous probability-mean KL objective.",
+  "teacher_function": "Reassemble all five logits,apply a separate softmax to each and average probabilities,exactly as in the actual teacher target. No E teacher features at inference for CLIP families.",
+  "mapping": "Row-L2 normalize CLIP/Qwen features; class-center native logits without row normalization. Fit unregularized minimum-slope-norm affine least squares by thin SVD on centered training rows,with free unpenalized intercept. Fixed numerical rank tolerance=max(shape)*float64eps*largest singular value. Zero regularization is chosen to test exact constraint recovery,not selected by labels.",
+  "teacher_positive_control": "Every original ridge teacher head weight lies in the span of its20support features centered by their mean. The union S25 therefore identifies all five affine functions in teacher coordinates. Require S25 and S25_U40 to reproduce all100teacher probabilities within1e-10 and all historical native-context teacher decisions exactly. This controls decision fidelity,not merely average output agreement.",
+  "metrics": "For all four families and three constraint sets,report U/E teacher KL,per-fold centered-logit MSE,teacher/native-context agreement,and overlap with the six previously lost teacher rescues. Freeze fits and predictions before any accuracy accounting. Report native and fixed unit-logit half fusion;no weight,temperature,rank,family or checkpoint selection.",
+  "limits": [
+    "S25 target logits use teachers constructed from subsets of these same support labels. This is allowed support information but not held-out teacher validation.",
+    "Native CLIP features were adapted on all25support labels. Do not call any S fit cross-validation. Frozen features and native-score controls remain separate.",
+    "U40 uses extra unlabeled target images and teacher outputs;report separately from support-only S25. S25_U40 changes the supervision set compared with neural KD.",
+    "The exact teacher head is a privileged diagnostic positive control. It does not make teacher features free at deployment or establish student-feature realizability.",
+    "Different targets,loss and sample constraints mean any gain is an accessibility witness,not an isolated cause of the actual CoOp/LoRA training failure.",
+    "A fixed linear negative does not establish absent information. A four-task positive does not establish a four-domain method or independent generalization."
+  ],
+  "falsifiers": [
+    "Failure of exact teacher positive control makes negative CLIP conclusions inconclusive.",
+    "If S anchors do not improve useful CLIP comparisons beyond native-score controls,the teacher-coordinate coverage construction has not explained actual missing corrections.",
+    "If only U access produces a benefit,do not claim an original supervised5shot result.",
+    "If decision recovery improves without net correction,transfer fidelity alone is not a complete solution.",
+    "If the old observed-equivalent witness and the new mapping miss different cases,do not conflate them into one established student mechanism."
+  ],
+  "budget": {"CPU_seconds": 180, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_fits": 48, "new_model_forwards": 0, "new_neural_training": 0},
+  "seed": 20261022,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,23 @@
+{
+  "study": "support_subsample_instability_vs_optimizer_seed_ensemble",
+  "date": "2026-10-19",
+  "prior_attempts": ["experiments/runs/20261018T180424_978825Z_support_subbagging"],
+  "pre_query_implementation_correction": "First7.841second support-only smoke compared constructor requires_grad flags with post-training adapter names. Imported configure_trainable changes those flags before fitting. Compare the exact original adaptation_group names instead, then freeze inference parameters. Saved initial/trained tensor and held-logit tolerances remain unchanged. Failed attempt and time preserved inside the same300second budget.",
+  "fold_source": "experiments/runs/20261016T123409_403476Z_frozen_evidence_audit",
+  "seed_source": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "folds": [0, 1, 2],
+  "training_seeds": [0, 1, 2],
+  "primary": "Equal mean of probabilities from three cached4-shot fits, deleting ordinal0/1/2 within each class respectively. Same initialization and optimizer seed. Union is exactly original25support; no extra labeled images.",
+  "controls": ["original full5-shot seed0", "mean accuracy of three full5-shot seeds", "equal probability ensemble of same three full5-shot seeds", "mean accuracy of three4-shot members", "duplicate same4-shot member identity", "three-fold mean logits secondary"],
+  "budget_comparison": "Both primary and full-support seed ensemble use3models,100original steps per model. Subset fits use20images rather than25 per step. All training historical and reported separately; this run only replays saved adapters. No inference-cost saving claimed.",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "gates": {"primary_minus_original_and_seed_ensemble_min_pp": 1.0, "primary_minus_mean_subset_member_min_pp": 0.5, "all_paired_lower_positive": true, "minimum_positive_domains_vs_original": 2, "worst_domain_vs_original_min_pp": -1.0},
+  "statistics": {"bootstrap": 4000, "seed": 2090, "unit": "paired episode within dataset, equal-domain macro;2development tasks per dataset"},
+  "budget": {"GPU_count": 1, "GPU_total_seconds": 300, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_prepare_summary_audit_seconds": 120, "CPU_threads": 2, "batch": 15, "new_fits": 0, "downloads": 0},
+  "target_unlabeled_adaptation": false,
+  "query_label_tuning": false,
+  "limits": ["Subbagging is established; this is a mechanism and headroom diagnostic", "No accuracy guarantee is imported from stability theory", "All8tasks previously viewed, not independent confirmation", "Cannot pool source supportB/C because that adds labeled images", "No fold/weight/temperature/aggregation selection using queries", "Do not expand unless fixed conjunctive gate passes", "Does not directly provide a1-shot method"]
+}

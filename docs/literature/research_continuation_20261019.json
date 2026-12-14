@@ -1,0 +1,323 @@
+{
+  "date": "2026-10-19",
+  "scope": "Focused method reading; not exhaustive novelty clearance",
+  "papers": [
+    {
+      "arxiv": "2604.03316",
+      "title": "When Sinks Help or Hurt",
+      "reading": "ECCV2026 author project; §3.4,§4, AppendixB read",
+      "implication": "Normalization cancellation is explicitly covered; post-normalization gating is not new.",
+      "source_html_sha256": "68d0c38ab0a02c93df92f7fb89c17df2b7e345d19e98898003531d19b6f4e459",
+      "url": "https://arxiv.org/html/2604.03316"
+    },
+    {
+      "arxiv": "2604.00757",
+      "title": "IWP: Token Pruning as Implicit Weight Pruning",
+      "reading": "2026preprint; §3,§4.1, AppendixA read",
+      "implication": "Attention contributions include normalization and value direction; generic magnitude ranking is established.",
+      "source_html_sha256": "d1e4b2ed657b457f6d8f5f9f200df09c19daa408831571755385c9a1e36fed75",
+      "url": "https://arxiv.org/html/2604.00757"
+    },
+    {
+      "arxiv": "2603.22815",
+      "title": "Focus, Don’t Prune: Identifying Instruction-Relevant Regions for Information-Rich Image Understanding",
+      "reading": "CVPR2026; §3.1–3.4 and refinement/evaluation notes read",
+      "implication": "Task-relevant re-encoding and resolution allocation are established. Its ground-truth region training cannot be assumed available here.",
+      "source_html_sha256": "824359a514fe250631c6b6cc7eb913aeea185f6f4d9704e8aaaab6cf5022a415",
+      "url": "https://arxiv.org/html/2603.22815"
+    },
+    {
+      "arxiv": "2603.14882",
+      "title": "LLMind: Bio-inspired Training-free Adaptive Visual Representations",
+      "reading": "CVPR2026Highlight; §3.1–3.2 and §4.1–4.2 read",
+      "implication": "Use pixel-matched controls. Its described semantic feedback uses reference answers; do not apply that procedure to our query labels.",
+      "source_html_sha256": "cdab2e06a0b544bce051bd8773758dac850732342b51eafc9daa1bd63bcc04f2",
+      "url": "https://arxiv.org/html/2603.14882"
+    },
+    {
+      "arxiv": "2607.11007",
+      "title": "TabPFN beyond Tabular Data: Calibration and Accuracy on Multimodal Embeddings",
+      "reading": "2026preprint; abstract and experimental operating-regime summary only",
+      "implication": "DirectTabPFN-on-embeddings already studied; reported accuracy benefit diminishes at lowshot/highdim. No model download or target experiment justified yet.",
+      "source_html_sha256": "933c0114c0082e7878c3f963e8cd73b5907760666994df1a1815f15f7d0d8cff",
+      "url": "https://arxiv.org/html/2607.11007"
+    },
+    {
+      "title": "lp-Norm Multiple Kernel Learning",
+      "year": 2011,
+      "url": "https://jmlr.org/papers/volume12/kloft11a/kloft11a.pdf",
+      "reading": "Section4.4.2 Kernel Normalization, including multiplicative variance and spherical normalization, read directly",
+      "implication": "Support-centered variance normalization is established; scaling changes implicit regularization. Compare balanced kernels against globally rescaled original mixture and normalized single branches. This is a mechanism/control source, not a claim of a new normalization method."
+    },
+    {
+      "title": "Divide, Reweight, and Conquer: A Logit Arithmetic Approach for In-Context Learning",
+      "venue": "EACL2026 long paper",
+      "url": "https://aclanthology.org/2026.eacl-long.11.pdf",
+      "reading": "Sections1,2.1–2.3 read, including equal aggregation and internal cross-validation for CMA-ES weights",
+      "implication": "Separate evidence subsets and combine judgments; subset aggregation is established outsideCDFSL. Our diagnostic fixes equal probability averaging; do not transplant their subset-weight or group-size search to target queries. Unlike ICL, our cached subset models have already been fine-tuned."
+    },
+    {
+      "title": "Improving reproducibility by controlling random seed stability in machine learning based estimation via bagging",
+      "venue": "2026statistics preprint, no conference claim",
+      "url": "https://arxiv.org/html/2604.17694v1",
+      "reading": "Sections1–4 read, including iid uniform seed/bag product draws and variance-over-bags reduction in Theorem3.1. No proof reproduction or classification accuracy theorem claimed.",
+      "implication": "Distinguish data perturbation and optimizer-seed stability; finite sample accuracy is not guaranteed by seed-stability results. Our3fixed overlapping subsets do not satisfy an imported iid random-bag theorem."
+    },
+    {
+      "title": "Feature Bagging Provides Stability",
+      "venue": "ICML2026",
+      "url": "https://proceedings.mlr.press/v306/ma26af.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/ma26af/ma26af.pdf",
+      "source_pdf_sha256": "02e5f1da4b4ff17d9ea6f2f4c425f2bbe954d06efec0a13520fd943143c2ca24",
+      "reading": "Sections1–2.3 and3.1 model assumptions read; no complete theorem proof reproduction",
+      "implication": "Separate instance and feature perturbation axes, with matched randomness. Its linear Gaussian/proportional-asymptotic analysis does not establish accuracy gains for nonlinear5shot CLIP. Arbitrary coordinate dropout is not a semantic comparison rule."
+    },
+    {
+      "title": "Neural Bootstrapper",
+      "venue": "NeurIPS2021, required closest antecedent rather than a new2026paper",
+      "url": "https://papers.neurips.cc/paper_files/paper/2021/file/8abfe8ac9ec214d68541fcb888c0b4c3-Paper.pdf",
+      "reading": "Section2 Random Weight Bootstrapping/GBS and Section3.1 bootstrap feature injection/algorithms read directly",
+      "implication": "Positive-weight resampling retaining all observations already exists. Its amortized generator is NOT being implemented. A potential omission/coverage mechanism must be established before considering such an intervention."
+    },
+    {
+      "title": "On the optimality of antithetic randomization for cross-validation",
+      "venue": "August2026statistics preprint, no acceptance verified",
+      "url": "https://arxiv.org/html/2608.08089v1",
+      "reading": "Sections1,2.1–2.3 and opening3 MSE decomposition read; no theorem proof verification",
+      "implication": "Coupling perturbations can change randomization variance while retaining marginals. Independent train/test construction assumes Gaussian sufficient statistics and known/consistent noise variance; adding noise to5CLIP supports does NOT supply an independent audit."
+    },
+    {
+      "title": "When Does Dynamic Ensembling Pay Off? Diagnosing Regionwise Gains in Regression under Distribution Shift",
+      "venue": "August2026preprint, no conference acceptance verified",
+      "url": "https://arxiv.org/html/2608.18330v1",
+      "reading": "Sections1–2 setup and Sections5–6 mechanism/probe size/validation rules read directly; source protocol uses512target probe labels with separate diagnostic/combiner/gate roles",
+      "implication": "Generic diversity and local competence are distinct; their tested128–256probe-label transition is not a universal theorem. Its labeled-probe selector cannot be copied as a25label episode guarantee."
+    },
+    {
+      "title": "K-Nearest Oracles Borderline Dynamic Classifier Ensemble Selection",
+      "venue": "2018primary preprint / IJCNN-era work; used as nearest antecedent, not recent2026publication",
+      "url": "https://arxiv.org/pdf/1804.06943",
+      "reading": "Abstract, introduction, SectionsII–IV.A including validation-DSEL competence and preserving classes in a shrinking neighborhood read",
+      "implication": "Local classifier selection and preserving competing class evidence already exist. Our possible training-exposure rule must not be claimed as inventing query-specific ensembles or class-balanced neighborhoods; available25labels cannot silently supply their independentDSEL."
+    }
+  ],
+  "completed": [
+    "experiments/results/functional_transport_20261019.json",
+    "experiments/results/same_support_ensemble_20261019.json",
+    "experiments/results/resolution_information_20261019.json",
+    "experiments/results/independent_visual_evidence_20261019.json",
+    "experiments/results/task_scale_diagnostic_20261019.json",
+    "experiments/results/support_subbagging_20261019.json",
+    "experiments/results/support_subbagging_readout_control_20261019.json",
+    "experiments/results/support_subbagging_confirmation_20261019.json",
+    "experiments/results/support_reference_omission_20261019.json",
+    "experiments/results/support_reference_replication_20261019.json",
+    "experiments/results/reference_pair_selection_20261019.json",
+    "experiments/results/attention_mode_diagnostic_20261019.json",
+    "experiments/results/adaptation_order_diagnostic_20261019.json",
+    "experiments/results/tangent_information_20261019.json",
+    "experiments/results/output_coupling_20261019.json",
+    "experiments/results/class_scope_diagnostic_20261019.json",
+    "experiments/results/spatial_statistics_20261019.json",
+    "experiments/results/mdt_operator_contract_20261019.json",
+    "experiments/results/relation_attraction_diagnostic_20261019.json",
+    "experiments/results/relation_parameter_gradient_20261019.json",
+    "experiments/results/multiimage_support_capability_20261019.json",
+    "experiments/results/source_value_projection_20261019.json",
+    "experiments/results/support_view_augmentation_20261019.json",
+    "experiments/results/source_donor_influence_20261019.json",
+    "experiments/results/support_gradient_noise_20261019.json",
+    "experiments/results/optimizer_direction_20261019.json"
+  ],
+  "active_diagnostic": null,
+  "protocol": "No query answers for adaptation; fixed gates; no tuning based on target outcomes.",
+  "additional_overlap_checks": [
+    {
+      "title": "RCLIP: Residual logits adaptation of CLIP for few-shot learning",
+      "url": "https://www.sciencedirect.com/science/article/pii/S095070512601573X",
+      "reading": "Publisher abstract/search primary only; not a full-paper claim",
+      "overlap": "CLIP plus DINOv2 and per-instance fusion already exists. Current DINOv3 benchmark is a headroom diagnostic, not a novel fusion method."
+    },
+    {
+      "title": "Take a Peek: Efficient Encoder Adaptation for Few-Shot Semantic Segmentation via LoRA",
+      "venue": "Pattern Recognition Letters2026, arXivv2 June3; initial2025",
+      "url": "https://arxiv.org/html/2512.10521v2",
+      "reading": "Sections2.1–2.2/Algorithm1 and3.4–3.7 read directly. Support perturbation uses partial mask deletion, not replacement ofsupportimages. 1-shot replication yields marginal unstable gains; reported best iteration is not a target-query selection policy we can adopt.",
+      "overlap": "LOO context substitution with LoRA encoder adaptation exists. Pseudoquery masks supervise backbone updates, so exclusion from contextual support is NOT independent model-fitting holdout. Dense masks and an episodically pretrained decoder are extra supervision unavailable here."
+    },
+    {
+      "title": "LoRA-Ensemble: Efficient Uncertainty Modelling for Self-attention Networks",
+      "venue": "TMLR2026 per officialrepository; initial arXiv2024",
+      "url": "https://github.com/prs-eth/LoRA-Ensemble",
+      "reading": "Official README plus arXivv3 Sections1–2 and4 read directly. arXivv3 isDec2024; repository lists TMLR2026, do not conflate this with a newly introduced2026algorithm.",
+      "overlap": "Shared backbone, separate low-rank attention adapters and averaging already exist, with functional disagreement/JSD and weight spectral diversity analysis. Their randomness/diversity analysis does not establish that3random seeds suffice to capture support-selection uncertainty in5-shot CLIP. No novelty claim for adapter sharing, averaging, disagreement or general sample resampling.",
+      "paper_url": "https://arxiv.org/html/2405.14438v3"
+    },
+    {
+      "title": "Stable-LoRA: Stabilizing Feature Learning of Low-Rank Adaptation",
+      "venue": "ICLR2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/2962d47082d07cd6e28272ab471e0526-Paper-Conference.pdf",
+      "reading": "Abstract, Sections1–2.4 including exact Definition1, and opening3 read. Remaining analysis/algorithm unreviewed.",
+      "overlap": "Feature-learning stability refers to output-update scaling with model width, not robustness to changing support instances. Do not infer that its shrinkage addresses our empirically observed support dependence."
+    },
+    {
+      "title": "Dynamic ensemble selection via optimization of competence regions",
+      "venue": "Applied Soft Computing2026",
+      "url": "https://www.sciencedirect.com/science/article/pii/S1568494626008732",
+      "reading": "Publisher abstract only; no full method claim",
+      "overlap": "Dynamic selection by query neighborhoods and multi-criteria competence is established. No novelty claim for selecting different models for differentqueries."
+    },
+    {
+      "title": "Thermometer of Thoughts: Enhancing LLM's Exploration via Attention Temperature Modulation",
+      "venue": "ACL2026",
+      "url": "https://aclanthology.org/2026.acl-long.200.pdf",
+      "reading": "Direct PDF Sections3.1-3.3; official abstract/metadata. Not a full-paper reading claim.",
+      "transfer": "Internal attention temperature changes processing before output probabilities; output-logit calibration is not the same operation.",
+      "limit": "LLM reasoning and difficulty-aware aggregation are not evidence of CDFSL gains. Our channel-entropy selector is not this paper's attention entropy."
+    },
+    {
+      "title": "APE: Faster and Longer Context-Augmented Generation via Adaptive Parallel Encoding",
+      "url": "https://arxiv.org/html/2502.05431v2",
+      "reading": "Direct Sections3.2 and4.1-4.3; initially2025, not claimed a new2026paper.",
+      "transfer": "Identify the precise internal distribution mismatch and then test a targeted inference change against the original computation.",
+      "limit": "Their duplicated KV states and parallel context encoding are absent here. General temperature changes/matching are established, not a novelty claim."
+    },
+    {
+      "title": "Optimal Attention Temperature Enhances In-Context Learning under Distribution Shift",
+      "url": "https://arxiv.org/html/2511.01292v1",
+      "reading": "Direct Sections3.1-3.4 and opening4.1, casesII/III in4.2, opening4.3; initial2025 preprint, acceptance unverified.",
+      "transfer": "Attention temperature can affect effective estimation under distribution shift.",
+      "limit": "The analyzed model is linearized softmax without MLP under high-dimensional Gaussian assumptions. Its theory does not prove that restoring a train-only CLIP perturbation improves classification."
+    },
+    {
+      "title": "Bootstrap Your Own Classifier: Your Pretrained Vision Models are Secretly Strong Continual Learners",
+      "venue": "CVPR2026 Findings, not main conference",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026F/papers/Gong_Bootstrap_Your_Own_Classifier_Your_Pretrained_Vision_Models_are_Secretly_CVPRF_2026_paper.pdf",
+      "pdf_sha256": "c8fe1a7af7f91d8f46237d870723716aaa780cddf0234608a4641099605e305f",
+      "reading": "Direct local PDF text: abstract, introduction and3.1-3.2 prototype-initialization/EMA discussion. Not a full-paper reading claim.",
+      "finding": "Random classifier initialization can cause backbone compensation. They initialize class weights from original-backbone prototypes and use EMA/calibration for sequential drift.",
+      "transfer_limit": "Our text classifier is pretrained, not random; source tasks reset rather than accumulate. Their result does not prove early visual updates harm5-shotCLIP. Prototype initialization, coherent head/backbone initialization and EMA already exist."
+    },
+    {
+      "title": "Loss Smoothing for Stable Adaptation Under Distribution Shift",
+      "venue": "July2026 arXiv preprint; acceptance unverified",
+      "url": "https://arxiv.org/html/2607.00634v1",
+      "reading": "Direct Sections1-3,5.3,Discussion/Limitations andAppendixB including matched-duration replay and table2. Not a full-paper reading claim.",
+      "finding": "Compare objective-transition paths, not just final losses. Their vision experiment retains the1000-way ImageNet head and uses ImageNet replay with a new345-way DomainNet head; matched-duration controls isolate the path.",
+      "transfer_limit": "We do not have CLIP pretraining images/captions/objective. miniImageNet cross-entropy is not a reconstruction ofCLIP pretraining. No replay/distillation or smoothing reproduction claimed. Borrow only the matched-path diagnostic logic. Objective interpolation and warm-up are established."
+    },
+    {
+      "title": "Fine-Tuning can Distort Pretrained Features and Underperform Out-of-Distribution",
+      "venue": "ICLR2022",
+      "url": "https://arxiv.org/pdf/2202.10054",
+      "reading": "Direct setup and theory introduction/3.1,LP-FT discussion,AppendixB.3-B.4 feature-distortion andCLIP ablations. Historical closest antecedent, not presented as new2026 work.",
+      "finding": "Classifier initialization and coupled feature updates matter; linear-probing-then-fine-tuning already addresses part of this issue and includesCLIP models.",
+      "transfer_limit": "Their linear overparameterized OOD setting differs from same-domain support/query sampled in CDFSL. We must not call delayed visual updates a new general fine-tuning principle."
+    },
+    {
+      "title": "Few-Shot Hybrid Incremental Learning: Continually Learning under Data Scarcity and Task Uncertainty",
+      "venue": "CVPR2026 main",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Li_Few-Shot_Hybrid_Incremental_LearningContinually_Learning_under_Data_Scarcity_and_Task_CVPR_2026_paper.pdf",
+      "pdf_sha256": "96dcc0aa9611aa45b625107db45e098a736aa1aa11549e0b9a3b64b20bd8bffa",
+      "reading": "Abstract, introduction and opening3.2 distribution-detection/expert-reuse discussion. Only these portions reviewed.",
+      "finding": "Meta-trained distribution detectors decide expert reuse/expansion; self-expanding prototypes handle sequential domain/task changes.",
+      "transfer_limit": "Meta-training/base supervision and sequential tasks are extra conditions. Does not justify adding an untrained gate on25support or silently carrying state across our episodes. Not selected for this diagnostic."
+    },
+    {
+      "date": "2026-10-19",
+      "timing": "Read while development training was running, before inspecting query outcomes. No numeric gate or schedule changes.",
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "venue": "CVPR2026 main",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Mind_the_Discriminability_Trap_in_Source-Free_Cross-domain_Few-shot_Learning_CVPR_2026_paper.pdf",
+      "pdf_sha256": "c2526d3e1d56ab1ad640fee51b02d0b4c4791537964abce6748bb85a0b9c29b8",
+      "reading": "Direct accepted CVPR PDF Sections4.2.2,4.3.1-4.3.2,4.4 and5.2-5.3, specifically Eq11. Earlier local reading record covered4.1-4.3 and overview;5.3 was verified now.",
+      "critical_overlap": "Section5.3 explicitly restricts visual learning during early epochs with Lad/Lra, removes those terms later and permits visual learning. Relationship alignment gradually adds text-relationship information. Early cross-modal priority followed by visual release is already in this exact CDFSL literature.",
+      "difference_is_not_yet_contribution": "Our gradient-None pause prevents all imageLoRA updates, whereas SVL constrains discriminability within joint visual/cross-modal optimization; these are not identical interventions. Equal80update timing controls are diagnostic safeguards, not by themselves a new mechanism or method.",
+      "reclassification": "Current prefix/tail/spread run is a bounded baseline/control diagnosis of an established training principle. Do not claim a new warm-up idea or independent discovery. Complete ongoing comparisons and audit, interpret fixed gates unchanged.",
+      "continuation_limit": "Even a numeric development pass alone does not establish a paper contribution. Before conditional extraGPU work reassess whether a meaningful distinct mechanism is being tested rather than confirming only a known schedule. No query-selected new pause/control promotion."
+    },
+    {
+      "title": "The Geometry of Updates: Fisher Alignment at Vocabulary Scale",
+      "venue": "ICML2026",
+      "url": "https://proceedings.mlr.press/v306/sweeney26b.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/sweeney26b/sweeney26b.pdf",
+      "pdf_sha256": "8f48bb570d41a81ee9d382764c78eee314c35c50ade8fe68648cc6b15e6bc8b9",
+      "reading": "Direct acceptedPDF Sections1-4.2, especially exact Kronecker identity and explicit shared-parameter caveat. Not a full64page/appendix reading claim.",
+      "transfer": "Measure content together with output sensitivity, and test their coupling rather than assume activation similarity determines functional similarity.",
+      "limit": "Paper compares loss-gradient second moments/Fisher and needs shared output/error geometry; our centered-logit Jacobian tracekernel is NOT its Fisher cosine. Query labels are unavailable. Generic shared-token gradients are sums of Kronecker terms, so collapsing them without proof would be wrong."
+    },
+    {
+      "title": "Delving into Spectral Clustering with Vision-Language Representations",
+      "venue": "ICLR2026; accepted metadata verified; method read in arXivv1",
+      "url": "https://arxiv.org/html/2602.09586v1",
+      "reading": "Direct Sections2,3.1 includingEq7-8 and introductory limits; not a full-paper claim.",
+      "overlap": "CLIP gradient-inspired affinity and multiplying visual proximity with semantic overlap already exist. Their proxy is logsumexp over positive-noun text embeddings, with kernel proportional to visualdot times probabilitydot.",
+      "difference_to_test": "Probe actual final-attention internal Jacobian, not only a proxy over globalF. Include original5class probability-product proxy as a strong access-matched control, without claiming to reproduce positive-noun retrieval or transductive spectral clustering."
+    },
+    {
+      "title": "No Train, all Gain: Self-Supervised Gradients Improve Deep Frozen Representations",
+      "venue": "NeurIPS2024",
+      "url": "https://papers.neurips.cc/paper_files/paper/2024/file/1bf4cad47f5a54c98fbe7d10516ebf77-Paper-Conference.pdf",
+      "reading": "Direct relatedwork andSections4.1-4.2, especially gradientfeature concatenation, randomprojection/PCA andKLuniform objective; not a full-paper claim.",
+      "overlap": "Gradientfeature augmentation and combining it with output embeddings already tested, includingCLIP. Not a new general principle.",
+      "difference_to_test": "Use allcentered classlogit sensitivities and exact lastV factorization; compare against entropy-gradient feature kernel using same activations, no randomprojection/PCA/extra data or augmentations. This entropycontrol is inspired, not a FUNGI table reproduction."
+    },
+    {
+      "title": "ProKeR: A Kernel Perspective on Few-Shot Adaptation of Large Vision-Language Models",
+      "venue": "CVPR2025",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Bendou_ProKeR_A_Kernel_Perspective_on_Few-Shot_Adaptation_of_Large_Vision-Language_CVPR_2025_paper.pdf",
+      "reading": "DirectacceptedPDFSection3.5Eq12-14; frameworkparagraph alsoinspected.",
+      "overlap": "Explicitly introduces separablematrix kernelk(x,x')B andchoosesB=I as a simpleeffective option. Vectorvalued outputkernels inCLIPfewshot already exist.",
+      "limit": "Theirproximalreadout retainsCLIPprior andother kernelsettings; oursamecachediagnostic doesnot reproduce or claim todefeatProKeR. FixedB versussample-dependentcoupling is the narrowtest."
+    },
+    {
+      "title": "Kernels for Vector-Valued Functions: A Review",
+      "venue": "FoundationsandTrendsinMachineLearning2012; historicalfoundations, not a new2026paper",
+      "url": "https://arxiv.org/pdf/1106.6251",
+      "pdf_sha256": "9f613f58a419cee502f9b90ec30f0611a42a20cd59037c3c09360e295e167441",
+      "reading": "DirectSections3.2-3.3: blockkernels, representertheorem andmultivariateGPprediction; separablekernel structure fromProKeRcrosschecked.",
+      "overlap": "Multioutputridge, outputcorrelations andnonseparablekernels are established."
+    },
+    {
+      "title": "A Fast, Well-Founded Approximation to the Empirical Neural Tangent Kernel",
+      "url": "https://arxiv.org/pdf/2206.12543",
+      "pdf_sha256": "bf09fc147a9089a01c87bc12538eadfbda353b09a18632535d8fabe757b401e1",
+      "reading": "DirectSections3andopening4.1: sumoflogits, randomreadout intuition andwidth/initialization assumptions; theoreticalstatement not independentlyproved.",
+      "overlap": "Approximate scalarNTKs andfullmultioutputNTKs alreadycompared. TheirsumpNTKisnotourpreviouscenteredtrace approximation.",
+      "limit": "PretrainedCLIPtextheads are not i.i.d.random readouts; do not import convergencebounds asguarantees or claim everyapproximationfails."
+    },
+    {
+      "title": "NeuralTangents empirical_ntk_fn officialdocumentation",
+      "url": "https://neural-tangents.readthedocs.io/en/latest/_autosummary/neural_tangents.empirical_ntk_fn.html",
+      "reading": "Directtrace_axes/diagonal_axes discussion including identitycovariance assumption and finitewidth caveat.",
+      "limit": "Documented approximationcondition motivateschecking, not an empiricalfailure claim."
+    }
+  ],
+  "research_state": "Completed audited fixed1024 same-forward training control: B/C68->69.75, CI[0,3.5], EuroSAT RGB-2, gatefailed; independent episodes300/301 correctly skipped. Separate2026TopoCL-inspired class-pair Euler-source diagnostic:200episodes primary85.60 vsF95.56, true-vs-shuffled+.16 CIcross0, allgatesfailed, no targets/GPU. No robust4domain gain or major novel mechanism yet; goal active.",
+  "confirmation": {
+    "episode_ids": [
+      100,
+      101
+    ],
+    "formal_fits": 48,
+    "GPU_max_seconds": 2700,
+    "aggregation": "fixed3member equal probabilities",
+    "training": "100steps unchanged",
+    "purpose": "New assignments after pilot gate; same image pool, not independent patient/image holdout"
+  },
+  "posthoc_diagnostics": [
+    "experiments/results/support_subbagging_ambiguity_20261019.json",
+    "experiments/results/support_subbagging_readout_control_20261019.json"
+  ],
+  "new_literature_followup": [
+    "docs/literature/cross_field_comparison_followup_20261019.json",
+    "docs/literature/class_pair_connectivity_20261019.json"
+  ],
+  "mdt_code_operator_followup": {
+    "source_commit": "dcfeba5a849d061c87bc4feda6bf76a992927c24",
+    "operator_result": "experiments/results/mdt_operator_contract_20261019.json",
+    "support_probe": "experiments/results/relation_attraction_diagnostic_20261019.json",
+    "scope": "Visualselftarget probe only, not augmented/temporallymixed/texttarget MDTtraining. MDTalreadyintentionallysuppressesdiscriminability early; cannotcallcontraction itself a newlydiscoveredflaw. JointbaselinehasnoMDTloss."
+  },
+  "pending_research_question": "Both fixed numerical-training candidate and class-pair Euler descriptor stopped. Seek a new specific failure of the unchanged joint baseline with genuinely additional evidence; do not restart support-weighting/score-fusion/topology-threshold or Qwen-context sweeps. Recent HERA/MIOH/IC-VCO reading highlights supervision density, reliable measurement versus integration, and controlled counterfactual comparison. Need an explicit measurable mechanism and ready capability before another target run; no run queued."
+}

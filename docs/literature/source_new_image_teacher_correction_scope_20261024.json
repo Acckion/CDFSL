@@ -1,0 +1,61 @@
+{
+  "date": "2026-10-24",
+  "purpose": "Interpret the completed fixed-model new-image result before selecting another teacher intervention. No new training selected.",
+  "new_reading": [
+    {
+      "title": "Triage knowledge distillation for speaker verification",
+      "primary": "https://arxiv.org/html/2601.14699v1",
+      "metadata": "https://arxiv.org/abs/2601.14699",
+      "venue_scope": "January2026v1;arXiv author comments report ICASSP2026 acceptance,official proceedings not independently checked.",
+      "actually_read": "Mainsections1-5,Eq1-17,Table2component ablations. No code reproduction.",
+      "method": "Splits posterior into target,confusable non-target,and background masses. Matches coarse masses plus conditional confusable distribution;drops background and schedules its cumulative cutoff.",
+      "transfer_boundary": "Speaker classifier posterior transfer is relevant prior art for selective relation KD. It does not establish which parts of an episodic five-shot teacher are reusable with new supports. Only four non-target classes exist here,so a large-class long-tail rationale is not established.",
+      "implementation_caveat": "PrintedEq10 thresholds raw non-target probabilities,while tau starts at1. Positive target mass makes that threshold infeasible. Verify intended conditional normalization/code before implementation;do not silently repair and call it a faithful reproduction.",
+      "new_method_selected": false
+    },
+    {
+      "title": "Trust the Uncertain Teacher: Distilling Dark Knowledge via Calibrated Uncertainty",
+      "primary": "https://arxiv.org/html/2602.12687v1",
+      "venue_scope": "February2026v1 read directly. ACL landing/PDF access failed;no independently verified acceptance claim.",
+      "actually_read": "Mainsections1-3,4.1/Table1,AppendixA.1-A.3,K. Not a full experiment/code audit.",
+      "method": "Fine-tunes teacher with CE,focal and difficulty-gated entropy reward;then moves a bounded amount of erroneous top1 probability to the true class before studentKD.",
+      "transfer_boundary": "Ground-truth dependent target repair is usable on source training labels,not target query labels. Teacher retraining and wrong-top1 correction are existing approaches. Our new-image losses also occur when the teacher is correct,so those losses are not explained by an erroneous validation teacher top1 alone.",
+      "theorem_scope": "Our mathematical reading:Appendix uniqueness proof assumes linear constraints. MainR1also bounds entropy above,a generally nonconvex constraint,so the proof does not by itself establish uniqueness for the full printed problem. Empirical method claims are separate.",
+      "new_method_selected": false
+    }
+  ],
+  "rereading_not_new_paper": {
+    "title": "Consistently Informative Soft-Label Temperature for Knowledge Distillation",
+    "primary": "https://arxiv.org/html/2605.20357v1",
+    "prior_record": "docs/literature/kd_control_invariants_20261020.json",
+    "scope": "Recheckedsections3-4andAppendixA. Already read20October;do not count as another new paper. Per-sample temperatures/confidence weighting are prior art."
+  },
+  "own_evidence_scope": {
+    "completed_study": "experiments/results/source_new_image_evaluation_interpretation_20261024.json",
+    "all_eight_cells": "experiments/results/source_new_image_all_cell_contributions_20261024.json",
+    "old_target_geometry": "experiments/results/source_ce_kl_target_geometry_20261024.json",
+    "concrete_failure": "UniformB0L1T1:teacher and CElabels correct,native wrong. RealKD retains427/524 successes versus shuffle470/524;similar831/1053 versus shuffle925/1053. These are contextual allocations,not independent images.",
+    "acquisition_opportunity": "B0L0T1 now117unique uniform/212unique similar query images. RealKD has52/210 and110/505 correct allocations;self22/210,69/505;shuffle39/210,84/505. Useful corrections coexist with losses. Real-versus-shuffle conditional intervals are exploratory/unadjusted;do not promote a subset to the primary.",
+    "not_a_causal_proof": "These cells use query truth for retrospective diagnosis only. New-image teacher correctness does not prove the cause of a loss during source training. All students change the visual features and refit a support-only readout;there is no isolated causal mediation measurement.",
+    "exact_objective_reused": "EqualCE+KL has parameter-dependent part2*CE((onehot(y)+q_teacher)/2,p_student). Since teacher probabilities are positive,the mixed distribution ranks y first even for a teacher top1 error. Existing registered geometry audit confirms all12800source training allocations have a feasible correctly ranked normalized score. This is a pointwise statement,not a guarantee of joint neural optimization or new-image generalization.",
+    "implication": "A claim that the current CE+KL simply demands the wrong class is insufficient. Candidate explanations must involve shared-parameter learning,distributional calibration/generalization,and/or the support-fitted readout. A teacher-correct validation subset does not separate these."
+  },
+  "prospective_mechanism_card": {
+    "status": "Hypothesis framework only;not an accepted idea,registered finite intervention,or novelty claim.",
+    "specific_failure": "Image-bound teacher supervision gains some new-image corrections but loses source-label repairs,including when the validation teacher predicts correctly.",
+    "competing_explanations": [
+      "Image-specific teacher confidence transfers task/support-specific difficulty that interferes with useful supervised repairs,while some conditional class relations help.",
+      "Conditional non-target relations or their image binding are themselves unhelpful under this fixed source model;confidence is not the sufficient explanation.",
+      "Shared representation optimization and the support-trained readout cause the tradeoff;confidence/conditional target statistics alone will not account for it."
+    ],
+    "diagnostic_control_if_selected": "An eventual2x2source control could independently bind teacher true-class mass and conditional non-target distribution to the original image or its same-class donor. Existing real and full-row-shuffle arms are two corners,not a complete decomposition. Two missing corners would be causal controls,not a novelKD method.",
+    "essential_invariants": "Keep hard source labels,support/query draws,source presentations,student normalization,optimizer,seeds and finalcheckpoint unchanged. Hybrids generally leave the fixed-norm teacher-logit manifold;do not recenter/renormalize them and pretend mass/relations remain isolated. Explicitly audit that limitation before any fit. Matching source marginals doesnot match all gradient geometry.",
+    "falsifier": "If changing confidence binding while retaining conditional relations fails to reduce the prespecified repair losses,and conditional-binding effects persist under matched confidence,confidence binding is insufficient as the claimed cause. BroadKD remains unresolved. Prediction differences/CIcrossingzero alone cannot establish absence.",
+    "required_before_any_new_fit": "Audit the actual archived teacher targets and control invariants;state expected finite classification pattern and resource budget. The completed4096image pool is now development for any newly designed intervention;reserve source test classes and untouched target confirmation."
+  },
+  "new_GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

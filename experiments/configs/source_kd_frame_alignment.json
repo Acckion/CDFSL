@@ -1,0 +1,37 @@
+{
+  "study": "source_only_orthogonal_frame_diagnostic_after_visual_relation_KD",
+  "date": "2026-10-23",
+  "parent_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "registration_scope": "Exploratory after complete80task KD outcomes and fixed-readout damage accounting; before Procrustes frame metrics or rotated text outcomes. No fresh confirmation claim.",
+  "four_part_card": {
+    "specific_failure": "Actual source visual relation KD improves frozen visual ridge but weakens initial text classification and final joint adaptation. Only11of411brokenbaselinecorrect decisions are recoverable by the tested final visual ridge;this limits a final-text-head-only explanation but not an early readout/feature coupling explanation.",
+    "competing_mechanisms": [
+      "A global coordinate component of source visual changes reduces compatibility with the unchanged pretrained text tower,although visual geometry contains useful information. Head/feature incompatibility could later affect adaptation,but the current test does not observe that trajectory.",
+      "Non-rigid changes to visual geometry dominate; a source-only common orthogonal rotation cannot restore initial text behavior on new target images.",
+      "A source-fitted rotation repairs source coordinates but fails to transport to novel classes or target domains.",
+      "CPU text reconstruction differs numerically from archived GPU-autocast logits;any classification change must be separated from this implementation discrepancy."
+    ],
+    "targeted_diagnostic": "For real and shuffle separately,fit R=argmin_R||Ysource_train R-Xoriginal_source_train||F with RtransposeR=I,using all2048source train unit image descriptors only. One uncentered orthogonal Procrustes map per arm;no labels,translation,scale,hyperparameters or target data. Apply fixed R to source validation and cached frozen target features. Use exactly the existing a photo of a class-name period initial text prompts.",
+    "falsifiers": [
+      "Source-frame fit without heldout source/target coordinate improvement does not demonstrate transportable frame correction.",
+      "Geometry-preserving rotation without initial text improvement does not support a sufficient frame-only explanation of the initial text deficit.",
+      "Initial text recovery is not final joint accuracy recovery,additional knowledge acquisition or a qualified new method.",
+      "Any invariance failure or material CPU/GPU reconstruction discrepancy invalidates an exact-interface claim. Preserve all discrepancies;never silently replace archived original outputs."
+    ]
+  },
+  "source_fit": "Source train2048only;original and KD descriptors unit-normalized in float64;SVD of YtransposeX gives R=UVtranspose. No centering or scale adjustment.",
+  "controls": "Identity on original descriptors;unrotated real/shuffle versus rotated versions;source validation256disjointclasses;all80oldtargettasks. Whole-task visual Gram invariance and source heldout teacher-relation loss invariance audited numerically. Orthogonal transformations preserve the fixed centered/RMS ridge scores algebraically;this unit computes no new ridge fit.",
+  "CPU_text_forward": "Official same-hash CLIP text weights in FP32 CPU,with input token embeddings rounded through FP16 to reflect initial CoOp token storage. No learned text adapters at initialization because LoRA B is zero and context is fixed a photo of a. Smoke on allfour ep00 tasks before other outcomes. Compare cosine scores to archived initial_logits divided by original logit_scale. Record score errors and argmax discrepancies across all100rows;do not overwrite GPU outputs.",
+  "numerical_scope_gate": "If maximum unrotated cosine-score reconstruction error exceeds0.002 in any smoke arm/task,stop rotated target text classification accounting as an interface mismatch. This tolerance was frozen before CPU forward;passing is approximate,not bitexact reproduction. Report all remaining argmax discrepancies. Source coordinate/invariance metrics remain separately interpretable.",
+  "statistics": "All80tasks;fixed per-domain and mean descriptive accuracy,correction/breakage and per-task counts. No outcome-selected alpha,rotation blend,head,warmup,threshold,checkpoint or bootstrap comparison.",
+  "CPU_seconds": 180,
+  "CPU_threads": 2,
+  "GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_orthogonal_source_fits": 2,
+  "new_classifier_fits": 0,
+  "target_query_label_fitting": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

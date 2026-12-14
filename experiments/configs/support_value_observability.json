@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-23",
+  "study": "Honest frozen-support profiles, candidate coverage and receiver-relative value",
+  "feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "value_result": "experiments/results/reference_conditional_value_20261023.json",
+  "predictive_result": "experiments/results/teacher_mean_predictive_20261023.json",
+  "literature": "docs/literature/support_value_observability_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "A source-only score-risk estimator overpredicts rescue on the15oldtargettasks. Teacher-support accuracy shifts are observable,but they do not automatically predict the incremental value of a particular receiver/fusion action.",
+    "competing_mechanisms": "Support may estimate teacher accuracy but not relative correction;frozen support-value may transfer only to a matched frozen receiver;aggregation and receiver replacement may change the estimand;candidate pairs may omit truth even when conditional two-class evidence is meaningful. Few held-support changes can also leave the needed profile underobserved.",
+    "targeted_diagnostic": "Use honest balanced4shot frozen CLIP/Qwen held-support predictions to construct profiles. Before joining query outcomes,freeze teacher accuracy,frozen correction counts and candidate-role likelihood ratios. Compare profiles to matched4shothead query behavior,then full-frozen/ensemble and joint CoOp+LoRA receivers. Decompose correction value into paircoverage andwithinpair preference. No learnedgate,thresholdsearch orstudenttraining.",
+    "falsifiers_and_scope": "If support identifies only teacher accuracy or pooled domain effects,do not claim query-level incremental-value identification. If a role score has no advantage over task-only or shuffled-role references,its deployability remains unproved;finite imprecision doesnot reject allsupport signals. A frozen proxy is not heldoutvalidation of adaptednative. If truth lies outside bothcandidateactions,accept/revert cannotfix thatcase. This is a scoped action-family limit,not impossibility of allteacherlearning."
+  },
+  "cohorts": {
+    "primary_anchor": "Same15oldtasks/E525 from previous value diagnostic;exactteacher/native/fusion replay required.",
+    "expanded_development": "All80existingep0-19tasks,75queries each,total6000queryassignments. Explicit DEVELOPMENT extension,not confirmation. Native andteacher herefitonlyS25;U/Etrainingofotherhistoricalstudentsisnotbeingassessed."
+  },
+  "heads": "Frozenunitfeatures;fivefolds holdone/class,train20 withtraining-only origin/RMS,ridge.8,uniformprior.2,factor4. Frozenfullreceiveruses25support,sameformula. Qwenteacherdeploymentmeansfiveprobabilityvectors. ImportedjointbaselinecontainsCoOp/LoRA/SDR;SDRoff here.",
+  "support_profiles": "Eachsupport image is evaluated only by the one teacher/frozenreceiverfold that excludesit. Recordteacher5wayaccuracy,frozenaccuracy,changes/rescues/breaks/outsidepair,netgain/25. Zero conditional denominators remainmissing;no inventedriskestimate.",
+  "receiver_paths": ["matched_heads", "fixedbase_heads", "frozen_ensemble", "joint_native"],
+  "receiver_scope": "matched_heads=bothsame4shotfold;fixedbase_heads=full25frozenreceiver+each4shotteacher;frozen_ensemble=full25receiver+teacherprobabilitymean;joint_native=archivedjointreceiver+sameprobabilitymean. Averagedhead outcomes shareimages andarenot independent. Path differences characterize finite functions,not unique causes of neuraladaptation.",
+  "role_score": "For each ordered candidatepair(A,B),count heldsupport teacher votes favoringB among5trueB and5trueA examples;logLR=log((votes_trueB+.5)/(votes_trueA+.5)). Atquery evaluate the fixedsupport matrix at actualA,B. This is a binary likelihood ratio,not a calibrated5way posterior. Compare helpful-versus-harmful ranking to thecurrentteacher pairmargin;report bothwrong cases separately.",
+  "role_control": "Exactuniformreference over all120profile-onlyclasspermutations per task. Record expected within-task AUROC andactual fractionofscorechangestoexpose weakcontrols. This is intentionally mismatchedprofilemapping,not coherenttaskrelabeling. No permutation chosen by labels.",
+  "statistics": "Four declared profile relations:teacherOOFaccuracy->meanheadqueryaccuracy;frozenOOFnetgain->matchedhead/frozenensemble/jointquerynetgain. Report pooled andwithin-domain-centeredPearson,descriptive95taskbootstrap(4000draws,seed20261023),perdomain counts andestimationbias for matchedestimands. Ignore no undefineddraws silently;oldsharedimages/classes limitpopulationinterpretation. No target-outcome regression or risk fit.",
+  "candidate_identity": "ForA!=B,expectedvalue=paircoverage*(2*P(Y=B|Yin{A,B})-1). Wholequerygain additionally multiplies changefrequency. Account for bothwrong separately;thiselementaryidentity andearlieropportunityanalysisarenotnewtheorems.",
+  "budget": {"CPU_wall_seconds": 120, "CPU_threads": 2, "host_memory_MiB": 512, "real_teacher_heads": 400, "real_frozen_heads": 480, "GPU_seconds": 0, "new_neural_fits": 0, "new_visual_forwards": 0, "new_risk_fits": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,47 @@
+{
+  "study": "fixed_source_non_target_identity_controls_through_original_joint_target_adaptation",
+  "date": "2026-10-25",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "pixel_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "conditions": {
+    "X": {"run": "experiments/runs/20261025T040249_017306Z_source_independent_support_control", "name": "raw_ce_kd_independent_crossed"},
+    "P": {"run": "experiments/runs/20261025T054134_079082Z_source_non_target_identity_control", "name": "raw_ce_kd_independent_crossed_permuted_non_target"},
+    "N": {"run": "experiments/runs/20261025T040249_017306Z_source_independent_support_control", "name": "ce_independent_labels"}
+  },
+  "four_part_card": {
+    "specific_condition": "The final1024 source models X and P had conditionally similar novel-source accuracy despite different non-target class assignment. Neither that source result nor better source teacher alignment establishes usefulness after cross-domain joint CoOp and LoRA adaptation. Test the actual endpoint, without further source variants.",
+    "competing_mechanisms": [
+      "Correct non-target assignment yields a transferable advantage that source validation accuracy concealed.",
+      "Retained teacher confidence, anonymous output shape or optimization suffices for similar finite transfer; P still uses teacher information.",
+      "Additional source supervision explains target changes; N is the equal-update strong normalized-label control, although its objective geometry differs from X and P.",
+      "Source changes affect target visual readout but are incompatible with initial text classification or cease to benefit final joint classification. These are endpoint distinctions, not proof of causal overwriting."
+    ],
+    "targeted_comparison": "Reuse the three already fixed final1024 canonical checkpoints. Fit fresh identical target CoOp and visual/text LoRA with the unchanged joint100 program on all80 development episodes. Original native baseline is the fourth reference. No new source fit, loss, weight, teacher query call, support selector or checkpoint selection.",
+    "falsifiers_and_limits": [
+      "X failing to beat P at useful precision contradicts a substantial class-assignment advantage for these fixed models, not the usefulness of all teacher class information.",
+      "X failing to beat N and native does not support a useful final joint teacher method; source accuracy alone cannot rescue that claim.",
+      "A positive frozen ridge contrast that disappears in final joint text classification localizes the endpoint mismatch but does not uniquely identify forgetting, alignment or insufficient optimization.",
+      "Intervals crossing zero are inconclusive. Prespecified conditional equivalence band is plus/minus0.5 percentage points on the four-domain mean; only an interval fully inside it supports conditional practical similarity.",
+      "M is omitted from this transfer unit. No target-domain causal claim about support sharing follows from X/P/N.",
+      "All80 episode outcomes are previously exposed development data. No independent confirmation, population equivalence, training-seed or permutation-seed robustness claim."
+    ]
+  },
+  "target": {
+    "episode_ids": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+    "order": "Episode id, then the declared dataset order; X,P,N within each task, with all original assignments and model/optimizer seeds.",
+    "adaptation": "Unchanged compare_adaptation.train_support joint100,5way5shot,15query/class. Fresh original CoOp plus visual/text LoRA; SDR off. Canonical source delta belongs to the frozen base. Only25 support images and their labels train target adapters.",
+    "baseline": "Reuse all original native outputs. Before formal fits replay episode0 in every domain for100steps and require initial features, initial logits, final joint logits and final features to match bitexact.",
+    "readouts": ["initial_text", "frozen_ridge", "joint_text", "joint_ridge"],
+    "ridge": "Unit normalize features, center and RMS scale using support only, lambda1, fixed balanced prior. All100 rows scored with the same support-only head.",
+    "primary": [["X","P"],["X","N"],["X","native"]],
+    "primary_endpoint": "joint_text query accuracy; equal-weight four-domain mean",
+    "bootstrap": {"draws":4000,"seed":20261216,"unit":"episode within dataset; same draws for every paired contrast","primary_CI":0.9833333333333333,"secondary_CI":0.95},
+    "practical_band_pp": 0.5,
+    "decision": "No automatic method selection or extra fits. A useful positive final joint contrast beyond P,N and native motivates later fresh confirmation. Report all domains and correction/damage regardless of aggregate sign. Insufficient precision remains insufficient evidence."
+  },
+  "budget": {"GPU_count":1,"GPU_physical_index":5,"GPU_total_seconds":12600,"GPU_memory_GiB":3.75,"user_GPU_upper_bound_GiB":5,"minimum_free_GiB":5.5,"host_RSS_GiB":8,"CPU_threads":2,"CPU_prepare_seconds":240,"CPU_analysis_seconds":180,"CPU_audit_seconds":180,"target_fits":240,"baseline_replay_fits":4,"source_fits":0,"downloads":0},
+  "resource_basis": "The previous240 target fits took8663.24seconds (mean36.10).210minutes covers fixed replays,smokes and slower shared-GPU execution; new separate budget, not reuse of prior150-to210minute or10-to25minute approvals. Stop at cap and preserve completed prefix; no automatic extension.",
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,"independent_confirmation":false,"new_method_claim":false,"goal_complete":false
+}

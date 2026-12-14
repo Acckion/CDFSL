@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Interpretation boundaries for the already frozen native-anchor factorial. No new experiment, training change, outcome group, statistical test or decision gate.",
+  "primary_reading": {
+    "title": "Demystifying On-Policy Distillation: Where Does the Teacher's Advantage Live?",
+    "url": "https://arxiv.org/html/2610.19145v1",
+    "status": "13 October 2026 arXiv v1 preprint; conference acceptance not verified",
+    "read_scope": "Sections 3, 4.1-4.3, 5.1-5.4, limitations; Appendix D.4-D.5 and H.1.3-H.4.2. No code audit or benchmark reproduction.",
+    "methodological_relevance": "Fixed-student token interventions measure the available value of teacher corrections separately from checkpoint measurements of acquisition. Increased teacher argmax agreement need not improve generated-answer accuracy. Changes at originally agreed positions are separately described.",
+    "limits": "Selected teacher-solvable/student-failing problems in the single-flip analysis; fixed seed; main training uses truncated reverse KL; some subgroup tests unadjusted. Entropy changes and the proposed preservation curriculum remain an explanatory hypothesis rather than an intervention establishing causality.",
+    "transfer_boundary": "Our deterministic five-class argmax classifier has neither sampled continuation nor a top-16 vocabulary truncation. A probability decrease that preserves every final-image argmax cannot by itself lower its classification accuracy. Do not import the paper's entropy or blind-fork explanation into CLIP.",
+    "novelty_boundary": "Acquisition-versus-utility separation, harmful collateral changes and generic distributional preservation are already studied. Our contribution would require identifying a particular reproducible CDFSL failure mechanism, beyond these general observations. No new method adopted."
+  },
+  "rechecked_primary_reading": {
+    "title": "Compress What You See, Not What You Say: Anchored Context Distillation for Latent-Observation Software Engineering Agents",
+    "url": "https://arxiv.org/html/2609.31430v1",
+    "read_scope": "Rechecked 2.3.2 equations 1-2, 2.4 and B.3-B.4 against the earlier reading record.",
+    "scope": "Self-anchoring is direct prior art, not a new idea. A full-input retention term and compressed-input acquisition term have distinct jobs. Some small ablations select previously solved tasks or stop external-reference runs early."
+  },
+  "discovery_not_method_reading": {
+    "openreview_id": "ja0tZJS3hM",
+    "provisional_title": "Rethinking Knowledge Distillation: A Data Dependent Regulariser With a Negative Asymmetric Payoff",
+    "access": "OpenReview PDF and two revision PDF URLs returned browser challenges. Search snippets were visible but do not count as reading the method or verifying acceptance. No scientific conclusion relies on this source."
+  },
+  "own_analysis_not_empirical_result": {
+    "invariance": "For d=z_changed-z_original, L_R(d) is invariant to adding the same class vector to both endpoints. This is nonidentification, not evidence that training descended along an invariant direction. The response gradient has zero directional derivative along that common shift.",
+    "shared_parameter_geometry": "Writing g=dL_R/dd and J_0,J_v for endpoint logit Jacobians, grad_theta L_R=(J_v-J_0)^T g. Under a local Euclidean SGD response-only step, delta z_0=-eta J_0(J_v-J_0)^T g. Thus the response term can move original decisions. Adam, simultaneous point/anchor losses, finite steps and shared-network feasibility are additional factors; this formula is not a prediction of the full actual optimizer.",
+    "mean_shift_not_necessary": "Two-class margin example: original margin 0.1, changed margin -1.0, desired changed-minus-original margin 0.4. Independent endpoint gradient descent on response alone preserves their mean -0.45. An exact response fit then has original margin -0.65 and changed margin -0.25, flipping the original class without moving that mean. An original-margin anchor at 0.1 permits the same response with changed margin 0.5. This is an output-space construction, not CLIP evidence or a new training run.",
+    "exact_endpoint_constraint": "If an original probability p_0 is fixed and r=softmax(z_v-z_0) is exactly matched, p_v=normalize(p_0*r). Therefore a native anchor plus response defines the changed endpoint relative to the native original; it does not supply an externally correct original decision. For common-coordinate mean targets use r=mean_j softmax(delta z_teacher_j), not softmax(mean_j delta z_teacher_j).",
+    "output_feasibility": "For strictly positive p_0 and r, independently parameterized endpoint outputs can realize both using z_0=log p_0 and z_v=log p_0+log r. This also holds for a reassigned response. It establishes per-pair output-space feasibility, not joint realizability by CLIP or consistency when endpoint inputs coincide or are reused.",
+    "preservation_ceiling": "If every original evaluation-image argmax is exactly preserved, evaluation accuracy equals native accuracy. Universal exact native preservation cannot improve original-image classification. The actual anchor is finite-weight and on U40 only; any E35 gain requires useful generalization or selective decision change and must be evaluated, not assumed.",
+    "shuffle_scope": "A real-versus-whole-image-shuffled difference can involve conditional class-code compatibility or different finite-network fit difficulty. Global response-multiset preservation does not preserve finite schedule-weighted means. This control alone does not isolate semantic evidence. No new permutation or conditional experiment is introduced."
+  },
+  "interpretation_contract": {
+    "same_chain": "Useful teacher/native information -> identifiable teaching constraint -> successful finite acquisition/preservation -> original E-image classification benefit.",
+    "factorial_claim": "A positive anchor-by-response accuracy interaction estimates an effect of these finite training objectives on these development tasks. Even with better original preservation and response fit it does not uniquely identify common-mode drift, causal evidence grounding or a semantic rule.",
+    "alternative_generic_retention": "If anchor-only and response-plus-anchor improve similarly and the registered interaction is precisely small, favor generic retention over a response-specific account.",
+    "failed_manipulation": "If point, response and anchor constraints are not jointly fitted, the finite manipulation did not establish preserved acquisition. Do not call the knowledge fully acquired but unused.",
+    "practical_counterevidence": "If the intended behavior is actually changed and preserved, yet registered accuracy contrasts precisely exclude the preregistered practical benefit, this restricts sufficiency of this response/anchor/protocol. Wide intervals remain uncertainty; no broad comparison-learning rejection.",
+    "confirmation": "All 16 tasks are reused development data and use a separately declared unlabeled-access protocol. No fresh confirmation or inductive 5-shot method gain follows from this factorial.",
+    "frozen_run": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+    "no_change": "Keep all frozen training, targets, analyses, primary contrasts, fit references and resource caps unchanged. No additional GPU work or outcome inspection for this note."
+  }
+}

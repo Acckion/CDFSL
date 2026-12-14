@@ -1,0 +1,41 @@
+{
+  "study": "source_comparator_value_projection_generalization",
+  "date": "2026-10-19",
+  "checkpoint": "experiments/runs/20261008T091424_407779Z_grouped_questions/grouped/head_final.pt",
+  "checkpoint_sha256": "4c678ce380443454c701d9b7e02394633e87ecbf184c0d071c4e16959fea36e3",
+  "caches": {
+    "train": {"path": "experiments/runs/20261008T011553_610159Z_comparison_questions_source/train_features.pt", "sha256": "07a2dccf8a4506656f3c29fea6711567352137f59834429f543d9ec0e5250ba3"},
+    "fresh": {"path": "experiments/runs/20261010T013359_156515Z_unseen_source_queries/fresh_query_features.pt", "sha256": "a0a04e411b187621b98f6896869e6df6e44de2ec5899650c56255cc9af7a6ee9"},
+    "validation": {"path": "experiments/runs/20261008T011553_610159Z_comparison_questions_source/validation_features.pt", "sha256": "b982526825ee27909b67a022abb72d12771c0e26999814c7a9a3df4c4e8af43f"}
+  },
+  "cohorts": ["familiar_old_images", "familiar_fresh_images", "novel_validation_classes"],
+  "episodes_per_cohort": 80,
+  "ways": 5,
+  "shots": 5,
+  "queries_per_class": 5,
+  "episode_seed": 2130,
+  "random_projection_seeds": [2131, 2132, 2133],
+  "bootstrap_seed": 2134,
+  "bootstrap_samples": 5000,
+  "input": "Float64 mean of the exact49 cached block8 raw patch tokens,768dimensions. Identical input for every projection. No new extraction or attention.",
+  "readout": "L2normalize each image representation; average5support/class; L2normalize class mean; cosine prototype classifier. No temperature/regularizer selection.",
+  "representations": ["raw768", "learned_rowspace", "random2131", "random2132", "random2133", "train_uncentered_svd", "learned_complement", "learned_value"],
+  "controls": "Learned rowspace retains singular directions but removes learned scaling. Random orthonormal projectors and uncentered train-only SVD use identical rank. Random reference is mean accuracy over all3fixed seeds, not an ensemble or selected seed. Actual learned_value includes singular scaling; this checkpoint has no value bias. Complement has768-rank dimensions and therefore a dimension advantage.",
+  "manifest": "Familiar old/fresh share class choices and exact old-cache supports; queries are disjoint. Novel validation tasks use their own disjoint supports/queries. Sample using NumPy default_rng2130; reject duplicate pixel hashes without substituting or dropping images. Save assignments before scoring.",
+  "continue_gate_all_required": {
+    "novel_row_minus_raw_max_pp": -1.0,
+    "novel_row_minus_raw_bootstrap_upper_max": 0.0,
+    "novel_row_minus_random_mean_max_pp": -1.0,
+    "novel_row_minus_random_mean_bootstrap_upper_max": 0.0,
+    "novel_penalty_minus_familiar_fresh_penalty_max_pp": -2.0,
+    "novel_penalty_minus_familiar_fresh_penalty_bootstrap_upper_max": 0.0,
+    "novel_complement_minus_row_min_pp": 2.0,
+    "novel_complement_minus_row_bootstrap_lower_min": 0.0,
+    "familiar_fresh_row_minus_raw_min_pp": -1.0
+  },
+  "interpretation": "All gates necessary before a value-preservation intervention. If exact learned value hurts but rowspace does not, discarded-direction explanation is rejected; scaling may merit a separately registered test. No automatic alternative promotion. Familiar and novel cohorts differ in classes/difficulty, so interaction is suggestive, not causal identification.",
+  "budget": {"CPU_threads": 2, "CPU_primary_max_seconds": 240, "CPU_independent_audit_max_seconds": 180, "GPU_seconds": 0, "new_neural_fits": 0},
+  "target_data_used": false,
+  "target_unlabeled_adaptation": false,
+  "limits": ["Same reused miniature source development image pools, not independent confirmation or a target-domain gain.", "Mean pooled tokens are not the original query-conditioned attention readout; a positive result would not establish the cause of full comparator errors.", "Representation preservation, subspace projections and freezing values are established tools; this diagnostic is not a novelty claim.", "84px source images upsampled224 do not recover fine detail. Source derived source_dedup_v1 differs from unchanged benchmark splits. No claims of patient-level generalization."]
+}

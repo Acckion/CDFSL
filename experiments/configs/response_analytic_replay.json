@@ -1,0 +1,28 @@
+{
+  "study": "Actual mean-response target and matched-student analytic decoder replay",
+  "date": "2026-10-22",
+  "status": "fixed_before_analytic_replay_outcomes",
+  "component_run": "experiments/runs/20261022T030227_378634Z_response_common_component",
+  "replay_run": "experiments/runs/20261022T014313_674225Z_response_rule_replication16",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4, 8, 12, 16],
+  "four_part_card": {
+    "failure": "The fixed support-trained response readouts underperform native inaggregate,but a fixed per-function decoder has a ChestX positive exception. It remains unknown whether the actual averaged target andexisting trained students provide that evidence.",
+    "mechanisms": "Haggregation: decoding after arithmetic probability averaging changes the class rule. Hacquisition: useful actual-target rule execution is missing fromstudent responses. Halready: the student already executes useful rule directions despite weak totalresponseMSE. Hcontrols: ordinary point/retention training orstatic class offsets explain apparent utility.",
+    "targeted_test": "Fix g(P_high,P_low)=-(center(logP_high)+center(logP_low))/3,no fitted classifier. Replay actual teacher mean-probability responses andall7archived100step models with identical native context. Separate mean-of-decoded-scores andmean-of-per-function-accuracies. Compare the matched point,retention andU-onlyshuffle controls;secondary own-model context uses the same decoder.",
+    "falsifiers": "Failure of the actualtarget versus native/operator limits this decoder/target/context,not all response rules. A successful student rule match withdraws a missing-acquisition account for that rule. An advantage present equally inpoint/retention controls doesnot identify response-learning benefit. Aggregation blame requires the matched score-level comparison,not different ensemble accuracy definitions. Wide development intervals are insufficient evidence,not broad rejection."
+  },
+  "model_conditions": ["native", "point_only", "real_response", "shuffled_response", "anchor_only", "real_response_anchor", "shuffled_response_anchor"],
+  "decoder": "Teacher actual P=exact centered response target+0.2;S usesownheldoutteacher,U/E arithmetic probability-response mean. Teacher probabilities mustbestrictly positive;no clipping. For modeloutputs compute identical mathematical log-ratio decoder directly from class-centered changed-original logits,avoiding finite subtraction of0.2. Report any loss ofpositivity whenreconstructingPfromcachedcentered responses;do not claim thosefinite caches retain exactlogits.",
+  "primary_context": "Always0.5unit(native100original)+0.5unit(g),unit=classcenterL2;same native context for every teacher/model family. Decoderalone also reported. No weight selection.",
+  "secondary_context": "For each7modelstates separately,0.5unit(ownoriginal)+0.5unit(owndecodedresponse),compared with thatsame model originalclassifier. Teacher-selected queryprobes remainexternal access;threeview inference isnot equal-cost native inference.",
+  "aggregation": "Reportg(arithmeticmeanP),arithmeticmean(g(P_f))fusedonce,andper-functiong(P_f)fused/classifiedseparatelythenmeanaccuracy. Check exact Jensen correctiong(meanP)-mean(g(P))=-sum_view center(log(meanP)-mean(logP))/3. Meanprobabilityuseshistoricalcentering-before-average arithmetic. No claimthataveragingisincorrectbeforeoutcomes.",
+  "controls": "Reuse frozen operator-descriptor ridge head withoutrefitting;thiscontrolcontains teacher-selectedprobemetadata andisnot teacher-free. For teacher_actual,real_response_anchor andanchor_only,report all34nonzero E response reassignments andg(mean ownSresponse). Zero response mustreduceexactlytonative fusion.",
+  "metrics": "AllS/U/E rawdecodedscoreMSE andnormalizeddirection dot toactualteacher target,withzero-vectorcounts. E accuracy,rescues,breaks andown-context classification. Behavior metrics do notsubstitute utility.",
+  "statistics": "8000domain-stratified paired episodebootstrap draws,seed20261022,descriptive only. Primarycontrasts teacheractual-minus-native,teacheractual-minus-frozenoperator,realanchor-minus-anchor. Othermodel,aggregation andown-contextcomparisonssecondary. All16olddevelopmenttasks andallfourdomains reported;no ChestX-only selection orconfirmation.",
+  "verification": "Frozen teacher/native/model caches andsources;allscorearrays savedbeforeE labels/metrics;exact oldresponses andoriginalaccuracies;per-functionreference reproduces componentrun;scalarprimary/own/operator/aggregation/reassignment score reconstructions;Jensen identity andstrict finite decoder checks.",
+  "budget": {"CPU_stage_wall_seconds": 180, "CPU_threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_model_forwards": 0, "new_readout_fits": 0, "new_neural_fits": 0, "automatic_extension": false},
+  "literature": "docs/literature/response_analytic_replay_20261022.json",
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-23",
+  "study": "Fixed teacher/student pairing and exact finite audit-sample risk distribution",
+  "native_run": "experiments/runs/20261022T220115_189152Z_native_fold_query_transport",
+  "teacher_run": "experiments/runs/20261022T195436_687513Z_support_value_observability",
+  "fold_source": "experiments/runs/20261016T123409_403476Z_frozen_evidence_audit",
+  "older_query_runs": ["experiments/runs/20261018T180634_366911Z_support_subbagging", "experiments/runs/20261020T154855_661461Z_within5shot_reference_pairing"],
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "four_part_card": {
+    "failure": "Identical fold-specific teacher and native4 functions can have opposite observed support/query fusion gains. Honest support scores therefore do not automatically identify current-episode teacher value.",
+    "mechanisms": ["Changing the coupling of fixed teacher and student reference heads changes error dependence despite fixed standalone marginals.", "Only25 image-level checks can have substantial sampling variation even when the fitted functions are fixed and every checked image is independent of their training.", "Original cross-validation dependence, finite reference-pool composition and adaptation-function changes are separate explanations, not identified by ordinary resampling alone."],
+    "targeted_diagnostic": "Cross all5 fixed native4 heads with all5 fixed teacher4 heads on the same75 query assignments; enumerate all120 bijective pairings with identical head marginals. Separately enumerate all15P5 distinct ordered audit-image assignments within each class and convolve the5 exact classwise joint native-correct/fusion-gain distributions. This uses existing query labels solely to characterize old development outcomes, never to fit or select an intervention.",
+    "refuters": ["If balanced re-pairing has negligible effects relative to the observed support/query discrepancy, this specific head-coupling contrast does not explain that discrepancy.", "If the finite audit distribution has narrow variation relative to the observed reversal, this fixed-pool sampling model is an insufficient description. An extreme support observation is not a calibrated hypothesis test for training dependence.", "No small eight-task result rejects teacher methods, proves systematic CV bias or establishes population equivalence. No gate, loss or remedy is selected by these outcomes."]
+  },
+  "pairing": "Equal-weight expectation of individual fused decisions, not an ensemble classifier. Diagonal pairs share20 support training images; off-diagonal pairs share15 and their union is25. All states use the same complete S25 label inventory, but union information differs per pair, so no pure shared-bias causal claim.",
+  "audit_sampling": "For each class, draw5 distinct images uniformly without replacement from its fixed15 query images and assign one to each of the5 aligned teacher/native fold pairs. Classes sampled independently. Compute the exact conditional distribution of native correct count A and fusion change in correct count D on25 audited images. These are artificial independent audit images, not resampled original training support or a valid CV confidence interval.",
+  "statistics": "Exact360360 assignments per class, deterministic enumeration without a seed. Classwise joint histograms convolved over5 classes. Analytic finite-population first/second moments checked. Report central95percent reference ranges and sign frequencies descriptively, never as population confidence intervals or p-values. Keep600 query assignments separate from repeated head/image records and repeated images across tasks.",
+  "cache_inventory": "Compare all available old native4 query scores with the latest cache, including parameter/input provenance, numeric error, prediction differences and finite endpoint counts. Preserve old data and the actual211.185725s new GPU cost; do not claim the query information was wholly unavailable earlier.",
+  "literature": "docs/literature/paired_risk_measurement_20261023.json",
+  "budget": {"CPU_main_wall_seconds": 120, "CPU_audit_wall_seconds": 120, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "new_neural_fits": 0, "new_risk_fits": 0, "new_images": 0},
+  "target_query_label_fitting": false,
+  "target_unlabeled_adaptation": false,
+  "independent_confirmation": false,
+  "new_method_claim": false
+}

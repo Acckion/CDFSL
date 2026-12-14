@@ -1,0 +1,58 @@
+{
+  "study": "finite_support_equivalent_orientation_intervention",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261019T063004_561313Z_semantic_context_portability",
+  "geometry_run": "experiments/runs/20261020T010632_379165Z_support_rule_characterization",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "80 repeatedly inspected DEVELOPMENT tasks, episode0-19/domain; not independent confirmation",
+  "previous_goal_turn": "progress: read four primary recent papers, characterized support geometry, verified both beneficial and harmful synthetic counterexamples; no real query intervention yet",
+  "hypothesis": {
+    "specific_failure": "Despite perfect support fit, a query's support-span and off-span top-two margins can disagree. Some learned off-span class-contrast orientations may then override useful evidence on unseen images.",
+    "mechanisms": {
+      "harmful_unidentified_orientation": "The pretrained orientation is better in a meaningful subset of these cases; preserving every support score and the full trained text Gram while restoring orientation should repair errors.",
+      "support_underfit": "Excluded as an explanation for intervention differences by fixing all support/class scores exactly.",
+      "bad_text_separation": "Excluded as an explanation for intervention differences by fixing full trained text Gram and all text norms.",
+      "legitimate_coadaptation_or_bad_prior": "Restoring initial text orientation may damage alignment with the adapted visual encoder. A geometrically available degree of freedom is not automatically spurious.",
+      "generic_displacement": "A same-displacement inverse rotation may perform similarly; benefit alone would not establish a privileged pretrained direction."
+    },
+    "targeted_intervention": "Fix visual features. Minimize squared distance between class-centered trained and initial text under one common orthogonal R satisfying S R=S. Keep identity outside span of centered off-support trained and initial text. Among Procrustes optima, choose the orthogonal extension nearest identity. No strength/rank/reference search.",
+    "falsifying_or_limiting_outcomes": [
+      "No off-span override cases or no consequential finite margin change limits this specific mechanism's explanatory scope.",
+      "Meaningful harm or sufficiently precise exclusion of a 1pp average advantage weakens this specific prior-restoration proposal; it does not reject support identifiability in general.",
+      "No advantage over a nondegenerate matched inverse rotation fails to identify a privileged restoration direction. A wide interval is inconclusive.",
+      "Invariant failure is a technical invalidity, not scientific falsification.",
+      "An endpoint classifier intervention cannot establish that the original optimizer caused the drift or that the same change is representable by CoOp/LoRA."
+    ]
+  },
+  "readout": "FP64 row normalization of archived raw Ft and text. Scale4. Compare restoration primarily against same-arithmetic trained text; additionally report original archived native half scores and unconditionally replaced initial text as descriptive controls. No claim of bitexact original FP16 preservation.",
+  "canonical_solver": "E=orth(rows(C T(I-P)),rows(C T0(I-P))), rank<=8. M=(C T E)^T(C T0 E)=U diag(s) V^T, rank r<=4. Q=Ur Vr^T + U0 polar(U0^T V0) V0^T. R=I+E(Q-I)E^T. SVD tolerance=max(shape)*eps64*sigma_max. Allow O(k), do not force determinant+1. Identity for zero objective. Record residual nonuniqueness; no query-dependent tie handling.",
+  "matched_control": "Use R^T. Every class vector and every class-pair difference has identical displacement norm under R and R^T, in addition to identical support logits and trained text Gram. Record degenerate heads before query evaluation; never remove such tasks afterward.",
+  "locked_conditions": ["smooth_baseline", "restore", "inverse", "initial_reference", "original_native"],
+  "lock": "Build and hash ALL80 heads from geometry_run/support_only_inputs.npz before opening new query outcomes. Separate prepare/evaluate commands, with lock/source hash checks. No fitting, no query features or labels used to select heads.",
+  "synthetic_checks": "32 seeded random cases: support/Gram/orthogonality, class and class-pair matched displacement, nuclear-norm optimum, nearest-identity extension versus other optimal completions, class and support permutation equivariance, identity reference, fixed-head query batch independence. These are mathematical implementation checks, not accuracy evidence.",
+  "conditional_analysis": {
+    "top_two": "Freeze a,b from same-arithmetic baseline top-two before intervention. Decompose margin into span(S) and its complement.",
+    "groups": "null_override: span margin<-1e-10, offspan margin>1e-10; span_override: span>1e-10, offspan<-1e-10; agreement: both>=-1e-10; otherwise numerical_tie. Report all groups, no selective primary population.",
+    "metrics": "Counts, baseline error, corrected and broken by restore/inverse versus smooth baseline, changes and their magnitudes, per-domain outcomes. Disagreement association is descriptive and can be confounded by baseline confidence.",
+    "confidence_check": "Secondary descriptive overlap-weighted baseline error risk difference for null_override versus others, within 5 equal-size baseline top-two-margin rank strata per episode (stable row-index tie break). Weight n_group*n_other/(n_group+n_other); report coverage. Evaluation only; not transductive adaptation. No causal claim."
+  },
+  "statistics": {
+    "primary_contrasts": ["restore-smooth_baseline", "restore-inverse"],
+    "bootstrap_seed": 83930,
+    "bootstrap_resamples": 8000,
+    "paired_CI_level_each": 0.975,
+    "method": "Paired episode resampling independently within each of four domains, equal domain macro. Nominal Bonferroni two-contrast family95 coverage; cannot remove adaptive development-set reuse bias. Descriptive per-domain contrasts use same percentile level. Accuracy mean +/-1.96 episode SD/sqrt20 also reported per domain.",
+    "practical_reference_pp": 1.0,
+    "interpretation": "Report interval relative to zero and +1pp, harmful effects and between-domain heterogeneity. No automatic all-or-none gate. Crossing zero means inconclusive at current precision. Practical equivalence claims require the entire interval inside [-1,+1] and remain development-conditional."
+  },
+  "technical": {
+    "invariant_atol": 1e-9,
+    "synthetic_seed": 83929,
+    "arithmetic_check": "Report max score error, prediction agreement, and margin>2*per-image maxscoreerror certification of native versus smooth baseline. No accuracy-based row filtering or relaxed native-parity claim.",
+    "independent_audit": "Hash and episode/source provenance, QR projector, full-lift orthogonality and objective nuclear norm, support and Gram invariants, class/pair matched displacement, independent einsum query scores, per-episode/conditional counts, seeded paired bootstrap, timings. No new neural forward."
+  },
+  "budget": {"CPU_threads": 2, "CPU_total_wall_seconds": 300, "prepare_seconds": 90, "evaluate_seconds": 90, "audit_seconds": 120, "GPU_seconds": 0, "new_neural_fits": 0, "new_models_or_data": 0},
+  "query_labels_used_for_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "scientific_keep_or_kill_gate": null
+}

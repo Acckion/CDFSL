@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Determine the limited claim supported by minority-head oracle availability before another teacher selector or KD loss.",
+  "primary_reading": [{
+    "title": "Resolving Predictive Multiplicity for the Rashomon Set",
+    "venue": "AAAI 2026 Special Track on AI Alignment",
+    "official": "https://ojs.aaai.org/index.php/AAAI/article/view/41076",
+    "author_manuscript": "https://arxiv.org/html/2601.09071v2",
+    "read_scope": "Introduction, complete Local Patching and Pairwise Reconciliation including Eq.1-5 and Algorithms2-3, Experimental Protocol and baselines. Not the full experimental tables, supplement or proofs of the cited Roth framework.",
+    "established": "Validation labels identify directional errors in disagreement regions. Local patching and pairwise reconciliation already address predictive multiplicity. The paper explicitly states that reconciliation alone cannot address shared bias when models do not disagree.",
+    "conditions": "Supervised binary tabular prediction; 60/20/20 train/validation/test and25 selected classifiers. Independent validation labels and local smoothness are substantive conditions. Their outlier-label correction must NOT be imported into immutable medical benchmark labels.",
+    "analogy": "A set of differing outputs is not itself evidence of a transferable rule. Separate directions relative to existing decisions from scalar disagreement statistics, then require held-out evaluation.",
+    "not_implied": "The paper does not propose our reflection control or prove that a reference-conditioned CLIP teacher admits this null distribution. Binary calibration or validation Brier improvement does not guarantee multiclass target accuracy."
+  }],
+  "four_part_card": {
+    "specific_condition": "Five heavily overlapping support-defined Qwen readouts occasionally yield correct full-class fusion where joint CoOp plus both-LoRA and the pooled teacher fail. The241 target assignments are oracle availability. Coarse pairwise audit selection did not add stable benefit.",
+    "competing_explanations": ["Useful additional class-axis orientation resides outside the existing student, pooled teacher and mean-unit-head directions.", "Availability largely survives changes to that residual orientation because information in the retained span or threshold geometry already supplies it.", "Outcome differences reflect a geometric sensitivity without a stable across-image function; the control alone cannot establish nonchance knowledge."],
+    "targeted_control": "A common orthogonal reflection of all heads per image fixes ones/native/pooled/mean-unit-head directions and preserves all head norms, mutual angles and fusion strengths. This is a diagnostic modification, not a proposed deployed classifier.",
+    "overturning_results": ["If original and reflected residual orientations supply similar opportunities, the241 count does not establish uniquely useful residual orientation. This does not reject the entire teacher route.", "If orientation matters but cannot predict independent labeled images, it is insufficient to motivate a selector or distillation loss.", "If improvements require original query labels to choose reflection, an extra teacher at inference, or extra target labels, they are not fair five-shot single-student gains."]
+  },
+  "caution": "The reflection preserves only the stated unit-logit geometry. It does NOT preserve the arithmetic probability ensemble reconstructed after reflection, and it is not a teacher-function resampling law. Conditioning retains substantial semantics. No formal randomization significance or impossibility conclusion.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

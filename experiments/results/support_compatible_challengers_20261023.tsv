@@ -1,0 +1,177 @@
+dataset	task_id	n	native	fusion	point_reject	challenger_reject	ellipse_reject	margin_matched	normalized_margin_matched	head_min_margin_matched	random_expected	challenged	avoided_harmful	lost_helpful	new_witness_harmful_unanimous	new_witness_helpful_unanimous
+miniImageNet validation	validation_pair000	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair001	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair002	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair003	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair004	25	24	23	23	24	24	24	24	24	24.0	1	1	0	1	0
+miniImageNet validation	validation_pair005	25	20	21	21	20	20	20	20	20	20.0	1	0	1	0	1
+miniImageNet validation	validation_pair006	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair007	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair008	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair009	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair010	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair011	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair012	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair013	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair014	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair015	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair016	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair017	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair018	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair019	25	23	25	25	23	23	23	23	23	23.0	2	0	2	0	2
+miniImageNet validation	validation_pair020	25	23	22	22	23	23	23	23	23	23.0	1	1	0	1	0
+miniImageNet validation	validation_pair021	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair022	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair023	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair024	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair025	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair026	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair027	25	21	22	22	21	21	21	21	21	21.0	1	0	1	0	1
+miniImageNet validation	validation_pair028	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair029	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair030	25	22	22	22	22	22	22	22	22	22.0	1	0	0	0	0
+miniImageNet validation	validation_pair031	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair032	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair033	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair034	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair035	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair036	25	22	23	23	22	22	22	22	22	22.0	2	0	1	0	1
+miniImageNet validation	validation_pair037	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair038	25	23	23	23	23	23	23	23	23	23.0	0	0	0	0	0
+miniImageNet validation	validation_pair039	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair040	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair041	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair042	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair043	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair044	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair045	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair046	25	25	24	24	25	25	25	25	25	25.0	1	1	0	1	0
+miniImageNet validation	validation_pair047	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair048	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair049	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair050	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair051	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair052	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair053	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair054	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair055	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair056	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair057	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair058	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair059	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair060	25	23	23	23	23	23	23	23	23	23.0	0	0	0	0	0
+miniImageNet validation	validation_pair061	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	0
+miniImageNet validation	validation_pair062	25	24	24	24	24	24	24	24	24	24.0	1	0	0	0	0
+miniImageNet validation	validation_pair063	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair064	25	25	24	24	25	25	25	25	25	25.0	1	1	0	1	0
+miniImageNet validation	validation_pair065	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair066	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair067	25	23	25	25	24	23	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair068	25	22	24	24	22	22	22	22	22	22.0	3	0	2	0	2
+miniImageNet validation	validation_pair069	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair070	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair071	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair072	25	22	25	25	22	22	22	22	22	22.0	3	0	3	0	2
+miniImageNet validation	validation_pair073	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair074	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair075	25	23	23	23	23	23	23	23	23	23.0	2	1	1	0	1
+miniImageNet validation	validation_pair076	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair077	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair078	25	23	23	23	23	23	23	23	23	23.0	0	0	0	0	0
+miniImageNet validation	validation_pair079	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair080	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair081	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair082	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair083	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair084	25	23	23	23	23	23	23	23	23	23.0	1	0	0	0	0
+miniImageNet validation	validation_pair085	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair086	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair087	25	23	24	24	23	23	23	23	23	23.0	1	0	1	0	1
+miniImageNet validation	validation_pair088	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair089	25	24	24	24	24	24	24	24	24	24.0	1	0	0	0	0
+miniImageNet validation	validation_pair090	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair091	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair092	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+miniImageNet validation	validation_pair093	25	25	25	25	25	25	25	25	25	25.0	0	0	0	0	0
+miniImageNet validation	validation_pair094	25	24	25	25	24	24	24	24	24	24.0	1	0	1	0	1
+miniImageNet validation	validation_pair095	25	24	24	24	24	24	24	24	24	24.0	0	0	0	0	0
+CropDiseases	CropDiseases_ep00	75	75	75	75	75	75	75	75	75	75.0	0	0	0	0	0
+CropDiseases	CropDiseases_ep01	75	72	73	73	72	72	72	72	72	72.0	1	0	1	0	1
+CropDiseases	CropDiseases_ep02	75	72	71	71	72	72	72	72	72	72.0	5	3	2	3	2
+CropDiseases	CropDiseases_ep03	75	68	68	68	68	68	68	68	68	68.0	0	0	0	0	0
+CropDiseases	CropDiseases_ep04	75	75	75	75	75	75	75	75	75	75.0	0	0	0	0	0
+CropDiseases	CropDiseases_ep05	75	74	75	75	74	74	74	74	74	74.0	1	0	1	0	1
+CropDiseases	CropDiseases_ep06	75	72	73	73	72	72	72	72	72	72.0	3	1	2	1	2
+CropDiseases	CropDiseases_ep07	75	64	64	64	64	64	64	64	64	64.0	5	2	2	2	1
+CropDiseases	CropDiseases_ep08	75	71	71	71	71	71	71	71	71	71.0	2	1	1	1	1
+CropDiseases	CropDiseases_ep09	75	75	75	75	75	75	75	75	75	75.0	0	0	0	0	0
+CropDiseases	CropDiseases_ep10	75	72	75	75	73	72	73	73	73	73.0	2	0	2	0	2
+CropDiseases	CropDiseases_ep11	75	75	75	75	75	75	75	75	75	75.0	0	0	0	0	0
+CropDiseases	CropDiseases_ep12	75	68	74	74	68	68	68	68	68	68.0	6	0	6	0	5
+CropDiseases	CropDiseases_ep13	75	67	69	69	67	67	67	67	67	67.0	4	1	3	0	3
+CropDiseases	CropDiseases_ep14	75	72	71	71	72	72	72	72	72	72.0	1	1	0	1	0
+CropDiseases	CropDiseases_ep15	75	68	73	73	68	68	68	68	68	68.0	5	0	5	0	5
+CropDiseases	CropDiseases_ep16	75	72	73	73	72	72	72	72	72	72.0	1	0	1	0	1
+CropDiseases	CropDiseases_ep17	75	74	75	75	74	74	74	74	74	74.0	1	0	1	0	1
+CropDiseases	CropDiseases_ep18	75	64	66	66	64	64	64	64	64	64.0	2	0	2	0	2
+CropDiseases	CropDiseases_ep19	75	75	75	75	75	75	75	75	75	75.0	0	0	0	0	0
+EuroSAT RGB	EuroSAT_ep00	75	69	71	71	71	69	71	71	71	71.0	0	0	0	0	0
+EuroSAT RGB	EuroSAT_ep01	75	70	72	72	70	70	70	70	70	70.0	2	0	2	0	2
+EuroSAT RGB	EuroSAT_ep02	75	70	69	69	70	70	70	70	70	70.0	3	2	1	2	1
+EuroSAT RGB	EuroSAT_ep03	75	70	70	70	70	70	70	70	70	70.0	1	0	0	0	0
+EuroSAT RGB	EuroSAT_ep04	75	70	68	68	70	70	70	70	70	70.0	6	4	2	4	2
+EuroSAT RGB	EuroSAT_ep05	75	72	73	73	72	72	72	72	72	72.0	1	0	1	0	1
+EuroSAT RGB	EuroSAT_ep06	75	70	71	71	70	70	70	70	70	70.0	3	1	2	1	2
+EuroSAT RGB	EuroSAT_ep07	75	71	73	73	72	71	72	72	72	72.0	1	0	1	0	1
+EuroSAT RGB	EuroSAT_ep08	75	70	72	72	70	70	70	70	70	70.0	2	0	2	0	1
+EuroSAT RGB	EuroSAT_ep09	75	68	67	67	68	68	68	68	68	68.0	3	2	1	2	1
+EuroSAT RGB	EuroSAT_ep10	75	69	71	71	69	69	69	69	69	69.0	2	0	2	0	2
+EuroSAT RGB	EuroSAT_ep11	75	73	73	73	73	73	73	73	73	73.0	0	0	0	0	0
+EuroSAT RGB	EuroSAT_ep12	75	75	75	75	75	75	75	75	75	75.0	0	0	0	0	0
+EuroSAT RGB	EuroSAT_ep13	75	71	71	71	71	71	71	71	71	71.0	2	1	1	1	0
+EuroSAT RGB	EuroSAT_ep14	75	70	71	71	70	70	70	70	70	70.0	3	1	2	0	2
+EuroSAT RGB	EuroSAT_ep15	75	69	70	70	69	69	69	69	69	69.0	3	1	2	1	2
+EuroSAT RGB	EuroSAT_ep16	75	74	73	73	74	74	74	74	74	74.0	1	1	0	0	0
+EuroSAT RGB	EuroSAT_ep17	75	67	68	68	67	67	67	67	67	67.0	5	1	2	1	2
+EuroSAT RGB	EuroSAT_ep18	75	63	66	66	64	63	65	65	64	64.0	4	1	3	0	3
+EuroSAT RGB	EuroSAT_ep19	75	73	71	71	73	73	73	73	73	73.0	2	2	0	2	0
+ISIC 2018 Task 3	ISIC_ep00	75	49	52	52	49	49	49	49	49	49.0	10	1	4	0	4
+ISIC 2018 Task 3	ISIC_ep01	75	42	45	45	42	42	42	42	42	42.0	6	0	3	0	2
+ISIC 2018 Task 3	ISIC_ep02	75	32	35	35	32	32	32	32	32	32.0	8	1	4	1	3
+ISIC 2018 Task 3	ISIC_ep03	75	48	50	50	48	48	48	48	48	48.0	12	3	5	3	4
+ISIC 2018 Task 3	ISIC_ep04	75	43	46	46	43	43	43	43	43	43.0	15	3	6	2	5
+ISIC 2018 Task 3	ISIC_ep05	75	37	37	37	37	37	37	37	37	37.0	12	4	4	2	4
+ISIC 2018 Task 3	ISIC_ep06	75	50	52	52	50	50	50	50	50	50.0	11	3	5	2	5
+ISIC 2018 Task 3	ISIC_ep07	75	36	43	43	36	36	36	36	36	36.30434782608695	22	4	11	1	8
+ISIC 2018 Task 3	ISIC_ep08	75	42	43	43	42	42	42	42	42	42.0	11	4	5	3	4
+ISIC 2018 Task 3	ISIC_ep09	75	42	43	43	42	42	42	42	42	42.0	12	3	4	2	3
+ISIC 2018 Task 3	ISIC_ep10	75	34	34	34	34	34	34	34	34	34.0	16	5	5	1	2
+ISIC 2018 Task 3	ISIC_ep11	75	30	30	30	30	30	30	30	30	30.0	19	5	5	4	4
+ISIC 2018 Task 3	ISIC_ep12	75	47	50	50	47	47	47	47	47	47.0	8	1	4	1	4
+ISIC 2018 Task 3	ISIC_ep13	75	37	40	40	37	37	37	37	37	37.0	18	4	7	2	7
+ISIC 2018 Task 3	ISIC_ep14	75	34	32	32	34	34	34	34	34	34.0	15	4	2	2	2
+ISIC 2018 Task 3	ISIC_ep15	75	44	48	48	45	44	45	45	45	44.30769230769231	12	2	5	1	5
+ISIC 2018 Task 3	ISIC_ep16	75	22	21	21	22	22	23	22	22	21.9375	15	3	2	2	2
+ISIC 2018 Task 3	ISIC_ep17	75	32	42	42	32	32	32	32	32	32.0	20	3	13	3	10
+ISIC 2018 Task 3	ISIC_ep18	75	32	39	39	33	32	33	33	33	32.35	19	3	9	2	4
+ISIC 2018 Task 3	ISIC_ep19	75	37	44	44	35	37	37	35	37	37.93333333333334	13	1	10	1	7
+ChestX	ChestX_ep00	75	12	15	15	12	12	12	12	12	12.0	18	3	6	3	5
+ChestX	ChestX_ep01	75	18	23	23	19	18	19	18	19	18.526315789473685	17	2	6	1	4
+ChestX	ChestX_ep02	75	20	14	14	21	20	20	22	22	19.379310344827587	26	8	1	6	1
+ChestX	ChestX_ep03	75	18	23	23	18	18	18	19	18	18.476190476190474	19	2	7	2	6
+ChestX	ChestX_ep04	75	18	22	22	17	18	17	17	17	18.333333333333332	22	3	8	2	7
+ChestX	ChestX_ep05	75	18	22	22	19	18	20	19	19	18.38095238095238	19	4	7	4	6
+ChestX	ChestX_ep06	75	15	18	18	15	15	15	15	15	15.0	22	3	6	2	5
+ChestX	ChestX_ep07	75	28	28	28	31	28	28	28	27	28.0	15	7	4	5	4
+ChestX	ChestX_ep08	75	19	20	20	20	19	18	18	18	19.272727272727273	16	4	4	2	2
+ChestX	ChestX_ep09	75	16	25	25	16	16	16	16	16	16.0	27	2	11	2	8
+ChestX	ChestX_ep10	75	17	19	19	16	17	15	15	15	17.19047619047619	19	4	7	2	4
+ChestX	ChestX_ep11	75	23	22	22	21	23	22	22	22	22.875	14	2	3	1	1
+ChestX	ChestX_ep12	75	16	17	17	16	16	16	16	16	16.0	24	6	7	6	4
+ChestX	ChestX_ep13	75	18	18	18	17	18	18	17	19	18.0	22	5	6	3	4
+ChestX	ChestX_ep14	75	16	19	19	17	16	17	17	17	16.103448275862068	28	4	6	4	3
+ChestX	ChestX_ep15	75	15	17	17	15	15	15	15	15	15.0	16	2	4	1	2
+ChestX	ChestX_ep16	75	18	21	21	19	18	19	19	18	18.11111111111111	26	4	6	3	6
+ChestX	ChestX_ep17	75	13	17	17	17	13	17	17	17	17.0	0	0	0	0	0
+ChestX	ChestX_ep18	75	26	22	22	26	26	26	26	26	26.0	17	6	2	6	2
+ChestX	ChestX_ep19	75	21	21	21	21	21	21	21	21	21.0	0	0	0	0	0

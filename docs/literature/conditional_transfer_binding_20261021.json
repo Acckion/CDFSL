@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-21",
+  "primary": {
+    "title": "Dataset Distillation for Memorized Data: Soft Labels can Leak Held-Out Teacher Knowledge",
+    "venue": "ICLR2026,official proceedings verified",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ff16a9219e0e6bc5f30c1ed58262addd-Abstract-Conference.html",
+    "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ff16a9219e0e6bc5f30c1ed58262addd-Paper-Conference.pdf",
+    "PDF_sha256": "c5ce989de9afa4b7a1651356174e52cace8b9b8eaaeb97eb650539aa14094cac",
+    "read_this_turn": "Revisited primary5.1temperature/within-class reassignment,5.2MLPtwo-solution discussion andAppendixD.3Figures16-17 using the hash-matched local officialPDF text. BrowserPDF obtained introductory text but later find/open timed out; local officialPDF hash verified. These passages were already partly read in earlier ledgers; this is a deeper revisit,not a new paper discovery. Not full proofs/code reproduction.",
+    "finding": "Their matched toy teacher/student can fit soft labels without functionally recovering the teacher. Within-class soft-label reassignment diagnoses dependence on input-specific signals. Later recovery versus memorization depends on capacity,data and algorithm.",
+    "transfer_boundary": "Our frozenQwen and adaptedCLIP representations differ, and support labels affect a ridge teacher. Their numerical thresholds, privacy conclusions and late-training phase do not apply to our25support or imply that longer training will work. We borrow the controlled reassignment,not a generalization theorem or new loss."
+  },
+  "prior_scope": {
+    "partition": "Existing72task study: RAW confidence-matched variation fraction0.10046; EuroSAT RGB0.04470 despite large KDdeficit. No evidence that partition noise alone explains all transfer failure; no averaging experiment is launched.",
+    "raw_binding": "ExistingRAWfactorial jointly changes confidence and tail allocation; interaction remains inconclusive. This control uses the already-trained UNPROJECTED conditional-only objective with nativehardCE retained,so neither teacherGT-confidence imitation nor projectedconfidencecompensation occurs in the auxiliary direction. It does not adjudicate whether projectedTPKD uses image binding.",
+    "label_code": "Earlier winner-preserving template recoding was a proxy diagnostic,not the currently trained conditional learner; it neither proves nor excludes actual input-dependent acquisition.",
+    "novelty": "Within-class reassignment, class/instance decomposition and conditional KD are established. This is a mechanism control within one chain,not a new method or paper idea."
+  }
+}

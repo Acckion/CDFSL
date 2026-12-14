@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-20",
+  "parent_reading": "docs/literature/lora_intruder_presence_20261019.json",
+  "papers": [
+    {
+      "title": "CLIP-SVD: Efficient and Interpretable Vision-Language Adaptation via Singular Values",
+      "status": "TMLR April2026, accepted PDF heading and official HealthX-Lab code listing verified; first preprint2025, v3April2026",
+      "url": "https://openreview.net/pdf?id=XYy8pwqwMR",
+      "methods_url": "https://arxiv.org/html/2509.03740v3",
+      "official_code": "https://github.com/HealthX-Lab/CLIP-SVD",
+      "read": "Sections2.1,3.1-3.3,4.1protocol; not all21dataset result tables or appendices.",
+      "covered": "SVD of both CLIP encoders' Q/K/V/O and MLP weights, freeze directions and train all singular values. Few-shot natural and biomedical evaluation; intro explicitly cites LoRA intruder dimensions as a retention concern. TextSpan interprets OV circuits and ranks heads by singular-value change.",
+      "boundary": "Not equivalent to our fixed joint CoOp+LoRA100step episode recipe or post-hoc equal-norm causal test of its existing intruders. Its cross-dataset experiment trains all1000ImageNet classes and does not evaluate biomedical cross-dataset transfer. Do not claim novelty for preserving pretrained directions or singular-value tuning."
+    },
+    {
+      "title": "Sparse Spectral LoRA: Routed Experts for Medical VLMs",
+      "status": "CVPR2026, official CVF accepted metadata verified",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Nejatimanzari_Sparse_Spectral_LoRA_Routed_Experts_for_Medical_VLMs_CVPR_2026_paper.html",
+      "methods_url": "https://arxiv.org/html/2604.01310v1",
+      "read": "Sections3.1-3.2,4.1-4.2,opening4.3includinginitialization-alignment requirements; not full theorem proofs or23dataset results.",
+      "covered": "Disjoint pretrained SVD segments initialize routed LoRA experts; residual compensation targets approximate/expectation-based initial effective-weight alignment. Scaling studies distinguish equivalent-weight initialization from gradient dynamics. Dataset-dependent useful spectral segments are explicitly discussed.",
+      "boundary": "Medical VLM MoE training and continual heterogeneous supervision, not25support episodic CLIP classification. This does not establish that a new direction in our fitted model is harmful or dispensable. Do not construct a newMoE merely by analogy."
+    }
+  ],
+  "implementation_reading": "Imported LinearLoRA.train(False)/LoRALayer.lora_train merges scaled FP32BA into base weights, whose deployed dtype isFP16. Subsequent train() unmerges. Any causal patch must begin from an exact saved unmerged initial state before loading the same adapters, then inspect actual merged matrices and restore exactly between conditions. Float64 algebraic spectrum alone does not establish deployed effect.",
+  "decision": "Presence is now verified, but neither novelty nor harm is established. Register a fixed small equal-norm causal experiment; no coefficient/layer/branch search. Only a conditional72-task replication after all pilot utility gates pass."
+}

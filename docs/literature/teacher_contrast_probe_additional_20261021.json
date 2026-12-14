@@ -1,0 +1,16 @@
+{
+  "date":"2026-10-21",
+  "timing":"Read while the registered teacher probe was running. No masks,teacher,primary or GPU budget were changed from this reading.",
+  "paper":{
+    "title":"Finer-CAM: Spotting the Difference Reveals Finer Details for Visual Explanation",
+    "venue":"CVPR2025,not2026",
+    "primary_method":"https://arxiv.org/html/2501.11309v2",
+    "official_pdf":"https://openaccess.thecvf.com/content/CVPR2025/papers/Zhang_Finer-CAM_Spotting_the_Difference_Reveals_Finer_Details_for_Visual_Explanation_CVPR_2025_paper.pdf",
+    "read_scope":"Primary3.1-3.4,selected4.1,andAppendixA.2;not all code or experiments.",
+    "method":"Explain a class-logit contrast rather than a single class;integrate reference gradients beforeReLU. Evaluates relative confidence drop after masking and supports CLIP text comparisons.",
+    "overlap":"Class-pair CAM,linear classifier-weight differences and relative deletion effects are existing methods. Our teacher-contrast construction is a diagnostic rather than a new localization invention.",
+    "limits":"Their attribute faithfulness comparison uses annotated class attributes and a CLIP attribute map;neither is clinical ground truth for our domains. Our signed token decomposition omits theirReLU/strength tuning and isnot a reproduction. They differentiate the actual classifier;do not claim their method ignores normalization."
+  },
+  "additional_search_only":"Measuring the(Un)Faithfulness of Concept-Based Explanations,CVPR2026:officialPDF403;no method reading or result imported.",
+  "own_algebra":"For a linear readout of a unit-normalized pooled feature,feature numerator and inverse norm have distinct exact contributions to a finite changed-input margin. This standard product accounting distinguishes a possible normalization cancellation from other causes,not a novel classifier mechanism."
+}

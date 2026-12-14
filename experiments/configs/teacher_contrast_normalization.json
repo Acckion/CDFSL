@@ -1,0 +1,12 @@
+{
+  "date":"2026-10-21",
+  "run":"experiments/runs/20261020T192949_957187Z_teacher_contrast_probe",
+  "status":"secondary_algebraic_analysis_fixed_before_primary_outcome_analysis",
+  "timing_scope":"After the energy-check failure and partial GPU resume;no scientific response summary has been opened. The original primary,masks and teacher remain unchanged. All data aredevelopment data.",
+  "question":"If the contribution-to-pixel probe is weak,can that be attributed entirely to the final global-feature normalization?",
+  "decomposition":"For selected oriented class pair,let U=4*mean_f[(w_a-w_b)/scale_f] dot global_feature,with the registered orientation;R=1/||global_feature||. The low-minus-high raw margin is U_low*R_low-U_high*R_high. Its symmetric exact parts are .5*(R_low+R_high)*(U_low-U_high) and .5*(U_low+U_high)*(R_low-R_high). Readout centering constants cancel. Sum is checked against the actual teacher response.",
+  "interpretation":"A nonpositive feature term weakens a normalization-only account of an absent positive effect. A positive feature term reversed by the norm term identifies a finite algebraic cancellation,not a causal fraction,clinical evidence,or a reason to remove normalization. No alternate CAM,mask,layer,coefficient or training is tested.",
+  "budget":{"GPU_seconds":0,"CPU_analysis_seconds":30,"CPU_audit_seconds":30,"CPU_threads":2,"new_fits":0},
+  "query_labels_used":false,
+  "new_method_claim":false
+}

@@ -1,0 +1,23 @@
+{
+  "study":"last_visual_value_tangent_information_beyond_global_features",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "backbone":"Existing100step joint CoOp+LoRA adapters, SDRoff, bothencoders, originalnative inference; no new fitting, encoder or data",
+  "layer":"Only final visual block11 V-projection effective weight. No layer/head/temperature search.",
+  "derivative":"Jacobian of each of5mean-centered native class logits with respect to V-projection effective weights; no labels needed for extraction. This is a tangent kernel, not a loss-gradient empiricalFisher estimate.",
+  "factorization":"a_i,h=sum_token alpha_i,h,CLS,token*u_i,token; delta_i,c,h=derivative of centeredlogitc wrt final attention weighted-value CLS headh before outputprojection. KernelT(i,j)=sum_h dot(a_i,h,a_j,h)*sum_c dot(delta_i,c,h,delta_j,c,h). Finalblockonly makes this exact in real arithmetic; not an approximation that ignores cross-token terms in arbitrary shared layers.",
+  "primary":"centered kernelridge lambda1 using(K_F+unitdiag(K_T))/2, where K_F is unit adaptedF linear kernel",
+  "controls":["nativejoint","adaptedF ridge","frozenF ridge","adaptedF RBF median support squared distance,lambda1","F+attendedcontent kernel","F+sensitivity kernel","F+allcrosshead pairing kernel","mean predictions of16fixed mismatched head pairings","F+classprobability proxyNTK","F+unlabeled entropy-gradient kernel"],
+  "secondary":["tangent kernel alone"],
+  "controls_details":"Every auxiliary kernel unitdiagonal; fixed equal0.5mix withF; ridge center only using25support; lambda1 throughout. Random pairing uses fixedseed rejection-sampled derangements, no head retains its own partner. ProxyNTK=(FdotF)*(nativeprob dot nativeprob), inspired byNTK-SC Eq8 with original5classes, not its positive-noun clustering reproduction. Entropy-gradient uses native classentropy derivative, inspired byFUNGI, not its randomhead/PCA reproduction.",
+  "random_head_seeds":[2091,2092,2093,2094,2095,2096,2097,2098,2099,2100,2101,2102,2103,2104,2105,2106],
+  "gates":{"primary_minus_native_and_adaptedF_min_pp":1.0,"primary_minus_content_sensitivity_crosshead_random_proxy_entropy_and_RBF_min_pp":0.5,"all_paired_lower_positive":true,"minimum_positive_domains_vs_native":2,"worst_domain_vs_native_min_pp":-1.0},
+  "statistics":{"bootstrap":4000,"seed":2090,"unit":"paired episode resampling within domain, equal-domain macro;20episodes/domain"},
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":1200,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"batch":10,"new_fits":0,"CPU_summary_and_audit_seconds":900,"new_weights_or_data_downloads":0},
+  "smoke":{"datasets":4,"images_per_dataset":10,"native_logits_features_exact":true,"factorization_CPU_double_max_error":1e-10,"actual_FP16_gradient_relative_error_max":0.005,"repeat_factors_exact":true},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["Gradients-as-features, product kernels and gradient factorization already exist; no novelty claim for these concepts", "No true query labels, pseudo labels, optimization or query-set normalization used in extraction/readout", "All80tasks previously used for diagnostic development; not untouched confirmation", "Additional backward work is inference cost and must be reported", "A positive gate establishes extra predictive information only; it does not prove physical part roles, causality or harmful baseline learning", "If the fixed gate fails stop this kernel candidate, do not promote a winning control or search layers/weights/ridge strength"]
+}

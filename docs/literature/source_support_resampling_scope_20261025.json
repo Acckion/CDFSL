@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-25",
+  "previous_goal_turn": "progress: paired support replacement, same classes and12800queries, retained35.25%of original fidelity advantage; independently curated. No live worker.",
+  "new_reading": {
+    "title": "Updating Parametric Knowledge with Context Distillation Retains Post-Training Capabilities",
+    "venue": "ICML 2026, official PMLR306 record verified",
+    "official": "https://proceedings.mlr.press/v306/padmanabhan26a.html",
+    "method_read": "https://arxiv.org/html/2602.16093v1",
+    "scope": "Sections2.1-2.2,complete3.1-3.4,4.3,selected5.2/Table3,and6.2/Table5. Not full appendix, code or proceedings-version comparison. Official PDF browser failed because of content type; primary arXiv method was read instead.",
+    "method": "DiSC samples sentence splits, matching a frozen teacher conditioned on document prefixes to a student seeing only suffixes. KL is the main objective; two forwards suffice via attention masking. Acquisition and capability preservation are separately measured.",
+    "boundary": "Teacher/student start from the same language model and have asymmetric context access. Ours use different visual encoders and the same support at readout. This is not DiSC reproduction or a theorem justifying support resampling. Their KL/forgetting correlations use only6points per model/task and change sign by domain; fidelity is not a universal utility proxy."
+  },
+  "direct_prior_art_recheck": {
+    "title": "Training-Only Heterogeneous Image-Patch-Text Graph Supervision for Advancing Few-Shot Learning Adapters",
+    "venue": "CVPR 2026",
+    "primary": "https://arxiv.org/html/2603.18101v1",
+    "scope": "Rechecked3.2-3.4,Eq1and4;prior broader method/setup reading retained.",
+    "boundary": "TOGA is explicitly online asymmetric co-training, with CE on the logit ensemble and focal loss on the graph teacher. It is not our offline episodic probability-KL protocol. Our fixed-cache failure neither reproduces nor refutes TOGA."
+  },
+  "hypothesis_scope": "The controlled intervention tests insufficient support-context coverage in our repeated512episode matrix candidate. Episode resampling is established and is not claimed as a new CDFSL method. A useful result must exceed ordinary label-only/shuffle augmentation and eventually improve actual target joint adaptation, not only source fidelity.",
+  "reading_reused": "docs/literature/source_function_vs_lookup_scope_20261025.json",
+  "new_method_claim": false
+}

@@ -1,0 +1,94 @@
+{
+  "study": "matched_common_source_labels_plus_teacher_task_directions",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261023T090807_334545Z_source_task_direction_kd",
+  "pixel_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "source_teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "four_part_card": {
+    "failure_condition": "Teacher-only source direction training increases fidelity but does not outperform source labels or classwise-shuffled controls after joint CoOp+LoRA adaptation on the exposed core80 development tasks. That design replaces source query labels in the real teacher arm.",
+    "competing_mechanisms": [
+      "Loss of common source label supervision accounts for some missing discriminative acquisition.",
+      "Teacher-specific query binding supplies useful transferable comparisons beyond common labels.",
+      "Classwise teacher statistics/regularization suffice;binding to the correct source query adds no established benefit.",
+      "Combined learning can improve source or frozen decisions yet fail to add final target accuracy;adaptation and readout gaps are distinct."
+    ],
+    "targeted_modification": "Add exactly the archived 1000*label-direction MSE to each teacher direction objective. Real and same-class shuffled arms receive identical common labels. Reuse all three original completed arms as declared historical matched controls;no optimizer/step/sampling/deployment change.",
+    "falsifiers": [
+      "If only shared-label real versus teacher-only improves,without advantage over labels or shared-label shuffle,teacher-specific acquisition remains unestablished.",
+      "Source fidelity or accuracy gains alone do not establish target utility.",
+      "If a precisely estimated final target difference excludes a predeclared +1pp gain over labels and shared-label shuffle,the particular combined objective lacks that practical gain at this budget;this does not reject all teacher methods.",
+      "An interval crossing zero is insufficient evidence;no outcome-based early gate or component search."
+    ]
+  },
+  "source": {
+    "train_images": 2048,
+    "train_classes": 64,
+    "validation_images": 256,
+    "validation_classes": 16,
+    "steps": 512,
+    "way": 5,
+    "support_per_class": 5,
+    "query_per_class": 5,
+    "images_per_step": 50,
+    "schedule_seed": 20261029,
+    "derangement_seed": 20261030,
+    "model_seed": 20261023,
+    "dropout_seed": 20261024,
+    "conditions": [
+      "shared_label_teacher",
+      "shared_label_shuffle"
+    ],
+    "representation": "Original CLIP visual output;only existing visual qkv LoRA all12blocks r16 alpha8 scaling2 dropout.25. Original visual/text weights,text LoRA and CoOp frozen.",
+    "student_task": "Unit descriptors,support mean centering and support RMS;lambda1 differentiable ridge on25support with centered one-hot targets and fixed uniform prior. All50source feature rows receive gradients through this task function.",
+    "teacher_task": "Archived Qwen raw visual merger-mean features;identical support-only processed()/ridge(),full5shot teacher. Precompute query score directions on fixed source episodes;no new Qwen forward.",
+    "targets": "Center each five-class score row and L2 normalize. Labels arm uses same operation on query one-hot vectors. Teacher arm uses teacher directions. Shuffle arm uses fixed nonidentity cyclic permutation within each query true class;preserves teacher classwise vector multiset,mean,covariance and mistake frequency but changes image-target binding.",
+    "loss": "1000*(mean squared unit student/label direction difference + mean squared unit student/teacher direction difference);equal coefficients fixed,not searched. No normalization of their averaged target.",
+    "optimizer": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "AMP": "FP32 source,no AMP;reuse validated canonical storage quantization and original mixed deployment.",
+    "memory": "Whole-encoder nonreentrant activation checkpointing in chunks of5 images,preserve RNG. Exact chunked-forward/backward parity smoke before formal fits. Same chunking in all arms.",
+    "pixels": "Byte-identical parent normalized FP32 pixels;immutable source84pxRGB,PIL resize257square bilinear/center224/CLIP normalization;no augmentation.",
+    "checkpoint": "Final step512 only,no validation or target checkpoint selection.",
+    "scope": "Three matched source fits,not convergence proof. Historical global SPKD used different presentation/step budget and is descriptive only,not a matched objective-isolation arm."
+  },
+  "source_legacy_control_run": "experiments/runs/20261023T090807_334545Z_source_task_direction_kd",
+  "future_target": {
+    "planned_fits": 160,
+    "tasks": "Same80 old development tasks,all20/domain;fresh original CoOp+visual/text LoRA100steps,SDRoff;identical manifests,seeds and cached native results.",
+    "primary": "shared_label_teacher final joint text minus labels-only,shared_label_shuffle,and native baseline;98.333333% descriptive intervals,4000 paired domain-stratified bootstrap draws,seed20261031.",
+    "secondary": "shared_label_teacher minus prior teacher-only;source/frozen/final visual decision accounting.",
+    "execution": "Source-stage completion doesnot select whether to open favorable target tasks. All160 target fits remain the required planned next stage,subject to a separately checked free-memory window and overall150min cumulative active-process cap. No target training launched by source stage.",
+    "teacher_at_query": false,
+    "target_query_label_training_or_tuning": false,
+    "independent_confirmation": false
+  },
+  "budget": {
+    "GPU_count": 1,
+    "GPU_physical_index": 6,
+    "GPU_total_seconds": 9000,
+    "source_stage_seconds": 2400,
+    "GPU_memory_GiB": 1.75,
+    "minimum_free_GiB": 2.25,
+    "future_target_GPU_memory_GiB": 3.75,
+    "user_GPU_upper_bound_GiB": 5,
+    "CPU_threads": 2,
+    "host_RSS_GiB": 6,
+    "CPU_prepare_seconds": 180,
+    "CPU_analysis_seconds": 180,
+    "source_fits": 2,
+    "target_fits_this_stage": 0,
+    "source_smoke_steps_per_arm": 2,
+    "downloads": 0
+  },
+  "budget_scope": "New fixed complementary control under standing autonomous research instruction;separate from completed original210min study. Source-only stage40min,singleGPU6<=1.75GiB;planned full study150min cumulative active GPU-process time,no extensions or recycling original unused time. Target stage not launched here. No sweep.",
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

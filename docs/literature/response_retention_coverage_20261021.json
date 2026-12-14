@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-21",
+  "question": "Which inputs constrain transferred and retained behavior? Same evidence-chain reading, no new training route.",
+  "paper": {
+    "title": "Continual Distillation of Teachers from Different Domains",
+    "venue": "CVPR 2026; official proceedings entry verified",
+    "primary": "https://arxiv.org/html/2605.04059v1",
+    "official": "https://openaccess.thecvf.com/content/CVPR2026/papers/Michel_Continual_Distillation_of_Teachers_from_Different_Domains_CVPR_2026_paper.pdf",
+    "official_fetch": "403; indexed proceedings metadata and arXiv version used",
+    "pdf_sha256": "f0f585ccf13f4b23898bb38d808550610efd45520200d3fecb036c1aedd9f802",
+    "read_scope": "Sections3-5 including Eq1-4,Tables1-4 andlimitations;AppendixA/B;PDFAlgorithms1-2. Notfullcodeaudit,allappendixtables orreproduction.",
+    "method": "Sequential teacher-only distillation on fixed data. SE2D adds previous-student KL only on external inputs; current-teacher KL uses both internal and external inputs.",
+    "evidence": "External-input origin affects transfer and forgetting. Related inputs help some settings; MNIST can hurt CIFAR20 transfer. SE2D trails ordinary self-distillation on DomainNet.",
+    "limits": "Many unlabeled images, fixed shared classes, sequential teacher availability and known data origins differ from our25support images. Our data cannot be certified absent from CLIP/Qwen pretraining. No target-query adaptation is authorized by this analogy.",
+    "transfer_inference": "Probe coverage deserves a controlled test; this paper doesnot establish our failure mechanism or justify generic extra-data preservation as novel. NoSE2Dimplementation adopted."
+  },
+  "prior_art_reconciliation": {
+    "negative_flip_preservation": "AAAI2026MPT andELODI already read in kd_retention_and_compatibility_20261020.json andkd_seed_ensemble_additional_scope_20261020.json. Preserving old predictions isnot a newidea.",
+    "missed_control": "Existing72task fixedseed+104729control contains the current64tasks. Assignments,classes,seeds andnativeadapter hashes match. New cache comparison corrects the prior report's missing-control statement;no newmodeltraining is needed."
+  },
+  "method_status": "No newmethod registered orlaunched. Negative-flip accounting,partial response transfer andtwo-function complementarity still do notidentify one causal mechanism."
+}

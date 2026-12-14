@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Connect the actual comparison-retention failure to teacher-head/readout transfer and distinguish class-level coding from image-specific teaching. These are diagnostic controls,not a new distillation method.",
+  "papers": [
+    {
+      "title": "CrossKD: Cross-Head Knowledge Distillation for Object Detection",
+      "venue": "CVPR2024; established non-CDFSL prior",
+      "official": "https://openaccess.thecvf.com/content/CVPR2024/papers/Wang_CrossKD_Cross-Head_Knowledge_Distillation_for_Object_Detection_CVPR_2024_paper.pdf",
+      "primary_read": "https://arxiv.org/html/2306.11369v2",
+      "scope_read": "Sections3.1-3.3 target conflict,cross-head computation and loss routes;4.1 protocol and4.2 position/feature-imitation comparisons. Not full supplement or independent reproduction.",
+      "actual_method": "Feed intermediate student detection-head features into the remaining frozen teacher head;distill cross-head predictions against teacher predictions while retaining the student's annotation-supervised branch. A subset of layers is still shared by the two gradient paths.",
+      "inspiration": "The decision interface used to read a student representation matters;task-oriented transfer does not require directly matching the student's native final answers.",
+      "boundary": "Dense detection assigners create their specific contradictory targets;we have not established that cause in current CoOp/LoRA. A teacher-head reuse diagnostic neither reproduces CrossKD nor proves a gradient-conflict mechanism. Reusing task heads is prior art."
+    },
+    {
+      "title": "Beyond the Class Subspace: Teacher-Guided Training for Reliable Out-of-Distribution Detection in Single-Domain Models",
+      "status": "arXiv2603.11269v1,2026-03-11;accepted venue not verified",
+      "primary_read": "https://arxiv.org/html/2603.11269v1",
+      "scope_read": "Introduction/section3setting and opening anisotropic-covariance discussion;complete sections4.1-4.2 class-mean projection,residual target and auxiliary-head objective. Not complete proofs,36pages or experiments.",
+      "actual_method": "TGT estimates a between-class teacher subspace from class means,projects teacher features away from it,and trains a student auxiliary head to predict the normalized remaining feature residual alongside CE. The downstream objective is domain OOD detection.",
+      "inspiration": "Identify which component of teacher knowledge serves the task before distilling it. Separating class-level structure and within-class variation is not itself novel.",
+      "boundary": "Their teacher feature residual emphasizes domain/style/acquisition information for OOD detection. Our target-logit within-class residual is a different object and may include teacher reference-membership effects. Neither residual is automatically nuisance,medical semantics,or useful novel-class evidence. No rank-collapse mechanism has been demonstrated here and no TGT loss was implemented."
+    },
+    {
+      "title": "Knowledge Distillation With the Reused Teacher Classifier",
+      "venue": "CVPR2022",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2022/html/Chen_Knowledge_Distillation_With_the_Reused_Teacher_Classifier_CVPR_2022_paper.html",
+      "scope_read": "Reuse the earlier scoped section3.2 and beginning4.2 reading recorded in docs/literature/decision_readout_contract_20261022.json;no new full-paper reading claimed.",
+      "boundary": "SimKD already preserves a teacher readout via a student projector. Our per-episode affine task-head probe is an accessibility/positive-control diagnostic,not sufficient method novelty."
+    }
+  ],
+  "mathematical_control": "For25support images,Yteacher=Yonehot*M+R with zero per-class R mean. An affine least-squares map is linear in Y,so predicted logits equal label-readout*M plus the residual map. This is elementary linearity,not a new theoretical contribution;softmax averaging and final classification are nonlinear and their accuracies do not add.",
+  "current_boundaries": [
+    "The original teacher coordinate function is exactly recoverable from support anchors;this does not prove the same function is recoverable from CLIP or that finite neural KD fails for one identified reason.",
+    "The five teacher heads each include20of25support images. Their S logit targets include in-sample reference effects;the residual should not be called an intrinsic visual attribute or generalized class rule without checking this. The original U mean targets are evaluated on images outside these teacher training sets.",
+    "The current probe changes supervision and its hypothesis class relative to actual neural KD;S-only transport failure is not a causal diagnosis of U-trained CoOp/LoRA.",
+    "The actual teacher remains useful at query time,but a new classifier supplied with teacher features is an external-encoder diagnostic cost. No supervised5shot single-model gain established.",
+    "Raw confidence,shared classifiers,relation/ranking losses and combined teachers have direct precedent,including PromptKD,CoDiRe andDKD. No new neural method was selected from these controls."
+  ],
+  "single_remaining_mechanism_question": "Which teacher comparisons can be expressed and generalized through the current student's perceptual representation,and what support information is sufficient to distinguish useful correction from harmful changes? Separate sample constraints,representation/readout bias and actual finite training.",
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

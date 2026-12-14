@@ -1,0 +1,74 @@
+{
+  "study": "Missing original-decision information versus confidence-only U supervision",
+  "date": "2026-10-22",
+  "parent": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+  "literature": "docs/literature/decision_information_coverage_20261022.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "runtime_allocator_config": "expandable_segments:True",
+  "failure_condition": "Existing real-response/native-retention training acquires observed U responses but lacks new-image classification gains. Its U original logits are supervised toward native, not toward teacher original class decisions. This is a failure of the candidate transfer setup, not a proven defect of the imported baseline itself.",
+  "mechanisms": {
+    "missing_decision_information": "Supplying the actual teacher's original class distribution helps student acquire teacher-specific decisions beyond a native-ranked probability multiset.",
+    "confidence_regularization": "Native-ranked teacher probabilities confer comparable benefit; gains need not come from teacher class assignments.",
+    "general_function_extension": "Teacher-original fit improves on U but not E, even without changed-image response supervision; mask coverage alone cannot explain this.",
+    "optimization_failure": "The U objective itself is not acquired; no inference that supplied information cannot generalize."
+  },
+  "new_conditions": ["teacher_reference", "native_rank_teacher_confidence"],
+  "existing_controls": ["native", "anchor_only", "real_response_anchor", "point_only"],
+  "target": {
+    "teacher_reference": "Mean of softmax(original logits) of all five actual4shot teacher functions, with the archived factor4 temperature. U40 only; zero elsewhere in the auxiliary target.",
+    "native_rank_teacher_confidence": "For each U image, sort the same teacher probability values descending and assign them to classes in stable descending native-probability order. Exact per-image multiset/entropy/top-gap match; class assignments differ. No labels or selection by confidence.",
+    "source": "Teacher logits already cached before this registration; no new teacher calls, no target query labels.",
+    "no_response_training": true,
+    "no_mean_or_logit_target_substitution": true
+  },
+  "training": {
+    "implementation": "Reuse unmodified response_native_anchor.train with condition anchor_only; substitute only packet.native_anchor on U40.",
+    "steps": 100,
+    "anchor_weight": 1.0,
+    "response_weight": 0.05,
+    "effective_response_weight": 0,
+    "point": "Unchanged .5nativeFP16 hardCE plus .5FP32 teacherCE on original S25.",
+    "views_compute_RNG": "Keep all existing zero-response auxiliary forwards/backwards, 10S+15U schedule, five-image auxiliary microbatches, initialization and optimizer seeds; reset model and optimizer between fits.",
+    "architecture": "Preserved joint CoOp plus both-encoder LoRA, SDRoff; imported baseline also contains SDR."
+  },
+  "checks": {
+    "CPU": "All400raw images/canonical crops and original views bitexact; teacher targets versus stored logits; scalar stable-sort permutation and exact multiset entropy; unchanged native packet replay; independent target-KL gradient smoke.",
+    "GPU_smoke": "CropDiseases/ChestX, both conditions, two steps plus small forward; finite gradients, frozen parameters preserved, E excluded.",
+    "GPU_replay": "CropDiseases/ChestX original anchor_only100-step tensor hashes and all300view logits exactly match archived state before new formal fits."
+  },
+  "analysis": {
+    "primary": ["Teacher-original KL on U and E for each new state versus anchor_only", "E original-image accuracy: teacher_reference minus native_rank_teacher_confidence; versus native and anchor_only separately"],
+    "secondary": ["Native KL, support CE, per-task native rescues/breaks, target-fit loss trajectories, actual U target/teacher classification differences after all fit outputs frozen"],
+    "practical_accuracy_increment_pp": 2.0,
+    "interpretation": "Four old tasks are a finite manipulation/competing-explanation pilot. Wide intervals neither refute practical gains nor confirm a new method. Report individual domains, not just mean or best domain.",
+    "no_hyperparameter_checkpoint_selection": true,
+    "no_early_stop_by_query_results": true,
+    "fixed_final_step": 100,
+    "bootstrap_seed": 20261022,
+    "bootstrap_draws": 8000
+  },
+  "falsifiers": [
+    "If native-ranked teacher confidence matches useful gains, teacher-class-information attribution is weakened.",
+    "If actual teacher U decisions are learned but E decision correspondence/classification does not improve with adequate precision, probe coverage alone is insufficient; this does not reject all support rules.",
+    "If U fitting fails, the experiment has not isolated extension; a small result cannot establish capacity impossibility.",
+    "If additional teacher correctness is absent or unstable, greater fidelity does not establish a useful improvement.",
+    "These are controls with established KD objectives, not a new method. Any positive result needs fixed-method independent validation and then a concrete mechanism-specific contribution."
+  ],
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_total_seconds_including_all_attempts": 2700,
+    "GPU_memory_GiB": 3,
+    "physical_process_GiB_ceiling": 5,
+    "minimum_free_GiB": 3.1,
+    "CPU_prepare_seconds": 180,
+    "host_memory_GiB": 8,
+    "smoke_steps": 2,
+    "threads": 2,
+    "automatic_extension": false
+  },
+  "target_unlabeled_adaptation": true,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

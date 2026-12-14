@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-19",
+  "title": "Criterion-Conditional In-Context Learning: Evaluating Criterion-Shift Adaptation in Vision-Language Models",
+  "venue": "ICML 2026, PMLR 306:146727-146749",
+  "primary_page": "https://proceedings.mlr.press/v306/yang26cx.html",
+  "primary_pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26cx/yang26cx.pdf",
+  "official_repository": "https://github.com/Megvii-Algo-Team/CC-ICL",
+  "pdf_sha256": "3d1406a159e9958c62c0ee8458892a87929dc3738581edfd30a05f190d681557",
+  "reading_scope": [
+    "Sections 3.1-3.2: criterion-conditioned task and evaluation",
+    "Sections 4.1-4.5: paired contexts, expert criterion annotations and confound controls",
+    "Section 5.1: multi-criterion training; selected Section 5.3 and Tables 2-3 passages"
+  ],
+  "not_claimed_read": "All proofs, supplements, implementation files or exhaustive model results.",
+  "mechanism": "Paired contexts keep images and query fixed while changing a criterion-sensitive support label. Correct sensitivity and invariance are evaluated against criterion-dependent ground truth. Multi-criterion training supervises both contexts.",
+  "transferable_lesson": "Separate sensitivity to changed support instances from correct adaptation to a changed decision criterion; include invariant controls.",
+  "boundary": "CC-Bench uses expert severity/view annotations. Our four fixed-label target datasets do not automatically provide counterfactual criterion labels. Our joint baseline already responds to support. Neither a criterion-adaptation failure nor a new method follows from this paper alone.",
+  "decision": "Research inspiration only; no new model download, MCT training, benchmark substitution or query-label-based selection authorized by this note. Criterion-conditioned learning itself is already covered."
+}

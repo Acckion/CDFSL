@@ -1,0 +1,12 @@
+{
+  "title":"Distributional bias compromises leave-one-out cross-validation",
+  "authors":"George I Austin, Itsik Pe'er, Tal Korem",
+  "venue":"Science Advances2025,11(48):eadx6976,November28; not a2026publication",
+  "url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC12662204/",
+  "doi":"10.1126/sciadv.adx6976",
+  "focused_reading":"Introduction and Results: distributional-bias derivation, exact stratification, rebalancedLOOCV, weak-signal and model-selection discussion. No supplement proof or full reproduction claim.",
+  "finding":"Fold training-label means are negatively correlated with held labels. Regression toward those means can depress pooled validation, especially for weak signals/strong regularization. Exact balance or rebalancing addresses the distribution shift; multiclass extension removes one sample per class.",
+  "transfer":"Our25balanced support become4-versus5class counts underLOO. Isolate explicit prior/intercept shifts while keeping training geometry fixed; compare a fixed balanced5fold secondary. Full25support prediction remains identical when empirical and prescribeduniformpriors coincide.",
+  "novelty_boundary":"The general mechanism and rebalancedvalidation are published. Current work audits our screening procedure; no novelCVclaim, classifier improvement or automatic reopening of stopped models.",
+  "limitation":"Paper emphasizes pooledAUC/regression and broader models; our multiclassaccuracy effect must be measured. Prior correction alone doesnot restore the lost support image or prove a validation estimate unbiased."
+}

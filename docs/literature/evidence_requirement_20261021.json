@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-21",
+  "status": "primary_reading_and_problem_synthesis_only",
+  "single_chain": "External evidence can help inference, but transferring a selected input-response behavior to joint CoOp+LoRA has not established additional classification utility.",
+  "paper": {
+    "title": "HERBench: A Benchmark for Multi-Evidence Integration in Video Question Answering",
+    "authors": ["Dan Ben-Ami", "Gabriele Serussi", "Kobi Cohen", "Chaim Baskin"],
+    "venue": "CVPR 2026, verified in the primary arXiv comments",
+    "version": "arXiv:2512.14870v2, 2 April 2026; first submission December 2025",
+    "url": "https://arxiv.org/html/2512.14870v2",
+    "metadata_url": "https://arxiv.org/abs/2512.14870",
+    "read_scope": "Primary sections 3.1-3.4, 5.1-5.2, 7.5-7.8, and selected 8.1-8.3 excerpts. No implementation reproduction or dataset download.",
+    "design": "Questions are constructed to require multiple separated cues. Annotated evidence frames permit a fixed-budget oracle retrieval comparison, followed by an oracle-only fusion diagnostic. Human validation independently assesses whether the curated frame sets suffice to answer questions.",
+    "MRFS": "Model- and selector-dependent smallest successful prefix of a ranked frame list, excluding text-only solvable questions. It is not a model-independent semantic certificate or a minimum over all possible frame subsets.",
+    "MRFS_limit": "The stated adaptive bisection requires a success-monotonicity condition to guarantee the first successful prefix. Adding frames need not preserve correctness in general. We do not import this algorithm or its numerical thresholds into CDFSL.",
+    "oracle_limit": "Section 5.1 includes distractor frames to match a budget; section 5.2 describes oracle-only inputs. The human appendix describes curated evidence plus distractors. These presentation settings should not be silently treated as identical. Frame-importance concentration is an observed association, not a causal intervention proving a particular fusion repair.",
+    "transferable_design_principle": "Define decision-relevant evidence independently of a tested model's sensitivity before attributing failure to its retrieval or use. A teacher changing scores under a mask is not the equivalent of an independently verified evidence set.",
+    "not_transferred": "No requirement that every CDFSL class needs three cues, that spreading attention is always better, or that a video fusion mechanism applies to the four image datasets. No benchmark result is represented as a CDFSL result."
+  },
+  "related_primary_scope_record": "docs/literature/anchor_extension_20261021.json",
+  "prior_art_boundary": "ECDD already covers paired evidence-dependency/margin supervision. Generic derivative matching, a new margin loss, or replacing probability differences with score differences is not established novelty.",
+  "own_reasoning_not_empirical_result": {
+    "unidentified_functions": "Let a perturbation change u but preserve v. A student score dS(u,v)=dT(u,v)+h(v) has exactly the teacher's finite perturbation responses. Choose h to vanish at the finite support v-values but not at a new image. Support point fit and even perfect response agreement on new images then do not identify the new-image decision. This is an illustrative functional counterexample, not a claim about the actual trained CLIP or a new theorem contribution.",
+    "natural_pair_redundancy": "If each original support output is already matched, differences of those same outputs across support images are also matched. A loss on those differences may change optimization, weighting or regularization, but adds no independent teacher target information. Moving from masks to pairwise differences alone cannot establish a new evidence mechanism.",
+    "scientific_target": "Determine whether the selected behavior constrains transferable class differences, with a criterion beyond teacher self-agreement. Preserve original-image decision utility as a separate claim."
+  },
+  "intervention_status": "No new loss, selector, training or confirmation is registered. First specify the evidence criterion, competing predictions, prior-art distinction and precision needed for a meaningful falsifier.",
+  "scope": "CropDiseases; EuroSAT RGB; ISIC 2018 Task 3; ChestX. Imported CoOp+LoRA+SDR baseline, active comparisons SDRoff. The reused eight tasks are development evidence."
+}

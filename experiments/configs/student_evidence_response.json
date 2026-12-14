@@ -1,0 +1,32 @@
+{
+  "study":"Acquisition and extension of the same full-RAW teacher input responses",
+  "date":"2026-10-21",
+  "probe_run":"experiments/runs/20261020T192949_957187Z_teacher_contrast_probe",
+  "raw_run":"experiments/runs/20261020T044707_323698Z_kd_normalization_intervention",
+  "shuffle_run":"experiments/runs/20261020T092700_841708Z_kd_image_binding",
+  "seed_run":"experiments/runs/20261020T075310_328379Z_kd_seed_ensemble_control",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[2,3],
+  "conditions":["native","RAW_full","RAW_flat","RAW_rowshuffle","native_seed"],
+  "four_part_card":{
+    "specific_failure":"FullRAW support-only KD has no established native-query accuracy benefit despite fitting support targets. A fixed same-teacher class-contrast probe now predicts actual input effects in all8developmenttask means. It remains unknown whether these students acquire and generalize the teacher's input-response behavior.",
+    "competing_mechanisms":"Hpoint: point-output fit doesnot substantially constrain these input responses,even on support. Hextension: teacher-specific support responses are acquired but not extended to query. Huse: query responses are acquired without useful classification. Hscale: apparent alignment is primarily output softness or positive logit scaling. These explanations are not mutually exclusive and this finite diagnostic doesnot uniquely identify causality.",
+    "targeted_diagnostic":"Replay all five archived models on the exact original and two frozen changed RGB views from the teacher probe. No new fitting. Primary compares centered logit-change directions for the full5class function;measure support andquery separately,with flat,withinclass whole-target reassignment,native and ordinary-seed controls. Retain point fit,magnitude and original accuracy as distinct outcomes.",
+    "falsifiers_and_decision":"Clear teacher-specific query response alignment without classification gain weakens a missing-response-only explanation. Support advantage without query advantage motivates extension analysis,not an immediate loss. Lack of alignment already on support narrows a point-fit-versus-response question. A gain only in probability/magnitude metrics is insufficient to claim input-evidence acquisition. Eight reusedtasks with intervals crossing0are inconclusive,not equivalence;no automatic broader run or newloss."
+  },
+  "response_metric":{
+    "primary":"For each image concatenate center_C(z_high-z_original) and center_C(z_low-z_original),a10Dvector. Compute cosine with the actual teacher's analogous RAW4logit response. On support use the exact excluded-image fold;on query average the five individual cosines,not their predictions or response vectors. Include zero response as cosine0and report counts. This metric is invariant to a positive global logit scale and per-view class-constant offsets;it isnot invariant to arbitrary input-dependent calibration.",
+    "primary_contrasts":["RAW_full_minus_RAW_rowshuffle","RAW_full_minus_RAW_flat","RAW_full_minus_native"],
+    "secondary":"Signed2D selected-pair logit-change direction;raw10DresponseMSE;10Dprobability-response cosine;teacher-direction coherence as a reference ceiling;query original classification and teacherKL. No alternate primary promotion.",
+    "support_point_fit":"Report KL from each arm's ACTUAL effective support target: native/seed onehot;KD .5onehot+.5own archived teacher target. Also common originalRAWteacherKL. Different own targets make own-fit levels descriptive,not an optimization equivalence test.",
+    "target_scope_guard":"Teacher response alignment is a behavioral diagnostic of the auxiliary supervision,not a theorem about the optimum of mixed hard/soft CE. No ground-truth labels are assigned to changed images,or used to complete a query teacher distribution."
+  },
+  "query_strata":"Fixed descriptive only: preselected teacher-preferred class correct/wrong;native correct/all5teacher winners correct;native decisions broken/rescued by the archivedRAW_full. Same rows for all arms. No selector,mask,checkpoint or coefficient is chosen using these labels.",
+  "statistics":{"seed":84311,"bootstrap_samples":8000,"interval_level":0.95,"method":"Paired2episodes/domain,equal4domain macro;all intervals descriptive underadaptive reuse. Fold cosines averaged inside each image,then images inside task. No query or fold pseudo-replication.","practical_cosine_reference":0.03,"interpretation":"Use0.03as a precision/effect reference,not a forced accept/reject threshold. Crossing0or lack of superiority doesnot refute all evidence learning."},
+  "technical_checks":["Imported baseline contains CoOp,LoRA,SDR;joint CoOp+both-encoder LoRA active,SDRoff. No imported code change.","All40archived145tensor states,initializations,class orders,assignments and source hashes pinned. Seed arm keeps its recorded104729shift.","Every original tensor exactly matches the imported deterministic preprocessing. Every restored model must reproduce all100archived original logits bit-for-bit before response analysis.","Separate fresh model per task/condition;no optimizer or gradients. Hash the complete evaluation state before/after inference to detect changes,including expected LoRA merging before the first hash.","Small CropDiseases/ChestX native andRAWforward smoke,including repeated changed-view predictions,before full40state run.","Changed RGB views use the FINAL recorded teacher-probe masks,means andalphas;no recalibration for CLIP andno querylabel in input construction."],
+  "budget":{"GPU_count":1,"GPU_total_phase_seconds_including_smoke":360,"GPU_memory_GiB":3,"minimum_free_GiB":3.1,"GPU_microbatch":10,"CPU_threads":2,"CPU_prepare_seconds":120,"CPU_analysis_seconds":90,"CPU_audit_seconds":180,"CPU_total_stage_seconds":390,"host_memory_GiB":4,"formal_restored_states":40,"smoke_restored_states":4,"new_neural_fits":0,"new_teacher_forwards":0,"downloads":0},
+  "data_role":"The same8reuseddevelopmenttasks,800support/query assignments. The teacher probe's outcome informed this study;it isnot independent confirmation. One archived seed/control per task,not a population optimization variance study.",
+  "query_label_tuning":false,
+  "query_images_used_for_adaptation":false,
+  "new_method_claim":false
+}

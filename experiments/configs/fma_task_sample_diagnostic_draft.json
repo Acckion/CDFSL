@@ -1,0 +1,113 @@
+{
+  "study": "FMA_task_vs_sample_specific_guidance",
+  "status": "draft_not_executable_not_authorized_to_run",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "upstream_commit": "af6c544c25cd56c775cc4b80686f746f0c50e93a",
+  "protocol": {
+    "way": 5,
+    "support_per_class_per_fit": 5,
+    "independent_support_sets": 2,
+    "query_per_class": 15,
+    "class_sets_per_domain": 1,
+    "training_seeds": [
+      0,
+      1
+    ],
+    "conditions": [
+      "independent_CE",
+      "FMA"
+    ],
+    "configurations": 32,
+    "branches_per_configuration": 2,
+    "all_support_and_query_disjoint": true,
+    "opposite_support_post_training_audit_only": true,
+    "image_vs_patient_generalization": "Declare actual metadata separation; do not claim patient independence by image hash alone."
+  },
+  "official_traditional_settings": {
+    "foundation": "DINO_v1_vit_small_patch8",
+    "expert": "random_vit_small_patch8",
+    "embedding_dimension": 384,
+    "image_size": 224,
+    "epochs": 100,
+    "batch_size": 4,
+    "optimizer": "SGD",
+    "learning_rate": 0.001,
+    "momentum": 0,
+    "weight_decay": 0,
+    "mask_ratio": 0.5,
+    "lambda_MCR": 1,
+    "lambda_DGA": 1,
+    "decoder_depth": 1,
+    "decoder_heads": 1,
+    "classifier": "linear_384_to_5",
+    "evaluation": "fixed_last_epoch_support_fitted_LogisticRegression_max_iter1000_C1_no_transduction",
+    "diagnostic_epochs": [
+      0,
+      25,
+      50,
+      100
+    ],
+    "patch_count_at_224": 784,
+    "kept_patches_at_mask_ratio_0.5": 392
+  },
+  "condition_difference": "Independent_CE zeros both auxiliary weights; both branches retain identical CE, initializations and independent random streams. Preserve upstream reconstruction target gradients in FMA.",
+  "preprocessing": "Official traditional augFalse: bilinear Resize square int224*1.15=257, CenterCrop224, RGB ToTensor ImageNet normalization. Verify actual transform defaults against pinned torchvision before execution.",
+  "observations": [
+    "per_image_ground_truth_and_class_order",
+    "per_branch_raw_logits_and_class_centered_normalized_scores",
+    "support_membership",
+    "per_branch_inductive_LR_predictions",
+    "MCR_error_and_target_norm",
+    "DGA_raw_MSE_mean_offset_centered_residual",
+    "within_image_graph_variance",
+    "same_image_graph_changes_across_support_vs_seed",
+    "independent_and_joint_exact_wrong_class_overlap",
+    "incremental_foundation_corrections_and_harms"
+  ],
+  "primary": "Final query accuracy FMA foundation minus independently trained foundation, paired within support/seed. Report four domains separately; no treating32fits as32independenttasks.",
+  "claim_control": {
+    "excess_seen_dependence": "Compare support/new-image gaps against independent CE; a raw gap is not a FMA-specific failure.",
+    "misleading_teacher_quality": "Weak expert alone cannot establish harmful transmission.",
+    "net_gain": "Overall FMA gains do not exclude harmful individual transfers; residual error attribution requires a separately fixed condition.",
+    "practical_scale_pp": 1.0,
+    "scale_usage": "Reporting reference for eventual precision planning, not a pilot reject threshold or evidence of equivalence.",
+    "causality": "Pilot observational contrasts do not establish a directed transfer mechanism.",
+    "query_selection": false,
+    "target_unlabeled_adaptation": false
+  },
+  "readiness": {
+    "training_implementation": "not_created",
+    "episode_manifest": "not_created",
+    "resource_budget": "Preparation checks completed within300s. Proposed32-fit cap150min singleGPU process5GiB; not approved or launched.",
+    "forward_smoke": "four-domain batch1 forward passed, no training",
+    "weight_search_scope": [
+      "experiments/weights",
+      "experiments/vendor"
+    ],
+    "matching_weight_found": true,
+    "available_other_weight": "experiments/weights/dinov3_vitb16_timm.safetensors",
+    "substitution_allowed": false,
+    "missing_review_dependency": "dino_utils.py acquired from pinned commit; syntax checked, not imported",
+    "needed_before_launch": [
+      "isolated wrapper preserving upstream objective and imported CLIP baseline",
+      "fixed support/query manifests and overlap audit",
+      "dependency and strict state_dict checks",
+      "explicit execution authorization and resource budget",
+      "data and forward smoke before32configuration run"
+    ],
+    "matching_weight_path": "experiments/weights/dino_deitsmall8_pretrain.pth",
+    "matching_weight_sha256": "55c8b267f479b614ec20858947ce361ba804846c193e20be74263a096bb6d75e",
+    "weight_compatibility": "strict_CPU_load_passed_no_missing_or_unexpected_keys",
+    "weight_compatibility_evidence": "experiments/results/fma_asset_compatibility_20261101.json",
+    "forward_smoke_evidence": "experiments/results/fma_real_image_forward_smoke_20261101.json",
+    "backward_profile_evidence": "experiments/results/fma_backward_resource_profile_20261101.json",
+    "training_activation_checkpointing_required_under_5GiB": true
+  },
+  "no_model_import_or_forward_performed": true,
+  "authorization_update": "User explicitly allowed entering real-data checks and resource-budget preparation; earlier no-experiments restriction lifted for that stage only."
+}

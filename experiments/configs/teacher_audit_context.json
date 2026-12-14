@@ -1,0 +1,29 @@
+{
+  "input_run": "experiments/runs/20261023T021836_249352Z_minority_comparison_persistence",
+  "literature": "docs/literature/teacher_audit_context_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "action_priority": ["pooled_teacher_fusion", "native", "head0_fusion", "head1_fusion", "head2_fusion", "head3_fusion", "head4_fusion"],
+  "policies": {
+    "global": "Choose complete-five-class action with most correct audit labels over the entire audit pool.",
+    "true_pair": "Original policy: for class pair{a,b},choose action on audit images whose TRUE label belongs to{a,b};call by native top2 unordered prediction pair.",
+    "native_pair": "Matched condition: for each native top2 unordered pair,choose action on ALL audit images in that exact PREDICTED region;call by the same native top2 region. No exclusion by true label. Empty regions and ties use pooled priority."
+  },
+  "fixed_split": "Original B25 selects,C25 evaluates,and reverse;query75 is secondary evaluation of the two frozen policies,averaging correctness,never scores or the better direction. All7actions and predictions remain unchanged.",
+  "finite_pool_precision": {
+    "audit_images_per_class": [1, 3, 5, 7],
+    "replicates": 2000,
+    "seed": 20261023,
+    "rule": "Only existing50extra B/C images per task. Independently shuffle each class's10images once per replica;take firstk/class for audit and rest for evaluation. Reuse identical nested partitions for all policies and k values. Q never participates in these partitions or audit. Report finite-pool design averages and conditional replica intervals,NOT independent tasks or a population significance test."
+  },
+  "diagnostics": ["audit occupancy per native-pair region", "occupancy of action-disagreement and correctness-informative audit images", "test-region mass without audit examples or informative audit examples", "selected-action evaluation regret relative to a privileged best action per native-pair evaluation region", "same per-region labels and action-frequency matched random expectations"],
+  "statistics": {"bootstrap_draws": 4000, "seed": 20261023, "family_comparisons_per_evaluation_pool": 3, "alpha": 0.05, "scope": "Primary heldout and secondary Q are separate descriptive three-contrast families;stratify task clusters by four domains. Eight old tasks cannot supply independent confirmation."},
+  "within_region_random_reference": "A policy uses one action per native region,so permuting assignments within that same region is exactly an identity sanity check,not evidence of superiority.",
+  "four_part_card": {
+    "failure": "Coarse pair selection improved its audit objective but did not preserve that advantage on another image pool. Audit true-pair membership differs from prediction-defined deployment regions.",
+    "mechanisms": ["Conditional population mismatch contributes to poor transfer.", "Matching regions makes per-region audits sparse and winner selection noisy.", "A fixed action per predicted pair may still lack useful stable expressivity;privileged test-region maxima are only optimistic finite-set bounds."],
+    "targeted_change": "Only align the qualification region with the actual native-top2 invocation condition; keep all teacher,student,readout,seven actions,ties and data fixed. Vary diagnostic audit size on B/C only to separate finite audit variability from group-definition effects.",
+    "falsifiers": ["If matched-region choice has no consistent finite-set benefit,do not claim mismatch is the dominant failure cause.", "If benefits are explained by different action frequency or additional labels,do not claim reliable conditional identification.", "If region-specific effects fail to persist across real independent image pools,do not promote an oracle or in-sample advantage into a selector."]
+  },
+  "protocol": "All8ep0/1 tasks are old development. OriginalA25student and fiveQwen4shot heads fixed. Each original direction adds25audit labels;finite-pool curves use5/15/25/35extra labels. Diagnostic only,not fair original5shot and not a new teacher/student method. No targetQlabel fitting,no neural/readout fit,no visual forward,no GPU. No result-driven threshold or curve-level selection.",
+  "budget": {"CPU_prepare_seconds": 180, "CPU_analysis_seconds": 240, "CPU_audit_seconds": 240, "host_memory_MiB": 2048, "GPU_seconds": 0, "new_neural_fits": 0, "new_readout_fits": 0, "new_visual_forwards": 0}
+}

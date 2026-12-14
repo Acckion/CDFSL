@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-23",
+  "study": "Disjoint reference replacement at a fixed frozen teacher",
+  "source_run": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+  "feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "consistency_run": "experiments/runs/20261022T174029_992953Z_teacher_pair_reference_consistency",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "seed": 20261023,
+  "four_part_card": {
+    "failure_condition": "Four additional rawteacher student nativebreaks all have five-reference agreement on the erroneous comparison;in16oldtasks,14of17harmful idealfusion changes have unanimous teacherpair order,as do24of30helpful changes.",
+    "competing_mechanisms": "Reference-conditioned stability:overlapping folds miss sensitivity to replacing the observed support inventory. Persistent shared-criterion error:the same wrong comparison persists under an independent inventory,leaving fixed representation,task ambiguity and model misspecification as alternatives.",
+    "targeted_diagnostic": "For each eligible task,replace all25teacher support images by one fixed disjoint25image inventory of exactly the same classes,chosen from other already labeled historical support rows. Keep encoder,preprocessing,fold structure,regularization,temperature and originalnative context fixed. Do not ensemble old and replacement inventories.",
+    "falsifiers": "A wrong unanimous comparison that reverses under replacement disproves unconditional reliability inferred from the original fold consensus. Persistent wrong comparisons limit replacement sensitivity as their sufficient explanation but do not prove representational bias. Wide finite counts do not reject a teacher route,select a new model or trigger further resampling."
+  },
+  "reference_selection": {
+    "eligible_pool": "Only original support rows0-24 in the80cached feature tasks;never borrow a query row as a reference.",
+    "exclusion": "Exclude all100original current-task image keys plus any candidate with matching rawimageSHA256 or canonicalcrop224SHA256.",
+    "class_order": "Exactly currenttask canonical class_ids,with5references perclass. Fixed RNG choice without replacement from lexically sorted eligible imagekeys;one inventory per eligible task.",
+    "missing": "Declare task ineligible if any class has fewer than5eligible support candidates. No query fallback or silent substitution.",
+    "known_eligibility": "15of16tasks eligible. CropDiseases_ep04 has0eligible other-support references in its second class and is not fitted.",
+    "label_budget_scope": "Each teacher inventory contains25labels,each fold uses20. Comparing both inventories exposes50distinct labels for the diagnostic;no single5shot-method improvement or label-free uncertainty guarantee is claimed."
+  },
+  "teacher": {
+    "encoder": "Same cached frozen Qwen3-VL-2B visual merger mean2048;no model forward",
+    "row_normalization": "unit feature",
+    "folds": "fivefolds,leave one image perclass,20trainingrows",
+    "statistics": "trainingfold mean and root-mean-squared centered feature norm only",
+    "ridge_lambda": 0.8,
+    "uniform_prior": 0.2,
+    "logit_scale": 4,
+    "probability_assembly": "Arithmetic mean of five softmax probability vectors;then identical unit-logitnative fusion for diagnostic inference"
+  },
+  "primary_accounting": "Keep originalnative A and originalmeanfusion B fixed on E35. For old unanimous teacherpair comparisons,count replacement reference votes for BoverA,including originally helpful and harmful changes. Also annotate the4previously identified extra nativebreaks. No threshold fit or success gate.",
+  "secondary": "Replacement teacher-alone and fixednative-fusion Eaccuracy,original score/prediction parity,perdomain/per-task outcomes;no label-driven checkpoint,weight,seed or reference selection.",
+  "statistics": "Descriptive finite counts;secondary paired domain-macro bootstrap8000draws,seed20261023,95percentinterval. Reused tasks and overlappingimages do not become confirmation.",
+  "budget": {"CPU_wall_seconds": 180, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "new_encoder_forwards": 0, "new_neural_fits": 0, "new_reference_families": 15, "new_teacher_heads": 75},
+  "audit": "Hash-pin all cached inputs,match duplicate support vectors exactly,reconstruct original20row teacher outputs,check replacement dual-ridge against independent SVD,freeze all predictions before truth join,verify support/query exclusion by keys and hashes.",
+  "confounding_boundary": "Replacing reference images also changes their estimated mean/RMS and learned boundary. The diagnostic identifies a reference-inventory effect,not unique causal shares of these components or a visual-semantic shortcut.",
+  "literature": "docs/literature/teacher_reference_consistency_scope_20261023.json",
+  "query_labels_used_for_fitting": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

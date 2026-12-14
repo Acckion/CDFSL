@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-21",
+  "parent": "experiments/runs/20261020T235315_646862Z_evidence_response_replication",
+  "finite": "experiments/runs/20261021T045611_685058Z_response_reference_intervention",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "Exploratory supervision-compatibility audit on1600existing support assignments. finite16 is an overlapping subset,not independent evidence. Only support rows enter calculations;archives may contain additional query rows. No query labels or query predictions are used.",
+  "four_part_card": {
+    "failure_condition": "Perfect original-point and additive-response fits imply m0=.5y+.5q0,mv=.5y+.5qv. Pair-conditional high/low ordering can differ between qv andmv even at zero loss. Actual frequency and magnitude are unmeasured.",
+    "mechanism": "For a pair containing the label,conditional probabilities after mixing depend on pair mass as well as within-pair preference. Varying pair mass can reverse an intervention order. This is distinct from capacity,optimization failure or failure to fit support. It doesnot explain all query MSE or classification errors.",
+    "targeted_check": "Compare teacher orders,conditional ideal mixed-endpoint orders and actual trained student support orders. Verify the already known log-score extension preserves order algebraically. No new loss or finite model is registered.",
+    "falsifiers": "Absent conflicts,or conflicts confined to negligible teacher gaps,weaken an active-order-mismatch explanation. If actual student disagreements mostly occur outside these conflicts,this cannot explain most of them. Even large ideal conflicts do not establish a classification cause;any remedy needs separate finite tests and controls. No automatic training gate."
+  },
+  "primary": "Teacher-original-correct support rows with absolute teacher low-minus-high pair-probability gap>=.005. Report count,conflict fraction and teacher-gap-weighted conflict mass. .005 is the existing probe practical reference,not a selected training hyperparameter.",
+  "other_groups": ["all_support", "teacher_original_correct", "all_support_strong_gap"],
+  "definitions": {
+    "teacher": "Own image-excluded4shot teacher;preselected pair andteacher direction remain fixed. Pair probability is q_preferred/(q_preferred+q_opponent).",
+    "contrast": "Pair probability on low view minus on high view. No original probability is subtracted;it cancels in the original probe contrast.",
+    "mixed_endpoint": "mv=.5onehot(y)+.5qv,conditional on exact originalpoint m0. This is an implied endpoint,not an actual changed-image hard label or a guaranteed neural state.",
+    "known_logscore_extension": "normalize(m0*qv/q0);already audited previously. Used here only to check ordering,not proposed as a new method.",
+    "conflict": "Both teacher and mixed contrasts have magnitude>1e-12 andopposite signs. Exact/tiny ties are retained separately.",
+    "fixed_pair_mass": "A technical algebra check:replace both pair masses with their mean while preserving within-pair probabilities. Restored order is guaranteed by construction,not empirical mechanism repair.",
+    "statistics": "Per-dataset pooled counts or teacher-gap masses over episodes,then equal four-domain macro.8000paired episode bootstrap,seed84397. Empty denominators yield undefined intervals without discarding draws."
+  },
+  "budget": {"CPU_seconds": 90, "CPU_threads": 2, "host_GiB": 2, "GPU_seconds": 0, "new_fits": 0, "new_neural_forwards": 0},
+  "literature": "docs/literature/response_constraint_scope_20261021.json",
+  "query_label_tuning": false,
+  "new_method_claim": false
+}

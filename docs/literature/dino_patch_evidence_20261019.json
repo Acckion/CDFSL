@@ -1,0 +1,37 @@
+{
+  "date":"2026-10-19",
+  "scope":"Focusedprimarymethodreadingbeforefixedlocaldiagnosis,notfullproofsorallbenchmarks.",
+  "papers":[
+    {
+      "title":"SubspaceAD: Training-Free Few-Shot Anomaly Detection via Subspace Modeling",
+      "venue":"CVPR2026main,acceptedPDF;failurecasesalsoinspectedinarXivv1AppendixF",
+      "url":"https://openaccess.thecvf.com/content/CVPR2026/papers/Lendering_SubspaceAD_Training-Free_Few-Shot_Anomaly_Detection_via_Subspace_Modeling_CVPR_2026_paper.pdf",
+      "method_url":"https://arxiv.org/html/2602.23013v1",
+      "pdf_sha256":"416aa9a5911ac8f453b00149d76de14f6c1160d792b337a44b6126497bee9690",
+      "focused_read":"Sections3.1-3.5,4.3,selected4.7/DINOv3passages;arXivAppendixB/F. Notfullresults/proofs.",
+      "finding":"FitsPCAonnormalpatchfeatures,usingDINOv2-Gmiddle-layeraverages,672px,30supportrotations,99percentvariance,andtop1percenttailaggregation. Full-rankprojectioncanremoveanomalyresiduals.",
+      "boundary":"Backgroundvarianceandmissing-objectfailuresareexplicitlyacknowledged. One-classnormalityisnotfiveclassdiscrimination;no semanticroleorclinicalmeasurementguarantee. Oursusesnoneoftheirlargemodel/resolution/augmentationchoices."
+    },
+    {
+      "title":"FastRef: Fast Prototype Refinement for Few-shot Industrial Anomaly Detection",
+      "venue":"CVPR2026main,acceptedPDF;initialpreprintJune2025",
+      "url":"https://openaccess.thecvf.com/content/CVPR2026/papers/Li_FastRef_Fast_Prototype_Refinement_for_Few-shot_Industrial_Anomaly_Detection_CVPR_2026_paper.pdf",
+      "pdf_sha256":"fe8236e81b752223da635da61aeb16b44e1a5e160174f6fee2d10597a5dda394",
+      "focused_read":"Sections2/3.1-3.2includingEq3-5andAlgorithm1;notallapplications/results.",
+      "finding":"Query-conditionedlinearprototypecompositioncanalsoreconstructanomalies. AddsOTregularizationtowardnormalprototypes,alternatingSinkhorntransportandclosed-formcompositionupdates.",
+      "boundary":"Wrong-contentreconstructionisaknownfailure,notournewdiscovery. NocopyofOTrefinementorquery-updatedsupportbases;readoutusessupport-onlyfixedbasesandper-queryprojections."
+    },
+    {
+      "title":"Few-Shot Classification With Feature Map Reconstruction Networks",
+      "venue":"CVPR2021,historicalclosestantecedent",
+      "url":"https://openaccess.thecvf.com/content/CVPR2021/papers/Wertheimer_Few-Shot_Classification_With_Feature_Map_Reconstruction_Networks_CVPR_2021_paper.pdf",
+      "pdf_sha256":"8943d42d564f7f709be75cc282cf59588986e7534bdae477255fb87fd0379afb",
+      "focused_read":"Sections3.1-3.6,Eq1-13;nottrainingreproductionorfullablationreview.",
+      "finding":"Classpatchsetsreconstructqueriesbyridge. Scaleslambda bykr/d,makingduplicationsinvariant;learnsalpha,beta,temperatureandbackboneforspatialdiscrimination. Notesmean-poolingpretrainingdoesnotautomaticallyproduceFRN-readyfeatures.",
+      "boundary":"FixedfrozenDINO,rho1,andenergy-scaledlambdaareadiagnosticvariant,nottrainedFRN. Includeactual-inputmean-collapse,mean-ridge,andglobal-reconstructioncontrols. Reconstructionaloneisnotanovelcomparisonidea."
+    }
+  ],
+  "previous_goal_turn":"Progress: audited80tasktwo-observerpairselectiondiagnosisandposthocscope;failedallmechanismgates,stoppedfixedselector,Page83. NoexternalblockerorliveGPUjob.",
+  "question":"DoDINOlocaldescriptorscontainclassificationevidencebeyondbothoriginalglobalmeanandmeanofunitpatches,anddoesithelpthenativejointbaselinebeyondexistingfusion?",
+  "stop":"Nolocalcomparisonmoduleorhyperparametersweepifthisfixedpilotfails. No claim allDINOlocalinformationisabsent."
+}

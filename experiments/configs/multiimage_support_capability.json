@@ -1,0 +1,21 @@
+{
+  "study":"pretrained_multiimage_support_label_binding_and_heldout_transfer",
+  "date":"2026-10-19",
+  "source_run":"experiments/runs/20261018T214938_042684Z_spatial_statistics/full_80_analysis",
+  "infrastructure_run":"experiments/runs/20261018T225415_553106Z_multiimage_infrastructure",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0],
+  "model":{"repository":"Qwen/Qwen3-VL-2B-Instruct","revision":"89644892e4d85e24eaac8bacfd4f463576704203","quantization":"NF4 double quantization for language Linear layers, keep visual model and lm_head unquantized; BF16 compute; SDPA; no remote code","transformers":"4.57.1","accelerate":"1.11.0","bitsandbytes":"0.48.1"},
+  "scope":"Extra pretrained-model capability diagnosis, not an improved CLIP method or architecture-matched publication comparison. No new model training, no query adaptation.",
+  "support_split":"Use original25support only. Fourperclass at slots0/1/2/3 are context; slot4/class is heldout audit. Identity probes reuse contextimages at original supportpositions0 and15. No original75query images/features/labels/accuracy used.",
+  "preprocessing":"Exact source geometric Resize257x257 bilinear, CenterCrop224, RGB; then native Qwen normalization and min/max_pixels50176 so14x14 visiongrid,49mergedvisualtokens/image. No crops or resolutions selected from outcomes.",
+  "context":"20images, anonymous class tokens A/B/C/D/E, reference order fixed by NumPy seed2121+datasetindex. No class names, filenames or dataset names in prompts. Query is one more224image.",
+  "label_maps":[[0,1,2,3,4],[2,3,4,0,1]],
+  "scores":"One native assistant-prefill forward. Score the five exact single-token continuations A/B/C/D/E from last logits. Normalize across5only, retain total native probability mass and global top tokens for audit. Undo label map before comparing/averaging. No response parser, generation, reasoning length, prompt or codebook search.",
+  "technical_smoke":"Text-only andone-image prompts requesting exact letterA must haveA as globaltop1; native candidate codes must tokenize to5distinctsingle tokens. Verify visualtoken/grid counts, finite logits, frozenparameters and model/provenance hashes. OOM/format/tokenizer/replay failures are technical failures, not semantic incapacity results.",
+  "binding":{"cases":8,"forwards":16,"gate":"At least7of8image probes correctly classified under BOTH labelmaps. Score only supportidentity capability, not unseen-image accuracy. If failed, stop this fixed model/prompt/context candidate without promoting alternative settings."},
+  "heldout":{"conditional_on_binding_pass":true,"cases":20,"forwards":40,"primary":"Equal mean of two canonically remapped5classprobability vectors.","reference":"Frozen CLIP originalglobalF, centeredridge lambda1 with freeclassintercept, fit onlysame20contextsupport. Never use adaptedF trainedonall25forheldout audit.","gates":{"macro_advantage_over_frozen4shot_ridge_min_pp":10.0,"minimum_positive_domains":2,"worst_domain_delta_min_pp":-20.0,"minimum_accuracy_each_domain_pp":40.0,"canonical_argmax_label_renaming_consistency_min":0.8}},
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":900,"GPU_memory_limit_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":120,"CPU_audit_max_seconds":120,"new_neural_fits":0,"extra_model_downloads":0},
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,
+  "limits":["Only4developmenttasks and20heldoutsupport images, not independent confirmation or a population result.","Anonymous visual classification and nativeLVLM ICL are established, not a novelty claim.","NF4/2B/224px/21imagecontext is a specific capability setting; failure doesnot establish failure ofallMLLMs or an inability torecognize single images.","Identityretrieval and labelbinding do not establish diagnostic attribute correctness; heldouttransfer is a separate gate.","Any positive support result still needs same-original-query comparison with frozenCLIP+ridge and jointCoOp+LoRA before a performance claim.","External modelpretraining and possible targetpool overlap have not been certified disjoint; no historicalsource-only or patient-level claim.","No prompt/order/map/precision/resolution/model sweep or winnerpromotion after outcomes."]
+}

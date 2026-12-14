@@ -1,0 +1,44 @@
+{
+  "study": "actual_source_visual_relation_distillation_before_unchanged_joint_adaptation",
+  "date": "2026-10-23",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "source_run": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping",
+  "qwen_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "target_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "target_images": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis/images.json",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "teacher_features_sha256": "fb2a8ca64f45fd0671c27c2728507681e038690d498e139faa3531848e763b9c",
+  "four_part_card": {
+    "specific_failure": "Real frozen Qwen visual readouts complement the already adapted native student on old tasks, but previous source CLIP-to-DINO linear regression did not train the visual backbone. No conclusion about actual source backbone KD follows from that mapping. This control fills that missing acquisition link, not a novel teacher-selection method.",
+    "competing_mechanisms": ["The source visual student may fail to acquire teacher relations even on disjoint source classes.", "Relations may be acquired on source but not yield new-class target visual discrimination.", "Target visual information may improve while the original CLIP text readout becomes less compatible.", "Subsequent joint CoOp and visual/text LoRA may preserve, overwrite, or conceal the source-acquired information.", "Additional source optimization rather than image-bound teacher knowledge may explain an observed change."],
+    "targeted_modification": "One ordinary output-descriptor SPKD-style source visual-LoRA fit, compared with a fixed shuffled-teacher-image control, followed by the original 100-step target joint adaptation with fresh identically seeded target adapters. Freeze source final step and all target settings before outcomes. Merge source delta into canonical base to separate source learning from target LoRA initialization.",
+    "falsifiers": ["Lower source fitting loss without improvement on disjoint validation classes does not establish transferable acquisition.", "A target gain matched by shuffled-teacher training does not identify useful image-bound teacher knowledge.", "Improved target ridge readout alone is not improved original text classification or post-joint classification.", "Loss of target gains after joint adaptation is only evidence of a retention/readout issue if pre-adaptation gain and acquisition are first demonstrated.", "No broad rejection of teacher learning from this one output-level loss, low-rank parameterization, teacher, dataset subset, or imprecise contrast."]
+  },
+  "source": {
+    "train_images": 2048, "train_classes": 64, "validation_images": 256, "validation_classes": 16,
+    "steps": 1024, "batch_size": 16, "seed": 20261023, "batch_seed": 20261024, "teacher_permutation_seed": 20261025,
+    "loss": "Unit-normalize FP32 descriptors; form pairwise Gram matrix; row-L2-normalize; mean squared student-teacher difference, including diagonal, times 1000. No source CE or text training. Explicit adaptation of SPKD, not its full reproduction.",
+    "loss_multiplier": 1000.0, "optimizer": "AdamW", "lr": 0.0002, "weight_decay": 0.01,
+    "trainable": "Only existing visual qkv LoRA, all 12 blocks, rank16 alpha8 scaling alpha/sqrt(rank), dropout0.25. Original visual weights/text/CoOp frozen.",
+    "conditions": ["real", "shuffle"],
+    "shuffle": "One fixed permutation of all2048 teacher descriptors; same source model seed, image batch order, dropout RNG and optimizer settings. Retains descriptor marginal distribution, breaks source image binding. Not claimed to match the final update norm or optimization difficulty.",
+    "checkpoint": "Final step1024 only; validation for diagnosis, no checkpoint or hyperparameter selection.",
+    "pixels": "Original immutable84px RGB arrays; PIL resize257square bilinear, center224, CLIP normalization, no augmentation. Same pixels as teacher cache. No new teacher forward.",
+    "validation_metrics": "Fixed batch16 relation MSE, centered Gram alignment and source few-shot ridge readout on existing uniform validation tasks. Source task outcomes are development evidence."
+  },
+  "target": {
+    "episode_ids": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+    "selection": "All existing80old development tasks, same support/query assignments and original initialization/optimizer seeds. Balanced four-domain interleaving by episode id; real then shuffle per task. No task selection on outputs.",
+    "adaptation": "Unchanged compare_adaptation.train_support joint100steps, CoOp plus visual/text LoRA, SDR off. Source delta is merged into base first; target LoRA/CoOp are freshly initialized with original episode seeds. No teacher at target inference.",
+    "readouts": ["initial_text", "frozen_visual_ridge", "joint_text", "joint_visual_ridge"],
+    "ridge": "Existing processed()/ridge(): unit features, support-only centering/RMS, lambda1, balanced fixed prior. No query statistics.",
+    "baseline": "Reuse exact archived joint outputs and frozen features; replay episode0 full100step baseline in all four domains and require bitexact joint logits before formal target comparisons.",
+    "primary": ["real_joint_text_minus_archived_joint", "real_joint_text_minus_shuffle_joint_text"],
+    "statistics": "Paired descriptive episode bootstrap, 4000draws seed20261026, stratified20episodes/domain. Familywise97.5% intervals for two primary contrasts;95% intervals for secondary contrasts. Report per-domain results and correction/damage. Old tasks repeatedly used: no independent confirmation or equivalence claim.",
+    "interpretation": "A positive independently audited primary gain beyond shuffle motivates independent confirmation. Source acquisition without target gain motivates mechanism localization, not automatic loss/weight variants. Inconclusive intervals do not refute KD. No target-outcome-driven tuning."
+  },
+  "smoke": "Independent NumPy loss math; full raw/index/pixel hashes and class membership; initial source/target features bitexact to archive at batch10; source3step visual-only finite update and exact frozen weights; canonical merged-base feature equivalence; same target adapter initialization; four original joint baseline replays. Smoke discarded.",
+  "budget": {"GPU_count":1,"GPU_physical_index":5,"GPU_total_seconds":5400,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"host_RSS_GiB":8,"CPU_prepare_seconds":240,"CPU_analysis_seconds":180,"CPU_audit_seconds":180,"source_neural_fits":2,"target_neural_fits":160,"baseline_replay_fits":4,"smoke_steps":3,"downloads":0},
+  "query_label_tuning": false, "target_unlabeled_adaptation": false, "new_method_claim": false, "confirmation": false, "goal_complete": false
+}

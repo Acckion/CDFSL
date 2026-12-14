@@ -1,0 +1,34 @@
+{
+  "study": "clinical_pretraining_same_architecture_capability",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261019T142946_605948Z_dino_visual_replication",
+  "qwen_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "scope": "Eight previously studied development episodes, 5-way5-shot15-query/class; ChestX prespecified capability endpoint, other three domains negative-transfer controls. No independent replication, patient generalization or four-domain method claim.",
+  "checkpoints": {
+    "B": {"url": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/resolve/301f526e823b805d3fe712d0cf06a66f042789c5/biovil_t_image_model_proj_size_128.pt", "path": "experiments/weights/biovil_t_image_model_proj_size_128.pt", "sha256": "b2399d73dc2a68b9f3a1950e864ae0ecd24093fb07aa459d7e65807ebdc0fb77", "md5": "a83080e2f23aa584a4f2b24c39b1bb64", "size_bytes": 109745561},
+    "I": {"url": "https://download.pytorch.org/models/resnet50-0676ba61.pth", "path": "experiments/weights/resnet50-0676ba61.pth", "sha256_prefix": "0676ba61", "source": "Torchvision ResNet50_Weights.IMAGENET1K_V1, exact official HI-ML ImageNet initializer"}
+  },
+  "features": "Frozen torchvision ResNet50 layer4 adaptive spatial mean, 2048 dimensions. B uses only encoder.encoder.* backbone tensors. No temporal module, trained projection, FC, dilation, fine-tuning, extra images, augmentation, zoom or resolution search.",
+  "pixels": "Exactly archived RGB Resize257square bilinear and CenterCrop224 pixels. Two fixed styles for BOTH checkpoints: raw float32/255 (official BioViL intensity scale), or ImageNet normalization mean(.485,.456,.406) std(.229,.224,.225). ChestX channels already identical. No unseen pixel or extra field of view. Deliberate departure from BioViL native448 resolution.",
+  "factorial_banks": ["B_raw", "B_imagenet", "I_raw", "I_imagenet"],
+  "readout": "Same existing ridge lambda1: row unit-normalize features, center by25support mean, divide by support RMS; centered balanced onehot targets +.2 fixed class prior, no intercept fitting. No query statistics used.",
+  "fusion": "Fixed 0.5 per-image class-centered unit native logits +0.5 identically normalized auxiliary ridge scores; same as archived DINO/Qwen conditions.",
+  "primary": "J_B_raw",
+  "controls": ["native", "J_F0", "J_DINO_avg", "J_V", "J_I_raw", "J_I_imagenet", "J_B_imagenet", "B_raw_ridge", "B_imagenet_ridge", "I_raw_ridge", "I_imagenet_ridge"],
+  "gates": {
+    "ChestX_primary_minus_native_min_pp": 3.0,
+    "ChestX_primary_minus_each_ImageNet_DINO_Qwen_min_pp": 2.0,
+    "ChestX_B_raw_minus_I_raw_ridge_min_pp": 5.0,
+    "ChestX_B_imagenet_minus_I_imagenet_ridge_min_pp": 5.0,
+    "all_above_paired_CI_lower_positive": true,
+    "decision": "Continue specialist capability study only if all gates pass. Otherwise stop this fixed 224 global-backbone option; no label-guided normalization/model/layer/threshold selection. Failure is not absence of clinical information or failure of complete BioViL-T."
+  },
+  "statistics": {"draws": 4000, "seed": 83601, "unit": "Paired episode bootstrap within each dataset (two episodes), shared draws for all contrasts, equal-domain macro also descriptive. CI comparisons use numerical zero tolerance1e-10 percentage points; tiny/degenerate intervals are development-only."},
+  "smoke": ["Four domains, first8support images each: file/crop hashes, shape, finite nonzero features, repeated forward bit exact", "Torchvision global output equals official wheel ResNetHIML patch average on same frozen tensors", "Both checkpoints have exactly identical backbone tensor shapes and all expected tensors loaded", "Ridge dual vs independent primal SVD, duplicated bank scale invariance and query-batch independence", "Archived native, DINO and Qwen comparisons have identical episode assignments and scores"],
+  "budget": {"GPU_count": 1, "GPU_total_seconds": 180, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_max_seconds": 90, "CPU_analysis_max_seconds": 100, "CPU_audit_max_seconds": 110, "CPU_total_seconds": 300, "download_max_bytes": 536870912, "download_max_seconds": 300, "new_neural_fits": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limitations": ["Extra MIMIC-CXR report supervision beyond miniImageNet-only CDFSL; not a clean unseen-medical-domain claim.", "Different training objectives, duration and data remain confounded despite same architecture and pixels.", "Source documentation lists no NIH training for this released checkpoint; no exhaustive cross-source image deduplication is available.", "No support comparison rule, anatomical role discovery, clinical use or novel fusion contribution is established by this diagnostic."]
+}

@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Test support-conditioned supervision without changing the per-query teacher target multiset; distinguish this from teacher strengthening and probability-factor controls.",
+  "new_primary_method_reading": [
+    {
+      "title": "CLoCKDistill: Consistent Location and Context aware Knowledge Distillation for DETRs",
+      "venue": "WACV2026; official CVF acceptance verified; initial preprintFebruary2025",
+      "official": "https://openaccess.thecvf.com/content/WACV2026/html/Lan_CLoCKDistill_Consistent_Location_and_Context_aware_Knowledge_Distillation_for_DETRs_WACV_2026_paper.html",
+      "method_read": "https://arxiv.org/html/2502.10683v1",
+      "scope": "Full method3.1-3.2,Eqs1-11; introductory matching discussion. OfficialPDFfetch403,accepted/preprint text equivalence and author code not audited.",
+      "method": "Distills encoder memory with ground-truth location masks and generates shared target-aware decoder queries from class and box information. Common query conditions stabilize which predictions teacher/student compare.",
+      "boundary": "Detection query identity and bounding-box labels differ from few-shot reference inventories. A teacher using different valid support is not inherently answering an incorrect task. The analogy motivates a controlled test,not copying attention masks or claiming necessary matched contexts."
+    },
+    {
+      "title": "FOCUS: Forcing In-Context Object Localization through Visual Support Constraints and Policy Optimization",
+      "venue": "ICML2026; official PMLR306record verified",
+      "official": "https://proceedings.mlr.press/v306/karim26a.html",
+      "method_read": "https://arxiv.org/html/2605.31145v1",
+      "scope": "Sections3-5.4including Eqs1-13; initialproblemsetting. Full experiments,appendix and code not audited.",
+      "method": "Removes category names and supervises query-image attention toward support bounding-box annotation tokens,then trains LoRA with IoU/format GRPO rewards.",
+      "boundary": "The mask selects serialized box-coordinate text tokens,not a verified pixelwise semantic correspondence map. Sourcequery boxtruth supplies the reward. Neither such annotations nor teacher verbal/grounding ability is assumed for our cached-image teacher. No new attention or RLmodule follows."
+    }
+  ],
+  "existing_overlap": {
+    "reference_context_transfer_20261022": "Already measured per-reference functions in4oldtargettasks. Mean-basedclassification can remain identical under teacher-head permutation,and trained students retained some conditional correspondence. Missingreference structure is therefore not established or necessary. The proposed finite matched/crossed training was not executed.",
+    "source_matched_support_transfer_and_reference_crossing": "Already changed valid source supports and separated teacher-target versus student-readout changes in fidelity. They did not train students with matched versus crossed teacher supports at identical per-query target marginals.",
+    "source_support_resampling_control": "Changed support coverage for a shared matrix and recomputed matching teachers;it did not isolate target/support attachment with the same paired input and target multisets.",
+    "source_binary_weight_controls": "Already split per-image confidence/conditional relations and restored loss weighting. New intervention keeps full target vectors and their per-query multiset unchanged between matched/crossed conditions.",
+    "LastShot_and_task_specific_meta_distillation": "Privileged richer-source teachers and task-conditioned teachers are established. Neither support conditioning nor a new auxiliary KL term is claimed novel."
+  },
+  "borrowed_question": "Does the attachment of a valid teacher output to the student's particular reference context improve useful new-image classification,apart from teacher correctness,query identity,confidence marginals and source label supervision?",
+  "new_method_claim": false,
+  "goal_complete": false
+}

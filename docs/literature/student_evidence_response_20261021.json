@@ -1,0 +1,11 @@
+{
+  "date":"2026-10-21",
+  "purpose":"Keep point fitting,input-response acquisition andclassification utility distinct before any new training.",
+  "primary_revisits":[
+    {"title":"Knowledge Transfer with Jacobian Matching","venue":"ICML2018,not2026","url":"https://proceedings.mlr.press/v80/srinivas18a/srinivas18a.pdf","scope":"Primary motivation and local noisy-input/Jacobian argument revisited;previous reading recorded in class_pair_function_identification_20261021.json. Our changed images are finite occlusions,not infinitesimal derivatives;no Taylor equivalence guarantee imported."},
+    {"title":"Generalizable Knowledge Distillation from Vision Foundation Models for Semantic Segmentation","venue":"CVPR2026","url":"https://arxiv.org/html/2603.02554v1","scope":"Revisited3.2-3.3 and equations3-6. Their staged training isolates representation/task objectives with large proxy/source resources. It doesnot establish a training conflict or a remedy in our25support classifier;we measure actual archived functions first."},
+    {"title":"Finer-CAM: Spotting the Difference Reveals Finer Details for Visual Explanation","venue":"CVPR2025","url":"https://arxiv.org/html/2501.11309v2","scope":"Focused method andrelative deletion reading in teacher_contrast_probe_additional_20261021.json. Classcontrast anddeletion are direct priorart;the current experiment is a same-input response diagnostic,not a newCAM."}
+  ],
+  "local_identification_guards":["FullRAW training is .5hardCE+.5softCE;teacher-only matching isnot its entire objective. Record each arm's actual effective support target anddo not construct privileged query targets.","Cosine of centered finite logit changes removes global positive logit scaling,but not all calibration effects. Flat andshuffled controls remain necessary;probability matching alone isnot evidence learning.","All models receive the same image changes andselected class pair;candidate-specific favorable evidence selection isnot allowed.","Teacher-faithful response doesnot certify correct semantic evidence. The teacher-wrong strata andoriginalclassification outcomes remain separate.","Existing source/proxy,projection,confidence-binding andcommon-readout studies retain their exact outcomes;none is reopened merely by a small response result."],
+  "new_method_claim":false
+}

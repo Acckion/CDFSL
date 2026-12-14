@@ -1,0 +1,33 @@
+{
+  "study":"whether_support_teacher_non_target_class_identities_transfer_to_new_images",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261019T142946_605948Z_dino_visual_replication",
+  "qwen_feature_run":"experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "conditions":["Qwen","Qwen_flat","Qwen_permuted","CLIP"],
+  "baseline":"Exact native100step jointCoOp+both-encoderqkvLoRA16,SDRoff. Imported code includes CoOp,LoRA,SDR; no imported source edits. Same25support,initialization/optimizerseeds,train-time attention/dropout,prompts,224pxview,optimizers. Original baseline cached; full100step replay CropDiseases_ep00 andChestX_ep00.",
+  "teacher":"Frozen Qwen rawvisual2048 and frozenCLIP512 cached SUPPORT features only. No new teacher forward, class text or language layer; no teacher query feature used in fitting, targets or student inference.",
+  "teacher_readout":"Five class-balanced folds: hold supportrow c*5+k for every class c, k=0..4. Unit feature rows; train20center/RMS; uniformprior. Ridge lambda0.8=20/25 of existing25supportlambda1. Predict the5heldimages independently; center/L2 each5classscore and softmax4. Source training/student adapted features never enter teacher. Every heldimage excluded from all fit statistics. No targetquerylabels or querybatchstatistics.",
+  "primary":"Student native classifier after100steps with L=0.5hardCE+0.5teacherSoftCE. HardCE retains original half-logit implementation; softCE is FP32 logsoftmax for every distillation arm. Coefficients0.5,teacher_scale4,readoutregularization and100steps fixed, no selection/checkpoint search. Labels are original supportGT.",
+  "controls":{
+    "Qwen_flat":"Keep each row's groundtruth-coordinate probability and total non-target mass exactly; assign non-target mass uniformly to4wrongclasses. Expected softCE over all24permutations of wrongclass probabilities. Tests against instance-specific label smoothing, not an averaged prediction classifier.",
+    "Qwen_permuted":"Keep GTcoordinate and permute other4probabilities by a fixed sampled derangement per supportrow; preserves full sorted teacher/mixed-target vector,entropy,norm,GTconfidence and mixed-targetargmax. RNGseed83711 plus SHA256 taskID; no query outcomes. Labels are allowed training supportlabels. This is NOT the earlier query argmax-preserving intervention.",
+    "CLIP":"Same balanced heldout teacher/readout and loss using frozenCLIP support features. Controls generic prior regularization; confidence need not match Qwen.",
+    "joint":"Original hardCE only, unchanged100steps. New trainer's noKD path must match stock model parameters in4step smoke and archived100step training in2tasks."
+  },
+  "gate":{
+    "Qwen_minus_joint_min_pp":0.5,
+    "Qwen_minus_each_KD_control_min_pp":0.5,
+    "all_four_paired_CI95_lowers_positive":true,
+    "minimum_positive_datasets_vs_joint":2,
+    "worst_dataset_vs_joint_min_pp":-1,
+    "decision":"Only all gates justify separately registered fresh-task confirmation. Otherwise stop this fixed support-only negative-class KD candidate; no coefficients/temperatures/folds/teacher/pooling/seed search or control promotion. Source-only distillation gates remain failed and unchanged. A pass establishes an actionable local intervention, not novelty of KD or a four-domain paper claim."
+  },
+  "statistics":{"bootstrap_samples":4000,"seed":83712,"unit":"Paired2old episodes/domain,4domain equalmacro. Small reused development set, potentially narrow intervals, not independent confirmation or patient generalization."},
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":1800,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":120,"CPU_summary_max_seconds":60,"CPU_audit_max_seconds":240,"CPU_total_seconds":420,"formal_fits":34,"smoke_fits":8,"smoke_steps":4,"teacher_forward_passes":0,"downloads":0},
+  "smoke":"Synthetic heldoutreadout/class-equivariance/targetinvariants and explicit24-waysoftCEexpectation; independent gradient finite-difference on doubletoy; realCropDiseases/ChestX4step stock-versus-noKD bitexact, realKD finitegradients and unchanged frozen parameters; forwardrepeat and native100step replay before claims.",
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["Different information setting: extra pretrained teacher on support is declared; no teacher at student query inference. Teacher availability does not guarantee transfer from25images.","SupportKD/self-distillation,wrongclassdarkknowledge and relational alignment already exist. This is a controlled mechanism test, not a new-loss claim.","The .5 mixture keeps GT the most probable target (finite probabilities), but does not establish image/attribute causal correctness.","Teacher heldout probabilities are frozen-feature measurements; student support fit is not heldoutvalidation.","Source miniImageNet gates failed; this new target-support intervention is separately registered, not a relaxation or rescue of those gates.","Query accuracy still uses old image-level tasks and known benchmark data-pool limitations."]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-25",
+  "title": "Recovering Reliable Supervision via Critique-Guided On-Policy Distillation",
+  "method": "CriticOPD",
+  "primary": "https://arxiv.org/html/2610.20572v1",
+  "identifier": "arXiv:2610.20572v1",
+  "publication_status": "October 2026 preprint; peer-reviewed acceptance not verified",
+  "read_scope": "Full main Sections 1-3.2 including Equations 1-3; Section 4.1; Table 2 and surrounding ablation text; Appendix B.1-B.6, C.1-C.6 including Algorithm 1. Full remaining experiments, prompts hidden in figures, author code and independent reproduction not audited.",
+  "method_and_limits": [
+    "On-policy language distillation assumes a teacher can recover from student-generated prefixes. The paper separates continuation accuracy from precision of error recognition; its latter diagnostic does not measure recall and uses a stronger model judge.",
+    "Training critiques incorrect or truncated student solutions with a reference answer, retains the prefix through the last flagged error, and has the student rewrite the suffix with feedback. The teacher scores with feedback; student training probabilities omit it. Only the rewritten suffix is supervised. Feedback-conditioned sampling makes this a surrogate rather than an unbiased gradient of the displayed reverse-KL objective.",
+    "Checkpoints are selected on declared validation problems with overlap filtering. Results involve mathematical reasoning and additional language-model feedback resources, not image few-shot classification."
+  ],
+  "relevance_to_current_evidence_chain": {
+    "analogy_only": "Whether a teacher supplies useful supervision depends on the question and context in which it is queried. In our existing evidence, a frozen representation and its finite-reference classifier must already be distinguished; a better classifier must in turn be distinguished from useful student acquisition.",
+    "not_established_for_our_models": "The current Qwen teacher supplies cached visual features, not verbal critiques or an error-verification interface. We have not shown that it recognizes erroneous medical classifications, support comparisons, or missing class evidence. Language-model critique precision does not establish those abilities.",
+    "resource_boundary": "Source query labels may define supervised source diagnostics, but target query truth cannot trigger a critique, repair, selection or training update. A future source-feedback mechanism would need a matched resource control and evidence that it transfers beyond source examples.",
+    "current_action": "Complete the already frozen three-arm source reference-context control. This reading changes neither its training targets, conditions, analysis, budget nor checkpoint. No new module, VLM request, target fit or second research route is selected."
+  },
+  "current_run": "experiments/runs/20261024T232256_581463Z_source_teacher_context_control",
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

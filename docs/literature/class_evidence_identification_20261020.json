@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-20",
+  "single_question": "What evidence can distinguish a transferable class cue from an incidental support association, given that either may be local and resampling-sensitive?",
+  "papers": [
+    {
+      "title": "Alleviating Regional Shortcuts for Few-Shot Class-Incremental Learning",
+      "authors_include": "Yixiong Zou, corresponding author",
+      "venue": "TMM2026 acceptance per author arXiv comments; read arXivv1, not an independently verified IEEEfinalPDF",
+      "primary": "https://arxiv.org/html/2607.22072v1",
+      "venue_source": "https://arxiv.org/abs/2607.22072",
+      "PDF_sha256": "995e8a88ef813c6b3f10f47f0f318a94cb17a7cee8b0bd13c6557917d18ee90b",
+      "read_scope": "SectionsIII-A throughIII-D,IV-A selected equations13-19,IV-B and selected experimental setup. Appendix proof not audited. No code reproduction or new causal validation of CLIP.",
+      "chain": "Novel classes are misclassified into base classes; activated/reused primitives are biased toward base-discriminative regions; analyze a primitive-weight model under an ordering assumption; train common and discriminative primitive sets, then constrain their utilization.",
+      "method_overlap": "A common/discriminative primitive split, attention reconstruction, and suppressing the true-class coordinate to learn inter-class relationships already exist. Do not present these operations as new.",
+      "transfer": "Identify a particular information-selection failure and test its predictions before training a compensating component. Spatial concentration can reflect a limitation in which information was learned, not simply an attention map needing smoothing.",
+      "limits": "FSCIL retains base-class competitors and trains on abundant base data. Our episodes contain5target classes with reset CoOp/LoRA; a base-class prediction bias is not our observed outcome. The fixed primitive/nonnegative weight ordering model does not prove a100step joint CLIP mechanism. Common primitive groups are learned latent structures, not externally verified objects or clinical anatomical roles."
+    },
+    {
+      "title": "Is Spurious Correlation Removal Always Learnable?",
+      "venue": "ICML2026 official PMLR306",
+      "primary": "https://proceedings.mlr.press/v306/zhou26v.html",
+      "PDF_sha256": "32715f829ee1c2ea0d0a9e9f0f18e5efc24d0c5799dcc969e13e89e97867b37e",
+      "read_scope": "Sections1-2,Definitions2.1-2.5/Remark2.4, selected4-5 and appendixF.5. Hardness reduction proof and full minimax theorem not independently audited.",
+      "transfer": "Variation across environments must expose the relevant directions. More overall variation or coordinate separation does not ensure every spurious direction is distinguishable. Repeated resampling of a few images is not automatically a new environment or a counterexample breaking a shared label association.",
+      "limits": "Conditional worst-case computational hardness uses a supervised sparse-recovery primitive; statistical rates assume a locally regular linear-Gaussian multi-environment model with directional richness. Neither theorem establishes that our datasets are unlearnable or that25images are below a universal threshold. The empirical diversity proxy is not a semantic causal certificate."
+    },
+    {
+      "title": "Evaluating Shortcut Utilization in Deep Learning Disease Classification through Counterfactual Analysis",
+      "venue": "MIDL2026, official PMLR301:1653-1668",
+      "primary": "https://proceedings.mlr.press/v301/vigneshwaran26a.html",
+      "PDF_sha256": "ba9aeb32532fd4f068c9936c3c8041823c71a6c515271eda551e691773d19420",
+      "read_scope": "Sections2.1-2.4, selected3 and full4/conclusion limitations; originalMACAWmethod not separately read or reproduced.",
+      "method": "Use a causal-graph-conditioned normalizing flow to generate penultimate-feature counterfactuals for site/sex, average over interventions, and assess disease prediction through the unchanged head. A probe revealing an attribute in features does not establish its use by the classifier.",
+      "transfer": "Separate attribute presence, actual prediction dependence and harmful reliance. A controlled label-preserving factor intervention should leave the classifier fixed when testing existing dependence.",
+      "limits": "The authors explicitly acknowledge no external validation of MACAWcounterfactuals and dependence on the chosen graph. Feature removal may distort disease information. No causal graph, flow generator, raw feature projection or bias subtraction is imported into our experiment."
+    },
+    {
+      "title": "Benchmarking Spurious Bias in Few-Shot Image Classifiers (FewSTAB)",
+      "venue": "ECCV2024, closest older novelty control",
+      "primary": "https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/10418.pdf",
+      "PDF_sha256": "2bea41b27ef9b93fc0007055aeed1c3ccd110d7a1a32b45c3def6eed43f8bee7",
+      "read_scope": "Sections3-4.3, selected5.1/5.6; no benchmark reproduction.",
+      "coverage": "VLM attributes used to construct support correlations, within-class attribute mismatch and cross-class misleading query attributes already have direct few-shot prior art. Attribute-guided stress tests are not a new research concept.",
+      "limits": "Its naturally selected images change other content along with attributes; it acknowledges VLM detection errors. A non-constant within-class attribute need not be irrelevant to diagnosis. Do not assume general-domain captions verify clinical or remote-sensing semantics."
+    },
+    {
+      "title": "Language Does Matter for Cross-Domain Few-Shot Visual Feature Enhancement",
+      "venue": "CVPR2026, accepted CVF open-access PDF read",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhou_Language_Does_Matter_for_Cross-Domain_Few-Shot_Visual_Feature_Enhancement_CVPR_2026_paper.pdf",
+      "PDF_sha256": "e2d4c1ff94bb5e05b9007b33bf16a7e6f68ca61aaaf7ae1b46e519b380e33e98",
+      "read_scope": "Sections3/attribute generator,feature refiner and few-shot adaptation;4.1setup/Table1 and selected ablation descriptions. Information-bottleneck argument not proof-audited. Official repository currently exposes README/license rather than a runnable method.",
+      "coverage": "Image-caption attributes plus domain-levelLLMdescriptions, frozen CLIPtext encoding and residual cross-attention enhancement are established direct CDFSLprior art, including the four target benchmarks. Semantic-language supplementation or another attention refiner is insufficient novelty.",
+      "limits": "Classification compares source-trained StyleAdv,PMF and CD-CLSbackbones, not our reset joint CoOp+both-encoderLoRAsetting. SegmentationChestX-Rayablation numbers must not be quoted as ChestXclassification results. Extra captioning/LLMpriors must be counted. Do not infer verified shortcut removal from accuracy alone."
+    }
+  ],
+  "synthesis": {
+    "accepted_premise_to_examine": "A rule that discriminates support and survives random support audits is safe evidence for new images.",
+    "specific_hypothesized_failure": "The same incidental attribute remains associated with each class throughout the tiny support set, so all resampled folds retain that association. It fails on images where class and attribute decouple. This is a hypothesis about native adaptation, not established by our earlier gate failure.",
+    "distinguishable_mechanisms": ["Missing counterexamples leave semantic and incidental rules observationally indistinguishable on support", "A useful subtype/view has genuinely sparse support coverage", "The representation lacks the relevant class feature", "An apparent intervention damages class content or merely changes scale"],
+    "intervention_requirement": "Keep class content and sample identity fixed while changing an independently grounded factor; compare the frozen initial function with the fitted joint function. Only after demonstrating harmful native dependence is a targeted training change justified. No additional classifier is selected here.",
+    "falsifiers": ["A validated factor intervention leaves the joint decision unchanged: that factor does not explain this error", "Frozen and joint models show the same effect: adaptation-induced amplification remains unsupported", "Factor response follows legitimate subtype/view applicability rather than label-conflicting cues: blanket removal is inappropriate", "Foreground/clinical content changes: the intervention cannot adjudicate the hypothesis"],
+    "no_idea_claim": "This is a narrowed causal diagnosis requirement, not a complete novel method. The actual targeted learning modification remains unset until the competing explanations can be distinguished."
+  }
+}

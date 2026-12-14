@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "no_progress_for_the_active_mechanism_chain: the requested literature answer was delivered and primary publication records were rechecked, but its scope was already covered by existing reviews and it changed no registered mechanism decision. Revalidated actual caches and take a bounded cache-only diagnostic now.",
+  "prior_overlap": [
+    "crossed_reference_roles_20261020 crosses encoder fitting pools with ridge classifier-reference pools and can use extra support labels, not the present fixed teacher/student error coupling.",
+    "within5shot_reference_pairing_20261020 balances the same25 labels but compares one/class held versus seen ridge references; its failed unconditional independence prediction remains preserved. It does not cross native classifier heads with actual Qwen teacher heads.",
+    "teacher_reference_sampling_scope_20261023 distinguishes leave-one-out mean spread from mean sampling uncertainty. It does not give the conditional distribution of a25-image paired correction-risk audit of fixed functions.",
+    "native_fold_query_transport_20261023 already separates identical-function image risk from four/five-shot and teacher readout changes. Do not present that finding as new here."
+  ],
+  "sources": [
+    {
+      "title": "Complementing Self-Consistency with Cross-Model Disagreement for Uncertainty Quantification",
+      "venue": "ICLR2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/83e9c3ea5d0b5de331708058637ada10-Abstract-Conference.html",
+      "read_scope": "Official accepted abstract reopened; previous full3.1-3.3, experimental setup4,5.1-5.3,6 andA.5 reading retained, not reread in full this turn.",
+      "transfer": "Shared errors can coexist with agreement. Changing inter-model coupling at fixed model marginals is a finite diagnostic of dependence; correlated visual reference fits are not stochastic language responses or calibrated uncertainty estimates."
+    },
+    {
+      "title": "Inference-Time Alignment via Hypothesis Reweighting",
+      "venue": "TMLRApril2026, verification retained from prior ledger; first2024preprint",
+      "url": "https://arxiv.org/html/2412.08812v2",
+      "read_scope": "Full2 and3.1 including the algorithm reopened; prior3.2-3.3,4 and selected6 reading retained.",
+      "transfer": "A fixed hypothesis family evaluated on representative, separately collected adaptation labels differs from support simultaneously constructing reference hypotheses. Generic Bayesian reweighting or few-label hypothesis selection is prior art, not a new remedy selected here."
+    },
+    {
+      "title": "Cross-validation: what does it estimate and how well does it do it?",
+      "url": "https://arxiv.org/html/2104.00673v4",
+      "version": "arXivv4July2022; do not infer a2026publication from the generated HTML date",
+      "read_scope": "Abstract, introductory estimand and dependence discussion reopened; previous Section3 main-result statements and partial proof reading retained.",
+      "transfer": "Distinguishes current fitted-model risk and algorithm-average risk and explains fold dependence. Its OLS/Gaussian/squared-loss theorem is not imported to CLIP classification. The exact finite sampling calculation here is elementary, not a novel theorem or a calibrated CV interval."
+    }
+  ],
+  "scope": "One evidence chain, no new teacher, module, gate, neural/risk fit, GPU forward or independent confirmation. Fixed-query coupling and finite audit sampling can constrain competing explanations but cannot uniquely establish shared-support bias.",
+  "goal_complete": false
+}

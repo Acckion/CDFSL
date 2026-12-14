@@ -1,0 +1,13 @@
+{
+  "dataset": "miniImageNet",
+  "source_record": "https://zenodo.org/records/7978538",
+  "source_resolution": [84, 84],
+  "split": "Ravi and Larochelle; synset sets checked against original CSVs",
+  "version": "source_dedup_v1",
+  "policy": "retain training images; exclude later exact-pixel duplicates from derived validation/test indices; original archives, arrays and original indices unchanged",
+  "excluded_validation_array_ids": [6014, 6424, 6433, 6446, 6449, 6566],
+  "excluded_test_array_ids": [6114],
+  "result_counts": {"train": 38400, "validation": 9594, "test": 11999},
+  "interpretation": "cleaned independent-source study, not unchanged standard miniImageNet validation/test benchmark",
+  "training": "train split only; source validation for reporting, fixed final checkpoint; test unused"
+}

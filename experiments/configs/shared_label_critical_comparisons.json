@@ -1,0 +1,39 @@
+{
+  "study": "Critical-comparison accounting after restoring common source labels",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T060733_351499Z_source_shared_label_kd",
+  "previous_localization": "experiments/results/source_task_direction_loss_localization_20261023.json",
+  "previous_fidelity": "experiments/results/source_teacher_fidelity_components_interpretation_20261024.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure": "Common-label real teacher gives held-source within-class teacher correlation0.659versuslabels0.436,but correct2312versus2316,and27versus35correct among50native-wrong/teacher-correct allocations. The older teacher-only margin accounting cannot attribute the remaining common-label result.",
+    "competing_mechanisms": [
+      "Extra teacher matching mostly improves score components orthogonal to the needed true-versus-original-rival comparison.",
+      "The required pair comparison improves but remains on the wrong side of zero; closer teacher scores do not complete the classification decision.",
+      "The original rival is passed,but a different wrong competitor prevents the full five-way decision.",
+      "Real teacher binding changes which label-only successes/errors survive,rather than uniformly adding the missing comparisons."
+    ],
+    "targeted_diagnostic": "Reuse all224archived source tasks and all7source score banks. Replay the complete original teacher-only loss-localization analysis without any model forward,then extend the exact definitions to shared-label real/shuffle and explicit matched-label pairwise outcome comparisons.",
+    "conditional_modification_not_selected": "A comparison-specific objective is only a mechanism intervention candidate if the extra fidelity consistently misses relevant comparison coordinates relative to labels. Pairwise KD and teacher-error masks are existing methods,not new ideas. If relevant comparisons already improve,do not automatically add such a loss;separate finite margin crossing,other-class competition and source generalization. Ordinary CE+KL remains a separate untested source control.",
+    "falsifiers": [
+      "If critical-pair MSE improves as well as orthogonal MSE,the explanation that only irrelevant coordinates improved is insufficient.",
+      "If the original rival is still preferred,other-competitor substitution is not the explanation of that error. If a new rival wins,passing the original pair alone was insufficient.",
+      "Better source pair margins without additional label-control corrections are not useful new teacher acquisition or four-target improvement.",
+      "This endpoint accounting cannot identify gradient domination,unlearnability or a causal training mechanism. No source/query labels are used to train or select a method. All outcomes are previously exposed development data."
+    ]
+  },
+  "protocol": {
+    "methods": ["baseline", "Qwen", "labels", "teacher", "within_class_shuffle", "shared_label_teacher", "shared_label_shuffle"],
+    "splits": ["train", "validation"],
+    "scores": "Existing source_scores.npz,25queries by5classes,full5shot visual ridge from unchanged feature banks. Rowcenter+L2 exactly matches the original direction objective.",
+    "pair_definition": "For every row,trueclass y versus strongest non-y original-baseline class r. On B0_T1,this r is exactly the original wrong prediction. Groundtruth only defines retrospective metrics;no deployable oracle classifier or new target output is constructed.",
+    "decomposition": "MSE(s,t)=((s_y-s_r)-(t_y-t_r))^2/10 + squared orthogonal residual/5. K=5,unit contrast(e_y-e_r)/sqrt2.",
+    "metrics": "Original localization metrics unchanged:total/pair/orthogonal teacherMSE,fixed-rival margin,worst-rival margin,originalrival passed but another class wins. All4fixed native/teacher correctness cells fully partitioned by each model's current correctness. Report exact paired sharedreal versuslabels/sharedshuffle/teacher/native outcomes and coordinate contributions within every fixed cell.",
+    "statistics": "Descriptive complete counts,means and exact arithmetic identities;no new inferential test,threshold,checkpoint,loss coefficient or hyperparameter selection.",
+    "audit": "Reconcile all1568old source count/MSE cells,all five common methods' old localization summaries,projection identities,and independent scalar per-row pair/correctness accounting. Truth is never supplied to a model or fit."
+  },
+  "budget": {"CPU_wall_seconds": 120, "CPU_threads": 2, "host_RSS_MiB": 512, "GPU_seconds": 0, "new_fits": 0, "new_model_forwards": 0},
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

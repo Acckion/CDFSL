@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-19",
+  "purpose": "Diagnose the archived source-trained comparison head before proposing more expressive task rules. No imported baseline changes or novelty claim.",
+  "readings": [
+    {
+      "title": "Demystifying Robot Diffusion Policies: Action Memorization and a Simple Lookup Table Alternative",
+      "venue": "ICLR 2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/122ea6470232ee5e79a2649243348005-Paper-Conference.pdf",
+      "pdf_sha256": "3fdfd7e1916c97fdd7c008d79d7d62995cde22f24f8070c96032fd62e6ef22f1",
+      "focused_read": "Introduction;3.1-3.3;3.4.1-3.4.3 including action replay measurements and controls",
+      "actual_method": "Contrast generated action chunks to individual training trajectories across interpolation/extrapolation/distractor cases; compare diffusion with ACT and GR00T; introduce contrastive observation encoder plus nearest stored action-chunk retrieval. Memorization can help robotics and is not automatically undesirable.",
+      "transfer_inference": "Separate apparent complexity from evidence of transfer; test familiar images, new images of familiar classes, and new classes before adding comparator capacity.",
+      "boundary": "Our diagnostic concerns static feature projections and few-shot classification. Robot action memorization does not establish our comparator memorizes or loses novel class information. No action-policy theorem is imported."
+    },
+    {
+      "title": "SynthWorlds: Controlled Parallel Worlds for Disentangling Reasoning and Knowledge in Language Models",
+      "venue": "ICLR 2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b213d870740582dd6af77bbdaed900c9-Paper-Conference.pdf",
+      "pdf_sha256": "62a055fe9ec65a65731f7cfd6046f02900b74a593a76a9192825cdfa6d2fcda9",
+      "focused_read": "Introduction;3;4.1;5 including matched graph structures, renaming, QA/navigation conditions",
+      "actual_method": "Construct paired corpora with identical knowledge graph and sentence structures but real versus fictional entity labels; measure knowledge advantage under closed-book, retrieval and supplied evidence while controlling reasoning motifs.",
+      "transfer_inference": "Hold image input and readout constant to isolate projection geometry; preserve exact supports and class choices when replacing familiar with fresh images.",
+      "boundary": "Our familiar versus novel classes are not parallel worlds or difficulty matched. Their accuracy gap alone is not causal evidence of memorization or a general reasoning deficit."
+    }
+  ],
+  "known_overlap": "Projection preservation and base-to-novel information suppression are established concerns in metric learning and class-incremental learning. A positive CPU diagnostic is only a motivation for a separate causal intervention, not a publishable novel mechanism by itself.",
+  "existing_evidence_not_to_repeat": "600-step original head source validation88.6 vs final-CLS prototype94.5 (different layer/readout); explicit group questions87.2 with3of1000 prediction changes after regrouping; fresh-source-query learned slot weights86.9 vs uniform87.2 and shuffled86.9. No evidence yet that harder tasks, more slots, or generic fresh-query utility learning fixes transfer."
+}

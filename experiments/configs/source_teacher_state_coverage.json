@@ -1,0 +1,27 @@
+{
+  "study": "actual_Qwen_teacher_state_coverage_in_existing_paired_source_tasks",
+  "date": "2026-10-23",
+  "source_features_run": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping",
+  "qwen_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "paired_tasks_run": "experiments/runs/20261019T175942_599809Z_source_comparison_coverage",
+  "target_profiles_result": "experiments/results/support_value_observability_20261023.json",
+  "source_value_result": "experiments/results/reference_conditional_value_20261023.json",
+  "literature": "docs/literature/source_teacher_state_coverage_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "research_card": {
+    "specific_failure": "Source-only relative-value estimator is optimistic on target medical tasks, whose honest teacher competence is outside the uniform-source range. Only82 source-training fusion changes supplied its labels.",
+    "competing_mechanisms": ["Existing source random episodes omit sufficiently hard natural class comparisons; the fixed similar-class control could supply these.", "Task difficulty in the source visual domain does not reproduce low teacher competence and error composition in target domains.", "Even competence-range overlap would not establish sufficient conditional relative-value features or student execution."],
+    "targeted_diagnostic": "Reuse BOTH previously fixed uniform/similar class sets, identical focal support/query and excluded class anchors. Replace no images or labels and select no new tasks. Measure actualQwen honest competence and receiver-relative outcomes with current ridge.8 protocol. Target reads are restricted to frozen support profiles; no new target query predictions/outcomes are evaluated.",
+    "interpretation": "A lower source average alone is not state coverage. Report target profiles below observed source minima, with finite source range not a population bound. If similar tasks remain above medical states, do not start the same hard-task curriculum as a remedy for that gap. If they overlap, this only supports a separately registered transfer test, not new-method effectiveness. No small-CI-based broad rejection."
+  },
+  "tasks": "All224 existing paired tasks:128train/64classes and96validation/16classes; both uniform/similar per task,448 functions. Four frozenCLIP anchors/class determine competitors and are excluded from support/query. Same focal5support+5query; nonfocal classes differ, so full25query outcome changes are task-property descriptions, not paired same-image effects.",
+  "readout": "Unit features; five balanced4shot Qwen/frozenCLIP OOF heads. Training-only center/RMS, ridge.8, uniformprior.2,logitfactor4. Full25 CLIP receiver; Qwen deployment means five softmax vectors. Fixed class-centered L2-normalized equal-score fusion. No native-adapted source receiver; frozen findings are not jointCoOp/LoRA validation.",
+  "statistics": "Paired class-cluster bootstrap4000 draws,seed20261023,all2train or6validation task repeats retained. Report similar-minus-uniform honest teacher competence, query teacher accuracy, focal teacher accuracy and focal fusion gain. Fixed-pool descriptive intervals; repeated source images and class-set dependence preclude independent population confirmation. Full counts and teacher/frozen profiles retained per episode.",
+  "audit": "Verify parent/cache hashes, class/index assignments, train/validation disjoint source classes/images, anchors excluded, uniform task assignments identical to actualQwen source study. Smoke independent SVD and batch independence. Freeze profiles/scores before query outcome accounting. Exact uniform82/41 fusion-change replay. Independently reconstruct16balanced split/mode tasks, all11heads/task, replay all outcome counts and profile-range summaries.",
+  "budget": {"CPU_wall_seconds": 120, "CPU_audit_seconds": 120, "CPU_threads": 2, "host_memory_MiB": 512, "real_teacher_heads": 2240, "real_frozen_heads": 2688, "audit_teacher_heads": 80, "audit_frozen_heads": 96, "GPU_seconds": 0, "new_visual_forwards": 0, "new_neural_fits": 0, "new_risk_fits": 0},
+  "query_label_tuning": false,
+  "target_query_outcomes_read": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

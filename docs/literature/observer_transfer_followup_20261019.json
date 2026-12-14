@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-19",
+  "scope": "Additional primary-method reading while the registered frozen-observer replication runs. No experimental choices, gates or budgets changed.",
+  "papers": [
+    {
+      "title": "Exploring How Generative MLLMs Perceive More Than CLIP with the Same Vision Encoder",
+      "venue": "ACL 2025, historical controlled antecedent rather than a new2026paper",
+      "url": "https://aclanthology.org/2025.acl-long.499/",
+      "pdf_sha256": "49556e699a15462804b83803f80e8b759d75514a29e57637ae4d6bf4725159c0",
+      "focused_read": "Introduction, Section3.4 and opening Section4.1-4.2; not all experiments or supplementary material.",
+      "finding": "Keeps the vision encoder fixed and converts an MLLM into a contrastive embedding model. Prompt-dependent extraction retains advantages under cosine evaluation; removing the question hurts their spatial tasks.",
+      "boundary": "This separates visual evidence from extraction architecture. It does not establish a clinical measurement capability or prove cosine is inherently unsuitable. Our frozenQwenvisualmean replication has no prompt conditioning or shared encoder with CLIP; its outcome cannot identify their mechanism."
+    },
+    {
+      "title": "Continual Distillation of Teachers from Different Domains",
+      "venue": "CVPR 2026, official CVF PDF verified",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Michel_Continual_Distillation_of_Teachers_from_Different_Domains_CVPR_2026_paper.pdf",
+      "method_url": "https://arxiv.org/html/2605.04059v1",
+      "focused_read": "Sections3.1-3.4,4.1-4.4 and5.2-5.3; not proofs or full appendices.",
+      "finding": "Studies transfer and forgetting with a sequence of teachers and fixed unlabeled data. SE2D adds old-student distillation only on externally identified data while learning the current teacher on the whole pool.",
+      "boundary": "Uses deliberately constructed teacher-domain overlap and shared class semantics. External-data origin and teacher quality affect success; large domain gaps can remove benefits. Neither source-only miniImageNet transfer of medical knowledge nor identifying unknown Qwen pretraining domains follows. Generic teacher distillation is already covered.",
+      "transferable_question": "If independent observer evidence replicates, distinguish obtaining useful teacher evidence from transferring it using an available data distribution. Do not assume the former guarantees the latter.",
+      "action": "No teacher/student training or new data/model download from this reading."
+    }
+  ]
+}

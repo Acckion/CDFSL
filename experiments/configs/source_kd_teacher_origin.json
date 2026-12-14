@@ -1,0 +1,37 @@
+{
+  "study": "teacher_origin_of_actual_source_KD_decision_changes",
+  "date": "2026-10-23",
+  "parent_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "target_teacher_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "source_teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "registration_scope": "Posthoc after actual source-KD aggregate,correction-retention and frame diagnostics;before matching those changes to archived full5shotQwen predictions or class-block Gram decomposition. All tasks are development data.",
+  "four_part_card": {
+    "specific_failure": "Real source KD improves global teacher CKA and frozen target ridge,but most frozen net gain duplicates native joint successes and final joint classification declines. Newly correct student decisions have not yet been identified as corrections that the exact raw visual teacher can make.",
+    "competing_mechanisms": [
+      "The relation objective may improve teacher geometry without acquiring teacher-specific correct class decisions,even on heldout source classes.",
+      "Teacher-specific decisions may appear in the frozen target student but fail to persist through actual joint adaptation.",
+      "The source update may create generic new correct decisions also explained by shuffled training,rather than selectively acquiring teacher corrections.",
+      "Class-block and remaining teacher structure may improve differently,but neither component automatically represents all future task-relevant information."
+    ],
+    "targeted_diagnostic": "Match archived teacher predictions to fixed original,realKD and shuffle decisions. On source224existing uniformtasks,reuse originalCLIP/Qwen full5shotridge scores and solve the same fixedridge for real/shuffle cached features. On target80tasks,reuse all archived teacher and student predictions with exact manifest/image ordering. Exhaustively partition by nativejoint B,originalfrozenF and teacherT correctness,then count allreal/shufflefrozen/final outcomes. Separately decompose normalized centered sourceGram discrepancies into class-block projection and orthogonal remainder.",
+    "falsifiers": [
+      "If realKDcorrects the same teacher-exclusive cases no more than shuffle,geometry alignment alone does not identify useful image-bound class-decision acquisition.",
+      "If source teacher-exclusive decisions are acquired but target ones are not,the missing link differs from loss of an already demonstrated target correction during adaptation.",
+      "If teacher-exclusive target decisions are retained after joint adaptation but damage elsewhere dominates,do not frame the bottleneck as inability to acquire those corrections.",
+      "A source-label block decomposition is a description,not proof that the remaining component is nuisance or a prescription to suppress it. Target query labels never select a map,loss,gate or checkpoint."
+    ]
+  },
+  "teacher_readout_contract": "Exact rawQwen visual merger mean2048,49tokens/BF16visual/FP32mean,modelrevision89644892e4d85e24eaac8bacfd4f463576704203. Source/target parameter hash and original four-domain feature-parity evidence must agree. Use existing full5shot support-centeredRMS ridge lambda1 and fixedbalancedprior. This is NOT the later five4shothead probability mean;do not transfer its risk-controller conclusions automatically.",
+  "source_geometry": "For each of original,real,shuffle andQwen unitfeature matrices,center rows and form GramG normalized to Frobenius norm1. Source labels define orthogonal class-block projectionP. Decompose||Gstudent-Gteacher||F squared into||PDP||F squared+||D-PDP||F squared. Known source-class membership only;not the actual minibatch16 rownormalized trainingloss. Repeatedclass blocks follow verified source image membership.",
+  "source_scope": "128training and96class-disjointvalidation uniformtasks,unchanged25support+25query. Training-image features were seen by sourceKD;only the heldout source classes provide that kind of source transfer check. Never call source train readouts independent new-image generalization.",
+  "target_scope": "All80oldtasks,unchanged25support+75query. Count teacher-exclusive cases beyond nativejoint and beyond both nativejoint/originalfrozen,allopposite cases and all real/shuffle outcomes. No fitted teacher selector or new fusion.",
+  "CPU_seconds": 180,
+  "CPU_threads": 2,
+  "GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_fixed_source_ridge_solutions": 448,
+  "new_target_classifier_fits": 0,
+  "target_query_label_fitting": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

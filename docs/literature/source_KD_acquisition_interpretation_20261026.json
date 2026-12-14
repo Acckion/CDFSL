@@ -1,0 +1,121 @@
+{
+  "UTC": "2026-10-26T05:31:27.942402+00:00",
+  "purpose": "Interpret three cached source accounting artifacts within the existing teacher-utility evidence chain;no new intervention or outcome selection.",
+  "code_commit": "751a9e11c68ae78d0b21a3152495f04ae60ba92a",
+  "input_hashes": {
+    "experiments/results/realized_source_target_alignment_20261026.json": "cb95794e5cc59afe59792b0969aa312a1e3b6a4b6ceb3e0be9ea32fa88933f2c",
+    "experiments/results/initial_source_alignment_anchor_20261026.json": "ed2458afb4b612e78a33fbdaff75caf7188dce99917152b0f7a1a402a40f7bba",
+    "experiments/results/source_KD_component_accounting_20261026.json": "69e5b1724730b53e0ce1e0142abcfd8a991e9e91d0e3c3b5ae4bac04015eb0ce"
+  },
+  "readout_scope": {
+    "dataset": "miniImageNet source training allocations;not any target query set",
+    "query_allocations": 12800,
+    "unique_source_query_images": 2042,
+    "source_episodes": 512,
+    "source_classes": 64,
+    "interface": "Existing deployed mixed-precision canonical image features with cached support-ridge scores,common raw gain8;not exact FP32 training-state losses.",
+    "initial_anchor": "Original frozen CLIP source readout;not target joint CoOp+LoRA baseline.",
+    "N_comparison": "N actually trained normalized gain4 CE,so common raw8 diagnostics do not make it a matched teacher-presence control.",
+    "new_models_or_readouts": 0,
+    "new_GPU_seconds": 0,
+    "new_target_outcomes": 0
+  },
+  "standard_identities": [
+    "KL(q||p)=KL_Bern(q_y||p_y)+(1-q_y)KL(r||s),where r and s are conditional distributions over wrong classes.",
+    "For U, r is uniform4. Mean-target KL therefore includes a conditional wrong-class uniformity penalty,not only binary confidence matching.",
+    "KL(q||p)=KL(qbar||p)+H(qbar)-H(q)-<q-qbar,log p>. The last alignment term alone is not a proper fidelity score."
+  ],
+  "summary_nats": {
+    "initial_source_CLIP": {
+      "binary_teacher_mass_KL": 0.08477282909139135,
+      "original_weighted_non_target_KL": 0.02938766765918824,
+      "permuted_weighted_non_target_KL": 0.07496663741507273,
+      "uniform_weighted_non_target_KL": 0.02751874011398206,
+      "mean_target_KL": 0.1122915692053734
+    },
+    "X": {
+      "binary_teacher_mass_KL": 0.06851532306688456,
+      "original_weighted_non_target_KL": 0.02398337104849901,
+      "permuted_weighted_non_target_KL": 0.06767297910902391,
+      "uniform_weighted_non_target_KL": 0.020360936881225374,
+      "mean_target_KL": 0.08887625994810992
+    },
+    "P": {
+      "binary_teacher_mass_KL": 0.07188354596863522,
+      "original_weighted_non_target_KL": 0.03502918110474263,
+      "permuted_weighted_non_target_KL": 0.05349474861354773,
+      "uniform_weighted_non_target_KL": 0.01225071709238667,
+      "mean_target_KL": 0.08413426306102188
+    },
+    "N": {
+      "binary_teacher_mass_KL": 0.1381323779990502,
+      "original_weighted_non_target_KL": 0.03803893338155506,
+      "permuted_weighted_non_target_KL": 0.05641927322534498,
+      "uniform_weighted_non_target_KL": 0.009425568150818783,
+      "mean_target_KL": 0.14755794614986897
+    }
+  },
+  "P_minus_X_mean_KL_components": {
+    "binary_teacher_mass_KL": 0.0033682229017506643,
+    "uniform_weighted_non_target_KL": -0.008110219788838703,
+    "total": -0.00474199688708804
+  },
+  "bounded_findings": [
+    "X is closer to the original teacher conditional wrong-class distribution than initial source CLIP on these reused training-image readouts:weighted KL0.02938766765918824 ->0.02398337104849901.",
+    "P instead has original conditional weighted KL0.03502918110474263. Its lower mean-target KL than X is due to a smaller wrong-class uniformity term,despite a larger binary teacher-mass KL.",
+    "X also becomes more uniform among wrong classes. The lower original conditional KL alone does not isolate newly acquired class-specific semantics from temperature or other non-specific changes.",
+    "P shows positive alignment0.0050019640035 to its realized training permutation while retaining stronger original-teacher alignment0.0234675315123. It cannot be characterized as only fitting noise.",
+    "Comparing realized training-permutation alignment to a fresh-permutation zero expectation is not a valid randomization test after training on that original permutation."
+  ],
+  "dated_scope_clarification": {
+    "supersedes_loose_shorthand_only": "Any earlier description of U as confidence-only should read teacher-derived mean target:teacher true-class mass plus uniform wrong-class conditional targets.",
+    "prepared_U_experiment_changed": false,
+    "why_no_change": "The saved U formula,source indices,weights,primary U-P contrast and resource limits are correct and remain pinned. This is an interpretation clarification.",
+    "U_P_estimand": "Conditional averaging removes deliberate target-assignment variation at a common fixed state;finite optimizer trajectories and accuracy need the proposed matched training control.",
+    "X_U_estimand": "Includes both specific assignment and nonuniform wrong-class target shape;this contrast alone is not a pure causal estimate of semantic class identity."
+  },
+  "literature": [
+    {
+      "title": "Decoupled Knowledge Distillation",
+      "venue": "CVPR2022",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2022/html/Zhao_Decoupled_Knowledge_Distillation_CVPR_2022_paper.html",
+      "version_read": "https://arxiv.org/html/2203.08679v2",
+      "read_scope": "Main3.1-3.3,Eqs1-7,Algorithm1,selected3.2 ablation descriptions;not all experiments,supplement or code.",
+      "use": "Attribute standard binary/conditional non-target KL chain rule and separate weighting to existing work.",
+      "boundary": "Do not rename the decomposition as a new method,or infer that standard DKD weights improve our novel-class adaptation."
+    },
+    {
+      "title": "Is Memorization Helpful or Harmful? Prior Information Sets the Threshold",
+      "venue": "COLT2026 officialPMLR336",
+      "primary": "https://proceedings.mlr.press/v336/cheng26a.html",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v336/main/assets/cheng26a/cheng26a.pdf",
+      "local_PDF": "experiments/runtime/literature_20261026/colt2026_memorization_prior.pdf",
+      "PDF_sha256": "e7bdbfc051a1889907dbc78e65e8f138cd14542c8ff956c7fa1c668a8638f0f9",
+      "read_scope": "Abstract,introduction,Sections2.1-2.4 through Theorem3 and stated fixed-dimension noise asymptotics;not35-page proof verification or all examples.",
+      "assumptions": "Full-row-rank n by d design,d>=n,Gaussian response noise,Bayesian prior with positive differentiable density and finite positive Fisher/variance quantities;test covariance positive definite.",
+      "result": "Bayes training-error bounds sigma^4/(V_pi+sigma^2) <= Train <= sigma^4/(J_pi^-1+sigma^2);near-optimal excess prediction error constrains training error relative to this estimator.",
+      "use": "A conceptual caution:observed fitting of deliberately randomized source targets is insufficient to declare it harmful.",
+      "boundary": "Not a theorem for nonlinear CLIP,AdamW or probability-target permutations. It supplies no prescription or guarantee that U improves accuracy."
+    },
+    {
+      "title": "On Teacher Hacking in Language Model Distillation",
+      "venue": "ICML2025;older direct precedent,not a2026 new paper",
+      "primary": "https://proceedings.mlr.press/v267/tiapkin25a.html",
+      "version_read": "https://arxiv.org/html/2502.02671",
+      "read_scope": "Main2definitions,3method,selected4.1-4.3 setups/results;not all appendices or code.",
+      "use": "Teacher imitation can be a proxy for a separate task metric;the paper uses an oracle language model and distinguishes teacher hacking from train-set overfitting.",
+      "boundary": "Our observed source training fit and target endpoint cancellation do not establish its heldout proxy-improves/oracle-worsens phenomenon."
+    }
+  ],
+  "single_chain_remaining_question": "Which teacher-derived change gives useful novel-image corrections beyond the matched learner,and which opposing changes offset it?",
+  "no_new_route_selected": true,
+  "limitations": [
+    "Reuse of training/development examples,no independent confirmation or across-seed statistical evidence.",
+    "Proper conditional teacher fidelity is not Bayes correctness and not downstream marginal utility.",
+    "The target379rescues/370regressions remain a descriptive endpoint tradeoff;these source losses are not a causal mediation explanation.",
+    "Do not conclude all teacher relations are unhelpful,all anonymous target fitting is harmful,or all interactions should be suppressed."
+  ],
+  "causal_mechanism_identified": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-21",
+  "study": "Existing-method finite-training comparator, not new mechanism or method claim",
+  "primary": {
+    "title": "Learning Beyond Full Imitation: Task-Preserving Knowledge Distillation",
+    "url": "https://arxiv.org/html/2609.39338v1",
+    "status": "30 September 2026 arXiv preprint; accepted venue not verified",
+    "prior_reading": ["docs/literature/support_protection_utility_20261020.json", "docs/literature/kd_error_overlap_20261020.json"],
+    "additional_reading_this_turn": "Primary5.1 equations6-8,5.4,AppendixB.1 projection formula and E.5-E.6 prescribed direction implementation. Revisited theorem5 and exact-head proposition conditions. Not a full appendix proof/code audit; not a newly discovered paper.",
+    "execution": "h+d/2 with detached d projected from per-example conditional gradient; confidence-only component ell*a0 versus unprojected u are explicit controls. Native optimizer applies the parameter step.",
+    "scope": "Output margin ordering is exact for direct output execution; fixed-feature exact head execution requires full row rank. Parameter-learning claims require stated Jacobian/step conditions and do not establish unseen-image accuracy or our AdamW guarantee. Paper's own no-projection full-training result is close, so protection cannot simply be assumed responsible for accuracy.",
+    "our_difference": "Retain imported native FP16 hardCE instead of replacing it with a full FP32 manual CE direction; FP32 prescribed conditional increment through native logits. Same current-state output increment has a cone property, but rounded backprop and optimizer updates need empirical evaluation. This is a declared implementation adaptation, not a literal full-training reproduction."
+  },
+  "other_primary_sources_checked": [
+    {"title": "Knowledge Transfer with Jacobian Matching", "url": "https://proceedings.mlr.press/v80/srinivas18a/srinivas18a.pdf", "scope": "Search result only this turn; no full reading claim or implementation. Local-neighborhood supervision is established prior art."},
+    {"title": "Generative Diffusion Prior Distillation for Long-Context Knowledge Transfer", "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/74b880bec423f2c038265e108a1cd381-Abstract-Conference.html", "scope": "Official ICLR2026 abstract only. Teacher full versus student partial time-series context differs from our identical image inputs; no diffusion mechanism imported."}
+  ],
+  "scope_audit": "External proxy-input coverage already studied locally (external_task_response_utility_20261020); do not relaunch it as a new idea. The old local support CE halfspace projection is not this finite per-example conditional-cone comparison and did not justify its own broad route rejection.",
+  "one_chain": "Which part of teacher supervision can be acquired by the actual joint learner and improve query decisions beyond native CE and confidence compensation?"
+}

@@ -1,0 +1,68 @@
+{
+  "date": "2026-10-22",
+  "type": "single_chain_interpretation_and_analytical_boundary",
+  "purpose": "Respond to the user's research-depth correction without selecting a testable component as a qualified idea or prematurely rejecting a broad direction.",
+  "papers": [
+    {
+      "title": "Distilling Balanced Knowledge from a Biased Teacher",
+      "version": "arXiv2506.18496v2,2026-02-27",
+      "primary": "https://arxiv.org/html/2506.18496v2",
+      "venue_scope": "CVPR2026 identification inherited from conditional_information_scope_20261021.json; current CVF entry fetch returned403, so no newly verified accepted-PDF reading is claimed.",
+      "reading": "Reread sections3.1-3.3,Equations2-13,particularly exact group/conditional KL decomposition and rebalancing assumptions. This is a rereading of an existing paper,not a newly read paper count.",
+      "method": "Partition classes into head/medium/tail groups; decompose KD into group-mass and teacher-mass-weighted within-group terms; rebalance group predictions and equally weight conditional group terms.",
+      "transfer": "Identify precisely what a retention constraint preserves before changing its structure. Grouping and KL decomposition are already prior art.",
+      "limit": "Balanced five-way episodes do not supply its long-tail premise. The paper does not establish a support-grounded correctness selector or our proposed pair-release intervention."
+    },
+    {
+      "title": "Mitigating Negative Flips via Margin Preserving Training",
+      "venue": "AAAI2026,40(11):8721-8730",
+      "official": "https://ojs.aaai.org/index.php/AAAI/article/view/37825",
+      "primary_method": "https://arxiv.org/html/2511.08322v2",
+      "reading": "Reread margin-calibrated loss and double-source focal distillation,Equations1-6 and training setup. This is not a new-paper count or reproduction.",
+      "method": "Training-time positive bias on newly introduced classes plus old/new reference distillation. Equation4 weights distance by alpha+beta*indicator(reference argmax equals training ground truth),with nonzero base alpha permitted.",
+      "transfer": "Report both corrections and breaks,and the net outcome. Reference preservation can suppress useful corrections.",
+      "limit": "Fixed five-way episodes have no old/new-class partition. Training ground truth supplies its correctness weighting; unavailable U labels cannot be substituted with teacher confidence and called the same guarantee. Preservation/correction is not a new concept."
+    },
+    {
+      "title": "Distillation of Large Language Models via Concrete Score Matching",
+      "venue": "ICLR2026",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/1bfc9f74afa91b9b8add5a97a97001a1-Paper-Conference.pdf",
+      "reading": "Inherits the actual method/proof reading from response_anchor_contract_20261022.json; no additional reading is claimed here.",
+      "transfer_limit": "All positive class-pair weights constrain probabilities up to a common logit scalar. Deliberately removing a class comparison discards that full-identification premise; its consistency conclusion cannot be imported into partial retention."
+    }
+  ],
+  "analytical_boundary": {
+    "notation": "q=native reference,p=current student,both positive probability vectors;G={A,B};qG=qA+qB,pG=pA+pB;C merges A and B and keeps other classes separate.",
+    "identity": "KL(q||p)=KL(C(q)||C(p))+qG*KL((qA/qG,qB/qG)||(pA/pG,pB/pG)).",
+    "zero_set": "Coarse KL zero preserves group mass and each outside probability,but allows any strictly positive redistribution inside G. This is a probability-endpoint property,not a network-parameter or finite-training guarantee.",
+    "winner_boundary": "With exact zero coarse KL,all internal allocations keep the winner within G if qG/2 exceeds the maximum outside probability. If qG/2 is smaller,an outside class may win without any outside probability changing. Equality permits a tie. Even when the winner stays in G,all individual A/outside and B/outside comparisons are not preserved.",
+    "gradient_boundary": "Coarse KL does not have an identically zero gradient along the raw logit direction(1,-1,0,...):that direction can also change total group mass. The released degree is an internal probability allocation with group mass held fixed,not an arbitrary raw-logit perturbation.",
+    "missing_evidence": "Removing a constraint permits a change but does not identify its correct direction. Existing teacher-chosen probe metadata itself uses original teacher information;do not attribute all knowledge to the response loss.",
+    "counterexamples": {
+      "native": [0.35,0.05,0.30,0.20,0.10],
+      "same_coarse_distribution_outside_class_wins": [0.20,0.20,0.30,0.20,0.10],
+      "same_coarse_distribution_B_wins": [0.01,0.39,0.30,0.20,0.10],
+      "full_KL_outside_winner": 0.12655080772140337,
+      "full_KL_B_winner": 1.1416656348365173,
+      "coarse_KL_exact": 0,
+      "numeric_check": "Python math.fsum evaluated the three endpoints and KL decomposition. Maximum absolute decomposition residual5.56e-17;computed coarse KL -4.45e-17 is floating-point roundoff,not negative mathematical KL."
+    }
+  },
+  "existing_empirical_sources": [
+    "experiments/results/response_rule_replication16_20261022.json",
+    "experiments/results/response_anchor_contract_20261022.json"
+  ],
+  "hypothesis_status": {
+    "qualified_new_method": false,
+    "selected_neural_intervention": false,
+    "pair_coarsening_role": "Unselected conditional mechanism probe,requiring target-utility qualification and relevant-pair versus arbitrary-pair/general-weakening controls. Not a claimed solution.",
+    "broad_support_rule_route_rejected": false,
+    "known_gap": "No support/source-grounded rule has yet established which decision relation should be reopened and why the released information improves held-out net correction."
+  },
+  "new_empirical_experiments": 0,
+  "new_data_readout_fits": 0,
+  "new_model_forwards": 0,
+  "GPU_seconds": 0,
+  "confirmation_claim": false,
+  "no_new_novelty_claim": true
+}

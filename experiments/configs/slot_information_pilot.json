@@ -1,0 +1,24 @@
+{
+  "study": "frozen_source_slot_information_and_support_reliability",
+  "checkpoint": "experiments/runs/20261008T091424_407779Z_grouped_questions/grouped/head_final.pt",
+  "source_reference": "experiments/runs/20261008T011553_610159Z_comparison_questions_source",
+  "episodes": 40,
+  "methods": [
+    "uniform original mean of slot probabilities",
+    "support stability normalized between/(between+within)",
+    "support leave-one-image-out binary loss weights softmax(-5*loss)",
+    "support leave-one-image-out best slot (fixed diagnostic)"
+  ],
+  "primary": "support LOO soft weights; coefficient5 fixed before results",
+  "oracle": "best one globally indexed slot per episode using SOURCE validation query labels; diagnostic hindsight reference only, never a deployable method or checkpoint selection",
+  "diagnostics": [
+    "individual slot five-way decisions",
+    "any slot correct per query: hindsight complementarity reference",
+    "LOO loss vs heldout source member-query loss correlation within each class pair",
+    "true vs regrouped generation for all feasible aggregation rules"
+  ],
+  "budget": "frozen forward-only CPU,2 threads,300 seconds full; one episode smoke,120seconds; no GPU training, no sweep",
+  "target_data_used": false,
+  "scope": "5-shot only; source validation reused for development, results exploratory; no target query labels",
+  "source_gate": "LOO source accuracy>=original88.6% and greater than grouped uniform87.2%; otherwise do not transfer this rule to target"
+}

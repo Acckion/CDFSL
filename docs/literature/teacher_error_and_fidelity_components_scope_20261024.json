@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-24",
+  "previous_goal_turn_classification": "progress: completed all320checkpoint corners,160bitexact diagonals, allfixed analyses and Page301; no worker left live.",
+  "papers": [
+    {
+      "title": "Quantifying Cross-Domain Knowledge Distillation in the Presence of Domain Shift",
+      "authors": [
+        "Xiangchao Li",
+        "Xiao Han",
+        "Qing Yang",
+        "Xin Tong"
+      ],
+      "venue": "ICML2026; verified officialPMLR306",
+      "url": "https://proceedings.mlr.press/v306/li26bd.html",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/li26bd/li26bd.pdf",
+      "PDF_sha256": "756f04dcabe2118f95601917f7cfe3e565db496b1407c568eba001be6f68391d",
+      "read_scope": "MainSections1-6, equations1-13, assumptions2.1-2.2/3.2; AppendixB.8includingB.10-B.11anddiscussion, C.2/C.3. Remainingproofs notfullyread; no code reproduction.",
+      "mechanism": "Ridge teacher and student share an input coordinate space, with source/target regression parameters and covariances allowed to differ. Generalization depends on their directional geometry, noise and regularization, rather than domain discrepancy alone.",
+      "limits": "Existence of a useful mixture is conditional and permits any real coefficient, including negative values; it is not a guarantee for a positive fixedKDweight. Nonlinear examples optimize readouts on fixed random features. These results do not prove a CLIP-LoRA mechanism or license query-label coefficient selection.",
+      "borrowed_question": "Which components of observed teacher fidelity actually change, relative to matched source-label learning?",
+      "direct_method_selected": false
+    },
+    {
+      "title": "Knowledge Distillation for Large Language Models through Residual Learning",
+      "authors": [
+        "Thinh On",
+        "Hengzhi Pei",
+        "Leonard Lausen",
+        "George Karypis"
+      ],
+      "venue": "ICLR2026; verified officialproceedings",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/608fe7e32f7b773545cc1d656a0fdc98-Abstract-Conference.html",
+      "PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/608fe7e32f7b773545cc1d656a0fdc98-Paper-Conference.pdf",
+      "PDF_sha256": "79e700b6cee61ebe5f5cf901cc8d3ce3871a6c4fd5d729a34e2123ca7ef5b5d8",
+      "read_scope": "Complete mainSections1-5, equations1-11, Tables1-3/Figure2; AppendixA/Table4; AppendixB through first-order-gradient proof and convergence assumptionsA1-A6. Remainingconvergenceproof, appendicesC-E notfullyread; no implementationaudit.",
+      "mechanism": "Teacher projectors are pretrained using the teacher head and ground-truth tokenCE. Training subtracts a scaled projected teacher state at teacher-error positions and combines residualCE with ordinarySFT. It also includes MoEfusion and cross-tokenizer attention.",
+      "limits": "Error masks require ground-truth tokens; teacher-independent CDFSL query decisions cannot use true query labels. AppendixB's gradient argument uses a Taylor expansion; its displayed equality should not be treated as a finite-displacement identity. Strong-convexity convergence assumptions are not established for CLIP-LoRA. Mask removal costs0.42averageRouge-L; other components also matter.",
+      "borrowed_question": "Matching teacher behavior and acquiring a useful corrective distinction are separate claims; do not turn residual subtraction into an untested remedy.",
+      "direct_method_selected": false
+    }
+  ],
+  "own_evidence_action": "Exact mean/within-class decomposition of all224archived source tasks,7banks,with scalar identity replay. No new GPUforward,readoutfit,target-query analysis or intervention.",
+  "novelty_boundary": "Class-conditional variance/covariance decomposition is elementary and is used only to falsify a template-only account. Neither covariance, fidelity nor a literature analogy is claimed as a new method or a measure of conditional semantic information.",
+  "goal_complete": false
+}

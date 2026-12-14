@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-23",
+  "papers": [
+    {
+      "title": "Is the Last Layer Sufficient for Uncertainty Quantification?",
+      "venue": "ICML2026,verified officialPMLR306 publication",
+      "official": "https://proceedings.mlr.press/v306/wilson26a.html",
+      "author_method": "https://arxiv.org/html/2605.30741",
+      "read_scope": "Introduction,2.1,main3assumption/theoremstatement and AppendixA Assumption1,3.4,complete4Algorithm1/Lemma2,selected5.1,6limitations. Not complete proofs,classification/language experiments,code or a reproduction.",
+      "method": "Compares last-layer andfull-network BayesianGLMs. LinearSampling initializes selectedparameters aroundtrainedweights andfits a linearized regression objective;classification targets are originalmodel logits. Under stated rankconditions,the noiseless limit yields samples from a specifiedGLM posterior.",
+      "assumption_boundaries": "Theory mainly uses asymptotically large randomlyinitialized networks,orthonormal-type inputs andGaussian targets. The statedconnection totrainednetworks doesnot coverSGD/Adam generally. Sampling targets a noiselessGLM anddoesnot establish calibratedCDFSL correctness or reliableteacher corrections.",
+      "coverage": "Posterior variation beyond minimum-norm point fits and uncertainty in feature use are priorart. No claim that randomnullspace noise or last-layer sampling is ournewmethod."
+    },
+    {
+      "title": "GP-Adapter: Gaussian Process CLIP-Adapter for Few-Shot Out-of-Distribution Detection",
+      "status": "arXiv2606.07102June2026preprint;acceptedvenue notverified",
+      "primary": "https://arxiv.org/html/2606.07102",
+      "read_scope": "CompleteIII-A GPformulas,IV-AthroughIV-D,experimentalsetupV-A,selectedV-C,conclusion. Not code,reproduction or an independentverification of allreportedresults.",
+      "method": "Classwise one-classGPs use positiveclasssupport targets;imageRBF andtextlinear kernels,weightedmodality means/variances andvariance-range-adjustedMSP. Signalvariance is profiledanalytically;RBF lengthscale selectedby supportmarginal likelihood with anupperbound.",
+      "boundary": "Few-shotCLIPGPuncertainty already exists. OOD detection/calibrationscore is not an estimate ofincremental correction againstjointCoOp+LoRA. Kernel andmodality assumptions do notidentify ourteacherreference errors. No GP orvariance-score variant is introduced."
+    }
+  ],
+  "existing_local_scope": "decision_function_accessibility_20261022 already showed finite-target nonidentifiability andlimited overlapwithactualstudenterrors. Thisstudy instead asks whether specific observed disjoint-reference corrections rely on coefficientdirections absentfromthe originalreference affine span. No genericprojection noveltyclaim.",
+  "fixed_diagnostic_algebra": "ForunitfeaturesX0fromoriginalS25,mu0=mean(X0),andPprojecting onto rows(X0-mu0),a reconstructed newteacher is z(x)=(x-mu0)beta+c. Compare z_in(x)=(x-mu0)Pbeta+c andz_out=z-z_in. Thispreserves everyoriginalS logit up to numericalprecision. Originalridgehead coefficients themselves lie in thissame centeredspan,providing anidentitycontrol.",
+  "claim_boundary": "Removing outsidecomponents may affect newimagecomparisons,but cannot byitself prove semanticnuisance,studenttrainingcausality,posteriorcalibration or a25label remedy. Unchanged pairorder afterremoval would specificallyweaken omitted-directions necessity for thosecorrections.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

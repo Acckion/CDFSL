@@ -1,0 +1,44 @@
+{
+  "study": "Matched fixed versus resampled support, teacher-specific fidelity and utility",
+  "date": "2026-10-25",
+  "function_run": "experiments/runs/20261024T211644_887173Z_source_shared_function_control",
+  "feature_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "held_support_run": "experiments/runs/20261024T213638_436029Z_source_matched_support_transfer",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "target_file": "experiments/runs/20261024T170632_059776Z_source_relation_preserving_repair_audit/conditional_control_targets.npz",
+  "literature_scope": "docs/literature/source_support_resampling_scope_20261025.json",
+  "four_part_card": {
+    "failure": "The shared matrix trained on32repeats of512cached episodes loses64.75%of its conditional-fidelity advantage after support replacement despite identical classes/query images. Fixed-episode fit overstates support-transfer acquisition; its unique cause and classification relevance remain unresolved.",
+    "mechanisms": ["Insufficient coverage of support-conditioned teacher responses; fresh support should improve fidelity on held support at matched update budget.", "Finite shared-metric approximation/optimization may remain restrictive; changing support need not repair the gap.", "Coverage may improve fidelity without improving novel-class classification, or generic task augmentation may account for improvement rather than teacher-specific transfer."],
+    "modification": "Cross fixed/resampled-support training with Keep/shuffle/CE. Replay all3fixed arms exactly. For resampled arms preserve each recurrent episode's class order and25query images, sample5support/class from its27non-query images, and recompute the same teacher probability/repair. Same512updates,batch32,source2048images,initialization,matrix,optimizer and final endpoint.",
+    "falsifiers": ["Any fixed-arm loss or final-weight mismatch is a technical failure before interpreting new results.", "A meaningful support-transfer repair requires >=0.05nats lower original-conditional KL for resampledKeep than fixedKeep on the same382original-teacher-error rows under held support, with conditional query-image95%lower bound>0.", "If fidelity improves without positive novel-class accuracy relative to unchanged identity, this coverage fix is insufficient for the classification objective.", "Compare resampling gains in Keep against CE and shuffle by fixed difference-in-differences. Similar control gains do not isolate a teacher-specific mechanism.", "Only fidelity repair AND resampledKeep accuracy>=identity+0.10pp with95%lower bound>0 AND positive95%lower bounds versus resampledCE/shuffle permits planning a target comparison. This is a development resource reference, not independent confirmation or a broad rejection threshold.", "No automatic optimizer, gain, loss, episode count, horizon, source seed or GPU expansion; wide intervals remain inconclusive."]
+  },
+  "protocol": {
+    "conditions": ["fixed_keep", "fixed_shuffle", "fixed_CE", "resampled_keep", "resampled_shuffle", "resampled_CE"],
+    "common_initialization": "Final rawKeep source encoder features, all new matrices reset to512x512identity; same common teacher-trained encoder as the preceding matrix study",
+    "source_images": 2048, "source_classes": 64, "ways": 5, "support_per_class": 5, "query_per_class": 5,
+    "trainable": "One shared512x512matrix; no per-image variables, no encoder/CoOp/LoRA update",
+    "dtype": "float64", "updates_per_condition": 512, "episode_batch": 32, "episode_exposures": 16384,
+    "query_class_schedule": "Tile original512episode schedule32times, preserving all query IDs and local class order",
+    "support_resampling_seed": 20261112,
+    "resampling_pool": "27images/class after excluding that episode's5query images; original support remains eligible, so image pool is unchanged",
+    "teacher": "Same cached Qwen image features; support-only ridge1,prior0.2,unit score direction castFP32 thenFP64softmax gain4; repaired true-class mass and original non-target conditionals. Recompute teacher readout for each sampled support; no teacher forwards.",
+    "shuffle": "Same original within-class query-row donor permutation per base episode, reused across recurrences; apply to new repaired teacher targets",
+    "student": "unit(unit(frozen_student_feature)W),same support-centered/RMS ridge1,prior0.2,gain8",
+    "objectives": "Keep/shuffle:2KL((onehot+q)/2||p),equal-gradient CE+KD up to constant; CE:ordinary hard-label CE",
+    "optimizer": "Adam", "lr": 0.001, "betas": [0.9, 0.999], "eps": 1e-8, "weight_decay": 0, "seed": 20261025,
+    "selection": "Final512update endpoint only; all6endpoints and evaluation scores frozen before correctness summaries",
+    "smoke": "Inherited gradient/identity/orthogonal checks; original teacher target replay;2step loss replay for each fixed arm; source pool/query/class/held-context checks before full fits",
+    "full_replay": "All512fixed-arm loss values and all3final matrices bitexact to prior run"
+  },
+  "evaluation": {
+    "primary_fidelity": "Frozen512held-support tasks from matched-support run; identical382original teacher-error rows. Paired fixedKeep-minus-resampledKeep conditional KL, query-image bootstrap4000seed20261113 within64classes; conditional on supports/models/classes.",
+    "source_fit": "Original512source tasks, common original teacher probabilities; all arms",
+    "novel_class": "Same192uniform source-validation tasks,43008focal allocations,3584unique query images in16exposed classes; reuse4000stratified image draws. No target data or untouched20source-test classes.",
+    "accuracy_contrasts": ["resampled_keep-fixed_keep", "resampled_keep-identity", "resampled_keep-resampled_CE", "resampled_keep-resampled_shuffle", "(resampled_keep-fixed_keep)-(resampled_CE-fixed_CE)", "(resampled_keep-fixed_keep)-(resampled_shuffle-fixed_shuffle)"],
+    "limitations": "All exposed development data, one source seed and restricted function. Not confirmation, class-population uncertainty, actual target joint baseline or novelty."
+  },
+  "budget": {"CPU_total_seconds": 480, "CPU_main_seconds": 450, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "cached_matrix_fits": 6, "replay_fits": 3, "new_scientific_fits": 3, "new_encoder_fits": 0, "new_visual_forwards": 0, "new_target_fits": 0},
+  "new_method_claim": false, "independent_confirmation": false, "major_progress_claim": false, "goal_complete": false
+}

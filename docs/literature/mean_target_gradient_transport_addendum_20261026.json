@@ -1,0 +1,28 @@
+{
+  "UTC": "2026-10-26T05:11:50.292498+00:00",
+  "status": "fixed_state_gradient_transport_addendum",
+  "primary_inspiration": {
+    "title": "Distillation of Synthetic Data for Time Series Foundation Models",
+    "url": "https://arxiv.org/html/2609.09586v2",
+    "scope": "Complete main1-4includingProposition1andproof read thisturn;notallappendices/code. Conditional averaging and variance reduction are standardpriorart,notour novelty."
+  },
+  "reread_Bayesian_KD_appendix_G": {
+    "url": "https://arxiv.org/html/2601.01484v2#A7",
+    "scope": "AppendixGproblemsetup/trainingprotocolandTable2heading read;notallnumbers re-audited. Priorpaperread reused.",
+    "finding": "Its few-shot student uses5-50percent of CIFAR100trainingexamples perclass,withteacher trained onfullsame-classdata. Thisis not novel-class episodicCDFSL;protocol difference alone isnotfailure or novelty."
+  },
+  "new_mathematical_scope": {
+    "identity": "Condition on a shared theta,batch,dropout anddetachedteacheroutputs. The batch gradient is affine in q,so g_U=E_Pi g_P;conditional permutation covariance pushes through the common score Jacobian as Jtranspose Cov(q)J.",
+    "additional_assumptions": "Currentpermutation independent of currentforward state;perrowpermutationsindependent for summedcovariance. Same forward/dropoutrealization;targets detached.",
+    "what_is_removed": "Only the conditionalpermutation-noisecomponent,notdata/dropoutnoise atdifferenttrainedstates.",
+    "not_implied": "Bayesprobability accuracy,smaller realizedgradientvariance alongdifferentAdamWtrajectories,finalclassificationgain,orteacherfreelearning."
+  },
+  "numerical_check": "experiments/results/mean_target_parameter_gradient_transport_20261026.json",
+  "numerical_check_sha256": "5f0b37613de48c35eec1b6a969772fa5d6a098d97dd07dea02bce9b69aaf7825",
+  "CPU_seconds": 2.8507444441784173,
+  "new_CLIP_forwards": 0,
+  "new_training_updates": 0,
+  "new_GPU_seconds": 0,
+  "new_method_claim": false,
+  "goal_complete": false
+}

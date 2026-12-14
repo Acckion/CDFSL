@@ -1,0 +1,48 @@
+{
+  "study": "Unchanged finite response candidate on the same64development tasks with independently characterized teacher evidence",
+  "date": "2026-10-21",
+  "probe_run": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "raw_run": "experiments/runs/20261020T044707_323698Z_kd_normalization_intervention",
+  "pilot_run": "experiments/runs/20261020T203300_386901Z_evidence_response_intervention",
+  "evidence_record": "experiments/results/probe_native_complementarity_20261021.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "conditions": ["response"],
+  "baseline_conditions": ["native", "RAW_full"],
+  "four_part_card": {
+    "specific_failure": "Ordinary support RAW KD has not established native gains despite the external teacher adding useful decisions at inference. The existing finite response intervention acquired some query behavior on8different tasks but established neither positive probe-specific complementary utility there nor accuracy superiority. Its non-gain cannot adjudicate the same finite response candidate on the characterized64tasks.",
+    "competing_predictions": [
+      "If the earlier non-gain was principally an unrepresentative small-cohort estimate,unchanged response training can establish accuracy gains in this fixed64task inventory with a positive teacher-complementary signal.",
+      "If the input response is not learned even on support,the finite intervention has not identified an extrapolation or decision-use bottleneck.",
+      "If support response acquisition improves but query response doesnot,the same-data response supervision has a measured extension shortfall,not proof that the broad idea fails.",
+      "If query response acquisition improves but practically meaningful original-query gain is excluded at adequate precision,faithful acquisition of this measured behavior is insufficient for accuracy under this dose and readout. It doesnot uniquely identify poor evidence,partial acquisition,optimization interference or a decoder problem."
+    ],
+    "targeted_action": "No new method: import the exact previous response training function,probability targets,weight.05,energy floor1e-4,alternating high/low schedule,microbatch5,100steps,initialization and optimizers. All64tasks retained,not selected by query outcomes. Replay archived native/RAW states on exactly the same cached views;compare original-image accuracy and finite response metrics on the same tasks. No original8task pooling.",
+    "falsifiers_and_precision": "A reproducible accuracy gain overturns the earlier broad reading of the8task non-gain. Improved support but not query response weakens direct extension,not all teaching. Improved query response together with a primary upper97.5%bound below+.5pp constrains a practically meaningful gain of this fixed candidate;it doesnot reject the broad route. Wide intervals remain insufficient evidence. This one-arm replication cannot distinguish response-specific improvement from extra changed-input supervision;successful efficacy would require a matched changed-view point-KD control before mechanism/novelty claims. No automatic new arm,loss search or confirmation launch."
+  },
+  "objective": {
+    "point_loss": ".5FP16hardCE+.5FP32softCE of original RAW4 image-excluded4shot teacher",
+    "response_target": ".5*(softmax(teacher_changed[fold=i%5,i])-softmax(teacher_original[fold=i%5,i]));full5class probability vector",
+    "response_loss": "mean((p_changed-p_original-R)^2)/max(mean(R_support^2),1e-4)",
+    "weight": 0.05,
+    "energy_floor": 0.0001,
+    "mode": "Exact previous functional_evaluation,including differentiable both-encoder W+BA and restored train flags/RNG. Fixed-label contribution is an explicit auxiliary prior,not changed-image truth."
+  },
+  "permutation_seed": 84331,
+  "evaluation": {
+    "primary": ["Original-query response-minus-native accuracy", "Original-query response-minus-RAW_full accuracy"],
+    "acquisition": "Support andquery probability-response MSE to the common correct target,query logit/probability response cosine,andoriginal-support mixed-target KL. Query averages losses over5actual teachers,not their logits;support usesfoldi%5.",
+    "acquisition_effect_reference": "20percent relative MSE reduction versus RAW_full,reported continuously and with paired intervals;not an automatic route gate.",
+    "secondary_readout": "Original-image native plusresponse centered-row-unit-logit fixed equal-weight combination. Also native plusRAW_full. Retains two CLIP functions;not compressed or equal-inference-cost gains.",
+    "strata": "Teacher-preferred correct/wrong andnative-and-allteachers-correct;breaks/rescues. Fixed descriptive strata after training;no selection or routing."
+  },
+  "statistics": {"seed": 84342, "bootstrap_samples": 8000, "episodes_per_dataset": 16, "interval_level": 0.95, "primary_family_interval_level": 0.975, "practical_accuracy_reference_pp": 0.5, "method": "Paired episode bootstrap within each domain,equal4domain macro. Primary2contrasts each97.5%interval,other95%descriptive. All tasks development after adaptive exposure;no query/fold pseudo-replication or independent confirmation."},
+  "budget": {"physical_GPU": 5, "GPU_count": 1, "GPU_total_seconds_including_smoke_replay": 14400, "GPU_memory_GiB": 3, "minimum_free_GiB": 3.1, "CPU_threads": 2, "CPU_prepare_seconds": 600, "CPU_analysis_seconds": 180, "CPU_audit_seconds": 300, "host_memory_GiB": 6, "formal_fits": 64, "replay_fits": 2, "smoke_fits": 2, "smoke_steps": 2, "steps": 100, "auxiliary_microbatch": 5, "archived_baseline_states": 128, "budget_basis": "Previous24formal fits took4196.995s,about175s/fit.64fits about11200s,plus2replays,smoke,128state frozen replay andloading;hard cumulative4hcap. No sweep."},
+  "checks": ["Pin current andarchived source files,data/episode assignments,weights,targets,environment andcheckpoints before training.", "CPU old target/algebra/gradient smoke andoriginal tensor parity on every image.", "Both-encoder inference/gradient smoke on firstCropDiseases andChestX;2step training each.", "Two complete100step zero-weight replays must match all145adapted tensors and100original logits bitexact before formal fits.", "Archived baseline128states must reproduce original logits bitexact and preserve fullstate on the registered views.", "Keep all100step losses,permutations,optimizer counts,initial/final hashes andper-episode outputs;independent scalar audit before claiming results."],
+  "data_role": "Same64previously inspecteddevelopmenttasks,episodes4-19. Earlier8task response pilot separate. Known image overlap/exposure retained fromprobe;image-level benchmark only,no patient/lesion-independence claim.",
+  "target_unlabeled_adaptation": false,
+  "query_label_tuning": false,
+  "query_images_used_for_adaptation": false,
+  "new_teacher_forwards": 0,
+  "new_method_claim": false
+}

@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-24",
+  "question": "Before attributing teacher-only distillation failure to unlearnability or target adaptation,retain common source labels and test the incremental effect of image-bound teacher directions.",
+  "papers": [
+    {
+      "title": "Toward Understanding Adversarial Distillation: Why Robust Teachers Fail",
+      "venue": "ICML 2026;official PMLR306",
+      "url": "https://proceedings.mlr.press/v306/lee26g.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/lee26g/lee26g.pdf",
+      "pdf_sha256": "aaab1ae549b6b8cf225d7e45da64509d68def63fac5f3b8af3ed746f5451452c",
+      "read_scope": "Main body sections1-6,pages1-9;definitions4.1-4.5,Theorems4.7-4.8 and proof sketch4.3. Long appendices/proofs not fully audited.",
+      "specific_mechanism": "Confident teacher supervision on a student-inaccessible robust feature yields persistent residual gradients and noise memorization,even if teacher is correct;an uncertain teacher suppresses this under the stated model.",
+      "scope_guards": [
+        "Student is explicitly constrained orthogonal to feature v;this is assumed structural inaccessibility,not inferred from a failed finite fit.",
+        "Binary cubic two-layer network,orthogonal signal/noise subspaces,restricted signal-patch training perturbations and a specified long-time/high-dimensional regime. Not a theorem about CLIP LoRA or CDFSL.",
+        "Empirical unlearnable sets use training labels and model checkpoints at peak robust evaluation;that construction cannot be imported using our target query labels.",
+        "Main-text Figure4a caption says negative correlation while printed plot r=+0.451. Do not rely on that sign claim."
+      ],
+      "transferable_research_logic": "Separate teacher correctness from learnability;predict training-residual fit versus new-image performance and isolate acquisition from receiver adaptation. Correct teacher cases alone do not prove accessible knowledge.",
+      "implication_for_current_action": "Do not launch entropy gating or declare our difficult samples unlearnable. First control the missing source query label term,then assess all final target decisions."
+    },
+    {
+      "title": "Understanding Knowledge Distillation in Post-Training: When It Helps and When It Fails",
+      "venue": "arXiv2606.22942v1;conference acceptance not verified",
+      "url": "https://arxiv.org/html/2606.22942v1",
+      "read_scope": "Sections3.1-3.5,AppendicesA.2-A.5 and associated Tables1,3,4;not all task-specific experiments or proofs.",
+      "findings": "Reports diminished incremental KD gains relative to SFT when same-data supervision is abundant;an externally stronger instruction teacher restores gains. AppendixA4 adds explicit SFT at0.5 and reports little change in its full-data setting.",
+      "scope_guards": [
+        "Not evidence that adding labels cannot help our low-data visual objective. Their student is already SFT-initialized and teacher/sequence access differs.",
+        "Reducing training KD loss doesnot itself establish novel useful knowledge;claims of saturation or acquisition remain interpretation.",
+        "Do not label this CVPR/ICLR main-track from a search index alone."
+      ]
+    }
+  ],
+  "experiment_logic": {
+    "only_change": "Source objective gains original1000*label-direction MSE;all original512steps,images,schedule,seed,optimizer,teacher directions and deployment preserved.",
+    "real_control": "shared_label_teacher versus shared_label_shuffle isolates source-query binding under identical common supervised signals.",
+    "labels_control": "Archived labels-only uses identical1000*label loss and source budget. Added KD is a standard control,not novelty.",
+    "coefficient": "Both terms1000;fixed before new outcomes,no target-guided tuning. Ordinary MSE summed,not mean-target renormalization.",
+    "limitation": "This tests common-label direction regression,not a standard CE+KL or FS-BAN reproduction. Any inference remains specific to this loss,budget and exposed development tasks."
+  },
+  "new_GPU_results": false,
+  "goal_complete": false
+}

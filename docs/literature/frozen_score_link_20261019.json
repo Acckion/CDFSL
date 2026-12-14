@@ -1,0 +1,32 @@
+{
+  "date":"2026-10-19",
+  "sources":[
+    {
+      "title":"Softmax is not Enough (for Adaptive Conformal Classification)",
+      "venue":"ICLR2026 verified official proceedings",
+      "url":"https://proceedings.iclr.cc/paper_files/paper/2026/hash/2f5e4c7013a6b810c27c347e8ef57d15-Abstract-Conference.html",
+      "method_url":"https://arxiv.org/html/2602.19498v1",
+      "focused_read":"Sections2.1-2.3 and AppendixH.1-H.4; not full proofs or all supplementary experiments.",
+      "method":"Reweights conformal nonconformity scores using softplus-transformed negative free energy; analyzes saturation and uses a labeled calibration set.",
+      "transfer_limit":"Energy depends on class-common logit offsets, which our normalized fusion removes. A model-implied density is not verified target uncertainty. Their energy/distance assertions and coverage guarantees are not imported to5shotCLIP. Current experiment tests relative-score geometry, not their energy mechanism."
+    },
+    {
+      "title":"On Joint Regularization and Calibration in Deep Ensembles",
+      "venue":"TMLR2025, closest prior rather than a2026paper",
+      "url":"https://openreview.net/pdf?id=6xqV7DP3Ep",
+      "method_url":"https://arxiv.org/html/2511.04160v1",
+      "focused_read":"Introduction and Sections2.1-2.2 including individual versus joint calibration equations; not entire methodology or appendix.",
+      "finding":"Memberwise temperature scaling preserves member accuracy but may change an averaged-probability classifier. Joint ensemble quality is distinct from member quality.",
+      "transfer_limit":"Uses holdout-based optimization. We keep all coefficients and temperatures fixed and do not use target queries as calibration data. Generic score-link dependence is not novel."
+    },
+    {
+      "title":"Unlocking Few-Shot Capabilities in LVLMs via Prompt Conditioning and Head Selection",
+      "venue":"ECCV2026",
+      "url":"https://arxiv.org/html/2603.24181v1",
+      "code_read":"Previously audited official classifier.py, lines348-445 and1014-1020, tree0e282e13ff505c59689b77df6498818f27d52d37.",
+      "finding":"Official precision has a feature-dimension prefactor; authors already discuss support saturation and temperature. Current zero-padding identity follows algebraically for balanced priors.",
+      "boundary":"No new full-paper reading claim, new HEC reproduction or claim its published head ensemble fails. The extra nativeCLIP fusion is our interface."
+    }
+  ],
+  "analytic_distinction":"For N(s)=center(s)/norm(center(s)), N(logsoftmax(g/T))=N(g) forT>0. This is an exact relative-score identity; softmax probabilities themselves need not preserve N(g). The2classcase is invariant, while>=3classes can change fusion decisions. Stable logsoftmax avoids inventing clipped probabilities."
+}

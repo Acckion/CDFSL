@@ -1,0 +1,46 @@
+{
+  "study": "fixed_teacher_value_under_actual_source_joint_adaptation",
+  "date": "2026-10-23",
+  "source_run": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping",
+  "qwen_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "task_run": "experiments/runs/20261019T175942_599809Z_source_comparison_coverage",
+  "factorial_run": "experiments/runs/20261022T205619_412722Z_source_shot_factorial",
+  "risk_run": "experiments/runs/20261022T211344_795960Z_source_population_coupling",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "lemma_file": ".conda/envs/cdfsl/lib/python3.11/site-packages/timm/data/_info/imagenet_synset_to_lemma.txt",
+  "literature": "docs/literature/source_native_receiver_state_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure": "The archived conditional teacher-value models were fit on frozen CLIP ridge receivers and transferred poorly to adapted target students. Crossed 1/4-shot source receivers still never underwent CoOp/LoRA adaptation. This is a verified training/deployment difference, not yet an identified cause of transfer failure.",
+    "competing_mechanisms": [
+      "Actual joint adaptation changes the candidate class comparisons and correction/damage populations for which teacher-value prediction is required.",
+      "The main change may instead arise from moving between ridge and text readouts, before any neural adaptation.",
+      "The fixed confidence/context features or source teacher-error coverage may be inadequate even in the same visual domain. Matching the receiver training program alone need not solve medical-domain shift.",
+      "Changes in baseline accuracy and finite candidate counts can alter conditional risk without a unique structural cause; full populations and unchanged cases must be retained."
+    ],
+    "targeted_diagnostic": "Keep existing source images, class sets, teacher heads, teacher profiles, score normalization and X13/C13 controllers fixed. Replace only receiver program: archived frozen-feature full-support ridge, initial imported CLIP text readout, or actual unchanged 100-step joint CoOp+visual/text LoRA. The initial-versus-joint contrast shares architecture/text/pixels; ridge-versus-initial is a separate readout contrast. No new risk fit or target query evaluation.",
+    "falsifiers": [
+      "If initial-versus-joint changes neither the relevant candidate population nor fixed-controller error materially in this cohort, receiver-program mismatch is not demonstrated as an actionable explanation here.",
+      "If differences occur mainly in ridge-versus-initial, do not attribute them to neural adaptation.",
+      "If source joint receivers remain well handled by the fixed controller, prioritize teacher/domain coverage or scarce-support measurement rather than automatically training an on-policy controller.",
+      "Any source effect is development evidence; it neither identifies a unique cause of target failure nor establishes a new CDFSL method. No broad rejection from a small or imprecise contrast."
+    ]
+  },
+  "selection": "Among existing validation tasks, take the smallest episode_id for each of all16 focal classes, sorted by focal_class; retain BOTH uniform/similar modes:32 task functions. Select using metadata only before new model outputs. Existing source tasks and source validation labels have been used before; no independent confirmation claim.",
+  "images": "Each unchanged task has25support+25query images. Source84px arrays stay immutable. Verify original array/index and per-image hashes and class assignments. CLIP pixels use original resize257square bilinear, center224, native normalization. No augmented/query-batch statistics, new source sampling or teacher image forward.",
+  "class_names": "Use the first comma-delimited lemma from the installed timm1.0.22 WordNet mapping for each existing synset, with underscores replaced by spaces. Freeze all32 prompt lists and the mapping hash before GPU inference; no descriptions, prompt search or invented labels.",
+  "student": "Unchanged imported model and compare_adaptation.train_support, baseline_options(5),100 steps, joint CoOp plus visual/text LoRA, SDR explicitly disabled. Seed=original source episode_id; optimizer seed=100000000+episode_id. Fresh model/optimizers for every mode. Query labels never enter forward or adaptation. Initial/adapted logits on all50 images; support accuracy is training fit, not native OOF validation.",
+  "teacher": "Reuse archived five balanced4shot Qwen visual ridge heads and their support-OOF profile. Primary deployment teacher is their probability mean, exactly as original source deployment. Fixed teacher logits/class scores and profiles are identical across receiver conditions. No Qwen language forward or new teacher fitting.",
+  "risk": "Reuse exact saved X_class and C_class 13-feature RCC models, old mean/std and zero gain threshold. The11 role inputs plus support-OOF teacher accuracy/class-skill log odds remain unchanged in definition. Freeze predictions before source query outcome accounting. No native in-sample support accuracy is fed as honest competence; no X14 model or recalibration.",
+  "assessment": "Per task/receiver report baseline, teacher, equal-unit-score fusion and fixed C13/X13 correctness; all source queries retained. Correction/damage/both-wrong counts, accepted actions, task-count-matched random excess, conditional three-outcome Brier/NLL and model-implied net gain. Retain full paired query transition tables and initial-versus-joint common-change subsets as secondary descriptions, not substitute causal cohorts. Frozen-ridge deployment replay must match the archive.",
+  "statistics": "Paired macro results over all16 focal-class pairs, retaining uniform/similar together;4000 focal-class bootstrap draws seed20261023, descriptive only because competitor classes and source images recur. Report all32 per-task results and event denominators. No checkpoint or condition selection on query accuracy.",
+  "smoke": "Before formal fits, first selected task: verify raw/crop hashes, repeated initial forward, initial zero-LoRA frozen visual features against archived source cache at batch10 (bit exact or abort),3-step adaptation changes all3 adaptive groups while frozen parameters stay exact, restore initial unmerged state and repeat logits. Smoke fit is separate and is not reused as a formal100step result.",
+  "budget": {"GPU_count": 1, "GPU_physical_index": 5, "GPU_formal_seconds": 1500, "GPU_smoke_seconds": 90, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_seconds": 120, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 120, "new_neural_fits": 32, "smoke_neural_fits": 1, "new_risk_fits": 0, "new_teacher_fits": 0, "downloads": 0},
+  "target_query_outcomes_read": false,
+  "target_unlabeled_adaptation": false,
+  "query_label_tuning": false,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

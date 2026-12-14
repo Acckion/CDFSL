@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-26",
+  "purpose": "Justify and bound the one matched mean-target source control;not a variance-reduction novelty claim.",
+  "new_primary_reading": {
+    "title": "Distillation of Synthetic Data for Time Series Foundation Models",
+    "primary": "https://arxiv.org/html/2609.09586v2",
+    "status": "September2026preprint;acceptedvenueunverified",
+    "read_scope": "Main1-4,complete2.1-2.4includingProposition1andproof;notallAppendixA-Dorexperimentcode.",
+    "method": "Known synthetic generators permit analytic conditional expected future losses. Under interchangeability and finite-gradient-moment assumptions,conditional averaging preserves the gradient expectation and reduces covariance. Main experiments train time-series predictors under Gaussian-process data.",
+    "transfer_boundary": "Our conditional random variable is deliberately permuted non-target class assignment,not a known real-world image distribution. U is an exactly specified diagnostic average over that artificial variable. This supplies no Bayes-optimal teacher,finalaccuracyguarantee,ornewCDFSLmethod."
+  },
+  "rereading_not_new_paper": {
+    "title": "SGD-Based Knowledge Distillation with Bayesian Teachers: Theory and Guidelines",
+    "primary": "https://arxiv.org/html/2601.01484v2",
+    "prior_record": "docs/literature/kd_bayesian_teacher_scope_20261020.json",
+    "current_read_scope": "Recheckedabstract,introduction,relatedBayesian/SGDscope;reuseearliermethodsreading. Do notcountasanothernewfullpaper.",
+    "boundary": "Bayes class-probability and noisy-estimate assumptions do not hold merely because teacher outputs are averaged. Removing permutation noise is not evidence that qbar estimates the true novel-class posterior."
+  },
+  "earlier_reading": "docs/literature/teacher_preservation_noise_synthesis_20261026.json",
+  "existing_mathematical_evidence": "experiments/results/non_target_permutation_moments_20261026.json",
+  "matched_control": "Keep teacherq_y,studentrawgain8andCEplusKLweights,sourceindices,dropout/initseeds,optimizerand1024steps. Integrateonlyanonymousnontargetpermutationvariation. Directprobabilities,no unit-row reconstruction.",
+  "critical_scope": "A fixed-state expectation/covariance identity doesnot equate nonlinearAdamWtrajectories or final accuracy. Source validation and later target adaptation remain separate claims.",
+  "new_GPU_seconds": 0,
+  "new_training_fits": 0,
+  "new_method_claim": false,
+  "goal_complete": false
+}

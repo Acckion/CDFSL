@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Check a close 2026 teacher-method precedent while the registered seven-arm source control runs. No additional method or experiment selected.",
+  "paper": {
+    "title": "AVION: Aerial Vision-Language Instruction from Offline Teacher to Prompt-Tuned Network",
+    "venue": "CVPR 2026, pp.10106-10115; verified in the official proceedings index",
+    "official": "https://openaccess.thecvf.com/content/CVPR2026/html/Hu_AVION_Aerial_Vision-Language_Instruction_from_Offline_Teacher_to_Prompt-Tuned_Network_CVPR_2026_paper.html",
+    "reading_copy": "https://arxiv.org/html/2603.12659v1",
+    "PDF": "experiments/papers/2026/AVION_2603_12659v1.pdf",
+    "PDF_sha256": "19ba7dd0aa8d703adc35041e0b8eeb9538f9829bfbe98765cef606299c742dd4",
+    "actual_read_scope": "Methods3.1-3.3; setup4.1; ablations4.5/Tables5-6; AppendicesD-E, parameter-selection paragraphG, cross-dataset evaluationI; selected Tables8-9. Not a full accepted-version/code reproduction or an appendix-wide proof audit.",
+    "coverage": "Offline GeoRSCLIP-H/14 teacher; domain-conditioned LLM captions ranked by class-image agreement, MAD filtering and lexical prior; B/32 student visual/text prompts trained with CE, feature cosine and logit KL. Teacher absent at inference. Generic visually grounded semantic guidance and joint visual/text distillation are covered.",
+    "protocol": "All-way1/2/4/8/16-shot; base-to-novel16-shot with base-only teacher targets; PatternNet-to-three-dataset zero-shot transfer. AID-base validation fixes hyperparameters. These are meaningful generalization tests, not our four-target episodic joint CoOp+LoRA protocol.",
+    "published_tradeoff": "Table8: novel accuracy below the zero-shot backbone on AID71.85vs76.90, EuroSAT77.15vs82.00, UCMerced75.21vs76.67, despite improved harmonic means. Other three novel results improve. Do not claim that all generalization is ignored, that AVION fails overall, or that this establishes a cause."
+  },
+  "repository_inspection": {
+    "repository": "https://github.com/yuhu990424/AVION",
+    "access": "Connected GitHub read-only fetch; no remote code executed or installed.",
+    "README_blob": "47319c5afd23dd64df8ed2db70ee6f09b1cde398",
+    "REPRO_SPEC_blob": "f9ed29f5ebd5d49cc166f35e7e6e84cfd5fe16b9",
+    "train_entry_blob": "321a04b1f43ea224d8355f02fe91bcfd777074c3",
+    "prototype_builder_blob": "c386733baba4a622cdf84767e9256a4193822520",
+    "visual_prototype_blob": "3cec8a4ad2c9821f70e6dd038077e549166d9c24",
+    "read_scope": "README and REPRO_SPEC; selected train.py cache/split routing; complete build_class_prototypes.py and visual_prototype.py. No full trainer, split-generator or numerical reproduction audit.",
+    "pool_scope": "Builder reads train preferentially, otherwise train_base or samples, then resolves each sample_id in the feature cache. Few-shot entry routes to a shot-specific split/cache. This resolves which roles that builder reads, but without split-generation/provenance audit does not prove each published run's exact image budget. No query leakage alleged.",
+    "provenance_boundary": "REPRO_SPEC describes a reproduction scope and explicitly omits some paper ablations; its claims are not substituted for verification of all published experiments."
+  },
+  "our_inferences_not_paper_claims": [
+    "Positive class-image agreement can establish relevance without establishing incremental benefit over the particular adapted student. This distinction is already implicit in KD research; it is not a novelty claim or a demonstrated failure of AVION's selector.",
+    "Aggregate improvement can coexist with losses on an important population. Our source error/correction accounting must therefore retain matched label-only controls, exact corrections and new errors rather than rely solely on teacher similarity or a pooled accuracy.",
+    "The current raw-score experiment addresses a verified obstruction in our auxiliary source interface. AVION uses another interface; no reproduction demonstrates the same obstruction there.",
+    "A per-comparison feasible target, acquisition by one shared encoder, and benefit on new images remain separate requirements. Do not transplant a learnability theorem from adversarial KD without verifying its assumptions."
+  ],
+  "related_non_CLIP_reference_rechecked_not_new_read": {
+    "title": "Toward Understanding Adversarial Distillation: Why Robust Teachers Fail",
+    "venue": "ICML 2026",
+    "primary": "https://proceedings.mlr.press/v306/lee26g.html",
+    "existing_detailed_reading": "docs/literature/negative_class_replication_20261020.json",
+    "this_turn": "Official metadata/abstract refreshed only. Earlier methods/theorem reading retained; not counted as a new paper. No new unlearnability or noise-memorization claim for our student."
+  },
+  "registered_experiment_unchanged": "experiments/configs/source_raw_score_repair_control.json",
+  "new_training_or_target_inference_launched_this_turn": false,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

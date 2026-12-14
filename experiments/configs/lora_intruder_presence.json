@@ -1,0 +1,30 @@
+{
+  "study": "archived_joint_lora_intruder_presence",
+  "date": "2026-10-19",
+  "parent": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "scope": "All12blocks, q/k/v separately, both image and text encoders:72matrices/task,576adapted matrices across8old development tasks. No prompt embedding spectrum is substituted for an attention weight spectrum.",
+  "baseline": "Archived joint CoOp+LoRA100step task fits; imported code also includes SDR, which was off in these recorded fits. No training or change to imported baseline.",
+  "merged_weight": "Exact mathematical Float64 W0 + (8/sqrt(16))*B@A using archived initial/trained factors. Initial B must be exactly zero. Native dropout-off branch is separately evaluated in FP16 and is not bitwise identical to a Float64 merged-matrix forward; no such equivalence claimed.",
+  "measurement": "Full SVD of W0 and Wt, left singular vectors. For each of the top10Wt vectors compute maximum absolute inner product against ALL W0 left singular vectors. Intruder iff max_cos<0.5. Store all10values, ranks, singular values, update Frobenius/spectral strengths and leading eigengaps.",
+  "fixed_sensitivity": "Also report tau0.3 and0.7 on the same stored overlaps. No scaling/rank/layer/threshold sweep or change to the primary. No free-position BBP threshold or mean-field stability bound is applied to CLIP.",
+  "numerical_checks": "Before full run: synthetic64dimzero-update negative control and large rank1diffuse-direction positive control, exact power-of-two gauge invariance and real archived first-matrix Float64 branched-vs-merged linear forward. Check full SVD reconstruction/orthogonality. Independent audit verifies all stored top10singular triplet residuals and max-cosines, and independently recomputes full SciPy gesvd on every W0 and final-block q/k/v for all8tasks. Ambiguous max_cos within1e-6 of0.5 stops continuation.",
+  "continue_prerequisite_all_required": {
+    "tasks_with_primary_intruder_minimum": 4,
+    "datasets_with_primary_intruder_minimum": 2,
+    "distinct_branch_block_projection_locations_minimum": 2,
+    "independent_audit_passed": true,
+    "ambiguous_primary_threshold_count_maximum": 0
+  },
+  "interpretation": "Passing this gate establishes only presence in the selected archived weights, not harmfulness, forgetting, query generalization failure, or an accuracy gain. It licenses a separately registered causal intervention with equal-norm and generic-shrink controls; spectral trimming is already studied and is not a novelty claim.",
+  "stop": "If presence gate fails, stop top10intruder-trimming explanation for this fixed baseline/sample; do not amplify adapters, inspect lower ranks or widen thresholds to manufacture a positive. Absence does not prove no forgetting, no feature drift or allspectral phenomena absent.",
+  "query_labels_used": false,
+  "query_images_used": false,
+  "target_unlabeled_adaptation": false,
+  "seeds": {"synthetic": 83591},
+  "budget": {"CPU_threads": 2, "CPU_total_seconds_max": 600, "CPU_smoke_max_seconds": 20, "CPU_primary_max_seconds": 340, "CPU_audit_max_seconds": 230, "GPU_seconds": 0, "new_neural_fits": 0, "new_model_downloads": 0},
+  "limits": ["8previously examined development tasks, not80-task or population confirmation.", "The max-cosine definition is basis-sensitive around degenerate singular values; record gaps and independent numerical agreement, never interpret an arbitrary subspace rotation as causal damage.", "Weight singular values do not by themselves measure pretrained functional importance or clinical content.", "Models reset between original episodes; this is not continual-learning across target tasks.", "Neither preservation of old-domain performance nor new-query accuracy is measured in this presence diagnostic."]
+}

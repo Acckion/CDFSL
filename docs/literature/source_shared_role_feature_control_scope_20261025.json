@@ -1,0 +1,29 @@
+{
+  "purpose": "A one-sided shared-support/query attainability diagnostic, not a proposed distillation method.",
+  "actual_reading": [
+    {
+      "title": "A Geometric Analysis of Neural Collapse with Unconstrained Features",
+      "venue": "NeurIPS 2021",
+      "url": "https://papers.nips.cc/paper_files/paper/2021/file/f92586a25bb3145facd64ab20fd554ff-Paper.pdf",
+      "sections_read": "Introduction's UFM definition; Section 2.1, Eq.3 and discussion of feature-variable relaxation, pp.4-5. Full proofs not read this turn.",
+      "transfer": "Replace the encoder by one free feature vector per training image to separate a finite encoder's restrictions from feature/readout constraints.",
+      "limits": "Its regularized CE, jointly free classifier, balanced-class landscape theorem does not apply to contextual ridge readouts and repaired soft targets. No convergence or impossibility guarantee is borrowed."
+    },
+    {
+      "title": "Neural Collapse with Normalized Features: A Geometric Analysis over the Riemannian Manifold",
+      "venue": "NeurIPS 2022",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2022/file/4b3cc0d1c897ebcf71aca92a4a26ac83-Paper-Conference.pdf",
+      "sections_read": "Section 2.2, Eq.3-8, pp.4-5, unit-sphere formulation and projected gradient definition. Full proofs and experiments not read this turn.",
+      "transfer": "Keep each image feature on the unit sphere, as in the actual CLIP feature normalization, rather than using unconstrained feature magnitudes to evade the comparison contract.",
+      "limits": "Our projected Adam is a finite numerical control, not the paper's theorem or a guaranteed globally convergent algorithm."
+    }
+  ],
+  "recent_literature_context": [
+    "docs/literature/avion_teacher_scope_20261025.json",
+    "docs/literature/head_category_KD_code_scope_20261025.json",
+    "docs/literature/anti_distillation_information_scope_20261025.json"
+  ],
+  "recent_search_limit": "Targeted 2026 UFM/distillation queries did not provide a verified directly applicable result. These two historical foundations are explicitly dated; do not present them as 2026 papers.",
+  "inference_not_paper_result": "A successful shared feature-table endpoint witnesses approximate attainability on this finite source schedule. It does not supply a new-image encoder, establish transfer, or prove that actual LoRA optimization is the unique bottleneck. Failure of one finite optimizer proves none of these targets impossible.",
+  "new_method_claim": false
+}

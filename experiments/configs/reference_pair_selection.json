@@ -1,0 +1,22 @@
+{
+  "study": "shared_candidate_pair_training_reference_coverage",
+  "date": "2026-10-19",
+  "development_result": "experiments/results/support_subbagging_20261019.json",
+  "frozen_feature_source": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "mechanism_replication_result": "experiments/results/support_reference_replication_20261019.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episodes": [0, 1],
+  "primary": "Top2classes from uniform probability mean of3subset models. Find nearest originalsupport in each candidate class by frozen_F cosine. Use the SAME subset models for both classes: retain only models trained on both reference images. Average their two-class softmax probabilities, choose among the fixed two candidates. No query labels, fitted gate, score threshold or new model.",
+  "nonempty": "With3models and top2candidate references, each reference can be absent from at most1model in the fixed source construction, so at least1common model remains. Assert instead of adding a fallback.",
+  "model_budget": "Primary3trained subset models plus original frozenCLIP feature encoder; compare3full-support seed models and give geometry controls the SAME frozen features. No additional pretraining or labeled examples. Report extra frozen-query forward cost rather than claiming3encoder inference.",
+  "controls": ["native full seed0", "three full-support seed probability ensemble", "uniform three subset ensemble", "same top2two-class softmax averaging with ALL3models", "exact expected accuracy of uniform random selection with the SAME per-query model count", "same model count chosen by highest pair confidence", "same candidates classified by frozen nearestsupport similarity", "full-seed-ensemble candidates classified by same frozen nearestsupport similarity", "independent class-specific reference coverage, allowing different model sets", "common farthest-reference coverage"],
+  "strong_controls": ["uniform_subsets", "uniform_pair", "random_count_expected", "confidence_count", "pair_nearest", "full_seed_pair_nearest", "independent_references"],
+  "ties": "Stable descending ensemble score with lowest classID on ties; a tied pair vote retains candidateA, the original ensemble top1",
+  "gates": {"primary_minus_full_seed0_and_full_seed_ensemble_min_pp": 1.0, "primary_minus_each_strong_control_min_pp": 0.5, "all_paired_lower_positive": true, "minimum_positive_domains_vs_full_seed0": 2, "worst_domain_vs_full_seed0_min_pp": -1.0},
+  "statistics": {"bootstrap": 4000, "seed": 2090, "unit": "paired episode within dataset, equal-domain macro"},
+  "budget": {"GPU_seconds": 0, "new_network_fits": 0, "CPU_total_seconds": 60, "CPU_threads": 2},
+  "target_unlabeled_adaptation": false,
+  "query_label_tuning": false,
+  "conditional_extension": "If and only if this fixed development gate passes, evaluate unchanged on existing100/101tasks. Those are mechanism-development tasks, not an untouched accuracy confirmation; fresh assignments required for a final generalization claim.",
+  "limits": ["Dynamic model selection and class-preserving neighborhoods are established; no generic novelty claim", "Training inclusion is a proposed competence proxy, not an independent validation measurement", "Frozen nearest may reflect context and is not verified semantic correspondence", "The failed uniform3subset candidate remains stopped", "No metric, candidate count, selection threshold, weights or control promoted after seeing results"]
+}

@@ -1,0 +1,179 @@
+{
+  "review_date": "2026-10-05",
+  "purpose": "Borrow research reasoning from recent work outside CLIP/CDFSL without restarting the terminated blind bias-subtraction route.",
+  "scope": {
+    "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+    "imported_baseline": "CLIP with CoOp, LoRA and SDR; the active adaptation comparison disables SDR.",
+    "reading_level": "Focused reading of methods, experimental settings and selected ablations or theoretical assumptions. This is not a claim of reproducing the papers or checking every appendix proof.",
+    "user_negative_results": ["Constructing a useful bias is difficult.", "Blind subtraction can reduce accuracy."]
+  },
+  "papers": [
+    {
+      "role": "requested_anchor",
+      "title": "Mitigating Object Hallucinations in Large Vision-Language Models through Visual Contrastive Decoding",
+      "short_name": "VCD",
+      "venue": "CVPR 2024",
+      "full_text_url": "https://arxiv.org/html/2311.16922v1",
+      "read_scope": "Method, contrastive logits, adaptive plausibility constraint and limitations of indiscriminate contrast.",
+      "mechanism": "Contrast clean-image and noised-image autoregressive token logits, with a candidate constraint derived from the clean prediction.",
+      "transferable_reasoning": "Perturb the available evidence and compare model behavior to investigate the basis of a prediction.",
+      "transfer_limits": "Language-model decoding and its language priors differ from CLIP classification; the noised response is not guaranteed to isolate a domain bias."
+    },
+    {
+      "role": "requested_anchor",
+      "title": "Decoupling Template Bias in CLIP: Harnessing Empty Prompts for Enhanced Few-Shot Learning",
+      "short_name": "Empty Prompts",
+      "venue": "AAAI 2026",
+      "full_text_url": "https://arxiv.org/html/2512.08606v1",
+      "venue_url": "https://ojs.aaai.org/index.php/AAAI/article/download/40093/44054",
+      "read_scope": "Template/class/full-prompt similarity decomposition, empty-prompt construction and two-stage calibration loss.",
+      "mechanism": "Use empty-prompt similarities to supervise a uniform distribution over batch image features; combine calibration with supervised adaptation after initialization.",
+      "transferable_reasoning": "Construct an observation that emphasizes a suspected nuisance and use it to constrain learning.",
+      "transfer_limits": "This is a training calibration objective, not a universal inference-time bias subtraction. Unlabeled initialization data must be accounted for in a transferred protocol."
+    },
+    {
+      "role": "new_2026",
+      "title": "Beyond Blind Noising: Disentangled Visual Rectification for Hallucination Mitigation in MLLMs",
+      "short_name": "DVR",
+      "venue": "ICML 2026",
+      "venue_url": "https://proceedings.mlr.press/v306/chen26dz.html",
+      "full_text_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26dz/chen26dz.pdf",
+      "read_scope": "Introduction, visual rectification and decoding methods, selected ablations and assumptions in Appendix B.9/B.11.",
+      "mechanism": "Compare normalized patch-to-global sensitivity maps from a vision-language encoder and a self-supervised visual encoder, then modulate clean visual features before contrastive decoding.",
+      "transferable_reasoning": "A perturbation can simultaneously expose a shortcut and destroy valid evidence; multiple observers can help distinguish these effects.",
+      "transfer_limits": "An additional DINO encoder changes resources and is not automatically unbiased. The theoretical separation relies on assumptions that are not established for these four datasets."
+    },
+    {
+      "role": "new_2026",
+      "title": "Beyond Logits: Coherent Hallucination Mitigation via Attention Contrastive Decoding",
+      "short_name": "ACD",
+      "venue": "ICML 2026",
+      "venue_url": "https://proceedings.mlr.press/v306/chen26dx.html",
+      "full_text_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/chen26dx/chen26dx.pdf",
+      "read_scope": "Attention contrast mechanism and evaluation settings.",
+      "mechanism": "Move contrast from output logits to clean/noisy attention maps, with selective contrast on positions favored by the noisy branch.",
+      "transferable_reasoning": "The location of an intervention matters; final scores can mix valid and invalid evidence.",
+      "transfer_limits": "Autoregressive language coherence is not the same problem as CLIP classification. Attention contrast itself is already an existing method."
+    },
+    {
+      "role": "new_2026",
+      "title": "CD-Buffer: Complementary Dual-Buffer Framework for Test-Time Adaptation in Adverse Weather Object Detection",
+      "short_name": "CD-Buffer",
+      "venue": "CVPR 2026",
+      "venue_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Song_CD-Buffer_Complementary_Dual-Buffer_Framework_for_Test-Time_Adaptation_in_Adverse_Weather_CVPR_2026_paper.html",
+      "full_text_url": "https://arxiv.org/html/2603.26092v1",
+      "read_scope": "Channel shift estimates, suppression/compensation modules and experimental adaptation protocol.",
+      "mechanism": "Combine channel suppression with feature compensation using source statistics and target-batch test-time adaptation.",
+      "transferable_reasoning": "Shifted evidence may need repair, not only suppression; shift magnitude alone does not determine usefulness.",
+      "transfer_limits": "Source statistics, BatchNorm and adaptation on target batches do not transfer freely to the support-only CLIP protocol."
+    },
+    {
+      "role": "new_2026",
+      "title": "Interpretable Debiasing of Vision-Language Models for Social Fairness",
+      "short_name": "DeBiasLens",
+      "venue": "CVPR 2026",
+      "venue_url": "https://research.nvidia.com/labs/twn/publication/cvpr_2026_debias/",
+      "full_text_url": "https://arxiv.org/html/2602.24014v1",
+      "read_scope": "Sparse autoencoder training, demographic-group probing and inference modulation.",
+      "mechanism": "Identify group-associated sparse latents and modulate them while retaining an interpolated original representation.",
+      "transferable_reasoning": "Localize the features used by a decision before modifying a representation that can contain multiple useful concepts.",
+      "transfer_limits": "Demographic probing requires group annotations even though SAE training does not. Large training corpora and known nuisance labels are unavailable in a 1-shot episode."
+    },
+    {
+      "role": "new_2026",
+      "title": "Density-Aware Translation of Spurious Correlations in Zero-Shot VLMs",
+      "short_name": "DAT",
+      "venue": "ICML 2026",
+      "venue_url": "https://proceedings.mlr.press/v306/hasanebrahimi26a.html",
+      "full_text_url": "https://arxiv.org/html/2606.01710v1",
+      "read_scope": "Group prompts, representative cores, local-density correction and experimental reference-data requirements.",
+      "mechanism": "Reweight similarity scores using local density estimates around class/attribute reference groups.",
+      "transferable_reasoning": "A poor prediction can reflect an inappropriate readout geometry rather than a removable bias vector.",
+      "transfer_limits": "Reported group cores of roughly 40-128 samples and neighborhoods of 10-30 samples exceed 1/5-shot resources. Do not equate raw cosine-score division with additive logit correction without checking score assumptions."
+    },
+    {
+      "role": "new_2026",
+      "title": "Is Spurious Correlation Removal Always Learnable?",
+      "short_name": "SCR Learnability",
+      "venue": "ICML 2026",
+      "venue_url": "https://proceedings.mlr.press/v306/zhou26v.html",
+      "full_text_url": "https://arxiv.org/html/2606.12930v1",
+      "read_scope": "Problem formulation, conditional hardness, linear-Gaussian tractability conditions and experimental setup; not all appendix proofs.",
+      "mechanism": "Analyze when multiple environments permit identification/removal of spurious correlations and when conditional computational barriers arise.",
+      "transferable_reasoning": "Information diversity that changes the suspected shortcut is more relevant than merely adding observations.",
+      "transfer_limits": "Worst-case and model-specific results do not prove impossibility for CLIP CDFSL. Augmented views of a single support image are not independent class instances or guaranteed informative environments."
+    },
+    {
+      "role": "new_2026",
+      "title": "Multi-Modal Image Fusion via Intervention-Stable Feature Learning",
+      "short_name": "Intervention-Stable Fusion",
+      "venue": "CVPR 2026",
+      "venue_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Wang_Multi-Modal_Image_Fusion_via_Intervention-Stable_Feature_Learning_CVPR_2026_paper.html",
+      "full_text_url": "https://arxiv.org/html/2603.23272v1",
+      "read_scope": "Complementary masking, shared masking, modality dropping, feature gate and selected experiments/ablations.",
+      "mechanism": "Use different interventions to train visible/infrared fusion under partial observation and modality loss.",
+      "transferable_reasoning": "Different interventions should test different expectations: nuisance invariance, evidence necessity and complementary information are not interchangeable.",
+      "transfer_limits": "Visible/infrared observations differ from image/class-text pairs. Masking alone does not establish a causal counterfactual. Check the stated signs of necessity and gate-entropy objectives before attempting reuse."
+    },
+    {
+      "role": "new_2026",
+      "title": "PAF: Perturbation-Aware Filtering for Open-Set Semi-Supervised Learning",
+      "short_name": "PAF",
+      "venue": "CVPR 2026",
+      "venue_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Han_PAF_Perturbation-Aware_Filtering_for_Open-Set_Semi-Supervised_Learning_CVPR_2026_paper.html",
+      "full_text_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Han_PAF_Perturbation-Aware_Filtering_for_Open-Set_Semi-Supervised_Learning_CVPR_2026_paper.pdf",
+      "read_scope": "Representation instability, thresholding, two-stage losses, theory setup and experimental data/training requirements.",
+      "mechanism": "Measure representation instability under weak views to filter or weight unlabeled examples in open-set semi-supervised training.",
+      "transferable_reasoning": "A model's response to an input change can be more informative than its confidence on one input.",
+      "transfer_limits": "Small instability can also describe a stable shortcut. This work already covers perturbation-stability filtering/weighting, so a variance-based reliability gate is not a fresh contribution. Large unlabeled datasets and long training are additional resources."
+    },
+    {
+      "role": "new_2026",
+      "title": "DARC: Dual Adjustment Reasoning with Counterfactuals for Trustworthy Chest X-ray Classification",
+      "short_name": "DARC",
+      "venue": "CVPR 2026",
+      "venue_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Liao_DARC_Dual_Adjustment_Reasoning_with_Counterfactuals_for_Trustworthy_Chest_X-ray_Classification_CVPR_2026_paper.html",
+      "full_text_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Liao_DARC_Dual_Adjustment_Reasoning_with_Counterfactuals_for_Trustworthy_Chest_X-ray_Classification_CVPR_2026_paper.pdf",
+      "read_scope": "Global confounder conditioning, local anatomical/disease queries and approximate counterfactual reasoning in Sections 3.3/3.4.",
+      "mechanism": "Condition on non-pathological confounders and strengthen local pathology evidence using annotated confounder masks and anatomical guidance.",
+      "transferable_reasoning": "Useful context and harmful dependence can coexist; strengthen the appropriate evidence instead of deleting every correlated cue.",
+      "transfer_limits": "Uses a large confounder-annotated resource and anatomical/segmentation models. Its multilabel clinical task differs from our ChestX episode protocol, and approximate counterfactual attention is not automatically causal identification."
+    }
+  ],
+  "closest_existing_cdfsl_work": [
+    {
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "url": "https://arxiv.org/html/2603.13341v1",
+      "overlap_to_avoid": "Generic visual/text relationship alignment or simply increasing visual discriminability is not a new direction."
+    },
+    {
+      "title": "Reclaiming Lost Text Layers for Source-Free Cross-Domain Few-Shot Learning",
+      "url": "https://arxiv.org/html/2603.05235v1",
+      "overlap_to_avoid": "Generic reuse of intermediate layers or cross-layer alignment is already closely related work."
+    }
+  ],
+  "candidate_hypotheses": [
+    {
+      "priority": 1,
+      "question": "Do task-conditioned patterns of class-margin responses to controlled input changes expose useful class evidence beyond static CLIP similarities?",
+      "potential_distinction": "Study the direction and class selectivity of responses, rather than treating their magnitude as reliability or subtracting the perturbed output as bias.",
+      "required_evidence": "Compare against the same-view prediction ensemble and simple instability weighting with matched compute. Check generalization beyond support-image identity.",
+      "status": "Unvalidated research hypothesis; novelty is not established."
+    },
+    {
+      "priority": 2,
+      "question": "Can an episode constrain harmful decision dependence while preserving attributes that remain useful for distinguishing its classes?",
+      "potential_distinction": "Identify task-conditional usage rather than a globally removable nuisance subspace, under extremely limited support and without nuisance annotations.",
+      "required_evidence": "Demonstrate that the intervention preserves valid class cues and can be selected without target query labels.",
+      "status": "Unvalidated research hypothesis; conditional debiasing and feature gating already have precedents."
+    },
+    {
+      "priority": 3,
+      "question": "Is cross-domain failure due to missing visual evidence or to available evidence being poorly used by the classification readout?",
+      "potential_distinction": "Separate feature availability from decision geometry before choosing suppression, adaptation or evidence repair.",
+      "required_evidence": "Use low-capacity support-only readouts and matched baselines. Account for close CDFSL alignment/intermediate-layer methods.",
+      "status": "Diagnostic framing, not a standalone novel method."
+    }
+  ],
+  "experimental_actions_this_review": "None. No GPU runs launched, no baseline method edited and no target query labels used for tuning."
+}

@@ -1,0 +1,81 @@
+task_id	dataset	episode_id	path	n	base_correct	changes	method	correct	rescues	breaks	accepted	selection_excess
+CropDiseases_ep00	CropDiseases	0	support_N4_Tsingle	25	24	1	native	24	0	0	0	0.0
+CropDiseases_ep00	CropDiseases	0	support_N4_Tsingle	25	24	1	point_fusion	23	0	1	1	0.0
+CropDiseases_ep00	CropDiseases	0	query_N4_Tsingle	375	370	3	native	370	0	0	0	0.0
+CropDiseases_ep00	CropDiseases	0	query_N4_Tsingle	375	370	3	point_fusion	373	3	0	3	0.0
+CropDiseases_ep00	CropDiseases	0	query_N4_Tmean	375	370	4	native	370	0	0	0	0.0
+CropDiseases_ep00	CropDiseases	0	query_N4_Tmean	375	370	4	point_fusion	374	4	0	4	0.0
+CropDiseases_ep00	CropDiseases	0	query_N5_Tsingle	375	375	0	native	375	0	0	0	0.0
+CropDiseases_ep00	CropDiseases	0	query_N5_Tsingle	375	375	0	point_fusion	375	0	0	0	0.0
+CropDiseases_ep00	CropDiseases	0	query_N5_Tmean	375	375	0	native	375	0	0	0	0.0
+CropDiseases_ep00	CropDiseases	0	query_N5_Tmean	375	375	0	point_fusion	375	0	0	0	0.0
+CropDiseases_ep01	CropDiseases	1	support_N4_Tsingle	25	25	0	native	25	0	0	0	0.0
+CropDiseases_ep01	CropDiseases	1	support_N4_Tsingle	25	25	0	point_fusion	25	0	0	0	0.0
+CropDiseases_ep01	CropDiseases	1	query_N4_Tsingle	375	356	14	native	356	0	0	0	0.0
+CropDiseases_ep01	CropDiseases	1	query_N4_Tsingle	375	356	14	point_fusion	364	11	3	14	0.0
+CropDiseases_ep01	CropDiseases	1	query_N4_Tmean	375	356	14	native	356	0	0	0	0.0
+CropDiseases_ep01	CropDiseases	1	query_N4_Tmean	375	356	14	point_fusion	364	11	3	14	0.0
+CropDiseases_ep01	CropDiseases	1	query_N5_Tsingle	375	360	5	native	360	0	0	0	0.0
+CropDiseases_ep01	CropDiseases	1	query_N5_Tsingle	375	360	5	point_fusion	365	5	0	5	0.0
+CropDiseases_ep01	CropDiseases	1	query_N5_Tmean	375	360	5	native	360	0	0	0	0.0
+CropDiseases_ep01	CropDiseases	1	query_N5_Tmean	375	360	5	point_fusion	365	5	0	5	0.0
+EuroSAT_ep00	EuroSAT RGB	0	support_N4_Tsingle	25	23	1	native	23	0	0	0	0.0
+EuroSAT_ep00	EuroSAT RGB	0	support_N4_Tsingle	25	23	1	point_fusion	24	1	0	1	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N4_Tsingle	375	338	20	native	338	0	0	0	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N4_Tsingle	375	338	20	point_fusion	350	16	4	20	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N4_Tmean	375	338	20	native	338	0	0	0	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N4_Tmean	375	338	20	point_fusion	352	17	3	20	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N5_Tsingle	375	345	10	native	345	0	0	0	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N5_Tsingle	375	345	10	point_fusion	355	10	0	10	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N5_Tmean	375	345	10	native	345	0	0	0	0.0
+EuroSAT_ep00	EuroSAT RGB	0	query_N5_Tmean	375	345	10	point_fusion	355	10	0	10	0.0
+EuroSAT_ep01	EuroSAT RGB	1	support_N4_Tsingle	25	25	0	native	25	0	0	0	0.0
+EuroSAT_ep01	EuroSAT RGB	1	support_N4_Tsingle	25	25	0	point_fusion	25	0	0	0	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N4_Tsingle	375	352	8	native	352	0	0	0	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N4_Tsingle	375	352	8	point_fusion	358	7	1	8	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N4_Tmean	375	352	9	native	352	0	0	0	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N4_Tmean	375	352	9	point_fusion	359	8	1	9	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N5_Tsingle	375	350	10	native	350	0	0	0	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N5_Tsingle	375	350	10	point_fusion	360	10	0	10	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N5_Tmean	375	350	10	native	350	0	0	0	0.0
+EuroSAT_ep01	EuroSAT RGB	1	query_N5_Tmean	375	350	10	point_fusion	360	10	0	10	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	support_N4_Tsingle	25	10	4	native	10	0	0	0	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	support_N4_Tsingle	25	10	4	point_fusion	13	3	0	4	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N4_Tsingle	375	219	86	native	219	0	0	0	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N4_Tsingle	375	219	86	point_fusion	244	41	16	86	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N4_Tmean	375	219	88	native	219	0	0	0	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N4_Tmean	375	219	88	point_fusion	255	48	12	88	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N5_Tsingle	375	245	56	native	245	0	0	0	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N5_Tsingle	375	245	56	point_fusion	260	24	9	56	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N5_Tmean	375	245	50	native	245	0	0	0	0.0
+ISIC_ep00	ISIC 2018 Task 3	0	query_N5_Tmean	375	245	50	point_fusion	260	20	5	50	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	support_N4_Tsingle	25	20	4	native	20	0	0	0	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	support_N4_Tsingle	25	20	4	point_fusion	16	0	4	4	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N4_Tsingle	375	213	57	native	213	0	0	0	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N4_Tsingle	375	213	57	point_fusion	233	30	10	57	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N4_Tmean	375	213	52	native	213	0	0	0	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N4_Tmean	375	213	52	point_fusion	245	35	3	52	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N5_Tsingle	375	210	42	native	210	0	0	0	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N5_Tsingle	375	210	42	point_fusion	230	23	3	42	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N5_Tmean	375	210	30	native	210	0	0	0	0.0
+ISIC_ep01	ISIC 2018 Task 3	1	query_N5_Tmean	375	210	30	point_fusion	225	15	0	30	0.0
+ChestX_ep00	ChestX	0	support_N4_Tsingle	25	5	7	native	5	0	0	0	0.0
+ChestX_ep00	ChestX	0	support_N4_Tsingle	25	5	7	point_fusion	8	3	0	7	0.0
+ChestX_ep00	ChestX	0	query_N4_Tsingle	375	78	88	native	78	0	0	0	0.0
+ChestX_ep00	ChestX	0	query_N4_Tsingle	375	78	88	point_fusion	67	14	25	88	0.0
+ChestX_ep00	ChestX	0	query_N4_Tmean	375	78	84	native	78	0	0	0	0.0
+ChestX_ep00	ChestX	0	query_N4_Tmean	375	78	84	point_fusion	75	14	17	84	0.0
+ChestX_ep00	ChestX	0	query_N5_Tsingle	375	60	97	native	60	0	0	0	0.0
+ChestX_ep00	ChestX	0	query_N5_Tsingle	375	60	97	point_fusion	74	31	17	97	0.0
+ChestX_ep00	ChestX	0	query_N5_Tmean	375	60	90	native	60	0	0	0	0.0
+ChestX_ep00	ChestX	0	query_N5_Tmean	375	60	90	point_fusion	75	30	15	90	0.0
+ChestX_ep01	ChestX	1	support_N4_Tsingle	25	3	9	native	3	0	0	0	0.0
+ChestX_ep01	ChestX	1	support_N4_Tsingle	25	3	9	point_fusion	6	3	0	9	0.0
+ChestX_ep01	ChestX	1	query_N4_Tsingle	375	92	121	native	92	0	0	0	0.0
+ChestX_ep01	ChestX	1	query_N4_Tsingle	375	92	121	point_fusion	105	35	22	121	0.0
+ChestX_ep01	ChestX	1	query_N4_Tmean	375	92	119	native	92	0	0	0	0.0
+ChestX_ep01	ChestX	1	query_N4_Tmean	375	92	119	point_fusion	104	33	21	119	0.0
+ChestX_ep01	ChestX	1	query_N5_Tsingle	375	90	101	native	90	0	0	0	0.0
+ChestX_ep01	ChestX	1	query_N5_Tsingle	375	90	101	point_fusion	107	30	13	101	0.0
+ChestX_ep01	ChestX	1	query_N5_Tmean	375	90	95	native	90	0	0	0	0.0
+ChestX_ep01	ChestX	1	query_N5_Tmean	375	90	95	point_fusion	115	35	10	95	0.0

@@ -1,0 +1,11 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "progress: independently audited native-risk controls on originalAanddisjointB/Cpools showed context-dependentA/queryordering. It explicitly didnot substitute nativeaccuracy for actualteacher correctionutility.",
+  "source_reading": [
+    {"title": "Minimax Limits of k-Fold Cross-Validation via Majority", "venue": "COLT2026", "url": "https://proceedings.mlr.press/v336/nachum26a.html", "author_version": "https://arxiv.org/html/2605.25859v1", "read_scope": "Reuse prior focusedsetup,factorizationstatementandmainresultreading recordedin audit_pool_composition_20261023.json; no claim of rereading proofs this turn.", "use": "Independent audit samples and overlapping CVfolds have different dependence. Their majority/ERM bounds do not explain a selected CLIPcase or justify a fold correction here."},
+    {"title": "Adaptive Conformal Guidance for Learning Under Uncertainty", "venue": "ICLR2026", "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0b08d733a5d45a547344c4e9d88bb8bc-Paper-Conference.pdf", "read_scope": "Reuse prior fullsplitCP/supervisedandSSLformulation reading fromteacher_methods_landscape_20261023.json. No new theorem/proof reading claimed.", "use": "Guidanceuncertainty weighting is priorart. Independentcalibrationlabel access andexchangability assumptions cannot be silently replaced by five dependentrefits of the sameoriginalsupport. The presentB/Clabelaccess isdiagnostic,not a deployedguarantee."}
+  ],
+  "exact_question": "For identical originalA4teacher/student functions,does their incremental correctionvalue on independentB/Cauditimages agreewith originalOOFvalueor with the oldqueryvalue?",
+  "boundary": "Changing auditimages tests a finite measurement discrepancy;itdoesnot isolate uniqueCVdependence,andrequires extra auditlabels. A method wouldstillneed to identify usefulteachercomparisons with the authorizedtrainingbudget andteach theirnewimageexecution. No newgate/loss ischosen.",
+  "goal_complete": false
+}

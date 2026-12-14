@@ -1,0 +1,59 @@
+{
+  "study": "Finite source teacher true-mass-by-conditional-relation binding control",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "target_audit": "experiments/runs/20261024T133329_857088Z_source_teacher_binding_audit",
+  "literature": "docs/literature/source_new_image_teacher_correction_scope_20261024.json",
+  "conditions": ["ce_kd_mass_shuffled", "ce_kd_relations_shuffled"],
+  "condition_factors": {
+    "ce_kd_real": "original true-class mass, original conditional non-target distribution; completed",
+    "ce_kd_shuffle": "same-class donor true-class mass and conditional distribution; completed",
+    "ce_kd_mass_shuffled": "donor true-class mass, original conditional distribution",
+    "ce_kd_relations_shuffled": "original true-class mass, donor conditional distribution"
+  },
+  "four_part_card": {
+    "failure": "On the fixed new-image source set, realKD and full-row-shuffled KD nearly tie in overall accuracy despite teacher-exclusive corrections and losses of CE-label repairs. Their difference changes both image-bound true-class confidence and conditional relations.",
+    "competing_mechanisms": [
+      "A useful conditional relation attachment is offset by an unhelpful teacher true-class confidence attachment.",
+      "Conditional attachment is unhelpful, or the two components interact; confidence-only interference is insufficient.",
+      "The change reflects joint target geometry and finite shared optimization/readout effects. A conditional-KD semantic mechanism is not thereby identified."
+    ],
+    "targeted_control": "Complete the two missing probability-binding corners with the same512source tasks,donors,hardlabels,visualLoRA,initialization,dropout,optimizer,512updates and canonical finalcheckpoint. Keep student centered-unit scores and scale4. Construct teacher probabilities onGPU after the originalFP32softmax;do not renormalize hybrid logits. Reuse completed real,shuffle,self,label banks.",
+    "supporting_pattern": "Mass-shuffled/relation-original improves uniform focal classification over both real and full-shuffle,with teacher-exclusive corrections retained and fewer losses among fixed CE-label repairs. Report the reciprocal hybrid and complete interaction so the explanation is not selected from one arm.",
+    "falsifiers_and_limits": [
+      "If confidence reassignment does not reduce the prespecified repair cost while relation effects persist under matched confidence, confidence binding is insufficient as the claimed cause. Wide intervals remain inconclusive.",
+      "If both hybrids lose useful corrections, breaking confidence-relation coupling may be harmful;do not promote independent channel removal.",
+      "Hybrid outputs change entropy and leave the original fixed-radius teacher-logit manifold. Only a causal effect of this specified probability intervention can be claimed,not a pure semantic-information mediator or a validation teacher-error cause.",
+      "This is a known probability-factor control,not a new method. No arm,weight,checkpoint or target-domain run is selected automatically."
+    ]
+  },
+  "evaluation": {
+    "data_role": "The4096source validation images and their16classes now form development data for this new comparison. No independent confirmation claim. Source test classes and untouched target confirmation remain unopened.",
+    "tasks": "Reuse exact384frozen contexts,all4096image rows,64anchors/448support pool/3584uniquequery. No redraw or competitor reselection.",
+    "primary_context": "uniform focal,43008allocations,3584uniquequery averaged over12support contexts then16classes",
+    "primary_contrasts": ["ce_kd_mass_shuffled_minus_ce_kd_real", "ce_kd_mass_shuffled_minus_ce_kd_shuffle"],
+    "statistics": "Reuse original4000paired within-class unique-query-image-block draws. Two97.5percent conditional descriptive intervals;independent integer scalar replay. Class-block sensitivity separate. Not training-seed or fresh-class uncertainty.",
+    "secondary": "Reciprocal hybrid contrasts,full factorial interaction,similar/full contexts,all8fixedB/L/Tcells,paired wins/losses,native-error rescues,native-success damage,and CE-label-repair retention. No subset promoted to primary.",
+    "audits": "Old real/shuffle two-update source smokes bitexact. Each hybrid two updates finite,only72visualqkvLoRA tensors trainable,frozenparameters and canonicalmerge verified. New checkpoint first10training features bitexact. Old6featurebanks and alllegacytaskcounts replayed;all768newclassifiers independently primal reconstructed. All features/scores frozen before hybrid correctness."
+  },
+  "budget": {
+    "GPU_physical_index": 6,
+    "GPU_count": 1,
+    "GPU_total_seconds": 1800,
+    "GPU_memory_GiB": 2.25,
+    "GPU_process_cap_GiB": 2.75,
+    "minimum_free_GiB": 3.125,
+    "host_RSS_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 180,
+    "CPU_analysis_seconds": 300,
+    "source_fits": 2,
+    "target_fits": 0,
+    "new_teacher_forwards": 0,
+    "downloads": 0,
+    "boundary": "Separate fixed two-fit30min unit under active research authorization. Includes original-smoke replays,hybrid smokes,both512step fits and4096image extraction. Not unused time from completed crossing/newimage units. No automatic extension,retry,sweep or target fit."
+  },
+  "new_method_claim": false,
+  "goal_complete": false
+}

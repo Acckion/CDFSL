@@ -1,0 +1,40 @@
+{
+  "date_local": "2026-10-21",
+  "question": "Which actualdecisionchanges, ratherthan output-similarity proxies orrestricted-head failures, are attributable to support-onlyteachertransfer?",
+  "papers": [
+    {
+      "title": "Towards Understanding Subliminal Learning: When and How Hidden Biases Transfer",
+      "venue": "ICLR2026; authorpublicationrecord andacceptedOpenReviewPDFlistingverified; read arXivv2 dated2026-03-05",
+      "primary": "https://arxiv.org/html/2509.23886v2",
+      "venue_record": "https://lmb.informatik.uni-freiburg.de/Publications/2026/SKB26/",
+      "reading": "FocusedSections1-2,5definitionand5.1maskingdescription,6.1-6.2and7limitations;5.2details/proofs/code notfullyread. No claimofentirepaperreview.",
+      "actual_design": "Counterfactualbiasedteachers onidenticalteacher-forcedprefixes identifydivergencetokens; removingorretainingthose losspositions testsbehavioraltransfer. Context-preservingparaphrases distinguishtransfer fromtaskperformance.",
+      "transfer": "A learnedoutput resemblance doesnotidentify whichbehavioraldecisionwastransferred. Define exactcounterfactualfunctions andtestactualdecisionchanges before introducinganothercomponent.",
+      "limits": "Autoregressivetokenbiases,same-familyinitializationandlanguagecontextareabsent fromourfivewayvisualridgeKD. No sparse-token,early-layerorparaphrase mechanismisassumedforCLIP. Thispaperinspirestheidentificationstrategy,not a provenCDFSLmechanism."
+    },
+    {
+      "title": "Language models transmit behavioural traits through hidden signals in data",
+      "venue": "Nature2026,652:615-621",
+      "primary": "https://www.nature.com/articles/s41586-026-10319-8",
+      "reading": "Primaryabstract/introduction only; no theorem/proofaudit.",
+      "relevance": "Semanticcontentoftrainingexamplesandbehaviorstransferredbydistillation aredistinct. Atransferclaimneedsbehavioraltests,not merelymatchingtrainingoutputs.",
+      "limits": "Do notimporttheone-small-stepstatementasaguaranteefor100stepCoOpSGD/LoRAAdamW orclaimthatourteachercontains a hiddenbias."
+    },
+    {
+      "title": "BERT Learns to Teach: Knowledge Distillation with Meta Learning",
+      "venue": "ACL2022; olderdirectnoveltycontrol",
+      "primary": "https://aclanthology.org/2022.acl-long.485/",
+      "reading": "Officialabstract only; method/proofnotfullyread.",
+      "boundary": "Teacheradaptationfromstudentfeedbackandmeta-distillationareestablished. Adding a bilevelteacher orheldoutsupportlossalonecannotbeclaimednew."
+    },
+    {
+      "title": "Student-Centered Distillation Narrows the Agentic Gap Between Small and Large LLMs",
+      "venue": "ICML2026",
+      "primary": "https://proceedings.mlr.press/v306/lyu26j.html",
+      "reading": "Officialrecordrechecked; earlierfocused4.1-4.3readingretainedinexistingledger,notnewfullpaperreading.",
+      "boundary": "Student-statecoverageandtargetformatmatter inthatmulti-stepagentsetting. Noactionhorizon orfirst-errorboundisimportedtoourfixedimageclassifier."
+    }
+  ],
+  "existing_evidence_audited": "Earliernative/full5teacherboth-correctbreaks aredocumentedinkd_error_overlap. Actual4shotfamilyutilitywascomputedseparatelyinteacher_function_consistency. Currentstudyjoins thesesealedfunctions toclosethereference-definitiongap; itisnot afreshnoveltyclaim.",
+  "single_chain": "Nativeerrors/complementaryevidence -> actualsupervisionfamily -> finallearneddecisionchanges -> onlythenamechanism-specificremedy. Point-headreferencevarianceisnotusedasaproxyfornativefailure."
+}

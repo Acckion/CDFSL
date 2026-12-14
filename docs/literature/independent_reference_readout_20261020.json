@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-20",
+  "question": "Can changing unseen reference images isolate a native failure, or does composition explain the apparent effect?",
+  "papers": [
+    {
+      "title": "On the Unreasonable Effectiveness of Last-layer Retraining",
+      "venue": "TMLR May2026, officialjournalindex andauthorcoderepository verified",
+      "primary": "https://arxiv.org/html/2512.01766v2",
+      "venue_source": "https://jmlr.org/tmlr/papers/",
+      "reading": "Abstract,Sections2-4.2,selected4.3 primaryHTML; nofull appendixproof, publishedPDFbytecomparison or codeexecution.",
+      "finding": "In fourgroup-robustnessbenchmarks, the authors evidence against theirtraining-collapse/max-margin explanation and control class/group ratios; heldout composition and class-balancing can explain much of LLRsuccess.",
+      "transfer": "Hold model andqueryfixed, compareseen/unseenreadoutsets, andincludefrozenandnormalizationcontrols. Classbalancealone doesnot fixlatent subgroupcomposition.",
+      "boundary": "Our5shot4domainslackannotatedsubgroups andusefixedridge, nottheirlogistic/SVMlarge-dataWGAprotocol. No guaranteedbenefit oruniquecollapsemechanism transferred."
+    },
+    {
+      "title": "Improved Group Robustness via Classifier Retraining on Independent Splits",
+      "venue": "TMLR2023, officialindexedpublishedPDF record",
+      "primary": "https://arxiv.org/abs/2204.09583",
+      "published_record": "https://openreview.net/forum?id=Qlvgq9eC63",
+      "reading": "Primaryabstract andindexedAlgorithm1 only thisturn; nofullpaperclaim.",
+      "covered": "Independent encoder/classifier splits withrobustretraining andvalidationselectionarepriorart. Weare diagnosingreference choice, notclaimingthisoperationasnew.",
+      "boundary": "Theirgroup-labeledsplit,worst-groupvalidationandsamplesizesdifferfromour25targetlabels. Noneoftheseextraassumptionsis silentlyavailablehere."
+    }
+  ],
+  "empirical_result": "experiments/results/independent_reference_readout_20261020.json",
+  "no_new_method_promoted": true
+}

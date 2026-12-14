@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-22",
+  "scope": "Primary-source reading after the fixed target-scope analysis;no running experiment or prediction rule changed.",
+  "papers": [
+    {
+      "title": "Logit Standardization in Knowledge Distillation",
+      "venue": "CVPR2024",
+      "official": "https://openaccess.thecvf.com/content/CVPR2024/html/Sun_Logit_Standardization_in_Knowledge_Distillation_CVPR_2024_paper.html",
+      "method_version_read": "https://arxiv.org/html/2403.01427",
+      "read_scope": "Author arXivv1 sections4.1-4.3,Algorithms1-2 and4.3.1toy explanation;not full final conference paper or complete experiments. CVF indexed publication verifies venue;directCVFPDFreturned403.",
+      "coverage": "Teacher/student scale constraints and misleading KD fidelity are established problems. Method standardizes each complete logit vector by its own standard deviation before KL. Simple normalized-logit KD is not a new idea.",
+      "relation": "The standard-deviation denominator depends on the complete class vector. Our exact fixed-readout identity concerns changing remaining class outputs while retaining a selected pair's log odds;the existing paper does not by itself prove this intervention's classification effect or finite CDFSL behavior."
+    },
+    {
+      "title": "Distillation of Large Language Models via Concrete Score Matching",
+      "venue": "ICLR2026",
+      "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1bfc9f74afa91b9b8add5a97a97001a1-Abstract-Conference.html",
+      "method_version_read": "https://arxiv.org/html/2509.25837v3",
+      "read_scope": "Refreshed sections3.1-3.2,equations7-9,Algorithm1,Proposition1,Theorems2-3 and gradient discussion. Prior accepted-paper section reading is recorded in candidate_partition_intervention_20261022.json. No complete supplement or independent reproduction.",
+      "coverage": "Weighted pairwise logit-residual matching,logit-shift invariance and efficient gradients are already covered. Their weighted centering is not our full-vector L2 normalization.",
+      "relation": "Useful inspiration is to define what relative quantity is actually being transferred. Merely substituting pairwise MSE would not establish novelty or fix a downstream L2 ensemble's scale coupling. Consistency requires positive weights and idealized capacity;it is not a finite5shot guarantee for a candidate-only subset."
+    }
+  ],
+  "local_evidence_boundary": "On60olddevelopmenttasks,fixed TN ideal target loses129of239TTfusionrescues:54outsidefixednativeC and75insideC. Independent scalar audit verifies identical teacher conditional log odds for the75inside cases,largerTNfull-vectornorm and reversed fused candidate margin. This is a target-construction/readout effect before any student fit,not evidence that CLIP visual knowledge was destroyed or that previous papers fail in their own protocols.",
+  "research_implication": "Preserving local teacher probabilities does not necessarily preserve their corrective effect under the chosen operating readout. Establish target utility,finite acquisition and execution separately. A proposed normalized-margin or decision-function loss still needs prior-art clearance,feasibility and matched controls;none selected here.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

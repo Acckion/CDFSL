@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-20",
+  "question": "Why can support-sensitive evidence remain more useful than the native fallback?",
+  "papers": [
+    {
+      "title": "Optimized Deferral for Imbalanced Settings",
+      "venue": "ICML2026, official PMLR306:21467-21492",
+      "primary": "https://proceedings.mlr.press/v306/cortes26b.html",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/cortes26b/cortes26b.pdf",
+      "PDF_sha256": "e1e335bfa5de101a580197daf0bdbb4d6a0660c1a1852f4b6721fb095420ed72",
+      "read_scope": "Official PDF sections2-3,5.1-5.3, selected6 and appendixC.1. Generalization proofs in E-H not audited; no code reproduction.",
+      "actual_method": "Reformulate fixed-expert deferral as cost-sensitive input-expert classification; use expert-dependent margin scales in a learned router. Experiments construct class-specialized synthetic/real experts and include MMLU routing.",
+      "relevance": "A fallback has its own conditional error/cost. Relative expert selection and expert imbalance are established research problems; an uncertainty gate or generic relative-competence router is not novelty.",
+      "transfer_limit": "Vision routers use labeled data with expert costs and200training epochs, batch1024; margin scales are cross-validated. This is not a guarantee that25 target support images identify query-specific relative competence. No MILD loss, tuning or router is implemented."
+    },
+    {
+      "title": "Learning to Defer with an Uncertain Rejector via Conformal Prediction",
+      "venue": "TMLR February2026 per author publication page",
+      "primary": "https://openreview.net/forum?id=SZQJ8K2DUe",
+      "author_page": "https://yiziruifang.com/project/uncertain-defer/",
+      "read_scope": "Author project page and primary indexed abstract only. OpenReview final PDF/browser retrieval was blocked by verification. Earlier NeurIPS2024workshop PDF exists but was not substituted as the2026paper.",
+      "relevance": "The selector itself can be uncertain; safer routing under uncertain rejectors is already prior art. No conformal guarantee imported without a justified independent calibration design."
+    },
+    {
+      "title": "On the Fragility of Data Attribution When Learning Is Distributed",
+      "venue": "ICML2026 official PMLR306",
+      "primary": "https://proceedings.mlr.press/v306/gao26k.html",
+      "read_scope": "Primary abstract screen only; not a method read.",
+      "screen_result": "Studies attribution manipulation in distributed learning. Does not establish useful rare-exemplar coverage in our few-shot teachers. No theorem or implementation imported."
+    }
+  ],
+  "existing_workspace_evidence": {
+    "earlier_omission": "The20261019true-class nearest-reference omission associations replicated on8+8tasks, but used coupled class deletions and retrospective true labels. Nearest frozenCLIP geometry is not a verified object, subtype or causal visual cue.",
+    "current_failure": "Among376gate-rejected changes, fusioncorrect133/nativecorrect93/bothwrong150. Higher rejection rate among harmful changes does not ensure a beneficial reversion action. This diagnoses finite decisions, not why cues are right or wrong.",
+    "gap_addressed_now": "Use class-balanced partial deletion paths that reproduce the original endpoint exactly, isolate individual class deletions, retain interactions and separate mean/RMS effects. This is characterization of the existing chain, not another classifier candidate."
+  },
+  "novelty_scope": "Weighted ridge, exact Shapley attribution, locality and relative-risk routing are established ideas. The diagnostic must not be presented as a novel algorithm or a semantic causal explanation. A complete publishable idea remains unresolved."
+}

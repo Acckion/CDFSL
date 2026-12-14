@@ -1,0 +1,35 @@
+{
+  "study": "fixed_initial_support_reference_intervention_on_instance_relation_gradient",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261019T205843_385483Z_relation_interaction_vjp_exact",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "scope": "Same8oldtasks/25support/native100stepcheckpoints. Noqueryinputs,labelsorfeatures;nooptimizerorparameterupdates. ImportedbaselinecontainsCoOp,LoRA,SDR;SDRoff.",
+  "intervention": "Row-unitcurrentF,fixedinitialCLIPreferenceA;kernel=unitFrobeniusUcenter(sym(F@A.T)). SameKplus=C+B/Kminus=C-Basparent. Referencesinitial_instance,initial_class_mean,current_detached. Classmeanreferenceaveragesinitialunitfeaturesperclasswithoutadditionalnormalization. Noanchorsearch.",
+  "controls": "AtF=A,anchoredkernel=selfkernelandrawgradient=.5selfgradient. Current-detachedreferencemustalsoyieldhalfselfgradientatnative. ClassmeanreferencecannotrespondtoBbecauseB@Aclassmean=0. Keepall8tasks,evenlowBenergy. Initial-instanceanchoristheonlyGPUcandidateandrequiresCPUgatefirst.",
+  "metric": "Relativecontrast=norm(gplus-gminus)/(norm(gplus)+norm(gminus)). ParameterLoRAcontrastprimaryafterCPUgate;nogradientnormoraccuracyimprovementclaim.",
+  "CPU_gate": {
+    "minimum_restored_episodes": 6,
+    "anchor_over_native_self_minimum": 2.0,
+    "anchor_over_frozen_self_minimum": 0.5,
+    "minimum_positive_domains": 3,
+    "paired_anchor_minus_native_CI95_lower_positive": true,
+    "maximum_control_relative_error": 1e-10
+  },
+  "parameter_gate": {
+    "minimum_restored_episodes": 6,
+    "anchor_over_native_self_minimum": 2.0,
+    "anchor_over_frozen_self_minimum": 0.5,
+    "minimum_positive_domains": 3,
+    "paired_anchor_minus_native_CI95_lower_positive": true,
+    "all_native_value_and_chain_checks": true
+  },
+  "decision": "CPUfailstopsGPU. Parameterfailstopsthisfixedreferencecandidate. Passonlyjustifiesaseparatelyregisteredclassificationintervention,notnewmethodnoveltyorclassificationgain. NoautomaticrescueofpreviousfailedKDcandidate.",
+  "statistics": {"bootstrap_samples": 4000, "seed": 83770, "unit": "paired2oldtasks/domain,equal4domainmacro;conditionalepisodeuncertainty"},
+  "smoke": "NativeCropDiseases_ep00andChestX_ep00,25SfullVJPand5one/classdirectchainrule. Reuse2smokeobservationsinfull;6additionalstates. Initialinstanceanchorfrommatchingfrozenparentstate.",
+  "precision": {"native_and_parent_raw_bitexact": true, "maximum_direct_chain_relative_L2": 0.0002},
+  "budget": {"GPU_count": 1, "GPU_total_phase_wall_seconds_including_smoke": 180, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "microbatch": 5, "CPU_threads": 2, "CPU_total_stage_wall_seconds": 180, "unique_GPU_states": 8, "new_training": 0, "new_model_or_data_downloads": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limits": ["Fixedteacherreference/asymmetricknowledgedistillationalreadyexistsinCIRKD;separatepathsarecoveredbyCloSeR.Evenpassedmechanismdoesnotestablishnovelty.", "TeacherBmaycontainnuisancevariation. Restoredgradientresponsedoesnotproveusefulclassificationevidence.", "AMPcheckpointgradientsarenotthestochasticAdamWtrajectory. Knownlinearalgebraisnotanewtheorem."]
+}

@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-24",
+  "paper": {
+    "title": "A Good Teacher Adapts Their Knowledge for Distillation",
+    "authors": ["Chengyao Qian", "Trung Le", "Mehrtash Harandi"],
+    "venue": "ICCV 2025 main conference",
+    "primary": "https://openaccess.thecvf.com/content/ICCV2025/papers/Qian_A_Good_Teacher_Adapts_Their_Knowledge_for_Distillation_ICCV_2025_paper.pdf",
+    "pdf_sha256": "165f54451bd8406aef67d84e353d752fc68ca9b88dd24276d262e82ad74b7ad1",
+    "read_scope": "Main paper sections1-5, equations1-7, Algorithm1, Figures1-3 and Tables1-9. Supplementary material and implementation not audited. Accepted PDF obtained directly; official HTML fetch returned403."
+  },
+  "actual_evidence": [
+    "AID separates fixed-teacher cross-entropy into an average-probability term and covariance with student log-probabilities. Component ablations associate the latter with the tested capacity gap.",
+    "Algorithm1 first updates the teacher using labels and a frozen trained student's outputs, then trains a fresh student with labels and the adjusted teacher. It requires additional student training and teacher updates.",
+    "The adjusted teacher can teach better despite lower own accuracy. Tables8-9 vary the model used to adjust it; these are evidence in their supervised classification settings, not a universal capacity theorem."
+  ],
+  "interpretation_limits": [
+    "Equation5 indexes predicted class coordinates while averaging over samples; implementation must be checked before interpreting this as conditioning on true-class groups.",
+    "Teacher score compatibility is not proof of acquiring complementary corrections. Our classwise shuffle is a related binding control, not an AID reproduction.",
+    "The paper doesnot establish survival under later CoOp+LoRA adaptation or disjoint CDFSL target domains. Our finite results do not identify capacity as the cause."
+  ],
+  "research_action": "No intervention selected; wait for the registered common-label target control and its fixed analysis.",
+  "target_query_results_opened_for_selection": false,
+  "new_method_claim": false
+}

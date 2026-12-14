@@ -1,0 +1,31 @@
+{
+  "status": "official_assets_downloaded_no_model_execution",
+  "date": "2026-11-01",
+  "weight": {
+    "source_url": "https://dl.fbaipublicfiles.com/dino/dino_deitsmall8_pretrain/dino_deitsmall8_pretrain.pth",
+    "source_listing": "https://github.com/facebookresearch/dino#pretrained-models",
+    "path": "experiments/weights/dino_deitsmall8_pretrain.pth",
+    "bytes": 86728949,
+    "sha256": "55c8b267f479b614ec20858947ce361ba804846c193e20be74263a096bb6d75e",
+    "zip_crc": "passed",
+    "elapsed_seconds": 7.037648513913155,
+    "weights_loaded": false,
+    "forward_run": false,
+    "scope": "Official DINOv1 ViT-S8 backbone, not confirmed original FMA checkpoint hash"
+  },
+  "utility": {
+    "upstream_commit": "af6c544c25cd56c775cc4b80686f746f0c50e93a",
+    "file": "dino_utils.py",
+    "git_blob": "9586250123a125a83ea2679e121b1b0ef8089916",
+    "sha256": "962a97e1acda1c986dfd921275325e4083f9016dddadcf018f1ccf03fa600eab",
+    "python_syntax": "valid"
+  },
+  "remaining": [
+    "strict checkpoint/model compatibility untested",
+    "isolated training/recording wrapper not built",
+    "support/query manifests not registered",
+    "no resource budget for execution",
+    "latest user constraint: no experiments"
+  ],
+  "claims": "Asset preparation only; official DINO weights do not establish exact FMA author-checkpoint identity or reproduce its results. Local SHA pins acquired bytes; no independently published expected SHA was verified."
+}

@@ -1,0 +1,41 @@
+{
+  "UTC": "2026-10-26T04:12:26.592283+00:00",
+  "status": "analytic_scope_notes_before_crossed_query_outcomes",
+  "study": "experiments/configs/source_identity_adapter_crossing_proposal_20261026.json",
+  "no_new_scientific_conditions": true,
+  "observations": [
+    {
+      "claim": "Accuracy interaction alone does not imply feature-level interference.",
+      "reason": "Argmax is nonlinear. A nonzero difference-of-differences in accuracy can occur even when logits are exactly additive. The registered score-additivity comparison checks this distinction."
+    },
+    {
+      "claim": "Nonadditive logits do not identify a unique neural mechanism.",
+      "reason": "CLIP scores include feature normalization and image-text products;the visual ridge additionally includes support normalization and a matrix inverse. Score interaction can arise in these operations as well as in the encoder. No endpoint crossing identifies a training gradient or causal mediation."
+    },
+    {
+      "claim": "The fixed visual ridge is invariant to a common orthogonal change of feature coordinates.",
+      "derivation": "For Fprime=F R and R Rtranspose=I,row norms are unchanged,support mean transforms as mu R,and the scalar support RMS is unchanged. Consequently all support/query Gram products in Q Stranspose(S Stranspose+lambda I)^-1 Y are unchanged.",
+      "scope": "A measured ridge difference excludes only this exact shared orthogonal-rotation explanation for that pair of feature arrays. It does not exclude anisotropic changes,other alignment effects,or altered visual evidence."
+    },
+    {
+      "claim": "B_M and T_M add to the final M-native accuracy difference by construction.",
+      "identity": "B_M+T_M=Acc(SM,AM)-Acc(S0,A0).",
+      "scope": "The two increments are paired and correlated. A negative B and positive T can describe compensation but do not estimate independent causal shares of teacher gain and harm."
+    },
+    {
+      "claim": "Frozen-weight adapter substitution is a finite compatibility diagnostic.",
+      "scope": "AM was trained at SM,not S0;A0 was trained at S0,not SM. Plug-in outcomes do not predict retraining at crossed states and cannot justify a freezing schedule,teacher filter,or a new loss on their own."
+    },
+    {
+      "claim": "Correction and regression counts have different denominators.",
+      "identity": "Net accuracy change=P(baseline wrong)*P(new correct|baseline wrong)-P(baseline correct)*P(new wrong|baseline correct).",
+      "scope": "379 and370 nearly cancelling is not evidence of equal causal amounts of knowledge and teacher error. The medical-domain and whole-study counts remain development-data descriptions."
+    }
+  ],
+  "new_model_forwards": 0,
+  "new_neural_fits": 0,
+  "new_query_outcome_analysis": false,
+  "new_method_selected": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

@@ -1,0 +1,24 @@
+{
+  "study":"Fixed functional-retention test of already distilled information",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261020T060243_283739Z_kd_error_overlap",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "student_conditions":["NORM_full","NORM_flat","NORM_permuted","CLIP_KD","RAW_full","RAW_flat"],
+  "data_role":"72repeatedly inspected DEVELOPMENT tasks,18/domain. New fixed score combinations do not restore independence. No hyperparameter or checkpoint selection; no classifier fitting or new encoder calls.",
+  "four_part_question":{
+    "specific_failure":"Standalone support-KD drops accuracy despite output-shape acquisition. RAW_full versus RAW_flat rescues51additional native errors but breaks58additional native successes. Standalone net loss alone does not show that the trained model has no usable complementary decision information.",
+    "competing_mechanisms":"Useful learned information masked by collateral decision changes versus ordinary two-model ensemble capacity/diversity,asymmetric smoothing or generic frozen-CLIP regularization. Preserve matched student architectures,initialization/training budgets and score-combination rules across all controls.",
+    "targeted_functional_intervention":"Freeze all trained models and use exactly0.5*centerL2(native_logits)+0.5*centerL2(student_logits) per image. Apply the same rule to full,flat,permuted andCLIPteacher students; duplicate-native control must be exact. No external teacher query score or feature is used in the new combinations.",
+    "overturning_results":"No useful gain over matched two-model controls weakens this particular functional-retention explanation. Wide intervals remain inconclusive. Lack of gain under this one fixed combination does not prove that every decoder lacks useful information. A gain over one native model without matched-control advantage cannot isolate teacher-specific knowledge. Even a positive result is a two-CLIP-model diagnostic,not a compressed model,novel method,or independent confirmation."
+  },
+  "reference":"Existing joint CoOp+LoRA reference,SDRoff; importedCoOp/LoRa/SDRsource preserved. All student conditions use the identical25support,75query assignments and100step schedules recorded in parents. Joint and students are alternative trajectories from the same initialization,not a sequential forgetting experiment.",
+  "combination":"Class-center each5vector and divide by positive L2norm;reject degenerate/nonfinite rows,never substitute. Arithmeticmean withfixed.5each. Same winning class must be retained whenever two inputs agree. This property is algebraic,not a learned reliability selector.",
+  "conditions":["native","duplicate_native","J_plus_NORM_full","J_plus_NORM_flat","J_plus_NORM_permuted","J_plus_CLIP_KD","J_plus_RAW_full","J_plus_RAW_flat"],
+  "statistics":{"bootstrap_samples":8000,"seed":84081,"primary":[["J_plus_RAW_full","native"],["J_plus_RAW_full","J_plus_RAW_flat"],["J_plus_NORM_full","J_plus_NORM_permuted"]],"individual_interval_level":0.9833333333333333,"method":"Three Bonferroni98.3333%paired episode bootstrap intervals for nominal family95.18episodes independently resampled per domain,equal macro. All per-domain and additional contrasts descriptive95. Repeated development selection is not corrected.","practical_references_pp":{"versus_native":1.0,"versus_matched_controls":0.5},"decision":"No automatic keep/kill gate,no best fusion selection,source checkpoint promotion or broad distillation rejection."},
+  "secondary":[["J_plus_RAW_full","J_plus_NORM_full"],["J_plus_NORM_full","J_plus_NORM_flat"],["J_plus_NORM_full","J_plus_CLIP_KD"],["J_plus_RAW_full","J_plus_CLIP_KD"]],
+  "cost_and_novelty":"Two fully adapted CLIP encoders at query inference and two100step adaptation trajectories; no teacher encoder at query. Comparisons against full/flat/permuted mixtures match this capacity. Independent-seed joint ensemble is unavailable on these72tasks,so it remains a material missing control for any eventual performance claim. MPT/PCT/ELODI/BIRD already cover preservation,regression andcomplementarity concepts. Fixed averaging is not novel.",
+  "budget":{"GPU_seconds":0,"CPU_threads":2,"CPU_total_seconds":240,"CPU_analysis_seconds":90,"CPU_audit_seconds":120,"new_training":0,"encoder_forwards":0,"raw_image_reads":0,"model_or_data_downloads":0},
+  "audit":"Synthetic class-shift/positive-scale/duplicate/agreement invariance;hash-pinned archived inputs;independent scalar per-row centering,norm andpredictions;allcounts,rescues/breaks,paired intervals and resource accounting replayed. No full second neural run.",
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,"new_method_claim":false
+}

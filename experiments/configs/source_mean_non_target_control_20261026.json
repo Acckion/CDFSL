@@ -1,0 +1,99 @@
+{
+  "date": "2026-10-26",
+  "study": "Matched source conditional-mean non-target control U",
+  "status": "implementation_preparation_only_GPU_not_authorized",
+  "parent_run": "experiments/runs/20261025T040249_017306Z_source_independent_support_control",
+  "permuted_run": "experiments/runs/20261025T054134_079082Z_source_non_target_identity_control",
+  "references": {
+    "X": "raw_ce_kd_independent_crossed",
+    "P": "raw_ce_kd_independent_crossed_permuted_non_target",
+    "N": "ce_independent_labels"
+  },
+  "condition": "raw_ce_kd_uniform_non_target",
+  "source_protocol": {
+    "dataset": "miniImageNet",
+    "steps": 1024,
+    "source_fits": 1,
+    "teacher_target": "Compute q=softmax(4*d_original_crossed) exactly asX;retain q_y and set q_j=(1-q_y)/4 for j!=y. KnownSOURCEquerylabels only. Directprobabilities,no score-row renormalization.",
+    "unchanged": [
+      "all student50image rows and query labels",
+      "paired independent A/Csupport schedule and order",
+      "initialCLIPweights",
+      "modelseed20261023",
+      "dropoutseed20261024",
+      "only72visualqkvLoRAtensors",
+      "rawcenteredridge studentgain8",
+      "supportmean/RMS and ridge lambda1/balancedprior.2",
+      "1000*(CE+KL) with equalweights",
+      "AdamWlr.0002,wd.01",
+      "final1024checkpoint",
+      "frozenCoOp,textLoRA,baseweights;SDRoff"
+    ],
+    "source_query_labels_used": true,
+    "target_images_opened": false,
+    "source_test_used": false
+  },
+  "four_part_card": {
+    "specific_failure": "X/P final target outcomes do not establish extra class-correspondence utility;P retains teacher true-class mass and anonymous target variation. Its similarity toX cannot separate these effects. N also changes lossparameterization.",
+    "competing_mechanisms": [
+      "The conditionalmean target suffices for the finite P program.",
+      "Anonymous non-target variation materially improves the trained learner.",
+      "Anonymous non-target variation imposes a cost;removing it improves source generalization.",
+      "Specificclassassignments or finite source/adaptation coupling add effects beyond this single control."
+    ],
+    "targeted_control": "One Ufit removes conditional non-target permutation variation while retaining the mathematically matched mean gradient at a fixed studentstate. It is a mechanismcontrol,not a newKDmethod.",
+    "falsifiers_and_boundaries": [
+      "If P exceedsU with a sufficiently precise conditional source contrast,the mean-confidence-only explanation is insufficient for this fixedtrainingrealization.",
+      "If the primary95%interval lies strictlywithinplus/minus0.2pp,anonymous target variation is unnecessary at that conditionalprecision,not teacherinformation unnecessary.",
+      "If U exceedsP precisely,it supports a cost of that targetvariation for this finite program;it doesnot identify all mechanisms or final targetgain.",
+      "A wideinterval crossingzero is insufficient evidence. No automaticseed/sweep/targetfit/temperature/filter followup.",
+      "Source validation is previouslyexposed andfixedtraining/permutationseeds remainconditional. No independent confirmation.",
+      "U still depends on teacher q_y;it is notteacher-free or constantlabelsmoothing.",
+      "The expectation identity is at fixed studentstate,not an equality of AdamWtrajectories.",
+      "U KL loss loses the constant H(U)-H(q);lower training KL alone is not evidence of betteracquisition.",
+      "X-U changes both non-target identity and variation;it cannot isolate the two alone.",
+      "No claim of four-domain CoOp+LoRA gains follows from this source-onlycontrol."
+    ]
+  },
+  "analysis": {
+    "primary": "U_minus_P_uniform_focal",
+    "secondary": [
+      "X_minus_U_uniform_focal",
+      "U_minus_N_uniform_focal",
+      "all three comparisons in similar contexts"
+    ],
+    "validation": "Same384sourcevalidationcontexts,192uniform+192similar,3584unique focalqueryimages,12contexts/image/mode;4096candidateimages. No target data.",
+    "bootstrap": "Reuse frozen4000class-stratified paired unique-image bootstrap draws. Oneprimary95%conditionalinterval;secondary95%descriptive. No newdraws or outcome-selectedcases.",
+    "practical_band_pp": 0.2,
+    "required_outputs": [
+      "all4banks X/P/N/U,focal/full,uniform/similar,percontextaccuracies",
+      "allpairedcorrected/harmedcounts",
+      "common-sourceA512head readouts and UreferenceKLforall4banks,diagnosticnottrainingobjectiveforN",
+      "freeze newfeatures andscoresbefore newcorrectnessjoins",
+      "384newvalidation plus512sourceAindependentprimalSVDreconstructions",
+      "scalar430080newvalidationdecisions andfrequencybootstrapreplay"
+    ]
+  },
+  "budget": {
+    "GPU_physical_index": 5,
+    "GPU_total_seconds": 1800,
+    "GPU_memory_GiB": 2.25,
+    "GPU_process_cap_GiB": 2.75,
+    "minimum_free_GiB": 3.125,
+    "host_RSS_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 240,
+    "CPU_analysis_seconds": 180,
+    "CPU_audit_seconds": 180,
+    "source_fits": 1,
+    "source_smoke_steps_per_arm": 2,
+    "target_fits": 0,
+    "automatic_extensions": false,
+    "scope": "New source-only unit,not continuation of the completed35minute fixed-weight crossing. All new GPU initialization,FP32targetchecks,baseline/checkpointsmokes,X2stepbitexactreplay,U2stepsmoke,U1024updates andallfeatureextraction share1800seconds. Preserveincompleteprefixatcap;noautomaticretry.",
+    "estimate_basis": "Matched Psource unit used1307.9687seconds including smokes/extraction;1800second cap retains headroom without a sweep."
+  },
+  "literature": "docs/literature/source_mean_target_control_scope_20261026.json",
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

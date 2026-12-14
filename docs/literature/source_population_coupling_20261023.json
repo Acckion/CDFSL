@@ -1,0 +1,8 @@
+{
+  "date": "2026-10-23",
+  "prior_reading": "docs/literature/source_coupling_refit_20261023.json",
+  "reason": "Posthoccommon-cohortaccounting found positivevalueinalltrainingcells,includingT1R4,andnegativeoutside-common validationT1R4. No newpaperclaim.",
+  "protocol_change": "Usecompletequerypopulation beforestate-specificeligibility;preservepreviousmatched experiment anditslimitedestimand. No inverse-propensityorcounterfactualtheoremimport.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

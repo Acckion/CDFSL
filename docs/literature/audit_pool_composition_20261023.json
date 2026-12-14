@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "progress: completed audited balanced teacher/student coupling and exact finite25-image audit distributions; corrected duplicate query-inference accounting and narrowed the unresolved dependence-versus-composition question.",
+  "new_reading": {
+    "title": "Minimax Limits of k-Fold Cross-Validation via Majority",
+    "authors": "Ido Nachum,Ruediger Urbanke,Thomas Weinberger",
+    "venue": "COLT2026,officialPMLR336verified",
+    "official": "https://proceedings.mlr.press/v336/nachum26a.html",
+    "author_version": "https://arxiv.org/html/2605.25859v1",
+    "read_scope": "Introduction;fullSection2setup;Section3 definitions1-2 and discussion;Section5.1through factorizationLemma5statement and openingproof;Theorem9statement and proof(C);fullSection5.2reduction and corollaries10-11. Remaining technicalcovariance derivation,5.3detailedcritiques andappendixproofs not read.",
+    "finding": "Even in an iid random-label majority example, cross-fold covariance can dominate CV MSE. Its worst-case ERM lower bound differs from ordinary independent validation; hypothesis stability alone can be misleading.",
+    "transfer": "Do not infer CLIP-specific CV failure from this theorem. Test whether an independent training context reproduces the observed easy-support/hard-query ordering before attributing that ordering uniquely to overlapping CV fits.",
+    "limitations": "The paper assumes iid observations and permutation-invariant algorithms and derives sharp results for binary majority/randomlabels. Our balanced class-conditional sampling, stochasticCoOp/LoRA optimization, paired teacher utility and postselectedoldcases are different. No numerical bound, optimal fold choice or covariance estimate is transferred."
+  },
+  "prior_overlap": [
+    "Crossed_reference_roles_20261020 studied adapted-feature ridge heads using different reference pools onquery, not native-function audit-pool versus query risks.",
+    "Fourshot_reference_replication_20261021 already extracted exact native4 predictions onB/C. Reuse these outputs; no new GPU inference.",
+    "Paired_risk_measurement_20261023 evaluated a fixed-query finite audit distribution, not actual independentB/C audit pools or A25under independently trained nativeB/C models. Its extreme finite tail is not a CV p-value.",
+    "Last-layer-retraining/CROIS literature already motivates composition and independent-fit controls. These controls are diagnostics, not a new teacher-selection algorithm."
+  ],
+  "single_chain": "Teacher-relative correction value depends on current receiver competence. This cache study tests the competence-estimation link only; teacher-guidance qualification and actualstudent acquisition remain required and are not replaced by a native accuracy analysis.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

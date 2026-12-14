@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-19",
+  "new_reading": {
+    "title": "Steerable Visual Representations",
+    "venue": "ECCV 2026 Oral, verified author project",
+    "method_url": "https://arxiv.org/html/2604.02327v1",
+    "venue_url": "https://jonaruthardt.github.io/project/SteerViT/",
+    "focused_read": "Sections3.1-3.3,4.1,4.3-4.6 and AppendixD.1-D.3. Not complete proofs or all supplements.",
+    "method": "Frozen ViT plus gated text-to-vision cross-attention, trained on referential segmentation; evaluates conditional retrieval and prompt-dependent semantic granularity.",
+    "boundary": "Prompt steerability and preserved representation quality are separate requirements. The training uses region annotations unavailable in our25supportlabels. Known text-conditioned features do not prove support-induced clinical criteria or repair our failed attribute measurements.",
+    "decision": "Do not download or train SteerViT now. First replicate the existing frozen-observer evidence with unchanged controls; any later criterion-steering claim must beat that unary baseline."
+  },
+  "overlap": "HEC and ordinary frozen-feature classifiers already establish the method family; the present experiment is a replication diagnosis, not a novelty claim.",
+  "hypothesis": "A second pretrained visual representation may provide useful evidence beyond nativeCoOp+LoRA and frozenCLIP, even when explicit two-image comparison and semantic-name scores fail.",
+  "prior_evidence": "Pilot8episodes only. Both existingVridgeandVGDAordinarycontrols are retained as co-primary; no best-readout promotion or new fusion coefficient. Their pilot outcomes are excluded from replication gates."
+}

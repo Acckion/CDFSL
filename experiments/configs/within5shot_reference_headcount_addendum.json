@@ -1,0 +1,15 @@
+{
+  "study": "within5shot_equal_headcount_explanatory_addendum",
+  "registered_after": "Original held5 versus seen20 results and their independent audit were inspected. This is an explicitly exploratory confound check, not a preregistered primary or fresh confirmation.",
+  "registered_before": "No cyclic5head ensemble outputs or accuracies inspected.",
+  "source_run": "experiments/runs/20261020T154855_661461Z_within5shot_reference_pairing",
+  "source_results_sha256": "6bfbb77abe9608487283661150488d9dcdba070148f868f7ee2482fec0a9c8dd",
+  "specific_issue": "Seen20 averages four distinct reference heads per encoder, while held5 averages one. Balanced marginal encoder/reference weights do not control this aggregation multiplicity.",
+  "fixed_control": "For each offset d=1,2,3,4, average exactly five cell probabilities at encoder k/reference(k+d)mod5. Report every offset, their mean individual ensemble accuracy and their range. Do not choose an offset as a classifier.",
+  "matches": "Every5head control uses the identical5encoders,25supportlabels, one reference/class/head, each reference group once, uniform1/5 encoder and reference marginal weights, same query features and the original fixedridge/scale/temperature.",
+  "identity": "Seen20 probability equals the equal mean of the four5head seen probability arrays. Its accuracy need not equal their mean accuracy. This difference is the finite aggregation-multiplicity contribution for these fixed cyclic partitions.",
+  "mechanism_scope": "If held5 remains below each equal-head-count seen ensemble, greater seen aggregation count alone is insufficient to explain that observed loss. This does not isolate semantic bias, neuralcollapse, reference noise or universally optimal pairings. If the contrast vanishes or reverses, retain the headcount explanation and weaken the original role interpretation.",
+  "data_role": "Same8developmenttasks and600queryassignments; no independent validation, no hyperparameter selection and no new method.",
+  "budget": {"CPU_seconds_including_internal_audit": 120, "CPU_threads": 2, "GPU_seconds": 0, "new_neural_fits": 0},
+  "no_expansion": "No further permutations, best-offset selection, mixing weights or classifier variants follow automatically. Preserve the original primary results unchanged."
+}

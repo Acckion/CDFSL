@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-19",
+  "timing": "New primary-method readings after class-scope outcome inspection. No preregistered method or gate changed.",
+  "sources": [
+    {
+      "title": "The Illusion of Robustness: Aggregate Accuracy Hides Prediction Flips under Task-Irrelevant Context",
+      "url": "https://arxiv.org/html/2607.12963",
+      "local": "/tmp/cdfsl_new_mechanism_20261019/2607.12963.html",
+      "sha256": "c4f5d56777d5d70197d8940ae7b42932059a70d7d37e2f318b48812da2fcf419",
+      "status": "2026preprint; no acceptance verified",
+      "reading": "Direct§2,§3.1-3.2 andsplit-sample/noise-floor caveats; not complete appendices",
+      "finding": "Aggregate changes can cancel. Repeated stochastic outcomes need noise-floor/split-sample controls. Uncertainty may predict magnitude but not direction.",
+      "transfer_limit": "Our different-readout disagreements are not an irrelevant-context intervention or their repeated-sampling INS/WTD. Doesnot justify a correctness gate or rescuefailedscope candidate."
+    },
+    {
+      "title": "Learning When Not to Listen: Selective Anti-Interference Pretraining for Language Models",
+      "url": "https://arxiv.org/html/2609.27925",
+      "local": "/tmp/cdfsl_new_mechanism_20261019/2609.27925.html",
+      "sha256": "e77d06a9c058e354977049917a04cf5b004de8f1ef95d4051f4f467a56e5b917",
+      "status": "2026preprint; no acceptance verified; metadata dates internally inconsistent, do not infer exact first submission from numeric identifier",
+      "reading": "Directmethod sections:conditionaldependence,clean/corrupt views,shortcontext gate,Eq1-8; experimentalsetup andfrozen-reference gate analysis",
+      "finding": "Use high GOLD-token shortcontext likelihood andsmall fullminusshort GOLD-token loglikelihood gap toselect invariance training; preserve genuinely useful distant evidence. Sharedmodel means stopgradientanchor doesnot freeze the cleanfunction.",
+      "transfer_limit": "Goldtoken labels andmany independent sequences areextra training supervision. Unknown querylabels cannot enter sucha gate. High support training accuracy alone doesnot establish sufficiency onindependent images. No gate added."
+    },
+    {
+      "title": "When Irrelevant Text Matters: Affine Margin Shifts in Multimodal Large Language Models",
+      "url": "https://arxiv.org/html/2608.19208",
+      "local": "/tmp/cdfsl_new_mechanism_20261019/2608.19208.html",
+      "sha256": "d01d4e964a0d0b8bf6459f5c2411f6eb9baba7380a898d6e6ce4f1fc82104c1e",
+      "status": "2026preprint; no acceptance verified",
+      "reading": "Direct§3.1-3.2,§5,AppendixC.3 passage aboutcontext-only prior removal",
+      "finding": "In theircontrolled binaryMLLM setting, irrelevanttext canchange margin scale andoffset; calibration tests require pairedcontext-free/conditioned scores andheldoutsplits.",
+      "transfer_limit": "No proof ofan affine distortion inCLIPCDFSL; no bias-subtraction route restarted; recovering context-free answers isnot a guarantee ofcorrectness."
+    },
+    {
+      "title": "When Context Sticks: Studying Interference in In-Context Learning",
+      "url": "https://arxiv.org/abs/2604.23371",
+      "status": "2026preprint",
+      "reading": "Abstractandrelated2.4 only; methods notused",
+      "transfer_limit": "Sequentialtask switching inautoregressive syntheticregression differsfrom resettingeachCLIPepisode. Not evidence ofstate leakage here."
+    }
+  ],
+  "research_constraints": [
+    "Do not reinterpret thefailedclass-scope readout asaconfirmednativeencoder mechanism.",
+    "An eventual selective-invariance hypothesis needs separate controls where evidence isknownirrelevant andwhere an interventionchanges thecorrectlabel; indiscriminate stability can suppress discrimination.",
+    "No newGPUexperiment queued from thefailedscopegate. A distinctmechanism wouldneed a new justifieddesign andbudget.",
+    "Majorprogress remainsunachieved; continueactivegoal without claiming a paper contribution."
+  ]
+}

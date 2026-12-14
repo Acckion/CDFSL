@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "no_progress: the user-facing teacher landscape largely consolidated existing authoritative reviews, without a new registered analysis or a result changing the research action. This turn advances the existing chain through a fixed-query reference intervention.",
+  "primary_reading": [
+    {
+      "title": "Distilling What Matters: Confidence-Aware Selective Distillation for Large Language Models",
+      "url": "https://arxiv.org/html/2609.36734v1",
+      "status": "2026-09-29 preprint; venue not verified for this record",
+      "scope": "Full Method 2.1/2.2, algorithmic details 8.1/8.2 and conditional-theory assumptions 3.3/3.4. Not all experimental or proof details.",
+      "coverage": "Relative confidence selects FKL/RKL and relative teacher/student MC-dropout BALD quantiles reject updates. Generic uncertainty-aware selective KD is direct prior art.",
+      "transfer_limit": "Forced attention dropout at 0.1 perturbs model parameters/activations, not the scarce class-reference set. Its nonzero dispersion does not establish calibrated reference-estimation error. This diagnostic does not implement or refute CaRE-KD."
+    },
+    {
+      "title": "Epistemic Uncertainty Is Not the Reducible Kind",
+      "url": "https://arxiv.org/html/2606.12646v1",
+      "status": "2026-06-10 preprint; venue not verified",
+      "scope": "Problem/acquisition definitions 3.1, two-region construction 3.2, ensemble-collapse assumptions and interpolation result in section 6; introduction. Not a complete proof or experimental audit.",
+      "coverage": "Reducibility is relative to a specified acquisition mechanism; ensemble dispersion can reflect the training procedure instead of uncertainty about truth.",
+      "transfer_limit": "The off-sampling-support identifiability construction and Bayes/meta-risk assumptions do not describe our same-domain class-balanced support/query samples. Seven/fifteen-shot persistence cannot establish mechanism-irreducible uncertainty or absent representation information."
+    }
+  ],
+  "research_card": {
+    "specific_failure": "Qwen fusion yields useful corrections but also breaks correct joint CoOp+LoRA decisions. Source teacher reference-strength probes remain substantially easier than medical tasks; low teacher accuracy alone does not identify its cause.",
+    "competing_mechanisms": ["Finite reference estimation: adding independent labeled references should repair a material share of the same teacher errors on fixed query.", "Conditional representation/readout limitation or intrinsically difficult/ambiguous labels: errors can persist after a modest reference increase; persistence is not sufficient to choose among these alternatives.", "Receiver-relative utility: better standalone teacher accuracy may leave fusion utility unchanged or worse.", "Reference-count effects can be confounded with regularization strength or switching from point predictions to ensembles."],
+    "targeted_intervention": "Fixed frozen Qwen visual features, original student and query; balanced nested reference-count intervention. Original A retained for >=5. Compare fixed summed-loss penalty with penalty proportional to references, anchored identically at four-shot. Replay original five four-shot probability-mean teacher separately. No method selected.",
+    "falsifiers_and_decision": ["A robust positive five-to-seven count response under both penalties supports pursuing reference-estimation mechanisms; inspect teacher and fusion corrections separately.", "If adding references repairs formerly unanimous-but-wrong predictions, original within-A agreement cannot certify those predictions. This is an operational counterexample, not a novel uncertainty theorem.", "If the response changes sign across penalty conventions, regularization remains a confound and no pure reference-count mechanism is declared.", "If reference increase leaves errors, keep representation/readout/class difficulty/label noise open. Small old-task diagnostics cannot reject teacher methods or establish irreducibility.", "If teacher accuracy improves without extra receiver-relative correction, do not equate teacher quality with useful student supervision.", "All target tasks are previously exposed development tasks; extra-label results are not a method gain or independent confirmation."]
+  },
+  "new_method_claim": false,
+  "goal_complete": false
+}

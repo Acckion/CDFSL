@@ -1,0 +1,12 @@
+{
+  "study": "source_only_classifier_invariant_common_component_witness",
+  "date": "2026-10-23",
+  "parent_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "scope": "Posthoc source-only diagnostic motivated by already observed raw relation loss versus CKA discrepancy. No target outcomes, model training, new image forward or intervention changes.",
+  "failure_condition": "SPKD-style row-normalized Gram MSE decreases dramatically even under broken teacher/image binding, while source class accuracy need not improve. Need a concrete image-wise feature transformation with unchanged full downstream classification, rather than only a constant minibatch Gram surrogate.",
+  "mechanism": "For unit descriptors z, append a shared orthogonal coordinate: z_a=[sqrt(1-a)*z,sqrt(a)]. Its Gram is (1-a)*K+a*11^T. It changes average cosine/concentration without adding discriminative information. Existing support-centered/RMS-normalized ridge removes the common coordinate and scale exactly. Centered linear CKA is also invariant. Row-normalized Gram MSE is not invariant.",
+  "alpha": "One fixed unlabeled source-train mean-matching value: a=(teacher_mean_offdiagonal_cosine-CLIP_mean_offdiagonal_cosine)/(1-CLIP_mean_offdiagonal_cosine). Assert0<a<1; no grid, clipping, validation or target selection.",
+  "assessment": "Identical fixed batch16 permutation seed20261026 on source train2048 and class-disjoint source validation256. Recompute SPKD-style relation MSE and centered CKA; independently verify Gram identity and centered-feature equality. Recompute all96uniform validation task full50-row ridge scores and labels with primal-SVD and dual forms; no outcome-dependent parameter choice.",
+  "falsifiers": ["If fixed unlabeled mean matching does not substantially reduce validation relation loss, the common-component explanation is not supported by this witness.","If full ridge outputs change beyond numerical tolerance, the claimed classification invariance is false or incorrectly implemented.","This extra constant513th coordinate is an algebraic control,not a trained512D student or evidence of target-domain failure.","Actual real KD improves centered CKA; the witness cannot establish that all actual acquisition is nuisance matching or that centered objectives necessarily improve classification."],
+  "CPU_seconds":120,"GPU_seconds":0,"source_query_labels_for_parameter_selection":false,"target_query_outcomes_read":false,"new_method_claim":false,"goal_complete":false
+}

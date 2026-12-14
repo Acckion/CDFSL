@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-20",
+  "reading_status": "Additional reread of an existing reference, not a newly discovered paper",
+  "previous_record": "docs/literature/kd_retention_and_compatibility_20261020.json",
+  "question": "Which part of teacher-to-student transfer can be inferred from support-side diagnostics, and which still requires finite training and classification outcomes?",
+  "paper": {
+    "title": "In Good GRACES: Principled Teacher Selection for Knowledge Distillation",
+    "authors": ["Abhishek Panigrahi", "Bingbin Liu", "Sadhika Malladi", "Sham Kakade", "Surbhi Goel"],
+    "venue": "ICLR 2026 official conference proceedings",
+    "official_page": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/59fa5d049b777d880fdcddba2b24738f-Abstract-Conference.html",
+    "primary_PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/59fa5d049b777d880fdcddba2b24738f-Paper-Conference.pdf",
+    "local_reading_copy": "/tmp/cdfsl_grace_iclr2026.pdf",
+    "PDF_sha256": "6e328e93b19d8505ffcee00d87f187be4e6581bb92832c90bc42d03d2f0b48b5",
+    "read_scope": "Main sections 1-2.2.1 including equations 1-5, section 3 experimental setup, appendix D.1-D.2 assumptions and stated bounds/limitations, D.3 including tables 1-2, selected E.1. Not a claim to have read every page, audited proof D.2.1 or inspected the authors' code."
+  },
+  "actual_method": "LLM teacher selection using gradients of a pretrained student on teacher-generated text. Cross-validated score weights held-out gradient second moments by the inverse smoothed directional second moment from other prompt splits. Typical score uses 512 prompts and 4 responses per prompt; students are then trained on larger generated datasets. This is not image classification, logit-KD or 25-image episode adaptation.",
+  "relevant_observation": "Teacher accuracy alone need not rank downstream student accuracy. Their method explicitly evaluates a teacher-student pair and validates its score against completed training outcomes, rather than declaring a teacher useful from its accuracy or raw gradient size alone.",
+  "theoretical_boundaries": [
+    "Appendix D starts with i.i.d. examples and a one-step, Gaussian-noisy, preconditioned update. The GRACE connection also needs bounded gradients, sufficiently stable preconditioning and condition 12. The specified inverse-square-root second-moment preconditioner does not exactly match Adam's actual states.",
+    "The bound concerns conditional mutual information and an expected loss generalization gap. A smaller upper bound does not order actual generalization gaps, classification accuracies or finite multi-step training outcomes.",
+    "Appendix D.2 explicitly distinguishes its single-step theory from extensively trained students and notes that loss may not reflect the performance metric. D.3 reports weak relationships between the score, validation losses and final reasoning accuracy; the paper does not claim that the theorem uniquely explains its empirical correlations.",
+    "Our 25 support soft targets are cross-fitted using the same episode; this dependency, the mixed CoOp-SGD/LoRA-AdamW optimizer and the small sample size have not been shown to satisfy the paper's theoretical or empirical setup. No formula is imported as an established utility estimator."
+  ],
+  "effect_on_current_evidence_chain": {
+    "use": "Keep teacher probability quality, support-side learnability proxies, finite student acquisition and new-image decision utility separate. Current four-cell experiment remains fixed and measures completed training, not a new gradient proxy.",
+    "novelty_boundary": "Stronger teacher need not be a better teacher, teacher-student compatibility, gradient-spectrum diagnostics and teacher selection are established research topics. None alone is a new CLIP CDFSL idea.",
+    "scope": "This reading adds interpretive constraints to the existing transfer question. It does not authorize a new weighting module, teacher search, gradient sweep or additional experiment."
+  },
+  "new_model_training": 0,
+  "query_outcomes_used_for_this_reading": false
+}

@@ -1,0 +1,40 @@
+{
+  "study":"fixed_negative_class_KD_remaining72_development_replication",
+  "date":"2026-10-20",
+  "previous_goal_turn":"progress: audited support-score-matched transport swap showed frozen global relations inferior to learned relations; no general rule-transfer rejection",
+  "pilot":"experiments/results/support_negative_class_distillation_20261020.json",
+  "source_run":"experiments/runs/20261019T142946_605948Z_dino_visual_replication",
+  "qwen_feature_run":"experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "conditions":["Qwen","Qwen_flat","Qwen_permuted","CLIP"],
+  "data_role":"72 previously inspected DEVELOPMENT tasks,18/domain; excludes pilot0/1 but is not independent confirmation or an image-disjoint holdout. Teacher/KD outcomes new under this fixed replication. Prior baseline/other-method outcomes known.",
+  "reason":"Old8-task QwenKD gain+1.67pp and permutation specificity were positive, while smoothing/CLIP-teacher comparisons were imprecise. User explicitly corrected premature idea rejection and requested one deeper evidence chain. Preserve old failed allocation gate, separately replicate the exact candidate instead of inventing another loss.",
+  "four_part_hypothesis":{
+    "specific_failure_candidate":"Few-shot joint CLIP may learn an inadequate relative distribution over the wrong classes for unseen target images; support-derived external visual class relations may correct this beyond the same ground-truth confidence and total wrong-class mass. Not assumed that every baseline error has this cause.",
+    "distinguishable_mechanisms":"Specific non-target identity knowledge versus instance-dependent label smoothing, arbitrary supervision noise, generic frozen-CLIP regularization or superficial support fitting. MatchedGTprobability/mass inQwen/flat/permuted; permuted preserves full target entropy/norm and mixed-targetargmax; CLIP teacher uses identical heldoutreadout/loss.",
+    "targeted_modification":"EXACT original candidate:100steps from same initialization with0.5originalhardCE+0.5FP32softCE, five balanced4shot frozen-feature teacher fits. No change to architecture, optimizer, folds, regularization, scale, seeds, inference head or coefficients.",
+    "falsification_and_uncertainty":"A precise lack of benefit versus flat/CLIP/permuted weakens the specific knowledge account; non-target alignment improving without query accuracy separates acquisition from utility. Failure to reproduce the pilot weakens that pilot, not all distillation. Intervals crossingzero remain inconclusive when practically meaningful effects remain inside them. No automatic all-or-none stop gate or promotion of controls. Four-domain gains remain required for the full paper objective."
+  },
+  "baseline":"Imported CoOp+both-encoder12layerqkvLoRA16/alpha8/sqrt(r)/dropout.25;4sharedCoOptokens;scale4;224px;100steps;SDRoff. Original CoOpSGD.002,momentum.9,wd.0005 and LoRAAdamW.0002,wd.01. Same25support and75queries,allinitialization/optimizerseeds,support permutations and original training attention. Imported code includesCoOp,LoRA,SDR and is not modified. Cachednative reference; replay100steps onCropDiseases_ep02 andChestX_ep02 before full stage.",
+  "teacher_readout":"Unchanged helper support_negative_class_distillation.teacher/targets/train. Unit frozenQwen2048 or CLIP512 features. Five balanced folds exclude one/class from fitting,center andRMS;lambda.8;uniformprior.2;rowcenter/L2scores*4 then softmax. Targets only use25support. Wrongclassderangementseed83711 plus originaltaskID unchanged. No language layer or teacher query feature in student training/inference.",
+  "evaluation":"Original native student head only after100steps; no ridge/head-swap selection. No teacher at student query inference. Read query outcomes only after all288formalKDfits complete andsmoke/replay passed; no partial-accuracy steering.",
+  "statistics":{
+    "bootstrap_samples":8000,
+    "seed":83951,
+    "primary_comparisons":["joint","Qwen_flat","Qwen_permuted","CLIP"],
+    "paired_interval_level_each":0.9875,
+    "method":"Paired episode bootstrap independently within4domains with18episodes/domain;equalmacro. Four primary Bonferroni98.75% intervals for nominal family95%; development reuse not corrected. Report per-domain means, normal95% accuracy intervals anddescriptive95% paired gains.",
+    "practical_reference_pp":{"versus_native":1.0,"versus_each_KD_control":0.5},
+    "precision":"All72remaining cachedtasks fixed up front, rather than repeatedly expanding until a desiredsign. Pilot only2tasks/domain cannot guarantee replicationprecision; wide intervals reportedasinsufficient. No selection of checkpoints,bestseeds,teachers,subsets orhyperparameters onquerylabels.",
+    "pilot_pooling":"Old8reported separately. All80aggregate descriptive only; cannot rescue failed new72results."
+  },
+  "secondary_acquisition_probe":"After primary training/evaluation, use cachedQwen QUERY features ONLY for retrospective measurement. Teacher fixed full25support ridge1,knownuniformprior,traincenter/RMS; rowcenter/L2teacher5scores. For each query remove groundtruth coordinate (diagnostic labels only), center/L2 fourwrongclass logits, compare teacher/student shape cosine. Report per-episode alignment for allarms andrescue/harm counts; zero-normrows contributezero andcoverage is reported,notdropped. Scale/positive-class confidence invariant; not a causal attribute metric or a selectiongate. No teacherqueryfeature enters fitting,student updates or deployed predictions.",
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":7200,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":240,"CPU_summary_max_seconds":120,"CPU_audit_max_seconds":600,"CPU_total_seconds":1200,"formal_KD_fits":288,"native_replay_fits":2,"smoke_fits":8,"smoke_steps":4,"teacher_forward_passes":0,"downloads":0},
+  "smoke":"Oldsyntheticreadout/target/gradientchecks; allrawimages verified. CropDiseases_ep02/ChestX_ep02 fourstepstockversusnoKD parametersbitexact,finiteKD/repeatedforwards/frozenweights. Separate100stepnative replay must match cached145adaptive tensors/logits/F bitexact before formalstage.",
+  "audit":"Independent primalSVDteacherheads/heldoutisolation/targetinvariants;allcheckpointhashes/145adaptive tensors/optimizersteps,alltraininglosses andpermutations;native100parity;independentaccuracy/bootstrap/acquisitionprobes andresourcecounterchecks. Preserveoriginal source andimportedbaseline. No full second neural rerun claim.",
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "novel_loss_claim":false,
+  "scientific_keep_or_kill_gate":null
+}

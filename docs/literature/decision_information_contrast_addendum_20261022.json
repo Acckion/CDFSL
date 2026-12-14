@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-22",
+  "status": "algebra_checked_not_a_model_experiment",
+  "paper": "https://arxiv.org/html/2603.24518v1",
+  "scope": "One-token analogue of fine-tuned-scorer filtering; a counterexample to treating scorer preference as correctness, not a refutation of paper empirical results.",
+  "teacher": [
+    0.9,
+    0.025,
+    0.025,
+    0.025,
+    0.025
+  ],
+  "base": [
+    0.1,
+    0.8,
+    0.03333333333333333,
+    0.03333333333333333,
+    0.03333333333333333
+  ],
+  "truth_class": 1,
+  "fine_tuned_response_PPL": 1.1111111111111112,
+  "base_response_PPL_under_fine_tuned_scorer": 40.0,
+  "filter_accepts": true,
+  "teacher_wrong_base_right": true,
+  "expected_margin": 2.8668151507648885,
+  "entropy_KL_identity": 2.866815150764889,
+  "new_training": 0,
+  "GPU_seconds": 0,
+  "actual_query_labels_used": false
+}

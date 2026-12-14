@@ -1,0 +1,42 @@
+{
+  "UTC": "2026-10-25T07:20:17.754861+00:00",
+  "role": "New non-CDFSL/non-CLIP primary reading during fixed target transfer;not a gate-method proposal or protocol change.",
+  "paper": {
+    "title": "RPM-Distill: Physiology-guided Adaptive Cross-modal Distillation for Robust Remote Physiological Measurement",
+    "venue": "ECCV2026 accepted title/authors verified in the official accepted list and video list;Spotlight status not independently verified.",
+    "official": "https://eccv.ecva.net/Conferences/2026/AcceptedPapers",
+    "primary": "https://arxiv.org/html/2606.28089v1",
+    "version": "arxivv1,26June2026;not asserted identical to final proceedings",
+    "local_pdf": "experiments/runtime/literature_20261025/RPM_Distill_arxiv2606.28089v1.pdf",
+    "pdf_sha256": "f17f95597b31ee1ff2552e1d04cc336ebf391276c4ed2b7125f127d73b991ace",
+    "read_scope": "Primary3.1,selected3.2discussion/Eqs2-5and7,complete3.3-3.4;4.1-4.3protocol,Tables1-5 and5limitations. ExactEq6,complete supplementary and full repository not audited."
+  },
+  "verified_method": {
+    "teaching_interface": "Frozen radar teacher,RGB video student;shared cardiac spectrum with peak/off-peak/shape losses. Gates and component weights come from teacher/student spectral relations.",
+    "feedback": "One virtual gradient step on training data;different labeled validation subjects supervise policy. Then real student update with the changed policy. This is learner-utility feedback prior art.",
+    "protocol": "Source subjects split4:1. Synchronized paired training sensors and labeled validation required;test inference usesRGB. It does not differentiate a new100step target few-shot adaptation.",
+    "ablation": "Table3 EquiPleth MAE:full1.57,w/o bilevel3.07,w/o policy2.78;not a CDFSL classification result."
+  },
+  "selected_code_audit": {
+    "URL": "https://github.com/WJULYW/RPM-Distill/blob/main/main.py",
+    "file_blob_sha": "a093bd538c21fef73c80e1b4ca2ebc45e39f47ce",
+    "read_lines": "173-235PSD/policyinput;426-585training/meta route;1-150imports/fallback. Entire file fetched981lines but remaining parts not substantively audited.",
+    "finding": "Virtual update uses create_graph=True,theta_prime=p-virtual_lr*gradient,functional validation forward and policy backward. Real optimizer isAdam;policy outputs are obtained under no_grad in the real step. Thus this is an approximate virtual learner,not an exact simulation of the real optimizer trajectory.",
+    "boundary": "No implementation bug or empirical causal explanation claimed;code not executed or reproduced."
+  },
+  "implication_for_our_chain": {
+    "covered": "Learning how much/what to distill through held-out student performance already exists. A learned gate or one-step bilevel update alone is not a new CDFSL idea.",
+    "supervision_accounting": "An independently labeled source validation set used to train a policy is additional learning supervision. A future analogy must count it and match controls;it cannot silently become extra target labels beyond the25support.",
+    "representation_condition": "Physiological rhythm supplies an explicit shared coordinate system. Our four image domains do not inherit that sensor/physical prior merely because both models encode the same RGB image.",
+    "unresolved_for_current_run": "Our source student optimizes a ridge-task proxy while deployment includes original jointCoOp+visual/textLoRA100steps. The fixed frozen/initial-text/final-joint readouts can distinguish endpoints;they cannot uniquely prove a surrogate-objective mismatch or forgetting.",
+    "decision": "Complete the existing240fits and prespecified analysis. No policy,module,meta-training or temperature variant is selected from this reading."
+  },
+  "prior_reading_control": "Meta-Adaptive Prompt Distillation for Few-Shot Visual Question Answering,ICLR2026,was already methods-read in multiimage_evidence_20261019.json;do not count search rediscovery as new reading.",
+  "active_run": "experiments/runs/20261025T063307_458422Z_source_identity_target_transfer",
+  "target_query_outcomes_opened": false,
+  "new_neural_fits": 0,
+  "protocol_unchanged": true,
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

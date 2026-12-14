@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Read non-CDFSL work before replacing another response loss; distinguish useful selected evidence from fidelity to every output detail.",
+  "new_primary_readings": [
+    {
+      "title": "Generative Diffusion Prior Distillation for Long-Context Knowledge Transfer",
+      "venue": "ICLR 2026, verified in official proceedings",
+      "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/74b880bec423f2c038265e108a1cd381-Abstract-Conference.html",
+      "read_version": "https://arxiv.org/html/2605.11414v1",
+      "scope": "Methods3.1–3.4,Eq3–7;4.1/Table2;4.2 ablations;A.4.1–A.4.2. No code or full proof reproduction.",
+      "method": "A teacher-feature diffusion prior supports student-conditioned reconstructions; task CE is backpropagated through reconstruction rather than forcing one observed feature target. Warm-up and diversity ablations are reported.",
+      "boundary": "Full versus partial time-series inputs differ from our identical RGB inputs. Learned feature priors and hundreds of epochs exceed25support images. It does not prove missing information or an irreducible bound for adaptive CLIP. No diffusion model imported."
+    },
+    {
+      "title": "Domain Faithfulness through Counterfactually Robust Learning",
+      "venue": "CLeaR 2026, PMLR323:1221–1249",
+      "official": "https://proceedings.mlr.press/v323/balashankar26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v323/main/assets/balashankar26a/balashankar26a.pdf",
+      "local_manifest": "experiments/runtime/literature_response_constraints_20261021/manifest.json",
+      "scope": "Sections2.1–2.4,Algorithm1,section3 proof sketches,4.1 andTable1. Full appendix proofs not audited.",
+      "method": "Expert concept membership defines rule-preserving counterfactuals; an auxiliary concept readout regularizes predictions. Real validation selects augmentation and penalty strengths.",
+      "boundary": "Requires supplied concept matching and restrictive intervention independence. Same class pair does not supply either. Validation-based protection is unavailable from target query labels. No clinical rule, semantic counterfactual or optimization guarantee imported."
+    }
+  ],
+  "existing_work_revisited": {
+    "LTKD": "Already read in conditional_information_scope_20261021.json; do not count as a new paper. Group mass versus within-group information is prior art, not evidence of long-tail bias in our balanced episodes.",
+    "ECDD": "Already read in anchor_extension_20261021.json. Generic paired logit/margin dependency supervision is directly covered; a new hinge or log-ratio alone is not an idea.",
+    "anchor_extension": "The existing nonadditive extension was audited for class flips on400support views. It is not new; that statistic does not test the ordering of two changed views."
+  },
+  "existing_evidence_preserved": "The64task low-minus-high native-complementary gap was already+.5000pp,fixed,and+.4250pp,refitted. Do not reset this as entirely unverified evidence utility. It does not establish that every coordinate of the10Dresponse is necessary.",
+  "current_inference": "Before selecting another target, check whether the conditional zero-error mixed endpoints of our own objective preserve the teacher's operational pair-comparison order. This is a supervision-compatibility audit, not a new baseline failure or publication novelty claim.",
+  "no_new_training": true
+}

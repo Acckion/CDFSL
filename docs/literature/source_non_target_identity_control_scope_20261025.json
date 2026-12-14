@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Qualify the one missing confidence/spectrum-preserving class-assignment control;not a new method or a fresh discovery that class relations may matter.",
+  "nearest_historical_precedent": {
+    "title": "Born Again Neural Networks", "venue": "ICML 2018,PMLR80",
+    "primary": "https://proceedings.mlr.press/v80/furlanello18a/furlanello18a.pdf",
+    "actual_read_scope": "Section3.2,Eqs5-11,section4BAN-without-dark-knowledge procedure;not all tables,appendices or code.",
+    "coverage": "DKPPpermutes non-argmax teacher probabilities while preserving the maximum;CWTMuses teachermaximum confidence to weight hard-label training. Class attribution controls and confidence alternatives are direct prior art.",
+    "our_difference_not_novelty": "Our control fixes the true SOURCEclass coordinate,including when the teacher iswrong,and uniformlypermutes allotherfourcoordinates. It evaluates an alreadytrained independent-support raw8sourceKDrecipe;it is not DKPPreproduction or a newpermutation algorithm."
+  },
+  "related_2026_publication_with_version_boundary": {
+    "title": "Non-target divergence hypothesis: Toward understanding modality differences in cross-modal knowledge distillation",
+    "journal": "Neural Networks202:109050,October2026issue;online2026-04-30",
+    "DOI": "10.1016/j.neunet.2026.109050",
+    "metadata": "https://pubmed.ncbi.nlm.nih.gov/42096886/",
+    "publisher": "https://www.sciencedirect.com/science/article/abs/pii/S0893608026005101",
+    "actual_primary_method_read": "https://arxiv.org/html/2409.02438v1",
+    "version_boundary": "Fulljournalmethods were not obtained. The publiclyread method text is the2024preprint,whose title/authorlist differs. Do not claim a fullreading of the2026acceptedversion or assume equivalence.",
+    "actual_read_scope": "Preprint introduction,selectedIII-Cbound arguments,IV-A/Cmethods including weight-adjustment and feature/sample mask algorithms. Assumptions and fullproof not independentlyvalidated;not all experiments/code.",
+    "coverage": "It explicitly studies non-target distribution differences across modalities and tests target/non-target weights and discrepancy-based masks. Generic non-target discrepancy filtering is alreadycovered.",
+    "limits": "Different input modalities,fixed supervised classes and assumedmatched modal/modelstrength differ from our sameRGBinput,heterogeneousencoders andepisodicclasschange. Smaller upper bounds do not bythemselves order realized classificationrisk. No mask,weight or theorem is imported."
+  },
+  "existing_workspace_overlap": {
+    "target_support_control": "experiments/configs/negative_class_replication.json already tests true-class-preserving wrong-class derangement in jointtargetsupportKD. It doesnot test the current1024step sourcequery/raw8/independent-support training recipe.",
+    "source_binding_control": "experiments/configs/source_teacher_binding_control.json exchanges rows within a sourceclass while controlling true-class mass and conditionalvectors,using the older512stepnormalized4program. It is not a per-row entropy/spectrum-preserving classcoordinate control of the new crossedrecipe.",
+    "current_evidence": "experiments/results/source_independent_support_control_20261025.json and experiments/results/support_variation_risk_accounting_20261025.json",
+    "not_a_repeat_or_new_method_claim": "The specific matched-objective control is missing;permutation,confidenceversusrelations,episodicdistillation and mismatch mechanisms themselves are established."
+  },
+  "new_full_2026_papers_read": 0, "new_neural_method_claim": false, "goal_complete": false
+}

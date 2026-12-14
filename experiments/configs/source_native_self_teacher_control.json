@@ -1,0 +1,41 @@
+{
+  "study": "Original frozen CLIP self-teacher control for source CE+KL retention",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "parent_protocol": "experiments/configs/source_ce_kl_objective_control.json",
+  "evidence": "experiments/results/source_ce_kl_interpretation_20261024.json",
+  "four_part_card": {
+    "failure": "ExternalQwen CE/KLsourcepointgain overCElabels is5correct,from13fewerbrokennative successes minus8fewerrescuednativeerrors. Allprimaryintervalsinconclusive. No matchedoriginalCLIPselfteacher sourcefit exists;targetCLIP-KDanddisplacementcontrols aredifferentprotocols.",
+    "competing_mechanisms": [
+      "Retaining originalCLIPtaskresponses can reproduce muchof the apparentteacherbenefit without anexternalrepresentation.",
+      "Qwen supplies usefuladditionalrelations beyond thisprior;its learnedstudent outperforms thematchedselfteacheronheldsourceclasses or previouslyunresolved teacher-only cases.",
+      "Teacheroutputquality,confidenceandfiniteoptimization can affect eitherresult;onepointcomparison alone neednotidentify allknowledge sources."
+    ],
+    "targeted_control": "Onefreshsourcefit,CE+KLoriginalCLIPteacher. Generateall512teacher targets fromcachedoriginalCLIPfeatures using the identicalfull5shot ridge andunit/softmax4interface. Retain sameimages,schedule,hardlabels,AdamW,LoRA,seeds,512stepsandfinalcheckpoint rule. Reuse allcompleted10sourcebanks;no newtargetadaptation.",
+    "falsifiers_and_limits": [
+      "A selfteacher improvement overCElabels witnesses a benefit that doesnot require a newexternalteacherrepresentation;it doesnot prove allQwen effects redundant.",
+      "A clear real-minus-self benefit,with helpfulpreviouslyunresolved corrections beyondhardlabels,would weaken purepriorpreservation as sufficient. Teacheraccuracy/entropy differences remainreportedconfounds.",
+      "Intervals includingzero andmeaningful differences are inconclusive,not equivalence. No automaticreject/accept gate orfulltarget expansion.",
+      "A selfteacher inabilityto help doesnot itself proveexternalvisualinformation acquired. Allsourcevaltasksareexposeddevelopmentdata;nonewconfirmationclaim."
+    ]
+  },
+  "source_condition": "ce_kd_self",
+  "changed_factor": "Teacher source only:original frozen CLIP versus rawQwenvisual. No newteacher learning,querylabel fitting,temperature orweight tuning.",
+  "teacher_source": "Theparentregistration.baseline_features file(train_X),which is the originalCLIPViT-B/16imagebank and bitexactGPUinitial-feature reference;NOT thece_labelssource-trained checkpoint.",
+  "source_fits": 1,
+  "source_steps": 512,
+  "GPU_total_seconds": 900,
+  "CPU_prepare_seconds": 180,
+  "CPU_analysis_seconds": 180,
+  "analysis": {
+    "banks": "All10completedparentbanks plusnewself;all128source traintasks and96heldsourceclasstasks. Sameindependent support-trained ridge(lambda1),labels,normalizationandreadout.",
+    "primary": ["ce_kd_real_minus_ce_kd_self", "ce_kd_self_minus_ce_labels"],
+    "statistics": "4000pairedfocal-classblockbootstrapdraws,seed20261105;two97.5percentdescriptive intervals,train/validationseparate. Noequivalenceclaimfromcrossingzero.",
+    "cohorts": "All8fixedB/L/Tcorrectnesscells,whereB=originalfrozenCLIP,L=CElabels,T=Qwen;inparticularB0L0T1n13inheldsource. Counts,pairedwins/losses andnative-errorrescue/native-successdamage,notjustteacherMSE.",
+    "audit": "All512newselfteacherheadtargetsindependentlyprimal/dualverified;sameallindices/permutations/classes asparent. OldCElabels2updatesreplayedexactly onGPU beforetheoneformalfit. Self2updatesfiniteandcanonicalmergebitexact. All224newsourceheadsprimalverified and2240oldsourcecount/MSEcellsreplayed. Freezealloutputs beforetruthjoin."
+  },
+  "budget_boundary": "Separatefixed15minsourcecontrol under theactive researchgoal;notunusedtimefromcompleted40minunit. SameGPU6,allocator2.25GiB,process<=2.75GiB,host<=6GiB. Noautomaticextension,retry,newtargetfitoradditionalarm.",
+  "source_validation_exposed": true,
+  "new_method_claim": false,
+  "goal_complete": false
+}

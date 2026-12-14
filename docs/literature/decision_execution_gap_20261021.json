@@ -1,0 +1,17 @@
+{
+  "date": "2026-10-21",
+  "status": "focused_primary_reading_only_no_new_experiment",
+  "paper": {
+    "title": "Closing the Indexing-Decoding Gap in Multimodal Generative Retrieval via Prefix Retention Optimization",
+    "primary": "https://arxiv.org/html/2606.09241v1",
+    "venue": "NeurIPS2026 according to coauthor homepage; final official proceedings not verified",
+    "author_venue_source": "https://yubaotang11.github.io/",
+    "venue_scope": "Homepage explicitly labels this title NeurIPS2026 and reports a September2026 acceptance. An adjacent generic venue line saysSIGIR; author-reported status is recorded rather than silently treating the arXiv as final proceedings.",
+    "read": "Primary2-4: indexing setup,Theorem1 counterexample/proofsketch,Theorem2 assumptions/survivalbound,Eq5-7 and6ablation/diagnostic passages. Not all AppendixA proofs,code,or final accepted-version comparison.",
+    "mechanism": "Equal full-identifier objectives need not preserve intermediate prefixes under irreversible beam pruning. Ranking divergence,teacher margin and decoder mismatch motivate indexing- and decoding-stage controls.",
+    "transfer": "Measure the actual decision process separately from representation or supervision fit,then localize failure before choosing a modification.",
+    "limits": "Our classifier has no prefix sequence or beam pruning. The survival theorem and PRO components do not establish a CLIP mechanism. No new readout,codebook or loss was implemented."
+  },
+  "same_chain_relevance": "Current conditional-binding control asks whether input-specific teacher evidence reaches query outputs. Only after that distinction is supported would a separate same-output readout diagnosis address use of acquired evidence. Existing native-versus-feature-ridge results must be retained; a generic readout change is not novel.",
+  "unregistered_hypothesis_not_an_idea_claim": "An auxiliary objective may change query response structure that native argmax does not use. This needs decision-relevant evidence beyond KL and matched native/readout controls before being called a mechanism. No new experiment or resource request follows from the analogy."
+}

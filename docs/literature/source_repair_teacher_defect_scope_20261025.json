@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Check a non-CDFSL teacher-defect precedent while the already registered matched-confidence control runs; no new intervention selected.",
+  "paper": {
+    "title": "TKRL: Targeted Knowledge Rectification Learning Against Teacher-Originated Defects in Domain Continual Segmentation",
+    "venue_record": "IEEE Journal of Biomedical and Health Informatics, 2026, 30(8):6682-6695",
+    "DOI": "10.1109/JBHI.2026.3656447",
+    "publisher": "https://ieeexplore.ieee.org/document/11359675/",
+    "author_manuscript": "https://www.researchgate.net/publication/399886751_TKRL_Targeted_Knowledge_Rectification_Learning_against_Teacher-Originated_Defects_in_Domain_Continual_Segmentation",
+    "provenance": "Page identifies the full text as author content uploaded by coauthor Shuo Li on 2026-01-19. Publisher access returned a JavaScript verification challenge. The manuscript template's 2025 header is not used as publication evidence.",
+    "read_scope": "Introduction, methods III-A through III-C (Eqs. 1-10), experimental setting IV and selected probe-threshold table excerpt; not a full empirical/code audit.",
+    "method": "Frozen-teacher probes maximize class confidence minus total variation; student CE fits their designated classes. VMA ranks channelwise variance of teacher-student feature differences, masks the top 10% at each level, unions masks, and reconstructs images. Probe and reconstruction training alternate alongside supervised segmentation and KD.",
+    "premise_to_check": "The VMA justification treats a new-domain supervised student as a more reliable reference for identifying outdated teacher regions. Its continual segmentation protocol retains class roles across domains.",
+    "code_access": "GitHub connector request for the stated author repository failed. No code implementation or release-state verification claimed."
+  },
+  "our_inferences_not_paper_results": [
+    "Teacher-originated defects are already an explicit research problem. The phrase is not a new contribution for this project.",
+    "Optimizing inputs under a frozen teacher does not change that teacher's decision function. High class confidence alone does not establish proximity to a decision boundary, retrieval of a missing semantic distinction, or usefulness on new classes. This limits what the objective proves; it does not refute the reported segmentation results.",
+    "A supervised student being more trustworthy at every disagreement is a consequential assumption in a 5-shot task. Our observed teacher-exclusive corrections show why disagreement should not automatically be erased. That observation concerns our pipeline, not a reproduced failure of TKRL.",
+    "The current probability-level intervention directly measures conditional-guidance effects at matched repaired confidence. It neither implements TKRL nor identifies a specific latent spatial bias. Source error removal, acquisition of altered guidance and new-class net accuracy remain separate claims."
+  ],
+  "relevance_to_running_control": "Retain the registered paired accounting of teacher-correct costs, teacher-wrong repairs, original-correction retention and net utility. Do not replace those outcomes with feature disagreement, synthetic-probe confidence or support fit.",
+  "running_control": "experiments/runs/20261024T172712_205034Z_source_relation_preserving_repair_control",
+  "new_method_selected": false,
+  "new_neural_fits_from_this_reading": 0,
+  "new_target_inputs_opened": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

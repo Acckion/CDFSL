@@ -1,0 +1,121 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Answer the user question about existing CDFSL teacher methods and remaining problems. Literature review only; no new training, forward pass, gate selection, or experiment setting change.",
+  "previous_records": [
+    "docs/literature/teacher_methods_landscape_20261023.json",
+    "docs/literature/teacher_methods_gap_review_20261022.json",
+    "docs/literature/teacher_methods_landscape_followup_20261022.json"
+  ],
+  "primary_sources_rechecked": [
+    {
+      "method": "STARTUP",
+      "venue": "ICLR 2021",
+      "url": "https://arxiv.org/html/2010.07734",
+      "scope": "Abstract and introduction, including teacher-induced grouping; earlier method reading reused.",
+      "coverage": "Source teacher predictions induce groupings on an additional unlabeled target pool. Not support-only episode adaptation."
+    },
+    {
+      "method": "Dynamic Distillation",
+      "venue": "NeurIPS 2021",
+      "url": "https://arxiv.org/html/2106.07807",
+      "scope": "Abstract, problem description, and weak/strong augmentation plus EMA mechanism; earlier method reading reused.",
+      "coverage": "A changing teacher and consistency on extra unlabeled target data already address fixed source teacher limitations."
+    },
+    {
+      "method": "ME-D2N",
+      "venue": "ACM Multimedia 2022",
+      "url": "https://arxiv.org/html/2210.05280",
+      "scope": "Problem definition through source/auxiliary target expert description and selected method text; earlier sections 3.1-3.3 reading reused.",
+      "coverage": "Domain experts teach a domain-decomposed student; auxiliary labeled target classes are disjoint from novel evaluation classes. Multi-teacher conflict is already a direct CDFSL problem."
+    },
+    {
+      "method": "CLD+FD",
+      "venue": "ICLR 2023",
+      "url": "https://arxiv.org/html/2311.02392v1",
+      "official_metadata": "https://iclr.cc/Downloads/2023",
+      "scope": "Abstract, introduction and overview; previous sections 3-4.1 reading reused.",
+      "coverage": "Deep teacher information supervises shallow student layers, historical student information calibrates teacher bias, and feature denoising combats few-shot overfitting. Additional unlabeled target data."
+    },
+    {
+      "method": "ProLAD",
+      "venue": "AAAI 2024",
+      "url": "https://arxiv.org/html/2312.11260",
+      "official_metadata": "https://ojs.aaai.org/index.php/AAAI/article/view/29573",
+      "scope": "Full sections 3.1-3.2 and Appendix D.2 reread; no independent reproduction.",
+      "coverage": "Support-trained TA teacher, progressive TA/TAN fitting, and support-derived task-level adaptive distillation are direct precedents.",
+      "stated_limitation": "Appendix D.2 says the loss-based coefficient can overestimate teacher reliance for large-gap but easy domains such as MNIST and VGG Flower. This is not a demonstrated failure of all variants."
+    },
+    {
+      "method": "FMA",
+      "venue": "ICCV 2025",
+      "url": "https://openaccess.thecvf.com/content/ICCV2025/papers/Zhou_Towards_Effective_Foundation_Model_Adaptation_for_Extreme_Cross-Domain_Few-Shot_Learning_ICCV_2025_paper.pdf",
+      "scope": "Official indexed abstract and full method overview reread, including random task expert, MCR, DGA, and retained F-ViT at inference; earlier detailed method reading reused. Direct browser fetch returned 403, indexed official text was accessible.",
+      "coverage": "A target-trained task expert can guide a stronger pretrained foundation model through feature reconstruction and CLS-patch relationships. Teachers need not be globally stronger; this is already established motivation.",
+      "protocol": "Separate all-way and traditional episodic settings. Supplement describes a separate target model-selection subset for its extreme all-way setting; do not silently import that label budget."
+    },
+    {
+      "method": "CoMuCo",
+      "venue": "AAAI 2026",
+      "url": "https://arxiv.org/html/2508.12861",
+      "official_metadata": "https://ojs.aaai.org/index.php/AAAI/article/view/39086",
+      "scope": "Complete Method reread, especially prior logit L1, Jeffreys consensus, and Eq. 7 inference aggregation.",
+      "coverage": "Complementary adapted experts and preservation of zero-shot CLIP priors already appear in CLIP CDFSL. This is collaborative expert optimization, not simply one-way teacher distillation.",
+      "protocol": "Both experts plus frozen CLIP remain in inference. An ensemble benefit does not establish single-student acquisition."
+    },
+    {
+      "method": "PromptKD",
+      "venue": "CVPR 2024",
+      "url": "https://arxiv.org/html/2403.02781",
+      "scope": "Section 3 overview and teacher/student interface, with explicit transductive setup in related work; earlier section 3.2 reading reused.",
+      "coverage": "Large CLIP teacher, shared cached teacher text vectors, student visual prompt/projector and KL on extensive unlabeled domain images. Related CLIP work, not the same support-only episodic CDFSL protocol."
+    },
+    {
+      "method": "CoDiRe",
+      "venue": "CVPR 2026 Findings, not main track",
+      "url": "https://arxiv.org/html/2506.02671v3",
+      "official_metadata": "https://openaccess.thecvf.com/content/CVPR2026F/html/Chen_Test-Time_Distillation_for_Continual_Model_Adaptation_CVPRF_2026_paper.html",
+      "scope": "Full section 3 generalist trap and entropy bias reread; prior section 4 blended teacher, MSP weighting, rectification reading reused.",
+      "coverage": "Teacher failure, heterogeneous confidence calibration and student-teacher complementary fusion are existing explicit problems. A continual unlabeled test stream differs from supervised CDFSL episodes; MSP effectiveness is contextual, not a general correctness guarantee."
+    },
+    {
+      "method": "GKD",
+      "venue": "CVPR 2026",
+      "url": "https://arxiv.org/html/2603.02554v1",
+      "scope": "Sections 3.1-3.3 motivation and schedule reread; previous QSD reading reused.",
+      "coverage": "Already studies loss of cross-domain generalization after KD, separates representation distillation from task optimization and freezes the student encoder for task fitting. Domain-generalized segmentation with proxy/source images, not five-shot image classification."
+    },
+    {
+      "method": "Masters",
+      "venue": "CVPR 2026",
+      "url": "https://arxiv.org/html/2512.22238",
+      "official_metadata": "https://openaccess.thecvf.com/content/CVPR2026/html/Lee_Masking_Teacher_and_Reinforcing_Student_for_Distilling_Vision-Language_Models_CVPR_2026_paper.html",
+      "scope": "Primary abstract and capacity-gap motivation reread; earlier sections 3.1-3.2 reading reused, full reward derivation not audited.",
+      "coverage": "Teacher correctness versus student learnability is already a design distinction. Progressive teacher masking and separate correctness/transferability rewards address large generative VLM capacity gaps, not our scarce-support visual readout estimation."
+    },
+    {
+      "method": "Learning to Defer",
+      "venue": "ICML 2020",
+      "url": "https://proceedings.mlr.press/v119/mozannar20b.html",
+      "scope": "Official abstract reread, earlier problem formulation reused.",
+      "coverage": "Choosing an expert relative to the model's own competence is established. Relative correction utility is a problem formulation and control, not itself novelty or knowledge acquisition."
+    }
+  ],
+  "single_evidence_chain": {
+    "specific_condition": "An already adapted joint CoOp+LoRA student and a teacher readout share only five labeled support images per novel class, with severe target-domain shift. Teacher-driven changes both correct and damage new-image decisions.",
+    "distinct_mechanisms": [
+      "Teacher reference estimation can inherit shared-support bias, so overlapping teacher heads may agree incorrectly.",
+      "Teacher standalone reliability and its incremental benefit relative to the current student are different quantities; task difficulty and receiver competence must be distinguished.",
+      "Selecting useful teacher information and learning its execution on new images are separate stages; objective mismatch, finite learning and final readout remain distinct explanations."
+    ],
+    "conditional_modification": "No new intervention selected. Candidate guidance must target incremental correction at the current student state and account for reference uncertainty, with honest support/source validation and standard adaptive-KD, confidence, consensus and deferral controls. Single-student execution must be assessed separately from teacher-at-query fusion.",
+    "refuters": [
+      "Established task-level adaptive distillation or confidence/deferral controls achieve the same independently validated gains at matched acceptance and resources.",
+      "Apparent selectivity is only fewer teacher changes, or is explained by changed labels, query-time expert access, final readout or additional target data.",
+      "Information judged useful does not yield a specific new-image correction advantage after controlled actual student training; a small imprecise diagnostic alone is insufficient to reject the broader chain."
+    ],
+    "boundary": "These are scoped unresolved questions in the reviewed protocols, not a global literature novelty claim or evidence that the reviewed methods fail. Existing old target tasks remain development data."
+  },
+  "new_training_or_forward": false,
+  "GPU_seconds": 0,
+  "goal_complete": false
+}

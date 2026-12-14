@@ -1,0 +1,28 @@
+{
+  "study":"nonwinner_candidate_score_assignment_at_fixed_auxiliary_predictions",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261019T142946_605948Z_dino_visual_replication",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "analysis_episode_ids":[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "descriptive_episode_ids":[0,1],
+  "scope":"Cached80old target tasks,72primary and8descriptive. Fixed positive real Qwen/DINO banks only, not replication of stopped predicted-DINO mapping. Mechanism prerequisite diagnostic, no new method gain or fresh confirmation.",
+  "banks":{"Qwen":"V_ridge and J_V","DINO":"DINO_avg_ridge and J_DINO_avg","reference":"F0_ridge","native":"native100stepCoOp+bothencoderLoRA,SDRoff"},
+  "scoring":"Exactly archived per-row class-centered L2-normalized scores; fixed.5native+.5auxiliary. No new fitting or target batch statistics.",
+  "interventions":{
+    "REAL":"Unchanged archived auxiliary and fusion scores.",
+    "PERM_TOP1":"Keep predicted top1 coordinate and its value. Enumerate all24permutations of the other4score values across their existing candidate coordinates. Sorted score vector, individual top1 predictions/accuracy/confusion, maximum probability, entropy,top1-runnerupmargin,mean andnorm preserved. Report expectation of individual24classifier accuracies; never average predictions or select a permutation.",
+    "PERM_TOP2":"Secondary: keep top2 coordinate identities and values, enumerate all6permutations of remaining3. Same invariant audit.",
+    "F0_RANK":"Keep auxiliary top1 coordinate/value. Assign its original descending4other score values to those4candidate classes ordered by frozenCLIP F0_ridge scores. Uses only current query scores, no labels.",
+    "ties":"If a tie crosses a preserved-topk boundary, all permutations in that row are identity; record count. F0_RANK uses identity if top1 tie; frozenCLIP ranking ties break by class index. No image exclusion or fabricated score jitter."
+  },
+  "primary_observer":"Qwen",
+  "replication_observer":"DINO secondary, cannot replace primary after failure",
+  "gates":{"Qwen_REAL_minus_PERM_TOP1_min_pp":0.5,"Qwen_REAL_minus_F0_RANK_min_pp":0.5,"both_paired_CI95_lower_positive":true,"positive_datasets_for_each_min":2,"invariant_failures":0,"decision":"Only all primary gates permit a follow-up on nonwinner score structure. Otherwise stop this fixed explanation; do not promote DINO secondary or tune fusion weights. A pass is a dependency finding, not a novel method or diagnosis of previous KD loss."},
+  "secondary":"Report REAL minusPERM_TOP2 and PERM_TOP2 minusPERM_TOP1, plusDINO identical contrasts, to distinguish runnerup identity from lower-candidate information. No alternate-primary promotion.",
+  "statistics":{"bootstrap_samples":4000,"seed":83621,"unit":"Paired18episodes/domain,equal4domainmacro. All expected accuracies represented as integercounts with denominator24 to avoid MonteCarlo and floating boundary artifacts. Shared bootstrap draws, numericalzero1e-10pp."},
+  "smoke":["Synthetic same-top1/same-sorted-scores vectors produce different fused predictions when nonwinner coordinates change","Exact24and6 enumerations, unique and tied-boundary handling","Individual top1 and sorted-vector equality for every counterfactual on all6000queryassignments","Archived REAL scores reconstruct within1e-12; preserve archived predictions exactly","Class-relabel equivariance on unique-score synthetic examples; exact expectation independent of permutation enumeration order"],
+  "budget":{"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_max_seconds":60,"CPU_diagnosis_max_seconds":60,"CPU_audit_max_seconds":120,"CPU_total_seconds":240,"new_neural_fits":0,"model_downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limitations":["Nonwinner does not mean incorrect class: auxiliary top1 can itself be wrong.","Top1/confusion invariance applies to auxiliary alone, not fusion, which is the diagnostic outcome.","Permutation preserves scalar score/softmax summaries but deliberately changes which candidate receives each score; it does not preserve calibration for each individual candidate identity.","An information-removing intervention can demonstrate dependence but does not itself give an improvement or prove optimal use of that information.","Existing tasks/CLIPpretraining/extraencoder provenance and image-level generalization limits remain unchanged."]
+}

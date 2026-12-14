@@ -1,0 +1,45 @@
+{
+  "study": "Finite intervention on objective-compatible probability increments",
+  "date": "2026-10-21",
+  "source_run": "experiments/runs/20261020T200635_796121Z_student_evidence_response",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [2, 3],
+  "conditions": ["response", "response_shuffled", "invariance"],
+  "four_part_card": {
+    "specific_failure": "Full RAW KD fits original support mixed targets to KL0.00205,while its finite input response agrees weakly with the same teacher already on support. Correct image binding does transfer some query behavior relative to reassignment,but neither superiority over native/flat nor classification benefit is established. This is a failure of a transfer attempt,not proof that native CoOp+LoRA cannot learn support comparisons.",
+    "distinguishable_mechanisms": [
+      "Hconstraint: original-point supervision leaves a decision-useful input response underconstrained. Adding the corresponding response should improve acquisition and real-query utility beyond identical-view controls.",
+      "Hregularization: any improvement comes from training on additional altered inputs or generic consistency,not correct teacher response assignment. A matched invariance or reassigned-response arm can account for it.",
+      "Hextension: the added response is learned on support but not extended to new real images. This is distinguishable from failing to learn the intervention itself.",
+      "Hutility: teacher responses can be faithfully extended without helping original-image classification,because the behavior is not a sufficient or correct missing constraint.",
+      "Hobjective: copying pure-teacher logits is not required by .5hard+.5soft supervision. Use .5teacher probability increments,not unit-scale teacher logit increments,to test an explicitly compatible auxiliary function prior. This doesnot grant altered images a true label."
+    ],
+    "targeted_modification": "Keep native100-step original-image .5FP16hardCE+.5FP32softCE,initialization,optimizers and support permutations. Add a finite probability-increment loss on deterministic evaluation-function logits. Each step alternates the two fixed support-only changed views;all three arms use exactly the same original/changed images and compute. Correct arm targets .5(q_changed-q_original),shuffled arm reassigns this complete two-view response row within known class, invariance targets zero. All originate independently from the same initial model;no query image or label participates in training.",
+    "falsifiers_and_allocation": "First verify the intervention changes the measured response. If it fails even on support,this dose/implementation cannot identify Hextension or Hutility. If support improves but query doesnot,investigate extension rather than reject the broad idea. If query response improves but original-image accuracy has no practically meaningful gain at adequate precision,Hconstraint as a sufficient explanation weakens. If identical-view controls reproduce gains,response-specific attribution fails. Wide reused-eight-task intervals mean insufficient precision,not equivalence or broad rejection. No automatic sweep or confirmation expansion."
+  },
+  "objective": {
+    "point_loss": ".5*cross_entropy(nativeFP16logits,y)+.5*softCE(originalRAWteacher,FP32logsoftmax(nativeFP16logits))",
+    "response_target": "R[i,v,:]=.5*(softmax(actual_teacher_changed[fold=i%5,i,v])-softmax(actual_teacher_original[fold=i%5,i])). The full5class vector sums0. Query targets are never used in training.",
+    "response_loss": "mean((softmax(eval_z_changed)-softmax(eval_z_original)-target)^2)/max(mean(R^2),1e-4). Denominator uses all25support images,two views,five classes,and is shared by all arms. Add0.05times this loss. Correct and reassigned response energies are identical. No hyperparameter search.",
+    "weight": 0.05,
+    "energy_floor": 0.0001,
+    "view_schedule": "step0 high,step1 low,alternating to50uses each;canonical support order for auxiliary microbatches of5. Original point-loss order retains native optimizer-seed permutation.",
+    "mixed_target_algebra": "For the declared auxiliary extension m(x_v)=.5e_y+.5q(x_v),holding the ORIGINAL label contribution constant gives m(x_v)-m(x)=.5(q(x_v)-q(x)). This is an algebraic compatibility construction,not evidence that y remains true after occlusion. No hard CE is applied to changed images.",
+    "mode": "Auxiliary deterministic evaluation function uses differentiable functional W+BA merges for BOTH encoders,with all train flags restored afterward and no in-place merge/unmerge. Gradients reach145adaptive tensors;point train-mode behavior remains native. Auxiliary computation must preserve RNG and original parameters."
+  },
+  "permutation_seed": 84331,
+  "evaluation": {
+    "primary": "Original-image query accuracy: response-minus-invariance and response-minus-response_shuffled. RAW_full andnative are archived reference comparisons with lower training compute,not matched-compute causal controls.",
+    "manipulation": "Support andquery MSE to the common .5teacher probability increment,normalized by the SUPPORT denominator. Support exact excluded fold;query average per-function MSE over5actual teachers. Also retain previous pure-teacher logit direction cosine,probability-response cosine andpoint-fit KL as separate secondary diagnostics.",
+    "strata": "Descriptive only teacher-preferred correct/wrong,native-and-allteacher-correct,breaks/rescues;fixed labels used only after training,not for masks,targets,selection or routing.",
+    "acquisition_reference": "20%relative support MSE reduction versus archivedRAW_full is an effect reference for whether the manipulation was substantial,not a broad route stopping gate. Retain actualcontinuous differences andintervals."
+  },
+  "statistics": {"seed": 84332, "bootstrap_samples": 8000, "interval_level": 0.95, "method": "Paired2episodes/domain,equal4domain macro,stratified bootstrap;descriptive underadaptive reuse. No query/fold pseudo-replication.", "practical_accuracy_reference_pp": 0.5},
+  "budget": {"physical_GPU": 5, "GPU_count": 1, "GPU_total_seconds_including_smoke_replay": 5400, "GPU_memory_GiB": 3, "minimum_free_GiB": 3.1, "CPU_threads": 2, "CPU_prepare_seconds": 120, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 180, "host_memory_GiB": 6, "formal_fits": 24, "replay_fits": 2, "smoke_fits": 6, "smoke_steps": 2, "steps": 100, "auxiliary_microbatch": 5},
+  "checks": ["All source states,teacher packets,input hashes,data provenance,code and environment pinned before outcomes.","Toy/autograd probability-response gradient and half-mixture increment identity;classwise derangements preserve complete response multiset and original point targets.","Both-encoder functional inference logits agree with actual merged inference on trained support;nonzero CoOp,image-LoRA,text-LoRA response gradients;original weights and RNG unchanged.","Two-domain three-arm2step smoke;then two complete100step zero-response-weight replays must reproduce archivedRAW_full adaptive tensors/logits exactly before24formal fits.","Save all100originalpoint/auxiliarylosses,permutations,optimizersteps,145adaptive tensors andper-episode results;independent numerical audit before interpretation."],
+  "data_role": "Same8repeatedly inspecteddevelopmenttasks,not independent confirmation. One presetseed,dose and100step endpoint;allconditions anddomains retained. No patient/lesion generalization claim.",
+  "target_unlabeled_adaptation": false,
+  "query_label_tuning": false,
+  "new_teacher_forwards": 0,
+  "new_method_claim": false
+}

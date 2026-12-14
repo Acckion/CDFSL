@@ -1,0 +1,13 @@
+pool	dataset	n	original_extra	reflected_extra	shared	original_only	reflected_only	changed_images
+source_Q	all	800	8	8	8	0	0	12
+source_Q	miniImageNet validation	800	8	8	8	0	0	12
+target_Q	all	6000	241	226	180	61	46	846
+target_Q	ChestX	1500	126	119	96	30	23	505
+target_Q	CropDiseases	1500	6	6	5	1	1	17
+target_Q	EuroSAT RGB	1500	7	4	3	4	1	25
+target_Q	ISIC 2018 Task 3	1500	102	97	76	26	21	299
+target_BC	all	400	19	15	13	6	2	54
+target_BC	ChestX	100	12	9	8	4	1	27
+target_BC	CropDiseases	100	0	0	0	0	0	0
+target_BC	EuroSAT RGB	100	2	2	2	0	0	4
+target_BC	ISIC 2018 Task 3	100	5	4	3	2	1	23

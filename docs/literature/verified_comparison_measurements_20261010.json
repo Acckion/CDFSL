@@ -1,0 +1,107 @@
+{
+  "date": "2026-10-10",
+  "status": "literature_and_design_only_no_new_experiment",
+  "question": "How can support propose genuinely different, measurable class-pair rules, rather than variants of one prototype contrast?",
+  "local_evidence": {
+    "result_file": "experiments/results/oblique_rule_audit_pilot_20261010.json",
+    "primary_generation_accuracy_percent": 95.45,
+    "primary_audit_accuracy_percent": 95.43333333333334,
+    "candidate_binary_agreement_percent_rounded": 99.84,
+    "scope": "Reused miniImageNet development episodes; frozen CLIP, not joint CoOp+LoRA or target-domain evidence.",
+    "interpretation": "This bank perturbs one mean contrast. Agreement alone does not preclude calibration gains; this bank empirically showed no classification benefit from auditing."
+  },
+  "papers": [
+    {
+      "title": "Relational Visual Similarity",
+      "venue": "CVPR 2026",
+      "paper": "https://arxiv.org/html/2512.07833v2",
+      "venue_evidence": "https://openaccess.thecvf.com/content/CVPR2026/papers/Nguyen_Relational_Visual_Similarity_CVPR_2026_paper.pdf",
+      "read_sections": ["3.1", "3.2", "4.1", "4.2", "6"],
+      "mechanism": "Human-curated groups support anonymous relational captions; train a VLM representation against these captions, then compare normalized representations with cosine.",
+      "transferable_insight": "A missing observational basis can matter more than replacing cosine. One image may support several relations; support could specify which matters.",
+      "limits": "Retrieval and analogical generation do not establish CDFSL gains. Relational supervision and curated groups are additional information. The paper reports caption hallucinations and ambiguous relational mappings."
+    },
+    {
+      "title": "Select, Hypothesize and Verify: Towards Verified Neuron Concept Interpretation",
+      "short_name": "SIEVE",
+      "venue": "CVPR 2026",
+      "paper": "https://arxiv.org/html/2603.24953v1",
+      "venue_evidence": "https://openaccess.thecvf.com/content/CVPR2026/papers/Ji_Select_Hypothesize_and_Verify_Towards_Verified_Neuron_Concept_Interpretation_CVPR_2026_paper.pdf",
+      "read_sections": ["3.1", "3.2", "3.3", "3.4", "4.3"],
+      "mechanism": "Cluster high-activation patches, match concept vocabulary with CLIP, generate concept-conditioned images, and test whether these activate the corresponding neuron.",
+      "transferable_insight": "Check a measurement's claimed content separately from its usefulness for a class pair.",
+      "limits": "Generated positive stimuli and activation consistency do not establish concept specificity, causal necessity, or clinical classification utility. Matched negative stimuli and independent annotated checks would strengthen measurement validation."
+    },
+    {
+      "title": "Concept-Guided Fine-Tuning: Steering ViTs away from Spurious Correlations to Improve Robustness",
+      "short_name": "CFT",
+      "venue": "CVPR 2026, corroborated by the authors' official repository",
+      "paper": "https://arxiv.org/html/2603.08309v1",
+      "venue_evidence": "https://github.com/yonisGit/cft",
+      "read_sections": ["3.1", "3.2", "3.3", "6 Concept Set Creation", "7"],
+      "mechanism": "Generate class concepts, validate their occurrence and grounding coverage, then align attribution maps with concept masks during classification fine-tuning.",
+      "transferable_insight": "Attention can receive an independently specified observational target, rather than only class-label or diversity supervision.",
+      "limits": "Grounding and foreground coverage are not proofs of pair-specific discrimination. Missing detector masks need not mean absent content under domain shift. Attribution conservation is not causal identification."
+    },
+    {
+      "title": "Show Me Examples: Inferring Visual Concepts from Image Sets",
+      "short_name": "VICIS",
+      "venue": "2026 preprint; ECCV acceptance not verified from a successful primary conference listing",
+      "paper": "https://arxiv.org/html/2607.02402v1",
+      "read_sections": ["3.1", "3.2", "4.1", "4.2", "A", "C", "G"],
+      "mechanism": "A Set Learner predicts concept directions; query measurements condition image generation. Synthetic factors and ImageNet/WordNet groupings supply auxiliary training structure.",
+      "coverage": "Support-defined measurement spaces already exist. Appendix G reports CUB 1-shot 5-way classification using a bird-specific context space; this work is not purely generation.",
+      "transferable_insight": "Train tasks that require genuinely different concepts, rather than merely different attention maps.",
+      "limits": "Context grouping is additional supervision, not recoverable semantic truth from class labels alone. Its class-agnostic bird context differs from independently audited A/B discriminative rules. Do not assert the dot-product-and-sum map is an orthogonal projector without verified constraints."
+    },
+    {
+      "title": "ImageSet2Text: Describing Sets of Images Through Text",
+      "venue": "AAAI 2026; arXiv version dated 2025",
+      "paper": "https://arxiv.org/html/2503.19361v1",
+      "venue_evidence": "https://ojs.aaai.org/index.php/AAAI/article/view/37826",
+      "read_sections": ["3.1", "3.2", "3.3", "4 evaluation overview"],
+      "mechanism": "VQA proposes subject-predicate-object hypotheses; a lexical graph supplies broader, supporting and contradicting concepts; CLIP-based kNN validates hypotheses on the image set.",
+      "coverage": "Structured set descriptions, reference alternatives and hypothesis verification are already studied.",
+      "limits": "Description quality is not unseen-query classification. CLIP validation remains model-based evidence; generation images also appear in the full verification set, unlike a strict independent support audit."
+    },
+    {
+      "title": "Describing Differences in Image Sets with Natural Language",
+      "short_name": "VisDiff",
+      "venue": "CVPR 2024, closest overlap retained despite preference for recent work",
+      "paper": "https://arxiv.org/html/2312.02974v2",
+      "read_sections": ["3.1", "3.2", "4.1", "4.2", "5.1", "5.2"],
+      "mechanism": "BLIP-2 captions plus GPT-4 propose set differences; CLIP similarities and AUROC rank them, with a score-distribution significance filter. Also evaluates VQA rankers.",
+      "coverage": "Two labeled sets to linguistic differences to verification is not new. Replacing its CLIP ranker with generic VQA alone is also already covered.",
+      "limits": "Its main proposer uses 20 images per set and benchmarks use larger sets. Salient descriptions do not certify 5-shot rules that improve an existing classifier on independent images."
+    },
+    {
+      "title": "Visual Set Program Synthesizer",
+      "venue": "ICME 2026, as recorded on the primary arXiv page",
+      "paper": "https://arxiv.org/pdf/2603.15997",
+      "read_sections": ["III", "IV.F", "Appendix A"],
+      "mechanism": "Generate executable set programs; compare intermediate object sets against ground-truth programs for dense rewards. Executor uses detection, OCR and a simulated knowledge base.",
+      "transferable_insight": "Supervise observable intermediate answers when available instead of only final-label success.",
+      "limits": "Ground-truth programs and knowledge retrieval are unavailable in our ordinary class-label protocol. IV.F and the conclusion make inconsistent statements about whether perception or logic dominates residual errors; do not rely on this claim or its headline gains to justify our design."
+    }
+  ],
+  "proposed_design_not_validated": {
+    "central_hypothesis": "Verified, task-relevant measurements may expose evidence unused by the baseline's scores; auditing should test incremental utility as well as standalone discrimination.",
+    "rule_representation": ["measurement operator", "visual references or grounded content", "small decision function", "applicability and uncertainty"],
+    "candidate_examples_not_dataset_claims": [
+      "Compare a content attribute relative to a visible reference region.",
+      "Test co-occurrence of two contents in one region versus separate regions.",
+      "Compare their relative frequency, dispersion or containment.",
+      "Use a conditional distinction only when its prerequisite is observed."
+    ],
+    "measurement_validation": "On source images with independently known factors or annotations, verify sensitivity to the intended content and specificity against matched alternatives. Source confidence or pair nonmembership is not automatically visibility calibration.",
+    "rule_audit": "Generate a small fixed bank from generation support. Freeze measurement, rule and source-selected fusion scale before evaluating separate audit support. Compare baseline loss with baseline-plus-rule loss on those audit images. An uncertain predicate supplies no class evidence.",
+    "baseline_isolation": "For independent auditing, both candidate and audited baseline predictions must exclude audit labels from fitting, calibration and CoOp/LoRA adaptation. Still compare eventual query accuracy against a baseline using all five support images. Any refitting or cross-fitting requires a separately specified protocol.",
+    "functional_diversity": "Check measured outputs or prediction functions on a separate source probe bank; geometric attention diversity alone is insufficient. Diverse errors are not useful evidence by themselves. Do not use target query pools implicitly for candidate selection.",
+    "learning_signal": "Use valid tasks with distinct known criteria, potentially reusing images under different semantic groupings. Supervise intermediate measurements where labels exist. Random regrouping and final source query-label losses alone do not provide such supervision.",
+    "source_data_requirement": "miniImageNet class labels alone cannot certify local attribute/relationship meanings. Controlled-factor tasks validate function-learning feasibility; curated source annotations or declared pretrained observer knowledge are additional information. Synthetic feasibility does not demonstrate target transfer.",
+    "audit_capacity": "Four audit images per pair cannot certify a large searched rule language. Include a no-correction option and complexity prior; audit-driven rule rewriting consumes audit evidence and cannot still be reported as independent verification.",
+    "difference_from_previous_modules": "Previous modules already used within/between-class statistics and independent source query supervision; their differences largely remained attention pooling followed by similarity. The proposed change is explicit, testable measurement behavior and rule-specific incremental validation, not another slot, grouping vector or attention-diversity term.",
+    "novelty_limits": "Set-conditioned representations, relational features, concept masks, generated classifiers, symbolic composition and propose-verify pipelines all have precedents. The possible research contribution is whether limited independent support can identify valid additional evidence under domain shift. No priority, causal-rule discovery or accuracy-gain claim is established.",
+    "decision": "Converge measurement definitions and source supervision before another learned module or hyperparameter experiment."
+  }
+}

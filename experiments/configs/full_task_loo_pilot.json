@@ -1,0 +1,9 @@
+{
+  "study": "full_five_way_support_LOO_slot_selection",
+  "reference_diagnostic": "experiments/runs/20261008T093738_856085Z_slot_information",
+  "primary": "full_LOO_soft: softmax(-5*full five-way support LOO NLL)",
+  "additional_fixed_control": "full_LOO_top1: best full five-way support LOO NLL slot",
+  "protocol": "frozen same grouped checkpoint, same40 source validation episodes; weights shared across ten class pairs in an episode; retain neither-class probabilities in full five-way support evaluation; all support images classified without matching themselves",
+  "budget": "CPU2 threads,300seconds full plus120seconds single-episode smoke; no fitting, GPU, or sweep",
+  "source_gate": "primary accuracy>=88.6% and>uniform87.2%; no target data accessed"
+}

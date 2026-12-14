@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-24",
+  "paper": {
+    "title": "IDER: IDempotent Experience Replay for Reliable Continual Learning",
+    "venue": "ICLR2026;official proceedings verified",
+    "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/e34f98c14b861d6f24879e861fcbce1a-Abstract-Conference.html",
+    "author_html": "https://arxiv.org/html/2603.00624v2",
+    "official_PDF": "experiments/papers/2026/IDER_ICLR2026.pdf",
+    "PDF_sha256": "be7f18a457a7485dbf061c5b911187411ce4e68f861d61821b8f36ac05612bfd",
+    "read_scope": "Complete methods3.1-3.5,4.2selected analysis,AppendixA,D.4,E,F.1,F.3;selected main tables. Authors models/ider.py observed separately. Not a fullpaper/proof/code reproduction.",
+    "method": "A ResNet receives image plus a probability/label vector injected into intermediate features. Two supervised passes train the conditional map. Current outputs are also reprocessed by the previous checkpoint and matched,using current and labeled replay data.",
+    "key_ablation": "AppendixF.1 finds the supervised two-pass module with replay insufficient to reproduce full gains;old-model idempotent distillation adds the gain in that ablation.",
+    "code_scope": {
+      "repository": "YutingLi0606/Idempotent-Continual-Learning",
+      "path": "models/ider.py",
+      "blob_sha": "bc6012b1e0bd6729e736684ab592eab08cb0fcba",
+      "url": "https://github.com/YutingLi0606/Idempotent-Continual-Learning/blob/main/models/ider.py",
+      "read_scope": "observe,end_task,deepcopy_model only;no training reproduction or complete repository audit",
+      "observed": "Current logits are softmaxed and passed to old_model.f2,then logits MSE. No detach/no_grad around this particular conditional-input path in the fetched file. Optimizer scope or whole-model normalization-state freezing not fully audited."
+    }
+  },
+  "own_analysis": {
+    "relation_to_goal": "Ask whether a changed decision remains interpretable by retained knowledge,instead of requiring every old output coordinate to stay unchanged. This is an inspiration and existing prior art,not an acquired CDFSL mechanism.",
+    "important_boundary": "A fixed point need not be correct:an identity conditional map accepts every hypothesis. IDER's supervised conditional learning and replay matter. Our frozenCLIP/Qwen classifiers were not trained as such conditional checkers,and novel episode classes differ from its fixed classifier setting.",
+    "gradient_boundary": "Freezing weights does not imply zero derivative with respect to the current prediction supplied as input. The observed implementation keeps that path. Do not reduce this objective to ordinary stop-gradient pseudo-targetKD.",
+    "four_part_space_if_ever_selected": {
+      "specific_failure": "Selective teacher acquisition can coexist with label-repair loss;preserving alloldoutputs can also obstruct useful changes.",
+      "mechanisms_to_separate": "New decisions violate retained useful constraints versus a checker merely reinforcing its own errors or accepting arbitrary label inputs.",
+      "possible_diagnostic_not_selected": "A conditional checker would first need source-held-label evaluation and controls that break image dependence or accept allhypotheses. No such module is trained in this turn.",
+      "falsifier": "If acceptance is unrelated to independent correctness,or an image-independent/identity checker yields the same effect,do not claim knowledge-compatible correction."
+    },
+    "current_action": "Keep the ongoing two source probability-binding controls unchanged. No additional GPU fit,architecture,gate or query-label tuning selected from this reading."
+  },
+  "study_wait": {
+    "run": "experiments/runs/20261024T134922_680027Z_source_teacher_binding_recovery",
+    "supervisor_session": 30265,
+    "supervisor_pid": 167532,
+    "verified_running_this_turn": true
+  },
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

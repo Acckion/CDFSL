@@ -1,0 +1,49 @@
+dataset	episode_count	arm	readout	correct	query_allocations	accuracy_percent
+CropDiseases	20	baseline	joint_text	1425	1500	95.000000
+CropDiseases	20	baseline	frozen_ridge	1368	1500	91.200000
+CropDiseases	20	baseline	joint_ridge	1426	1500	95.066667
+CropDiseases	20	labels	joint_text	1423	1500	94.866667
+CropDiseases	20	labels	frozen_ridge	1338	1500	89.200000
+CropDiseases	20	labels	joint_ridge	1422	1500	94.800000
+CropDiseases	20	teacher	joint_text	1428	1500	95.200000
+CropDiseases	20	teacher	frozen_ridge	1381	1500	92.066667
+CropDiseases	20	teacher	joint_ridge	1430	1500	95.333333
+CropDiseases	20	within_class_shuffle	joint_text	1408	1500	93.866667
+CropDiseases	20	within_class_shuffle	frozen_ridge	1366	1500	91.066667
+CropDiseases	20	within_class_shuffle	joint_ridge	1409	1500	93.933333
+EuroSAT RGB	20	baseline	joint_text	1404	1500	93.600000
+EuroSAT RGB	20	baseline	frozen_ridge	1257	1500	83.800000
+EuroSAT RGB	20	baseline	joint_ridge	1405	1500	93.666667
+EuroSAT RGB	20	labels	joint_text	1412	1500	94.133333
+EuroSAT RGB	20	labels	frozen_ridge	1223	1500	81.533333
+EuroSAT RGB	20	labels	joint_ridge	1412	1500	94.133333
+EuroSAT RGB	20	teacher	joint_text	1382	1500	92.133333
+EuroSAT RGB	20	teacher	frozen_ridge	1236	1500	82.400000
+EuroSAT RGB	20	teacher	joint_ridge	1382	1500	92.133333
+EuroSAT RGB	20	within_class_shuffle	joint_text	1400	1500	93.333333
+EuroSAT RGB	20	within_class_shuffle	frozen_ridge	1273	1500	84.866667
+EuroSAT RGB	20	within_class_shuffle	joint_ridge	1399	1500	93.266667
+ISIC 2018 Task 3	20	baseline	joint_text	770	1500	51.333333
+ISIC 2018 Task 3	20	baseline	frozen_ridge	695	1500	46.333333
+ISIC 2018 Task 3	20	baseline	joint_ridge	768	1500	51.200000
+ISIC 2018 Task 3	20	labels	joint_text	725	1500	48.333333
+ISIC 2018 Task 3	20	labels	frozen_ridge	676	1500	45.066667
+ISIC 2018 Task 3	20	labels	joint_ridge	720	1500	48.000000
+ISIC 2018 Task 3	20	teacher	joint_text	726	1500	48.400000
+ISIC 2018 Task 3	20	teacher	frozen_ridge	717	1500	47.800000
+ISIC 2018 Task 3	20	teacher	joint_ridge	737	1500	49.133333
+ISIC 2018 Task 3	20	within_class_shuffle	joint_text	714	1500	47.600000
+ISIC 2018 Task 3	20	within_class_shuffle	frozen_ridge	646	1500	43.066667
+ISIC 2018 Task 3	20	within_class_shuffle	joint_ridge	713	1500	47.533333
+ChestX	20	baseline	joint_text	365	1500	24.333333
+ChestX	20	baseline	frozen_ridge	339	1500	22.600000
+ChestX	20	baseline	joint_ridge	363	1500	24.200000
+ChestX	20	labels	joint_text	371	1500	24.733333
+ChestX	20	labels	frozen_ridge	373	1500	24.866667
+ChestX	20	labels	joint_ridge	368	1500	24.533333
+ChestX	20	teacher	joint_text	345	1500	23.000000
+ChestX	20	teacher	frozen_ridge	346	1500	23.066667
+ChestX	20	teacher	joint_ridge	347	1500	23.133333
+ChestX	20	within_class_shuffle	joint_text	373	1500	24.866667
+ChestX	20	within_class_shuffle	frozen_ridge	371	1500	24.733333
+ChestX	20	within_class_shuffle	joint_ridge	381	1500	25.400000

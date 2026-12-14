@@ -1,0 +1,38 @@
+{
+  "study": "Actual U-teacher student's visual/text state and comparison execution",
+  "date": "2026-10-22",
+  "prior_goal_turn": "progress: exact teacher-head controls,matched support-only controls and60task fixed replication completed;fixed output transport did not retain teacher net utility. Actual U-trained student branch state remains unmeasured.",
+  "parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "pair_result": "experiments/results/decision_pair_retention_20261022.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "states": ["native", "teacher_reference", "native_rank_teacher_confidence"],
+  "tasks": "Same four ep04 development tasks,S25/U40/E35. Native is the imported joint CoOp+both-encoder LoRA withSDRoff,not vanilla CLIP.",
+  "failure_condition": "The actual U-trained teacher-reference student executes20/22 teacher-proposed changes on U but10/23 on E. Six teacher/native-context rescues are not retained. Pre-KD native-feature linear probes cannot locate this actual trained student's missing comparisons.",
+  "competing_mechanisms": {
+    "text_readout": "Teacher-updated visual features retain useful comparisons under native text or a common support classifier,while the full student classifier loses them. This motivates a separate training-path intervention,not an immediate causal claim.",
+    "classifier_only_fit": "Native visual with updated student text explains most U agreement,but updated visual with native text does not retain extra E comparisons. Then training-output imitation alone did not demonstrate new useful visual acquisition.",
+    "visual_or_coadaptation": "Both branch substitutions fail to restore the missing E comparisons,and common readout does not reveal them. This limits simple text-head accounts,not all information or nonlinear access.",
+    "generic_state_change": "Equivalent changes occur in the same-confidence native-rank control. Teacher-specific content attribution is then unestablished."
+  },
+  "inference": "Extract native FP16 normalized visual and text vectors and FP32 unit visual F from each frozen checkpoint. Reassemble all3x3visual/text combinations with exact native(4*V)@Ttranspose in original batch10. Every diagonal must reproduce all100cached logits bitexact. No teacher forward,training,parameter mixing or new classifier selection.",
+  "common_readout": "For each of12visual states,apply the same historical support ridge.8: float64 row normalization,S25mean/RMS,balanced onehot-.2 targets,unpenalized uniformprior.2. Report standalone and native unit-logit half fusion;no U/E fits. Adapted features saw S and possibly U previously;S fit is not held-out validation.",
+  "metrics": "For all nine branch pairs,report U/E teacher KL,standalone and fixed native-context accuracy,teacher-context winner agreement,teacher-proposed-change agreement and retention of the six previously lost teacher rescues. Freeze all scores before new truth-based accounting. No best hybrid promotion.",
+  "audit": "Data/weights/code/checkpoint hashes;source initialization and all145adaptation tensors;no gradients or parameter changes;smoke on first10support CropDiseases/ChestX for all3states with repeat inference;all12diagonal full logit identities;nativeF bitexact to completed source cache;nativeGPUmatmulreconstruction;independentFP64dot and FP32accumulation/FP16rounding bounds with near ties retained.",
+  "limits": [
+    "Branch swaps can disrupt coordinate coadaptation. They are exact finite-state functional interventions,not unique causal percentages or proof a branch-only training trajectory would work.",
+    "The earlier8task support-onlyKD branch replay used different supervision and tasks. Preserve that result;do not treat this as independent confirmation or silently replace it.",
+    "Four old tasks and one task per domain do not establish population superiority,equivalence or absence. No misleading domain-level episode CI.",
+    "Any visual-onlyKD or frozen-readout training change needs a separate four-part mechanism card and matched controls;this replay does not launch it.",
+    "State-swapping/shared-readout ideas are established in CrossKD,SimKD,PromptKD and2026Switch-KD. No novelty claim."
+  ],
+  "falsifiers": [
+    "If student visual/native text fails to recover the missed useful comparisons,a simple hidden-visual-knowledge/text-readout explanation is unsupported in this cohort.",
+    "If same-confidence control yields comparable recovery,the effect is not uniquely teacher-class information.",
+    "If only diagonal coadapted pairs work,do not attribute deficits to one branch from broken swaps.",
+    "A common ridge negative limits only that readout;no broad information-absence or teacher-route rejection."
+  ],
+  "budget": {"GPU_count": 1, "GPU_seconds_including_smoke": 360, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "GPU_microbatch": 10, "CPU_prepare_seconds": 120, "CPU_analysis_seconds": 90, "CPU_threads": 2, "host_memory_GiB": 8, "new_neural_training": 0, "new_teacher_forwards": 0, "new_downloads": 0, "common_ridge_fits": 12},
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Reconcile teacher-method prior art with the completed source visual relation KD and posthoc fixed-prediction accounting. Literature and synthesis only; no new training, classifier, feature extraction, selection rule or hyperparameter search.",
+  "prior_review": "docs/literature/teacher_methods_question_review_20261023.json",
+  "primary_source_rechecks": [
+    {
+      "method": "STARTUP",
+      "venue": "ICLR 2021",
+      "url": "https://arxiv.org/html/2010.07734",
+      "reading": "Abstract and introduction reread; earlier setup and methods reading retained.",
+      "protocol": "Source-trained teacher induces representation supervision on additional unlabeled target images. Not support-only adaptation."
+    },
+    {
+      "method": "Dynamic Distillation",
+      "venue": "NeurIPS 2021",
+      "url": "https://arxiv.org/html/2106.07807",
+      "reading": "Primary introduction and method outline rechecked; earlier section 3 reading retained.",
+      "protocol": "EMA teacher, weak/strong view consistency, additional unlabeled target data. Dynamic teachers are established CDFSL prior art."
+    },
+    {
+      "method": "ME-D2N",
+      "venue": "ACM Multimedia 2022",
+      "url": "https://arxiv.org/html/2210.05280",
+      "reading": "Primary motivation, setting and teacher description reread; earlier sections 3.1-3.3 reading retained.",
+      "protocol": "Separate source and auxiliary-target experts teach domain-decomposed student. Auxiliary target labeled classes differ from evaluation classes; not the same target-label budget."
+    },
+    {
+      "method": "CLD+FD",
+      "venue": "ICLR 2023",
+      "url": "https://arxiv.org/html/2311.02392v1",
+      "reading": "Primary abstract, overview and setup reread; earlier section 3 reading retained.",
+      "protocol": "Extra target unlabeled images, cross-level distillation and feature denoising. Teacher bias and few-shot overfitting already addressed explicitly."
+    },
+    {
+      "method": "ProLAD",
+      "venue": "AAAI 2024",
+      "url": "https://arxiv.org/html/2312.11260",
+      "reading": "Section 3.1 stages and Appendix D.2 explicitly reread; previous section 3.2 coefficient reading retained.",
+      "closest_coverage": "Support-trained TA teacher, task-dependent coefficient, progressive adapter training. Generic support-adaptive teacher trust is not new.",
+      "explicit_limitation": "Appendix D.2 reports that ProLAD-loss can overestimate the coefficient on high-domain-gap but easy MNIST and VGG Flower. This concerns that estimator and does not invalidate ProLAD-sim or all adaptive distillation."
+    },
+    {
+      "method": "FMA",
+      "venue": "ICCV 2025",
+      "url": "https://www.openaccess.thecvf.com/content/ICCV2025/papers/Zhou_Towards_Effective_Foundation_Model_Adaptation_for_Extreme_Cross-Domain_Few-Shot_Learning_ICCV_2025_paper.pdf",
+      "reading": "Official indexed abstract rechecked; earlier method reading retained. Direct official HTML request timed out; no new full-PDF reading claimed.",
+      "closest_coverage": "Target-trained expert with same architecture guides foundation-model adaptation through masked cross-model reconstruction and token decision-graph association. Globally weaker task specialists teaching a stronger foundation model is established.",
+      "protocol": "Separate extreme all-way setting and traditional episodes; do not silently import the all-way model-selection label budget."
+    },
+    {
+      "method": "CoMuCo",
+      "venue": "AAAI 2026",
+      "url": "https://arxiv.org/html/2508.12861",
+      "reading": "Introduction, consensus loss and training/inference Eq.7-9 reread; prior full-method reading retained.",
+      "closest_coverage": "Complementary adapted experts, frozen CLIP prior constraints and consensus. Collaborative optimization, not purely one-way KD.",
+      "protocol": "FR, FI and frozen CLIP all contribute at inference. Ensemble benefit alone does not demonstrate acquisition by a single student."
+    },
+    {
+      "method": "PromptKD",
+      "venue": "CVPR 2024",
+      "url": "https://arxiv.org/html/2403.02781",
+      "reading": "Teacher/student interface Eq.3, algorithm and inference paragraph reread.",
+      "protocol": "Extensive unlabeled domain images, teacher text features reused in student inference. Not five labeled support images per novel class only."
+    },
+    {
+      "method": "GKD",
+      "venue": "CVPR 2026",
+      "url": "https://arxiv.org/html/2603.02554v1",
+      "reading": "Sections 3.1-3.2 and beginning 3.3 reread; earlier full-method reading retained.",
+      "closest_coverage": "Directly studies cross-domain degradation under KD, representation/task optimization conflict, staged distillation and frozen encoder for task fitting, with query-based spatial retrieval.",
+      "protocol": "Domain-generalized semantic segmentation with source/proxy images. This does not by itself resolve scarce-support novel-class teacher-reference estimation. Freezing or staging alone is not novelty."
+    },
+    {
+      "method": "Masters",
+      "venue": "CVPR 2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Lee_Masking_Teacher_and_Reinforcing_Student_for_Distilling_Vision-Language_Models_CVPR_2026_paper.html",
+      "reading": "Official abstract, primary capacity-gap ablations and section 3.1 reread; previous methods reading retained. No full reward-derivation audit claimed.",
+      "closest_coverage": "Teacher correctness and student learnability are distinct; progressive masked teachers and separate correctness/transferability rewards address this already.",
+      "protocol": "Generative VLM training, different supervision and receiver-capacity conditions from episode-specific support-only classification."
+    },
+    {
+      "method": "CoDiRe",
+      "venue": "CVPR 2026 Findings",
+      "url": "https://arxiv.org/html/2506.02671v3",
+      "reading": "Primary paper and metadata reopened; previous section 3 and section 4 reading retained.",
+      "closest_coverage": "Teacher failure, heterogeneous calibration, blended teachers and confidence-weighted rectification already studied.",
+      "protocol": "Continual unlabeled test stream, not isolated support-only supervised CDFSL episodes. Findings must not be called main-track CVPR."
+    }
+  ],
+  "completed_local_evidence": {
+    "actual_finite_KD": "experiments/results/source_visual_relation_kd_20261023.json",
+    "exhaustive_fixed_prediction_accounting": "experiments/results/source_kd_correction_retention_20261023.json",
+    "classifier_invariant_relation_loss_witness": "experiments/results/source_relation_cone_witness_20261023.json",
+    "interpretation": "Relation fidelity, frozen classifier accuracy, incremental information beyond the adapted student, retention under actual adaptation and final classification utility are distinct claims. Frozen net gain88 consists of87 on native-joint successes and1 on native-joint errors;147 new complementary correct cases replace146 old ones. Final real joint rescues324 and breaks411. These counts do not identify a causal or KD-specific forgetting mechanism.",
+    "scope": "All core80 tasks are exposed development data. Single source seed and one fixed SP-style output relation control; no independent four-domain confirmation or general rejection of teacher methods."
+  },
+  "remaining_problem_not_novel_method": {
+    "specific_condition": "Novel target classes, only five labeled images per class, severe domain shift, already jointly adapted CoOp+LoRA receiver, single student at query inference.",
+    "distinct_open_claims": [
+      "Can scarce support distinguish teacher incremental correction value from teacher standalone correctness, shared-reference error and task difficulty?",
+      "Do measured acquisition gains add complementary decisions beyond the already-adapted receiver, or largely duplicate its competence?",
+      "Which acquired complementary decisions persist through actual target adaptation, and which existing receiver successes are damaged? Readout mismatch and representation loss require separate evidence."
+    ],
+    "targeted_modification_selected": false,
+    "reason": "Current accounting narrows the failure but does not yet choose between redundant gains, shared-reference bias, adaptation interference or final-readout effects. Another normalization, confidence gate or frozen branch is not automatically implied.",
+    "falsifiers_for_a_future_remedy": [
+      "Standard task-adaptive KD, confidence/consensus or established relative-expert-value controls explain the same effect under matched decisions, information and resources.",
+      "The measured gain is confined to frozen readout or teacher-at-query ensemble, without incremental new-image correction by the final student.",
+      "Improved corrections are offset by damage to existing competence, or the apparent effect disappears under predefined fresh confirmation."
+    ],
+    "novelty_scope": "These problem categories have prior art. Potential novelty must identify an unresolved failure in this exact regime and demonstrate a mechanism-specific remedy; protocol difference alone is insufficient."
+  },
+  "new_GPU_seconds": 0,
+  "qualified_new_method": false,
+  "goal_complete": false
+}

@@ -1,0 +1,52 @@
+{
+  "UTC": "2026-10-24T07:15:04.630292+00:00",
+  "title": "Criterion-Conditional In-Context Learning: Evaluating Criterion-Shift Adaptation in Vision-Language Models",
+  "venue": "ICML2026,PMLR306;official proceedings index verified",
+  "authors": [
+    "Kaiyun Yang",
+    "Ruilin Yang",
+    "Zhimin Yao",
+    "Jikai Wang",
+    "Wei Ge"
+  ],
+  "primary": "https://proceedings.mlr.press/v306/yang26cx.html",
+  "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yang26cx/yang26cx.pdf",
+  "pdf_sha256": "3d1406a159e9958c62c0ee8458892a87929dc3738581edfd30a05f190d681557",
+  "PDF_pages": 34,
+  "read_scope": "Main body1-6/pages1-9,including all4main ablations and Tables1-4;selected implementation/prompt passagesB1-B2;C4prediction-pair analysis,C5/Table13single-criterion controls and openingC6cases. Not all34pages,allprompttables,code,or reproduction.",
+  "problem_and_design": [
+    "Same broad task has multiple valid criterion-dependent label mappings,illustrated by zero-tolerance versus limited-tolerance anomaly decisions. Criterion changes are different from renaming output labels.",
+    "Paired support sets contain identical images:one always-normal,one always-abnormal,one criterion-sensitive example. Only the sensitive support label changes. Queryevaluatedunderbothcriteria;train/testcategoriesseparated.",
+    "Multi-CriterionTraining presents the same query under both support contexts with corresponding answers. Language-model attention q/kLoRArank4,2epochs,per-domaintraining;not CLIP feature-ridge adaptation."
+  ],
+  "metrics_scope": [
+    "CriterionSensitivity and CriterionInvariance use a PRODUCT of correctness indicators over criteria for each query. They are paired all-context success rates,not average single-context classification accuracy or a raw prediction-change rate.",
+    "A model can change its prediction incorrectly and still scoreCS0;C4separately reports that many base model predictionpairs areactually identical. Keep thesetwopiecesofevidence separate.",
+    "Table2includes CI decreases for Qwen3-VL-8B in industrial/video cases (-13.80/-10.00points). General benchmark stability doesnot mean invariance ispreservedin every cell. Generated reasoning references tosupport arenot a causalmechanismtest."
+  ],
+  "relevant_controls_and_limits": [
+    "AppendixC5/Table13includes single-criterionA/Btraining controls;their gains already show ordinary tasktraining can improve performance. Trainingcompute/examplecountmatching would need code verification before attributing the entire base-to-MCT jump specifically to pairedcriteria.",
+    "MedicalDiagnosis uses RadImageNet-VQA/CT-MRI with a criterion-dependent abnormality policy. CropDiseases,EuroSAT RGB,ISIC 2018 Task 3,andChestX in our registered5wayprotocol have fixed class meanings. Their query labels mustnot be relabeled toborrowthisbenchmark.",
+    "The binary3shot pairedsupport changes labelcounts2:1versus1:2. A classifiercomparison must handle its classprior/intercept protocol explicitly;ourbalanced5way5shotuniform-prior rulecannotbe silently transplanted unchanged.",
+    "The studydoesnot establish a failure of our CoOp+LoRA or our support-conditioned Qwenridge teacher. Itdoesnot prove that changing supports isnew,or that spatialmatching isrequired."
+  ],
+  "own_algebra_not_new_experiment": {
+    "setting": "Fixed support/query feature transforms,lambda1 ridge,knownuniformclassprior;allow an explicitly supplied supportlabelmatrixY.",
+    "readout": "Z_Q=H_QS*(Y-Pi_S)+Pi_Q, H_QS=K_QS*(K_SS+lambdaI)^(-1).",
+    "label_change": "For fixedfeatures/priors,DeltaZ_Q=H_QS*DeltaY. For a common class-label permutationP, Z_Q_new=Z_Q*P.",
+    "implication": "A frozenfeatureencoder with this supportconditioned readout isalready labelresponsive. Frozenfeatures do not imply a criterion-blind classifier. Label-renaming consistency alone isnot evidence of learning a semanticcomparisonrule. Correct/incorrect changes require validcriterion-conditionedgroundtruth and matched controls.",
+    "boundaries": "Algebra ofthegivenreadout,not an empiricalCDFSLfinding or an assertion that nonlinearCoOp+LoRAhasthisfixedoperator. No current labels or settingschanged."
+  },
+  "connection_to_existing_evidence": [
+    "Baseline support responsiveness was already observed;thispaper sharpensthe distinctionbetween response and correct criterion-dependent decisions. That broad distinction ispriorart,not a new CDFSL contribution.",
+    "Our current extra-teacher claim remains stricter:added correct decisions beyond commonlabel training and same-classshuffle,with damage/retention accounting. All160targetfits continue;no sourceperformancegate.",
+    "Previouslytestednative multiimage Qwen3-VL-2B/NF4identitybinding5/8pairs and language-head/visualreadoutcontrols remain their own limited observations. A7B MCTbenchmark result neither invalidatesthem nor justifies repeating anothermodel/prompt variant without a sharper mechanism."
+  ],
+  "conditional_research_bridge": "Any futurecriterion comparisonmustuse validsourcecriteria and separate labelrenaming,changed taskpriors,genericfine-tuning,perception,andcorrectsupport-conditionedexecution. Additionalattributes/severityannotations would beneeded;none is assumedpresent inourfourtargetdatasets. No qualified newmethod or newexperimentselected.",
+  "new_neural_fits": 0,
+  "new_GPU_seconds": 0,
+  "current_target_protocol_changed": false,
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "goal_complete": false
+}

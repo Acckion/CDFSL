@@ -1,0 +1,19 @@
+{
+  "study":"locate_support_KD_change_in_visual_geometry_and_joint_text_readout",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261019T184305_859804Z_support_negative_class_distillation",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "technical_continuation":{"failed_run":"experiments/runs/20261019T191233_528815Z_support_kd_branch_diagnostic","GPU_seconds_already_used":11.73074797296431,"reason":"Observational hook normalized inside encoder autocast,norm promoted toFP32 unlike native outside-autocastFP16; firstsupport-onlysmoke stopped withdtypeerror,0statescomplete,noqueryoutcomes. Preservefailedsnapshot; capture rawthen normalizeoutsideAMP. Nativeprecision/parityrequirements andscientificsettings unchanged."},
+  "scope":"Post-training mechanism diagnosis on8old tasks and fixed final100step checkpoints, not confirmation, a new selected classifier, or reopening the stopped fullKD candidate. No new neural fitting, targetqueries in training, or teacher query use.",
+  "primary":"Same frozen readout protocol on saved final visualF from joint,Qwen,Qwen_flat,Qwen_permuted,CLIP: float64 rowunit,25supportcenter/RMS,balancedridge1,uniformprior. Queryindependent. Qwen-ridge minus joint-ridge and Qwen-permuted-ridge test whether geometry gains survive a common classifier.",
+  "mechanism_gate":{"both_primary_min_pp":0.5,"both_paired_CI95_lowers_positive":true,"all_self_corner_and_feature_parity":true,"decision":"A pass supports only studying transferred visual geometry in a separately registered mechanism intervention. Original all-control accuracy gate remains failed; no ridge classifier promotion or fresh-task expansion of the old candidate. A failure rejects this fixed visual-geometry explanation, not all visual change or distillation."},
+  "secondary":"For eachtask extract exact native normalizedimage andtextvectors from existing joint andQwen checkpoints. Four inferences BB,BQ,QB,QQ,firstlettervisual B=baseline,Q=QwenKD;secondlettertext. OriginalFP16GPU(4*V)@T.T,all100rows. Selfcorners BB/QQ must reproduce original logits exactly. Hybrids use no fitting or querylabels. Do not rank or promote a hybrid as method.",
+  "numeric":"Observationalhook captures rawencoderoutput; normalizeoutsideautocast exactlyasnative,save nativehalf-normalizedimage/textvectors andFP32unitvisualfeatures. All16selfstates match archivedlogits andF bitexact; repeatedfirstbatch andcachedsupport parity beforefull. Savehalfvectors; independentFP64dot hasroundingerror, audit against explicitFP16rounding/errorbound and exactpredictions when margins certify. Record near-tie ambiguities; do not silently discard or claim bitexact independentCPU/GPUrounding.",
+  "interpretation":"Head-swaps can break learned visual-text coordinate compatibility. They are within-pair functional interventions, not unique causal attribution, proof of information loss, or an additive accuracy decomposition. Common-ridge control avoids relying solely on head-swap effects. No Shapley/variance-explained causal claims.",
+  "statistics":{"bootstrap_samples":4000,"seed":83721,"unit":"Paired2episodes/domain equal4domainmacro, known old tasks; conditional small-pool variability only. Shared draws acrosscontrasts."},
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":300,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":90,"CPU_analysis_max_seconds":60,"CPU_audit_max_seconds":120,"CPU_total_seconds":270,"new_neural_fits":0,"closed_form_readouts":40,"new_downloads":0},
+  "smoke":"CPUprimal/dualridgeandqueryindependence beforedata. RealfirstCropDiseases/ChestX,bothtrainedstatesfirst10supportimages:repeatlogits and nativeF/T reconstruction exact; originalcachedlogits/featuresexact; no queryforward during smoke. Full16statesindependentcheckpoint/model/datahashes.",
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false
+}

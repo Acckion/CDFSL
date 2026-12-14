@@ -1,0 +1,48 @@
+{
+  "study": "balanced_encoder_training_pool_by_reference_pool_diagnostic",
+  "date": "2026-10-20",
+  "status_at_registration": "Plan only; no new B/C encoder feature outcomes opened under this design",
+  "data_role": "Eight repeatedly inspected development tasks; fixed-image mechanism diagnosis, not independent confirmation or a new5shot method",
+  "source_run": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "support_seed_run": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "reference_feature_run": "experiments/runs/20261020T150550_463891Z_independent_reference_readout",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "pools": ["A", "B", "C"],
+  "assignments": "Keep all existing A25/B25/C25/query75 images, labels, class order, preprocessing and source seeds. No new sampling, patient split claim or query filtering.",
+  "reason": "The previous fixed-A encoder experiment confounds reference-pool content with whether that pool trained the encoder. In its selected14case cohort, frozen B/C heads have the same aggregate3/2correct counts as adapted B/C; the conditioned100pp difference-in-differences is not independent mechanism evidence.",
+  "idea_card": {
+    "failure_condition": "Some native errors cannot be recovered by refitting ridge on its own training support, but alternative reference heads can change those decisions; own-support class contraction greatly exceeds independent-reference contraction.",
+    "hypothesis": "Using the same images for encoder fitting and reference construction produces a role-specific mismatch that reduces transfer beyond ordinary reference-pool quality.",
+    "competing_explanations": ["A/B/C image composition and class coverage", "Encoder-specific overall quality", "Effective regularization or feature-scale changes", "Native-head choice alone", "No consistent harmful training-reference interaction"],
+    "targeted_diagnostic": "Cross all3fixedencoder-training pools with all3reference pools, hold query fixed and use one fixed ridge. A balanced diagonal-versus-offdiagonal contrast cancels additive encoder and reference effects. This tests a role-specific interaction without adding a new loss.",
+    "falsifiers": ["Independent-reference advantage vanishes or reverses after balancing all3roles: originalfixed-A result doesnot establish generic harmful membership", "Frozen pseudo-role rows produce a nonzero primary contrast: implementation or normalization is confounded", "Results require changing lambda, scale or selecting a reference pool: no evidence for the registered effect", "A useful extra-label contrast alone doesnot demonstrate a feasible5shot intervention or semantic mechanism"]
+  },
+  "neural_fits": {
+    "A": "Reuse archived100step A0 state and all A/B/C/query features with exact original parameter hashes",
+    "B_and_C": "Reproduce original B0 and C0100step joint CoOp+both-encoder LoRA fits for eachtask; same initialization/optimizer seeds,145adaptive tensors and settings as original support_seed condition. No new hyperparameters or checkpoints selected.",
+    "expected_new_fits": 16,
+    "smoke": "First CropDiseases episode0 B0 full100step fit, verify exact archived trained-parameter hash and native predictions before expanding; reuse this completed fit in the full design",
+    "hash_failure": "Preserve failure and resource use; treat mismatched archived parameter hashes as a technical provenance issue, not a scientific negative; do not loosen checks automatically"
+  },
+  "features": "Final image_encoder512D output, float32 unit normalization, source batch10. Source initial state common across A/B/C. Query labels never enter a forward pass or training.",
+  "ridge": {
+    "lambda": 1,
+    "targets": "Balanced onehot minus fixeduniform.2",
+    "mean": "Each reference head's own25featuremean",
+    "primary_scale": "One scalar RMS computed from initial frozen features of all75support images, before role-specific encoder fitting; hold this scalar fixed across all encoder/reference cells in the task",
+    "scale_control": "One pooled75-support RMS perencoder state, heldfixed across its3reference heads. Frozen pseudo-role rows are still identical. Never choose a scale based on outcomes.",
+    "no_query_statistics": true
+  },
+  "primary_estimand": "For75query correct counts M[p,r], delta_pp=100/75*(sum(p!=r)M[p,r]/6-sum(p==r)M[p,r]/3). Everyencoder and everyreference has netzero contrast weight; additive row/column quality cancels exactly. A role-dependent interaction can remain and is the object of study, not unique semantic causality.",
+  "frozen_control": "Repeat the3pseudo encoder rows with the identical frozen map and common scale. Eachcolumn is repeated unchanged, so primary contrast is exactlyzero for any reference-pool quality. Verify algebraically and numerically.",
+  "additional_controls": ["Perencoder own-versus-mean-independent reference accuracy; no besthead oracle", "Native predictions from all3original fits remain separate baselines", "Original fixed14 cases descriptive only; no conditioned contrast interpreted as a population effect", "Geometry by encoder-training pool and reference pool; do not equate contraction with harmfulness", "Independent primal-SVD reconstruction of every readout and exactcontrast"],
+  "extra_label_scope": "Diagonal cells use25encoder/reference labels. Offdiagonal cells use50 distinct labeled images, and the full design exposes75support labels. This is not an achievable5shot method, an ensemble, or evidence that support-only selection is solved.",
+  "statistics": "Exact per-task and per-domain contrasts on8developmenttasks; two tasks/domain. No population/equivalence conclusion or broad idea rejection. Any later confirmation must freeze the mechanism and audit prior image/outcome exposure.",
+  "continuation_scope": "A consistent practically useful role-specific effect may justify a separate within5shot feasibility plan. Mixed or imprecise effects leave the mechanism uncertain; do not automatically add a cross-fitting module, reweighting, relation penalty or larger sweep.",
+  "budget": {"GPU_count": 1, "GPU_total_wall_seconds_including_smoke_and_failures": 900, "GPU_memory_GiB": 5, "minimum_free_GiB_after_context": 5.5, "batch_size": 10, "CPU_threads": 2, "CPU_prepare_seconds": 120, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 120, "model_downloads": 0, "new_neural_fits_maximum": 16},
+  "GPU": "5 selected from current available-memory inspection; recheck before launch, do not automatically relax limits",
+  "query_label_fitting": false,
+  "target_unlabeled_query_adaptation": false,
+  "novelty_guard": "Independent classifier retraining, train/heldout neural-collapse differences and row/column balanced contrasts are prior art. The point is to test a concrete failure mechanism before a method; a positive diagnostic is not publication novelty. TMLR2026 LLR findings require composition controls, and CROIS already covers independent splits."
+}

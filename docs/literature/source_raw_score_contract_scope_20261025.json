@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Resolve the precise output/CE/KD contract before interpreting the completed relation-preserving control or selecting another fit.",
+  "primary_sources": [
+    {
+      "title": "Logit Standardization in Knowledge Distillation",
+      "venue": "CVPR 2024; historical direct-overlap reference",
+      "paper": "https://arxiv.org/html/2403.01427",
+      "official": "https://openaccess.thecvf.com/content/CVPR2024/html/Sun_Logit_Standardization_in_Knowledge_Distillation_CVPR_2024_paper.html",
+      "reading": "Focused reread of 4.2-4.3, Eqs. 9-12 and Algorithms 1-2; earlier reading retained. Not a new paper count.",
+      "author_code": "https://github.com/sunshangquan/logit-standardization-KD/blob/master/mdistiller/distillers/KD.py",
+      "author_code_git_blob_sha": "0cf0578418239b9f2e4ce433fa7c795c4eea2d60",
+      "code_inspected": "normalize, kd_loss, and KD.forward_train in the returned author file. Hard CE uses the original student logits; optional standardization is applied inside the KD branch to teacher and student. The implementation uses torch.std with its default correction, while paper Algorithm 1 displays a population variance.",
+      "scope_correction": "Our norm-4 source CE+KL pipeline applied the same centered/unit output to both terms. It is not a faithful reproduction of their two-branch objective. Standardization is established prior art; its published benefits do not validate a repaired probability target outside our student family."
+    },
+    {
+      "title": "NormKD: Normalized Logits for Knowledge Distillation",
+      "primary": "https://arxiv.org/html/2308.00520v1",
+      "version": "2023-08-01 preprint; historical precedent, not a new 2026 paper",
+      "reading": "Focused methods 3.1-3.3, Eqs. 1-7 and Algorithm 1; not full experiments/code reproduction.",
+      "coverage": "Normalize teacher/student logits by their own per-example standard deviation and a common base temperature. Compensate KL with the teacher temperature squared; hard CE uses temperature 1.",
+      "boundary": "Re-standardizing a repaired teacher vector changes the matched true-class probability and conditional guidance. Copying its sample weights would also change our natural-weight control. It is not a drop-in resolution of the already fixed experiment. This paper differs from NKD (2303.13005)."
+    },
+    {
+      "title": "Rethinking the Dark Knowledge and Kullback-Leibler Divergence Loss in Knowledge Distillation Under Capacity Mismatching",
+      "venue": "AAAI 2026",
+      "primary": "https://ojs.aaai.org/index.php/AAAI/article/download/39878/43839",
+      "reading": "Previously read methods and pair-difference cosine loss in student_proposed_comparison_20261022.json. Current publisher refresh failed; no new full reading claimed.",
+      "boundary": "Centered logit direction/pairwise comparison losses are direct prior art. Replacing full conditional probabilities with ranks or direction would weaken the hypothesis, so it is not silently substituted here."
+    },
+    {
+      "title": "Head-Decoupled Logit Distillation Framework for Boosting Logit Transfer Across Tasks",
+      "record": "https://pubmed.ncbi.nlm.nih.gov/42743041/",
+      "DOI": "10.1109/TIP.2026.3731939",
+      "read_scope": "Indexed author abstract only; not a methods reading or novelty clearance. Requested author README path returned 404, which does not establish that the whole repository or code is absent.",
+      "limited_coverage": "The abstract describes dynamic semantic grouping into head/non-head distillation and scale robustness. Technical overlap and limitations require full text before a method claim."
+    }
+  ],
+  "local_baseline_verified": {
+    "path": "clip_baseline/coop_lora_trainer.py",
+    "actual_behavior": "The imported five-shot forward uses scale 4 on normalized image/text feature dot products; one-shot uses 2. It does not fix the norm of each five-class score row. Do not substitute a pretrained scale near 100.",
+    "scope": "Imported CoOp, visual/text LoRA and SDR remain untouched. The diagnosed row-norm constraint belongs to the auxiliary source study."
+  },
+  "new_source_only_evidence": "experiments/results/source_raw_score_contract_20261025.json",
+  "decision": "Keep full probability relations and the existing teacher targets. A common raw-score parameterization can remove the algebraic obstruction without adding a module or weakening the information target. A subsequent comparison still needs matched label-only and teacher-binding controls under that same parameterization.",
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

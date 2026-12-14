@@ -1,0 +1,43 @@
+{
+  "name": "support_variation_risk_accounting",
+  "parent_run": "experiments/runs/20261025T040249_017306Z_source_independent_support_control",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "temperature_probe": "The existing common 8*raw-ridge score probe, frozen before these outcomes. It is not normalized-label training probability calibration.",
+  "gain": 8,
+  "primary": "independent_crossed_minus_matched/classification_variation_cost_pp",
+  "contrasts": {
+    "independent_crossed_minus_matched": ["raw_ce_kd_independent_crossed", "raw_ce_kd_independent_matched"],
+    "disjoint_crossed_minus_matched": ["raw_ce_kd_support_crossed", "raw_ce_kd_support_matched"],
+    "independent_crossed_minus_labels": ["raw_ce_kd_independent_crossed", "ce_independent_labels"]
+  },
+  "four_part_card": {
+    "specific_failure": "Independent matched KD acquires more teacher/support response yet has lower new-image accuracy than crossed KD. Teacher-response fidelity alone cannot explain useful classification.",
+    "competing_mechanisms": [
+      "Crossed training primarily reduces adverse support-dependent classification variation, while retaining a similar mean judgment.",
+      "Crossed training changes mean class evidence; reduced teacher covariance is an accompanying effect rather than an explanation through output stability.",
+      "Differences in confidence/score scale affect NLL or Brier variation without explaining classification. Ordinary regularization and finite training realization remain alternatives."
+    ],
+    "targeted_diagnostic": "Use only the already frozen A/C probability outputs to exactly separate mean-prediction risk from variation cost in NLL, Brier and zero-one accuracy. No new predictor, fitting or selected coefficient.",
+    "falsifiers_and_limits": [
+      "A nonnegative crossed-minus-matched classification-variation-cost difference contradicts a reduction in this measured variation cost as the accounting source of the average A/C accuracy gain. A wide interval is uncertainty, not equivalence or a broad rejection.",
+      "If mean-prediction accuracy changes explain the average A/C gain while variation cost is unchanged or increases, prioritize a mean-function explanation rather than claiming that output stability causes the gain.",
+      "NLL and Brier variation are always nonnegative under their exact identities; zero-one variation cost need not be. Agreement is not correctness.",
+      "This is retrospective output accounting on exposed development images. An exact identity does not identify a causal training mediator, useful semantic rule or teacher-unique knowledge.",
+      "The probability mean uses both existing support inventories and is a diagnostic counterfactual, not an allowed five-shot deployment improvement. The average A/C accuracy is not the original A-only primary endpoint.",
+      "All probabilities use the same registered raw8 probe. Normalized-label results are secondary and do not measure its actual normalized4 training loss or compare calibration under identical objectives.",
+      "No new raw images, target queries, source-test labels, teacher forwards, training fits, hyperparameter choices or target adaptation. No automatic follow-up experiment."
+    ]
+  },
+  "analysis": {
+    "validation": "The same 192 uniform focal contexts, 3584 unique source-validation images reused 12 times, 43008 allocations. Not fresh confirmation.",
+    "bootstrap": "Reuse the frozen 4000 class-stratified unique-image draws. One descriptive 95% conditional interval per each of the ten metrics and three fixed contrasts. Only the predeclared classification-variation-cost contrast is primary for this exploratory accounting.",
+    "source": "The existing 512 source contexts and 12800 queries are descriptive only.",
+    "identities": [
+      "mean_S[-log p_S(y)] = -log(mean_S p_S(y)) + Jensen_gap",
+      "mean_S ||p_S-e_y||^2 = ||mean_S p_S-e_y||^2 + ||p_A-p_C||^2/4",
+      "mean_S accuracy(p_S) = accuracy(mean_S p_S) - classification_variation_cost"
+    ]
+  },
+  "budget": {"CPU_compute_seconds": 120, "CPU_audit_seconds": 120, "CPU_threads": 2, "host_RSS_GiB": 2, "GPU_seconds": 0, "new_fits": 0},
+  "literature": "docs/literature/support_variation_risk_accounting_scope_20261025.json"
+}

@@ -1,0 +1,18 @@
+{
+  "study": "How unusual is the fixed teacher-component U40/E35 gap under the registered random split?",
+  "date": "2026-10-22",
+  "source_run": "experiments/runs/20261021T155434_914265Z_response_component_utility",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "timing": "Post-outcome scope diagnosis. ObservedU/Egaps alreadyknown;registered before new reference simulations. Not independentconfirmation.",
+  "four_part_card": {
+    "failure": "On the fixed16tasks,the exactchange component hasfull-minus-retained utility+1pp onE35but-0.5625pp onU40. This could be a realizedfinite allocation difference,not a structuralcoverage mechanism.",
+    "competing_predictions": "If the observedgap isordinary under uniform random35/40partitions,the single split doesnotmotivate a coverage mechanism. If it isunusual overall butordinary conditional on the observedclasscounts,classcomposition canaccount for its location. If stillunusual conditional oncounts,this indicates an unusual within-class allocation under this reference,not an identified semantic or training mechanism.",
+    "targeted_diagnostic": "Freeze all teacher/native predictions and labels. For each of16tasks,reassign35of75queryidentities to E and40toU,independently. Evaluate the difference betweenmean E andmean U of per-image expectedactualteacher correctness contrasts. Secondary reference preserves exact observedper-class Ecounts. Never refit a model orchoosea split fortraining.",
+    "falsifiers": "A central observedgap restricts the claim that its size requires special missingcoverage. A conditional class-count reference centerednear the observedgap restricts a within-class account. Tail location alone cannot validate structuralshift or reject the response-transfer idea. None of these tests measures an image's trainingvalue."
+  },
+  "contrasts": ["full_minus_retained", "change_minus_native", "full_minus_native"],
+  "statistics": {"seed": 84573, "draws": 50000, "batch_size": 2500, "references": ["uniform35of75", "fixed_observed_class_counts"], "macro": "equal4domains;4episodes/domain;5teacher correctness indicators averaged within image", "reported": "Observed EminusUgap,analyticreference expectation/variance,MonteCarlocentral95%range,andtwo-sidedtailfractionwithplus-onecorrection. No confirmatoryp-value or new effectCI. Allthreecontrasts andbothreferencesreported.", "moment_audit_relative_variance_tolerance": 0.05, "moment_audit_mean_SE_tolerance": 5.0},
+  "budget": {"GPU_seconds": 0, "new_fits": 0, "CPU_threads": 2, "CPU_prepare_seconds": 60, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 120, "host_memory_GiB": 2},
+  "limits": ["Post-selection descriptive reference onolddevelopment tasks;not fresh statisticalconfirmation.", "Teacher predictions remainfixed when assignments change;learnedstudentpredictions cannot be reassigned as iftrained onthose alternatives.", "Conditional class counts use querytruthonlyforretrospective reference;no labels entertraining,targetgeneration,actualpartition choice ormethodselection.", "A prediction contribution isnot the causalvalueoftraining ona sample.", "No newclasssemantic,physicalcausal,patient-level orneurallyattainable interventionclaim.", "ImportedCoOp+LoRA+SDR baseline,active comparisons SDRoff."],
+  "new_method_claim": false
+}

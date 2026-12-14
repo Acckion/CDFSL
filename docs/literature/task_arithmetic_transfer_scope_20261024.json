@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-24",
+  "title": "Distilling Linearized Behavior into Non-linear Fine-Tuning for Effective Task Arithmetic",
+  "authors": ["Thomas Sommariva", "Francesca Morandi", "Simone Calderara", "Angelo Porrello"],
+  "venue": "ICML2026,officialPMLR306verified",
+  "primary": "https://proceedings.mlr.press/v306/sommariva26a.html",
+  "pdf_sha256": "dfd8956f10f1092626a898f44893a50e221099ed23bfae0b157b3bc496a8b94c",
+  "read_scope": "Main sections1-6,Definitions2.1/equations1-9,Tables1-4,Figures2-10;AppendicesA-C,Algorithm1,Table5costs/Table6reference-data ablation. Remaining appendixD and implementation not audited.",
+  "actual_method": "DELTA jointly trains a linearized teacher and nonlinear student from one pretrained initialization,using CE,EK-FAC drift regularization and feature distillation along alpha in[0.5,1]. A large reference corpus supplies curvature. Ablations associate curvature with outside-task stability and distillation with linearized responses;LoRA students are also evaluated.",
+  "relevant_distinction": "Its support localization means localization to a task's input distribution,not matching a few-shot support set. It composes independently trained task vectors;our source and target stages are sequential and begin at different encoder states.",
+  "transferable_diagnostic": "Separate whether an acquired source state is useful from whether its learned episode adaptation bundle remains compatible. Cross frozen source states with archived adaptation bundles before proposing a regularizer.",
+  "limits": [
+    "Activation similarity and parameter linearity are not interchangeable general guarantees.",
+    "Freezing outside-source behavior could suppress desired cross-domain transfer;the DELTA loss isnot automatically suitable here.",
+    "The paper doesnot prove our failure mechanism. A crossed-bundle result would be a finite checkpoint intervention,not proof of gradient conflict or a novel merging method."
+  ],
+  "new_training_selected": false,
+  "new_method_claim": false
+}

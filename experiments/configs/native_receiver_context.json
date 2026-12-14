@@ -1,0 +1,29 @@
+{
+  "study": "honest_receiver_context_in_a_fixed_conditional_risk_control",
+  "date": "2026-10-23",
+  "source_run": "experiments/runs/20261022T211344_795960Z_source_population_coupling",
+  "factorial_run": "experiments/runs/20261022T205619_412722Z_source_shot_factorial",
+  "target_transfer_run": "experiments/runs/20261022T211907_145961Z_source_population_target_transfer",
+  "target_cache_run": "experiments/runs/20261022T203124_912218Z_source_context_value",
+  "observability_run": "experiments/runs/20261022T195436_687513Z_support_value_observability",
+  "native_fold_run": "experiments/runs/20261016T123409_403476Z_frozen_evidence_audit",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episodes_per_dataset": [0, 1],
+  "literature": "docs/literature/native_receiver_context_20261023.json",
+  "four_part_card": {
+    "failure": "Complete-population source crossing improves source T1R4 selection but transfers poorly to frozen and joint target receivers. Existing 13 risk inputs contain teacher competence but no explicit honest receiver competence. Frozen-support proxy accuracy is not the actual adapted receiver's held-out accuracy.",
+    "mechanisms": "Missing receiver-state information may cause the same teacher profile to be interpreted as useful independently of receiver competence. Alternatively domain/candidate/readout shift or noisy 25-item profiles dominate, so adding honest receiver competence will not recover useful decisions. Existing evidence does not identify one unique cause.",
+    "targeted_modification": "Append exactly one scalar: honest receiver-family OOF accuracy. Fit only two known RCC logistic heads on the same crossed complete source population, same eligible events, loss masses 82/65, shared old 13-feature normalization and L2 penalty. Freeze the model, then compare actual receiver, frozen-receiver proxy, and neutral-source-mean context on the same eight cached target tasks. Preserve archived X13 and direct-fusion controls; gain threshold remains zero.",
+    "falsifiers": "No source-validation discrimination beyond archived X13 weakens the sufficiency of this scalar. Target actual-vs-proxy not improving correction/damage tradeoff fails to establish missing receiver context as an actionable repair. Gains due only to accepting fewer changes, a different intercept, or frozen-target effects do not establish joint-state-specific value. Eight reused tasks cannot reject all receiver-aware transfer or confirm a method."
+  },
+  "source_training": "Use archived training X/A/B/Y and weights. Append receiver OOF accuracy stored in training metadata. Additional mean/std uses diagonal C eligible weights; old 13 entries remain bit-exact. X training weights and eligibility unchanged. No source image-readout or neural refits.",
+  "native_validation": "Reuse all forty audited native folds for four domains episode 0/1. Exactly twenty train and five held support images per fold; held labels outside adaptation; verify assignments, score hashes and full J5/native parity. The OOF scalar characterizes a four-shot fitting family, not calibrated five-shot query correctness.",
+  "assessment": "Source all eight mode/state cells, archived class-disjoint validation. Target two receivers x eight old tasks x 75 queries. Freeze all profiles and predictions before truth recount. Report correct/rescue/break/acceptance, task-matched random excess, three-outcome Brier/NLL and r/c coefficients. Also report honest support fusion outcomes without selecting thresholds or task subsets.",
+  "statistics": "Source X14_actual minus X13: fixed 4000 focal-class cluster bootstrap, seed 20261023, all six task repeats. Target X14_actual minus X13 and X14_actual minus X14_frozen: fixed stratified bootstrap of two tasks per domain, 4000 draws. All intervals descriptive because tasks/images were reused.",
+  "budget": {"CPU_wall_seconds": 120, "CPU_audit_seconds": 120, "CPU_threads": 2, "host_memory_MiB": 768, "GPU_seconds": 0, "new_risk_heads": 2, "new_neural_fits": 0, "new_visual_forwards": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Interpret the realizedU40/E35teacher-component utility difference without confusing prediction utility with teaching utility.",
+  "papers": [
+    {
+      "title": "Skill-Aware Data Selection and Fine-Tuning for Data-Efficient Reasoning Distillation",
+      "venue": "ACL2026Short Papers,official proceedings and accepted PDF verified",
+      "url": "https://aclanthology.org/2026.acl-short.49/",
+      "accepted_pdf": "https://aclanthology.org/2026.acl-short.49.pdf",
+      "additional_version": "https://arxiv.org/html/2601.10109v1",
+      "reading_scope": "Accepted PDF introduction,method opening/skill attribution/sampling,limitations6;v1 complete method3steps1-3,setup4.1 andmain factorial table. Not full appendix or code reproduction.",
+      "method": "Existing skill taxonomy,LLM attribution of100Kreference solutions,student per-skill labeled accuracy,inverse-accuracy sampling,andexplicit skill-chain prefixes during SFT.",
+      "transferable_principle": "Characterize the deficiency being taught before selecting observations;sample count alone does not define useful coverage.",
+      "limits": "Requires a validated skill tree,labeled competence estimates andlarge candidate corpus. The paper acknowledges noisy skill estimates withfew examples. Our medical/remote-sensing images have no equivalent validated skill decomposition. Do not infer a skill taxonomy from arbitrary masks or introduce target-query-label selection. Generic weak-skill sampling is already prior art."
+    },
+    {
+      "title": "What Matters in On-Policy Distillation? A Perspective on Data Efficiency and Data Selection",
+      "status": "arXiv2609.05198v1,4September2026preprint;acceptance unverified",
+      "url": "https://arxiv.org/html/2609.05198v1",
+      "reading_scope": "Preliminaries2,setup3.1,pilot3.2,4.1-4.2length-controlled comparisons,andappendixClimitations/Ddiscussion. Not all benchmarks,examples or code.",
+      "method_and_observation": "Online reverse-KL onstudent-generated prefixes,primarily top16tokens. Small math-prompt sets are repeatedly trained. Some hard prompts withzero final-answer training accuracy still improve other-problem performance;selected length-controlled comparisons reduce the hard/easy performance gap.",
+      "relevance": "An example's final prediction correctness is not its training value. Our fixedteacher/native score contribution likewise is not a measured utility oftraining onthat image.",
+      "limits": "Long language trajectories,token-level information anddynamic rollouts differ fromfive-way image scores. Pairwise length controls do not establish a universal unique cause. No hard-example sampler,longer training or teacher-error gate is adopted."
+    }
+  ],
+  "own_check": "Conditional finite-population repartition reference forfixedteacher-component correctness differences. Existingstudenttraining isnever rerun or reassigned. A second reference preserves the observed per-class U/Ecounts,usingquerylabels solelyforretrospective evaluation.",
+  "inference_boundary": "The observedgap andthe16tasks were alreadyexamined. Reference tail fractions are post-selection descriptive coordinates,not fresh confirmatoryp-values. Unexpectedallocationdoesnotprove structuraldomainshift,samplingbias or a neural-training cause. No new observation sampler or method follows automatically."
+}

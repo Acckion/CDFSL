@@ -1,0 +1,21 @@
+{
+  "study":"fixed_source_task_crossed_teacher_receiver_support_size_diagnostic",
+  "date":"2026-10-23",
+  "parent_result":"experiments/results/source_teacher_state_coverage_20261023.json",
+  "context_result":"experiments/results/source_context_value_20261023.json",
+  "literature":"docs/literature/source_shot_factorial_20261023.json",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "four_part_card":{
+    "failure":"The fixedsourceU_classcalibrator usesnegativeoverallteachercompetencecoefficients inboth r/c;lowmedicalprofilevaluescaninduceoverconfidence. Finitecoefficientdependenceisverified,butthecauseofthesourcerelationisunidentified.",
+    "mechanisms":["Task/classdifficulty jointlyreduces teacher andreceiver ability,whilecreatingmoreteacheropportunities;thiscanmakeanabsolutecompetenceproxy misleading.","Changingteacherreferenceamountwithreceiverfixedmayalso changevalueinthenegativedirection;theproxyinterpretationcouldbeinsufficient.","Apparentconditionalrate differencesmaycomefromdifferentcandidate-change populations.","Supportprofile maynottracktheactualqueryaccuracy ofthisheadfamily;measurementmismatch remains."],
+    "targeted_diagnostic":"Within all224existing sourcepairedtasks andbothclassmodes,holdoriginalS25/Q25/imagesfixed. For eachbalancedheldfold,fitT1/R1 ononeimageperclass fromslot(fold+1)%5;reuseT4/R4trainedonallother4/class. Cross2x2teacher/receiverfitswithinthatfold. Assessaveragesofindividualheadclassifications,notensemblepredictions. No newriskmodel,studenttraining,queryfittingor targetevaluation.",
+    "falsifiers":"Ifsupport-countconditionsdo notmateriallychangequeryability,thestrengthcontrastisweak. Ifteacher/referenceadditiondoesnotincreaseitsfixed-receiverqueryvalue,reviseasimplebeneficial-teacher-strength account. If rate differences vanish onfixedbaselinewrong/common-change querycohorts,do notclaimconditionalabilitymechanism. ThisdiagnosticdoesnotuniquelyidentifywhytheoldRCCcoefficientswerelearned orproveCDFSLKDcausality."
+  },
+  "reference_protocol":"Everyfold holds oneoriginalsupport/class out.1shotindexforeachclass=(fold+1)%5;4shotindicesallslots!=fold,so1shotsetnestedinside4shotset. Sameindexruleforbothencoders. Allqueryimagesexcludedfromfits. Unitfeatures,training-onlycenter/RMS,ridge.8,uniformprior.2,factor4. Both1/4arefinitefunctionconditions,notassumedorderedtrueabilities.",
+  "prediction_protocol":"For eachtask/mode/fold,T andR logits fusedafterclasscenter/L2unitwith equalweight. FourcellsT1R1,T1R4,T4R1,T4R4. Individualfoldpredictionsarerememberedthenaccuraciesaveraged;no5headprobabilitymeanasfactorialoutcome. Independentlyreplayoldfull25Rplusmean5T4 deploymentreference82/241trainand41/78validation changes.",
+  "support_observability":"T1/T4andR1/R4OOFaccuracy usesonlytheexcludingfoldpredictionforeachof25supportimages. Thisprofilesa4shotor1shotfittingprocedure,not a singlefixedheadorjointadaptedmodel. Compareitsfirst-stagechange tomeanheadqueryaccuracy;do notinterpretprofilecorrelationascalibratedutility.",
+  "endpoints":"All25samequeriesacrossallfourcells andfolds:teacheraccuracy,receiveraccuracy,fusionaccuracy,netgain,rescue,break,bothwrong. AtfixedR,compareT1/T4 ontheidenticalbaselinewrongquerysetincludingunchangedpredictions;separatelyrestrictbothteacherconditionstoquerypredictionschangedunderBOTH(T1andT4),thencompareconditionalrescueswiththesameAwrongdenominator. Naivechanged-onlyratesaredescriptiveandmustnotreplacefixedcohortcontrasts.",
+  "statistics":"Bothtrain64classes128tasksandvalidation16classes96tasks;bothuniform/similarmodes. All5folds retained.4000descriptivefocal-classclusterbootstrapdraws,seed20261023,retainallrepeatstogether. Teacher/reference-size contrasts,receiver-sizecontrasts,and2x2interactiononallquerynetgain;alsofocal5queryuniform/similarcontrastwithsameimages. Repeatedsourceimages/competitorclasseslimitindependence. No targetqueryoutcomesread.",
+  "budget":{"CPU_wall_seconds":120,"CPU_audit_seconds":120,"CPU_threads":2,"host_memory_MiB":512,"GPU_seconds":0,"new_teacher_ridge_heads":2240,"new_receiver_ridge_heads":2240,"main_real_SVD_smoke_checks":2,"audit_SVD_head_checks":160,"new_risk_fits":0,"new_neural_fits":0,"new_visual_forwards":0},
+  "query_label_tuning":false,"target_query_outcomes_read":false,"target_unlabeled_adaptation":false,"new_method_claim":false,"goal_complete":false
+}

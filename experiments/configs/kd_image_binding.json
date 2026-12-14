@@ -1,0 +1,80 @@
+{
+  "study": "Does individual support-image to soft-target binding help finite KD?",
+  "date": "2026-10-20",
+  "raw_run": "experiments/runs/20261020T044707_323698Z_kd_normalization_intervention",
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "score_run": "experiments/runs/20261020T060243_283739Z_kd_error_overlap",
+  "prior_resource_attempt": "experiments/runs/20261020T092019_255627Z_kd_image_binding",
+  "infrastructure": "Saved-tensor hooks offload only contiguous FP32 tensors >=32MiB,using pinned CPU empty_strided with exact original shape,stride,dtype. Allother tensors retain original GPUstorage/layout. This targets large attention maps; no mathematical model,optimizer,batch or precision change. The unrestricted builtinCPUoffload failed bitexact100stepreplay; those attempts remain technical failures and supply no classification evidence. Require strict100stepreplays before formal fits.",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "conditions": [
+    "RAW_rowshuffle"
+  ],
+  "data_role": "Same72developmenttasks,episode2-19/domain,unchanged25support/75query. Repeatedly inspected outcomes,not independent confirmation. No target query labels for training or selection.",
+  "four_part_question": {
+    "specific_failure_condition": "Onthese72developmenttasks external Qwen inference evidence helps native classification, but the fixed support-only softCE student doesnot establish a standalone improvement. Native+RAWstudent also has an uncertain advantage over ordinary two-seed adaptation. Better output agreement doesnot establish decision-relevant transfer.",
+    "competing_mechanisms": "Himage: assigning the teacher response to its original image provides useful transferable information beyond class-conditioned soft-target statistics. Hclass: that assignment is practically unnecessary at this fixed sample size/interface/training budget; class-conditioned supervision and its distribution can account for performance. Hharm: original assignment is harmful under this interface. These are operational alternatives,not an exhaustive theory of all distillation.",
+    "targeted_intervention": "Only permute the entire RAW target rows among the5support images of the same GTclass. Draw one fixed uniform permutation from all120 possibilities per class; allow fixed points. Preserve the per-class multiset of teacher distributions and all student inputs,labels,initialization,seeds,steps,loss precision,optimizers and inference. Train one new student/task. Primary comparisons use archived RAW_full and fixed native+student composition. No new learner or loss.",
+    "overturning_results": "A positive full-minus-shuffle effect with adequate precision supports useful original binding for this interface; a negative effect supports harmful binding and contradicts that particular usefulness hypothesis. A95% equivalence interval entirely inside[-.5,.5]pp supports practical similarity for this fixed control,not general impossibility. An interval spanning meaningful gains and harms is inconclusive. Divergent native versus combined outcomes require distinguishing acquisition and preservation. No automatic broad keep/kill decision or control promotion."
+  },
+  "permutation_seed": 84111,
+  "permutation": "Per task RNG SeedSequence([84111, uint64 little-endian first8bytes SHA256(task_id)]); call permutation(5) sequentially for GTclasses0..4. No resampling to force movement. No derangement restriction: all44derangements would reverse the mean within-class residual by-1/4. Report unchanged rows. Draw is fixed throughout100steps.",
+  "preserved": "Exact per-class multiset of full targets; class mean,covariance,entropy/GTconfidence distributions,teacher proper-score sums,allcandidate probability totals and within-class target-Gram up to simultaneous row/column relabeling. Class-summed softCE logit gradients at a fixed student state are preserved. Expected target under all120permutations is the classmean.",
+  "limits": [
+    "Per-image teacher confidence moves with the entire target; this is not a selective intervention on conditional non-target identities.",
+    "The teacher targets depend on the whole support set through balanced cross-fitting. Reassignment doesnot make targets statistically independent of recipient images and isnot an exact conditional randomization test.",
+    "Class-summed output gradients are not parameter gradients: image-dependent Jacobians change the parameter update. Useful information can act through training dynamics; do not oppose these as exclusive explanations.",
+    "One fixed random reassignment per task doesnot characterize all permutation draws. Identity rows are allowed and reported rather than excluded posthoc.",
+    "The intervention is a known diagnostic inspired by ICLR2026,not a novel method. Class-level or prototype supervision is prior art.",
+    "No teacher at query inference; no additional unlabeled images or augmentation. Existing dense-kernel shuffled-interface pilot is a different intervention and remains recorded."
+  ],
+  "baseline": "Preserved imported code includesCoOp,LoRA,SDR. Activejoint:4sharedCoOptokens,bothencoders12layerqkvLoRA,r16,alpha8/sqrt(r),dropout.25,224px,logitscale4,SDRoff,100steps. CoOpSGD.002,momentum.9,wd.0005;LoRAAdamW.0002,defaultbetas,wd.01. Exact existing0.5FP16hardCE+0.5FP32softCE helper. Resetall145adaptive tensors perfit.",
+  "combination": "Classcenter each logitvector,dividebypositiveL2norm,fixed.5/.5 arithmetic mean with originalnative model. Two-CLIP inference,not single-model compression. No coefficient search.",
+  "statistics": {
+    "bootstrap_samples": 8000,
+    "seed": 84112,
+    "primary": [
+      [
+        "RAW_full",
+        "RAW_rowshuffle"
+      ],
+      [
+        "J_plus_RAW_full",
+        "J_plus_RAW_rowshuffle"
+      ]
+    ],
+    "interval_level": 0.975,
+    "equivalence_interval_level": 0.95,
+    "equivalence_margin_pp": 0.5,
+    "method": "Paired18episodebootstrap within each dataset,equal4domainmacro. Two97.5%primaryintervals,nominalfamily95;95%equivalenceintervals with fixed.5ppmargin. Domain and native/flat comparisons descriptive95. Adaptive development reuse not corrected. Open new query accuracy only after all72formal fits complete."
+  },
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_count": 1,
+    "GPU_total_seconds_including_smoke": 3712.443149368046,
+    "GPU_total_seconds_all_attempts": 3900,
+    "GPU_memory_GiB": 3,
+    "minimum_free_GiB": 3.1,
+    "CUDA_allocator": "expandable_segments:True; allocation policy only. No model/training mathematical change; require original100step replay parity before formal fits.",
+    "CPU_threads": 2,
+    "CPU_prepare_max_seconds": 300,
+    "CPU_summary_max_seconds": 120,
+    "CPU_preflight_max_seconds": 180,
+    "CPU_audit_max_seconds": 300,
+    "CPU_total_seconds": 900,
+    "formal_fits": 72,
+    "smoke_fits": 2,
+    "smoke_steps": 4,
+    "replay_fits": 2,
+    "new_encoder_models": 0
+  },
+  "audit": "BeforeGPU: rawimagehash/PILdecode,sameepisodes,exacttarget-row reassignment,classdistribution invariants,all120expectations and independent softCE toygradient. Two4stepsmokes and two100stepNORM_full historical replays before formal. Afterward independently replay target mapping,allloss traces,optimizer stepcounts,145adaptive states and scalar scorecomposition/statistics. No second full72model neural reproduction.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false
+}

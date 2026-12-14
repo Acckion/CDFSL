@@ -1,0 +1,24 @@
+{
+  "study": "Missing independent-seed joint-baseline ensemble control",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "score_run": "experiments/runs/20261020T060243_283739Z_kd_error_overlap",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "Same72reuseddevelopment tasks,episode2-19,18/domain;unchanged25support/75query. Newseed outcomes are new measurements onknown data,not independent confirmation.",
+  "four_part_question": {
+    "specific_failure_condition": "The fixed native+RAWstudent mixture gives+.8889pp over one native model,but it doubles adaptedfunction/inference capacity. Matched full/flat controls do not yet isolate a teacher-specific gain. Ordinary independent-seed joint adaptation is a missing necessary control.",
+    "competing_mechanisms": "Teacher-induced complementary decisions versus generic diversity from two adaptations. Hold support/query,pretrainedweights,architecture,hyperparameters,steps,preprocessing and fixed scorecombination constant.",
+    "targeted_control": "Train one additional native jointCoOp+bothencoderLoRA model per task with initialization_seed and optimizer_seed each shifted by104729;allotheroptions identical,SDRoff. Combine original/native and newseed scores with the exactsamecenteredL2normed.5/.5rule. No newmethod,distillationobjective orseed search.",
+    "falsifiers": "A teacher-mixture advantage above+.5pp at adequate precision supports continuing beyond ordinaryensemblediversity. A90%equivalenceinterval fullyinside[-.5,.5]pp supports practicalsimilarity onthese developmenttasks. Overlap withzero andmeaningful effects is inconclusive. One fixednewseed doesnotrepresentallseedensembles;failureofuniqueadvantage doesnotrejectallKD orsupportcomparison."
+  },
+  "baseline": "Exact preserved imported baseline includesCoOp,LoRA,SDR. Activejoint uses4sharedCoOptokens;bothencoders12layerqkvLoRA,r16,alpha8/sqrt(r),dropout.25,224px,logitscale4,SDRoff;100full-supportsteps. OriginalhardCEonFP16logits;CoOpSGD.002,momentum.9,wd.0005;LoRAAdamW.0002,defaultbetas,wd.01. Noaugmentationorquerytraining.",
+  "seed_shift": 104729,
+  "combination": "Classcenter each5logitvector,dividebypositiveL2norm,arithmeticmean.5each. No weightselection. CompareJ+RAW_full,J+RAW_flat,J+NORM_full,J+NORM_flat,J+NORM_permuted,J+CLIP_KD as archivedcontrols.",
+  "statistics": {"bootstrap_samples": 8000, "seed": 84097, "primary": [["J_plus_RAW_full", "J_plus_new_seed"], ["J_plus_new_seed", "native"]], "interval_level": 0.975, "method": "TwoBonferroni97.5%paired episodebootstrapintervals,nominalfamily95;18episodesindependentlyresampled/domain,equalmacro. Secondary95andpredeclaredteacher-versus-seed90%equivalenceinterval. Developmentreuseuncorrected.", "equivalence_margin_pp": 0.5, "decision": "No broadautomatickeep/killgate,no seed/control promotion."},
+  "conditions": ["native", "new_seed", "J_plus_new_seed", "J_plus_RAW_full", "J_plus_RAW_flat", "J_plus_NORM_full", "J_plus_NORM_flat", "J_plus_NORM_permuted", "J_plus_CLIP_KD"],
+  "budget": {"physical_GPU": 5, "GPU_count": 1, "GPU_total_seconds_including_smoke_replay_full": 2700, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "CPU_prepare_seconds": 300, "CPU_summary_seconds": 120, "CPU_audit_seconds": 300, "CPU_total_seconds": 720, "formal_fits": 72, "smoke_fits": 8, "smoke_steps": 4, "original100step_replays": 2, "downloads": 0},
+  "smoke_and_audit": "Imagehash/PILdecodeverificationbeforeGPU;CropDiseasesep02andChestXep02 original4steptrace-versus-stock exactparity,newseed4steprepeatparity;original100stepadapter/outputreplays;all72newseedrecords,145adaptive states,144LoRAoptimizerstepcounters,finitehardCEtraces andseedorders;independent scalarfusions/counts/statistics. No fullsecondneuralreplicationof72newseedmodels.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false
+}

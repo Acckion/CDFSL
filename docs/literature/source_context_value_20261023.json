@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn": "progress: actualQwen coverage on224existing pairedsource tasks measured and audited;448functions,96oldarrays andPage259 verified. No live job.",
+  "primary_reading": [
+    {"title":"Racer: Role-Aligned Competence Estimation for Human-AI Routing","primary":"https://arxiv.org/html/2609.21953","status":"September2026work-in-progress preprint,acceptanceunverified","new_scope":"3.8,AppendixBfull,andG.1full;earlier2.1-3.7 reading reused.","relevance":"Class competence versus query-dependent role competence already distinguished. Its contexts exclude queries;expert behavior observations are not automatically equivalent to honest validation of an expert fitted on that context. Racer-C updates both posterior and comparison consistently;it is not an example of ignoring context shift.","transfer_boundary":"We use small predefined support summaries in a known reference-risk control,not Racer architecture/reproduction. Shared neural encoder,contextposterior extension andreportedbudgetcurvesare not being implemented."},
+    {"title":"Consistent Learning-to-Defer with Expert-Conditional Advice","primary":"https://arxiv.org/html/2603.14324v6","status":"October2026preprint,acceptanceunverified","new_scope":"4.3.1-4.3.2andD.1 rechecked;prior3/4.1-4.3.4 reading reused.","relevance":"Knownconditional-risk factorization requires no independenterrors. DistinctA/B permits three outcomes(rescue,break,bothwrong);proper probability assessment must include all three. The observedqueryexpert here is already paid for,unlike policybeforeacquisition."}
+  ],
+  "same_chain": "Directly intervene on the measured source-state and support-observability gaps while preserving the original teacher/receiver/action. No newKDloss,teacher architecture orstudent training.",
+  "novelty_boundary": "Hard-task sampling,expertcontext estimation,role-conditioned competence and reference-risk learning are priorart. Factorial diagnostic arms are not independent researchroutes or newmethod claims.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

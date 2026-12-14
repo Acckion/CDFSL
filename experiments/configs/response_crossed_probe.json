@@ -1,0 +1,66 @@
+{
+  "study": "Fixed-state crossed image and mask-template extension diagnostic",
+  "date": "2026-10-22",
+  "parent": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+  "teacher_parent": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "proposal": "experiments/configs/response_crossed_probe_plan.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episodes": [4, 8, 12, 16],
+  "conditions": ["point_only", "real_response", "anchor_only", "real_response_anchor"],
+  "seed": 20261022,
+  "maximum_pairs_per_task": 8,
+  "minimum_pairs_per_task": 4,
+  "selection": "Zip independently SHA256-ordered U40/E35 rows, require novel E four-block sets absent from every S/U own training set; retain first eight energy-eligible pairs. No labels or model outcomes enter eligibility. Preserve all exclusions.",
+  "energy": {
+    "common_fraction": 0.9,
+    "minimum_fraction_of_archived_own_energy": 0.1,
+    "raw_relative_tolerance": 0.00001,
+    "within_recipient_CLIP_relative_tolerance": 0.02,
+    "within_recipient_Qwen_BF16_relative_tolerance": 0.02,
+    "cross_recipient_processed_energy": "Report separately; image effects include remaining between-image processed-energy differences. Only the within-image own-reduced/crossed comparison has the 2% matched processed-energy guarantee.",
+    "fill": "recipient RGB mean, no donor pixels or donor mean",
+    "positions": "four 32x32 blocks for each high and low view on fixed 7x7 grid; unmasked pixels exactly unchanged",
+    "calibration": "No iterative precision-specific adjustment: raw common energy fixed analytically; exclude if actual processed within-recipient matching fails."
+  },
+  "forward_replay": {
+    "teacher": "All 100 original and 200 own-mask feature vectors per task, source five-image batching, exact FP32-feature equality, unchanged BF16 unquantized visual branch within full NF4 teacher",
+    "CLIP": "All 100 original and 200 own-mask logits per state/task, original ten-image batching, exact equality",
+    "new_teacher_batch_size": 5,
+    "new_CLIP_batch_size": 10,
+    "partial_batch": "Pad to original batch size by repeating the final view, then discard padding"
+  },
+  "analysis": {
+    "primary": "Within each split/condition: fixed decoded-rule trace correlation to actual mean-probability teacher target; real_response minus point_only and real_response_anchor minus anchor_only. Compare original own, reduced own, and crossed masks on exactly the same recipients.",
+    "secondary": "Teacher and student image/template/interaction response components for matched 2x2 pairs; operational decomposition only. Classification after outputs frozen; fixed half native-context fusion, no per-domain tuning.",
+    "falsifiers": [
+      "Failure of exact replay or collapsed teacher response is a technical/manipulation failure, not evidence against the mechanism.",
+      "If training-image correlation gain remains under crossed masks but E is weak, mask-template extension is not the main explanation.",
+      "If reduced-own gain already falls, crossing cannot isolate position sensitivity without accounting for the severity effect.",
+      "Additional loss under crossing relative to reduced-own supports position sensitivity, not by itself an artifact shortcut.",
+      "No practically important extension gap is established by an imprecise interval alone."
+    ],
+    "practical_correlation_difference": 0.1,
+    "precision": "Per-task paired effects, per-domain means and descriptive 95% task bootstrap; all episodes remain reused development data. No broad rejection based on eight image pairs.",
+    "bootstrap_seed": 20261022,
+    "bootstrap_draws": 8000
+  },
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_seconds_including_load_smoke_all_attempts": 1800,
+    "allocator_GiB": 3,
+    "physical_process_GiB_ceiling": 5,
+    "CPU_prepare_seconds": 600,
+    "CPU_threads": 2,
+    "host_memory_GiB": 8,
+    "automatic_extension": false
+  },
+  "new_training": 0,
+  "teacher_and_preflight_python": "/home2/fbohan/CDFSL/.conda/envs/20261018T225415_553106Z_multiimage_probe/bin/python",
+  "CLIP_python": "/home2/fbohan/CDFSL/.conda/envs/cdfsl/bin/python",
+  "preflight_attempt_history": [{"run": "experiments/runs/20261022T043019_090136Z_response_crossed_probe", "status": "failed_before_GPU", "reason": "Default CLIP environment lacks transformers; use unchanged previously verified teacher environment. No package installation or precision change."}],
+  "query_labels_for_fit_or_selection": false,
+  "teacher_query_probe_access": true,
+  "equal_cost_inductive_method": false,
+  "confirmation": false,
+  "novel_method_claim": false
+}

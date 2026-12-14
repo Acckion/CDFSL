@@ -1,0 +1,62 @@
+{
+  "study": "Fixed-readout accessibility of the original teacher decision function",
+  "date": "2026-10-22",
+  "parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "CLIP_cache": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic",
+  "CLIP_completed_audit": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "literature": "docs/literature/decision_function_accessibility_20261022.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "question": "Can an explicitly constrained U-trained readout recover the teacher original-image function from existing CLIP representations better than observed finite adaptation?",
+  "failure_condition": "Actual teacher-reference student fits observed U class decisions but image-conditioned class-assignment extension is weaker on E; lower total teacher KL does not ensure useful correction.",
+  "competing_mechanisms": {
+    "accessible_function_not_expressed": "A fixed CLIP-feature readout recovers useful E teacher behavior beyond native-score/constant predictors, despite finite adapter failure. This witnesses accessibility, not a unique optimization cause.",
+    "limited_under_this_probe": "Teacher-feature readout works, CLIP readouts do not; the function is less accessible under this linear/U40 setting, not universally absent.",
+    "probe_incompetence": "The same teacher-feature readout cannot recover its teacher function; negative CLIP conclusions are inconclusive.",
+    "fidelity_without_usefulness": "Teacher behavior is recovered but actual classification/net corrections remain weak. Teacher risk or decision use remains relevant."
+  },
+  "feature_families": ["frozen_CLIP_F", "native_CLIP_F", "native_centered_logits", "teacher_Qwen_V"],
+  "feature_preprocessing": "CLIP F and Qwen V are row-L2 normalized in float64; native logits are class-centered and retain magnitude. Then center each family by its U40 mean and divide by the U40 root mean squared radius. No E-dependent centering or scale.",
+  "readout": {
+    "train_rows": "U40 only; teacher five-function mean probabilities from the exact earlier target, no E fit or true-label fit",
+    "target": "Class-centered log of actual teacher probability mean; not mean teacher logits",
+    "fit": "U target-log mean intercept plus centered linear ridge with dual(phiU phiU^T + .8I), one model per feature family/task",
+    "ridge": 0.8,
+    "ridge_origin": "Fixed value already used for prior source/support readouts; not tuned on current E",
+    "prediction": "softmax of predicted class-centered log scores",
+    "constant": "Arithmetic U teacher-probability mean, the U-KL-optimal constant; also report geometric/log-mean intercept as an implementation context, never select between them"
+  },
+  "metrics": {
+    "primary": "U/E KL(actual teacher || prediction), centered log MSE, teacher top1 agreement; report every family and domain",
+    "class_assignment_rule": "Apply the same fixed h(p)=p-sort_values_by_native_rank(p) to each prediction, constants and actual neural teacher-reference outputs, then compare to h(actual teacher) with mean/variance/covariance and image-centered correlation. E native-rank information is evaluation context; this is NOT the earlier difference-of-two-trained-models metric.",
+    "classification": "After all predictions/fits frozen: original argmax and fixed half native-probability fusion; accuracy/rescue/break counts. Extra U teacher supervision and possibly native-context access, not an original inductive/equal-cost method gain.",
+    "no_model_selection": "No regularizer, feature-family, readout or checkpoint selection by E labels. Report all families, not best domain or best fusion."
+  },
+  "competence": {
+    "per_domain_teacher_function_probe": "Teacher Qwen readout E KL at most half the arithmetic-constant E KL AND E centered-log MSE at most half the U-log-mean constant E MSE; undefined if denominator below1e-12.",
+    "teacher_class_assignment_probe": "Additionally require raw image-centered h correlation >=.7 for negative claims about the class-assignment rule.",
+    "accessibility_clue": "For each CLIP family separately, report whether E teacher-KL is at least20percent below actual neural teacher-reference student, and whether h MSE/correlation improves over the constant and native-score readouts. A clue, not a confirmation or rejection gate."
+  },
+  "controls_and_limits": [
+    "Source CLIP run initially exhausted time, but selected prefix artifacts belong to completed80-task aggregation/audit. Verify completed row hashes and actual native logits bitexact; do not relabel the original execution as successful.",
+    "Reconstruct all400 current original CLIP input tensors with the old imported transform and current view builder; require bitexact equality and unchanged immutable image hashes.",
+    "Reconstruct actual teacher logits from cached teacher V/heads, factor4 and arithmetic probability average; verify against parent targets.",
+    "Verify same40train and35eval indices and no E data in feature/target means or fitting. E features are individually evaluated only.",
+    "Ridge sees U40 teacher targets while the neural learner also has S25 hard/soft constraints and a different loss. A positive readout witness does not isolate optimizer failure or prove equal training objectives.",
+    "Four old development tasks, one episode/domain, no domain-level episode CI or independent confirmation. A failed linear probe is not proof that CLIP lacks the information."
+  ],
+  "falsifiers": [
+    "If teacher-feature competence fails, withdraw any negative CLIP-information attribution under that failed probe.",
+    "If only constants/native-score transformations explain the readout, a claim of unused extra visual class information is unsupported.",
+    "If fidelity improves without useful net correction, do not call it a classification improvement or a qualified new idea.",
+    "A negative linear result only limits this readout/sample protocol; broad route rejection requires stronger evidence and adequate precision."
+  ],
+  "budget": {"CPU_total_seconds": 180, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0},
+  "new_neural_training": 0,
+  "new_teacher_forwards": 0,
+  "target_unlabeled_adaptation": true,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

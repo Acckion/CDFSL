@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Separate frozen-readout sensitivity from recovery of original-class predictability after the existing pixel interventions, without training another CLIP loss.",
+  "papers": [
+    {
+      "title": "Where MLLMs Attend and What They Rely On: Explaining Autoregressive Token Generation",
+      "venue": "CVPR 2026",
+      "url": "https://arxiv.org/html/2509.22496v5",
+      "version": "18 March 2026; first submitted September 2025",
+      "read_scope": "Primary sections 3.1-3.3, appendix algorithm 6 and limitations 8; selected evaluation descriptions. No reproduction.",
+      "method": "EAGLE jointly scores retained-region sufficiency and complement-removal necessity for fixed generated token sequences, using a greedy superpixel ranking. It also studies changes along insertion prefixes.",
+      "scope_limit": "Its sufficiency is relative to model probabilities for the fixed token sequence and context, not an independent guarantee that a region identifies a true image class. The objective is explicitly not guaranteed submodular for MLLMs. Main-text influence score uses excess over a minimum, while appendix pseudocode uses distance below a maximum; we do not import either unverified formula.",
+      "relevance": "Joint insertion/deletion is established attribution prior art. Adding a retained-region metric alone would not establish novel class evidence or solve this transfer problem."
+    },
+    {
+      "title": "Local Feature Selection without Label or Feature Leakage for Interpretable Machine Learning Predictions",
+      "venue": "ICML 2024",
+      "url": "https://proceedings.mlr.press/v235/oosterhuis24a.html",
+      "method_url": "https://arxiv.org/html/2407.11778v1",
+      "read_scope": "Primary definitions 2.1-2.4, corollary 2.5 and SUWR inference/discussion 4.1-4.3. No full proof reproduction or code execution.",
+      "method": "A selection pattern can encode label or hidden-feature information beyond the values selected. SUWR bases sequential choices only on already revealed values and never removes a previously revealed feature.",
+      "scope_limit": "Selection leakage in this paper is distinct from train/test data leakage. We do not claim its no-leakage theorem for contextual Qwen tokens, masked images, or the native-conditioned selector. A metadata-only classifier is a diagnostic control and cannot rule out every interaction or leakage mechanism.",
+      "relevance": "A selected-region classifier may exploit where/how a region was selected. Test available mask geometry, intensity and fill metadata separately; do not interpret predictive accuracy alone as semantic localization."
+    },
+    {
+      "title": "A Benchmark for Interpretability Methods in Deep Neural Networks",
+      "venue": "NeurIPS 2019",
+      "url": "https://papers.neurips.cc/paper/9167-a-benchmark-for-interpretability-methods-in-deep-neural-networks.pdf",
+      "read_scope": "Primary introduction and section 3, including stated limits, plus section 4.2 protocol and selected 4.3.1. No reproduction.",
+      "method": "ROAR removes estimated important pixels in training and test images, then retrains models to distinguish distribution-shift fragility from recoverable information. It also notes that redundant information may survive removal.",
+      "scope_limit": "Our bounded cache test refits only ridge readouts of one frozen encoder. It is not full ROAR, does not retrain an encoder, lacks a random-mask arm and dose curve, and cannot identify model-independent or clinical evidence. The bottom-contribution control may contain negative evidence and is not random or neutral.",
+      "relevance": "If a matched-support readout recovers original-label prediction after removal, frozen-head score loss alone did not show that the original class became unidentifiable. Lack of recovery with few support images cannot prove information absent."
+    }
+  ],
+  "archive_eligibility": "The original support masks use a full-25-support native winner and an image-excluded frozen teacher. Their support scores are not independent validation of the whole selection pipeline. The cache test trains readouts on support and evaluates original-label prediction only on the original query assignments; it makes no support-heldout validation claim.",
+  "novelty": "This is a diagnostic applying existing evaluation principles, not a new method or publication contribution.",
+  "single_chain": "Whether the behavior supplied by the existing class-contrast probes constrains transferable class differences beyond teacher self-response."
+}

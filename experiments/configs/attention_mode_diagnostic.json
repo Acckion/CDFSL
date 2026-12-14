@@ -1,0 +1,21 @@
+{
+  "study": "existing_baseline_first_attention_train_eval_mode_diagnostic",
+  "date": "2026-10-19",
+  "prior_attempts": ["experiments/runs/20261018T192238_231350Z_attention_mode_diagnostic"],
+  "source_run": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "shot": 5,
+  "query_per_class": 15,
+  "models": ["initial", "trained"],
+  "conditions": ["native", "high", "low", "random", "uniform"],
+  "primary": "trained/high: first visual block, exactly inherited top39 channel-entropy query rows, pre-softmax logits multiplied by0.5",
+  "controls": "native eval; lowest39 entropy; fixed39 random rows/image(seed2091 plus image hash); all rows multiplied by1-0.5*39/197; same changes on initial frozen encoder+initial CoOp",
+  "isolation": "All modules remain eval; LoRA dropout0.25 stays disabled; original imported files unchanged; no fitting/parameter/checkpoint selection",
+  "budget": {"GPU_count": 1, "GPU_total_seconds": 600, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "CPU_threads": 2, "batch": 10, "new_fits": 0, "new_weights_or_data_downloads": 0},
+  "gates": {"primary_minus_native_min_pp": 1.0, "primary_minus_each_modified_control_min_pp": 0.5, "all_comparison_paired_lower_positive": true, "minimum_positive_domains_vs_native": 3, "worst_domain_vs_native_min_pp": -1.0},
+  "statistics": {"bootstrap": 4000, "seed": 2090, "unit": "paired episode bootstrap within each domain, equal-domain macro"},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limits": ["Previously viewed development episodes, not untouched confirmation", "An attention change at inference is a diagnostic, not yet a proposed novel method", "Train-only regularization may be beneficial; a mode difference is not by itself a defect", "Channel entropy is not semantic uncertainty or attention entropy", "If fixed gate fails, stop this inference-restoration candidate; do not search temperature/token fraction/layers on target query labels", "Even positive results alone do not identify whether training the branch caused harm; a separate matched training ablation would be necessary"]
+}

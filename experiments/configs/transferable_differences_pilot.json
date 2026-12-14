@@ -1,0 +1,35 @@
+{
+  "study": "explicit_support_difference_transfer_utility",
+  "frozen_checkpoint": "experiments/runs/20261008T091424_407779Z_grouped_questions/grouped/head_final.pt",
+  "source_reference": "experiments/runs/20261008T011553_610159Z_comparison_questions_source",
+  "train_episodes": 600,
+  "validation_episodes": 40,
+  "episode_assignments": "identical original600 source support/class assignments; teacher queries freshly sampled(seed1220) from image/pixel-disjoint extra source pool; original40 validation episodes unchanged",
+  "features": "20 support-only descriptors per slot: mean/std across ten class pairs of separation, dispersion, stability, within/cross class cosine, mean/min peer-minus-cross margin, entropy mean/std, pooled value norm",
+  "predictor": "shared20->32->1 GELU MLP, no slot IDs; standardize using source training features only",
+  "supervision": "regress10*(independent source query slot accuracy minus episode average slot accuracy), MSE; support-only logits center across slots then softmax",
+  "variants": [
+    "true utility supervision (primary)",
+    "episode-shuffled utility supervision, same architecture/seed/batches, fixed permutation seed1810"
+  ],
+  "training": {
+    "initialization_seed": 1010,
+    "batch_seed": 1017,
+    "updates": 600,
+    "batch_size": 32,
+    "optimizer": "AdamW lr0.001 weight_decay0.0001, clip5",
+    "checkpoint": "fixed final, no checkpoint selection"
+  },
+  "report": [
+    "weighted five-way accuracy",
+    "single-slot selection accuracy diagnostic",
+    "predicted vs actual query utility correlation",
+    "source teacher hindsight reference, not deployable"
+  ],
+  "source_gate": "primary weighted accuracy>=88.6% and greater than uniform87.2% and greater than shuffled-control weighted accuracy",
+  "budget": "CPU2 threads,600seconds total plus120seconds three-train/one-validation episode smoke; one fixed architecture, no sweep, no GPU",
+  "limitations": "teacher query images absent from comparator source training; overlap with CLIP pretraining is not audited; reused small source validation pool; summary descriptors do not establish semantic or causal differences",
+  "target_data_used": false,
+  "fresh_query_run": "experiments/runs/20261010T013359_156515Z_unseen_source_queries",
+  "additional_extraction_budget": "1024 fresh source images, GPU5,3GiB,900seconds,120seconds real-image smoke; raw data immutable"
+}

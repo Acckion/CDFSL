@@ -1,0 +1,6 @@
+# Isolated CPU-only environment for the official TensorFlow CTX reference.
+# Full resolved dependency versions are captured in each run/environment.txt.
+tensorflow-cpu==2.15.1
+gin-config==0.5.0
+numpy==1.26.4
+Pillow==12.3.0

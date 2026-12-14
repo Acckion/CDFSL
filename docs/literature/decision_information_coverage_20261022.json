@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-22",
+  "previous_goal_turn": "progress: crossed-probe fixed-state diagnostic completed/audited and changed the interpretation of the U/E extension gap; no new method established",
+  "purpose": "Separate useful decision information from response coverage before adding more perturbations. One existing evidence-transfer chain, no parallel model routes.",
+  "papers": [
+    {
+      "title": "TuneShift-KD: Knowledge Distillation and Transfer for Fine-tuned Models",
+      "primary": "https://arxiv.org/html/2603.24518v1",
+      "version": "2026-03-25 v1",
+      "venue_guard": "2026 primary preprint. Search aggregators call it ICLR2026, but accessed OpenReview PDF says under review and forum was browser-blocked. Do not claim accepted ICLR paper.",
+      "read_scope": "Primary introduction; sections3.1-3.4 equations1-10; sections4.1-4.4 including Table5 filtering ablation; not full supplementary/code.",
+      "actual_method": "Generate prompts from a five-example seed pool; sample responses from base and fine-tuned source models; score BOTH responses under the fine-tuned source model. Keep examples where fine-tuned-response perplexity is below a fixed threshold and base-response perplexity under that same scorer is above it. Transfer sampled fine-tuned responses by sequence NLL and iterate generation. This is NOT simply comparing each model's own confidence, and NOT subtracting model outputs as bias.",
+      "mechanistic_lesson": "Distinguish task-specific changed behavior from shared easy behavior and general difficulty; targeted selection matters beyond matching all teacher output. The comparison prompts a missing information-content control in our existing chain.",
+      "limits": "Positive likelihood margin and its entropy/KL identity identify scorer preference/distribution change, not correctness. A confident wrong teacher can pass the filter. True base/fine-tuned ancestry does not hold between our Qwen ridge teacher and CLIP; no specialization theorem transfers. No perplexity gate or synthetic generation implemented here."
+    },
+    {
+      "title": "UniRefiner: Teaching Pre-trained ViTs to Self-Dispose Dross via Contrastive Register",
+      "primary": "https://arxiv.org/html/2605.19622v1",
+      "author_project": "https://congpeiqiu.github.io/UniRefiner/",
+      "venue_guard": "Author project identifies CVPR2026. Methods read in primary 2026-05-19 arXiv v1, not a downloaded accepted CVF PDF.",
+      "read_scope": "Sections3.1-3.2,4.1-4.4 equations1-12;5.1 training resources and5.5 filter/register ablations; not full supplement or reproduction.",
+      "actual_method": "Identify fixed-pattern tokens by cross-image similarity, global proxies through composite-image comparisons, and attention hijackees by incoming attention flow. Refine a frozen teacher's reliable crop-aligned tokens with rank8 LoRA; divert filtered signals into injected boundary registers using separate contrastive/uniformity objectives and improve the filter with learned registers.",
+      "mechanistic_lesson": "A changing token or response need not represent the local content we think is being compared. Establish what a measured signal means before enforcing more agreement.",
+      "limits": "Dense spatial fidelity, not our few-shot classification. Global context is not automatically bad for classification; their artifacts and attention thresholds are not validated on our four datasets or Qwen3-VL2B. Training uses a 5k CC3M subset and multiple H100s; not a free target-domain correction. No token filter, register model or new observer introduced."
+    },
+    {
+      "title": "High-dimensional Analysis of Synthetic Data Selection",
+      "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/97c5b2707228e7e3fb67e4ecc2e0e607-Abstract-Conference.html",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/97c5b2707228e7e3fb67e4ecc2e0e607-Paper-Conference.pdf",
+      "venue": "ICLR2026, verified proceedings",
+      "read_scope": "Primary introduction assumptions; section4.1 and Theorem4.3; section4.2 simultaneous diagonalizability/random coefficient assumptions; section5 greedy selection and reference-feature PCA; not full52-page proof appendix.",
+      "actual_method": "Under specified high-dimensional linear regression assumptions, characterize test risk under real/synthetic covariate shifts and show covariance matching optimality in certain regimes. Greedily select synthetic samples per class to match real-reference CLIP feature covariance in a32-dimensional PCA space, then train with selected plus real data.",
+      "mechanistic_lesson": "Raw perturbation energy or input diversity alone does not establish useful representation-space coverage. This blocks an automatic inference from our mask sensitivity to a multi-augmentation repair.",
+      "limits": "Theoretical common linear response/noise and sufficient real-sample conditions do not hold automatically for scarce-support, nonlinear teacher responses. Mean irrelevance is not a theorem about our class means or teacher target means. No covariance selector or generator implemented."
+    }
+  ],
+  "search_only_not_read": ["CVPR2026 SARD: official entry/PDF fetch returned403; abstract located only, no method reading claim."],
+  "new_specific_control": "Current native-retention U objective contains native original decisions plus teacher differences, not teacher original class answers. Before expanding probe coverage, directly supervise those available teacher answers on the same U and contrast with the exact same per-image teacher probability multiset assigned in native rank order. Keep all support losses, states, schedules and compute unchanged.",
+  "not_claimed": "Neither direct KD nor probability permutation is new. This experiment tests an information-content explanation; it does not validate a teacher-confidence gate or resolve semantic causality by itself.",
+  "new_method_claim": false
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Distinguish a frozen teacher representation from the classifier estimated from scarce episode references, before choosing another distillation modification.",
+  "previous_goal_turn": "progress: actual raw-score student common-reference fidelity on3584novel-source-class query images was independently audited; teacher-exclusive incremental utility remains uncertain.",
+  "new_method_reading": {
+    "title": "Generative Diffusion Prior Distillation for Long-Context Knowledge Transfer",
+    "venue": "ICLR2026; official proceedings verified",
+    "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/74b880bec423f2c038265e108a1cd381-Abstract-Conference.html",
+    "primary_read": "https://arxiv.org/html/2605.11414v1",
+    "read_scope": "Full Sections1-3.4 including Eqs.1-7; experimental introduction; AppendixA.4.1conditioning andA.4.2limits. Full experiments/code/accepted-version text equivalence not audited.",
+    "mechanism": "For full-to-partial time-series classification, learns an unconditional diffusion prior on full-context teacher features. Initializes reverse diffusion with a learned featurewise mixture of current partial-input student features and Gaussian noise; trains the student using classification of reconstructed features plus its task loss. Diverse evolving teacher hints replace one fixed feature target.",
+    "limits": "The implementation's initialization-based conditioning does not enforce exact measurement consistency and is not a proved exact Bayesian posterior. Ideal long-context features and a useful hint manifold are assumptions/motivations, not guarantees for CLIP. The teacher and student have different time-series inputs; in our main pipeline query pixels match. No diffusion module is justified by the analogy alone.",
+    "borrowed_question": "What part of a teacher output reflects reliable class information, and what part depends on the incomplete reference context used to produce that output? More context and a more confident point target are not automatically better student supervision.",
+    "direct_method_selected": false
+  },
+  "necessary_older_nearest_precedent": {
+    "title": "Few-Shot Learning with a Strong Teacher",
+    "method": "LastShot",
+    "venue": "IEEE TPAMI2024 volume46issue3pages1425-1440; DOI10.1109/TPAMI.2022.3160362; initial arXiv2021, read versionv2July2022",
+    "primary": "https://arxiv.org/html/2107.00197v2",
+    "metadata": "https://pubmed.ncbi.nlm.nih.gov/35298376/",
+    "read_scope": "Introduction and full methodIII-AthroughIII-F,Eqs.1-9; implementationIV-C1-3. Remaining benchmark/ablation sections and author code not read.",
+    "coverage": "A task-specific teacher classifier uses ample labeled base-class data while a student few-shot learner uses limited support. KL plus query hard-label loss supervises the learner. Teacher NC class means or LR use cached base features; LR samples at most50perclass. Teacher is absent on novel-class inference. This directly covers generic many-reference source-teacher/few-reference student distillation.",
+    "limits": "Our proposed query-disjoint27-reference ridge audit is not a LastShot reproduction. Generic teacher strengthening or privileged support count is not a new method or a demonstrated cross-domain solution."
+  },
+  "previous_reading_reused_not_new": {
+    "Bayesian_teachers_ICLR2026": "docs/literature/kd_bayesian_teacher_scope_20261020.json",
+    "scope": "Conditionally unbiased probability noise and sufficient expressiveness are not established for a shared-support episodic readout. Do not infer an unbiased-noise theorem or that a deterministic28-reference teacher equals Bayes posteriors.",
+    "privileged_context_ICML2026": "docs/literature/source_reference_context_scope_20261025.json"
+  },
+  "workspace_overlap_and_missing_scope": {
+    "teacher_reference_budget_20261023": "Already changed reference count up to7on32source tasks and up to15on8target tasks,with sum/mean ridge controls. Teacher accuracy did not imply fusion value. The extra-label principle and unanimous-error reversals are not new findings.",
+    "teacher_reference_moments_20261023": "Already isolated finite reference-origin/class-contrast/residual effects. This unit does not claim that adding references identifies one such component.",
+    "new_scope": "Tie fixed-encoder reference correction to the actual raw-score KD error-transfer cohort,using all512source-training episodes and the already fixed192uniform new-image development episodes. Keep all student outputs fixed. Source27references exclude every source query; validation28references use only the previously reserved support pool4:32 and exclude anchors0:4 and all224query images. CLIP receives the identical resource change.",
+    "unresolved_mechanism": "Do not equate incorrect teacher predictions with unavailable discriminative features. Also do not equate teacher readout correction with acquired or useful student knowledge."
+  },
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Deepen the prior methods reading while the single class-assignment control trains. No experiment settings or loss are changed.",
+  "paper": {
+    "title": "Rethinking the Dark Knowledge and Kullback-Leibler Divergence Loss in Knowledge Distillation Under Capacity Mismatching",
+    "venue": "AAAI 2026,40(31):26688-26696",
+    "official": "https://ojs.aaai.org/index.php/AAAI/article/view/39878",
+    "pdf": "https://ojs.aaai.org/index.php/AAAI/article/download/39878/43839",
+    "local_pdf": "experiments/runtime/literature_20261025/RCKD_AAAI2026.pdf",
+    "pdf_sha256": "092d0ab0e20a58e36d8ffa2a0b57afc1f7d9cebc42fb2838059b05068f7f80ae",
+    "prior_reading": "docs/literature/student_proposed_comparison_20261022.json",
+    "new_scope": "Accepted PDF method Eqs8-12 and complete experiment section,Tables1-4,hyperparameter/visualization/conclusion. Earlier reading covered preliminary Eqs1-11. Not a new paper discovery or full proof/code audit.",
+    "access": "WebPDFfetch failed;publicpublisherPDFdownload succeeded and matches the previouslyrecordedSHA256.",
+    "author_repository_check": "GitHubconnector fetched only README.md,content '# RCKD',blob5930c6fffdd51db1128ac138df026e16ac637a28. This is not an audit of the complete repository or proof that implementation files are absent."
+  },
+  "method_and_evidence": [
+    "Uses allunordered class-pair logit differences,cosine direction loss plus hard CE. Paper itself acknowledges its zero-sum logitgradient inEq12 and distinguishes its origin fromsoftmax coupling.",
+    "CIFAR100/ImageNet comparisons include multipleCNNteacher/student pairs and means ofthree runs. Table4 compares pair-vector MSE andcosine;cosine isbetter in those listedsettings.",
+    "Reported pairings are heterogeneous:Table1RCKDisbelowDKDonResNet56-to20 andWRN40-2-to40-1;Table3RCKDtop5isbelowDKDforResNet50-toMobileNetV1. Do not turn average/selected gains into universal dominance.",
+    "The mainpaper's correlation/tSNEandMSE-versus-cosine comparisons do not preserve eachteacherrow's trueclassmass and sortedprobabilities while randomizing non-target identities. They do not isolate that particular causal explanation of the gains. No claim about allunseen code/supplements or the wholeliterature."
+  ],
+  "exact_algebra_not_a_new_theorem": [
+    "For the incidence mapDof allunordered pairs,D^T D=K I-11^T. Thus cosine(Da,Db)=cosine(a-mean(a),b-mean(b)) for nonconstant rows with equallyweighted pairs. Its pairspace has rankK-1,not K(K-1)/2 independent coordinates.",
+    "Exact probabilitymatching determines pairwiselogratios. Small KLor cosineerror neednotpreserve everyrank without a margincondition. Relative-coordinate matching is a different optimization geometry,not information absent from the complete teacher distribution.",
+    "Accordingly,the existing normalizeddirection sourceexperiments alreadyoverlap strongly with a generic pairdifference/cosine proposal. No RCKDarm,temperatureor pairweight is added."
+  ],
+  "current_control_boundary": "Uniformlypermuting non-target values preserves confidence and spectrum but retains teacher-derived image-specific confidence and gradient-noise shape. Finite-training identityutility is distinct from unique semantic-rule transfer. The current matched-objective source control remains unchanged.",
+  "new_GPU_work": false, "new_method_claim": false, "goal_complete": false
+}

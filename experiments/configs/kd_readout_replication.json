@@ -1,0 +1,26 @@
+{
+  "study": "Locate the replicated KD accuracy loss under a common visual readout",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "conditions": ["joint", "Qwen", "Qwen_flat", "Qwen_permuted", "CLIP"],
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "All 72 tasks are development data. Native-head outcomes already inspected. This diagnosis is fixed before computing its new common-readout outcomes, not independent confirmation.",
+  "four_part_question": {
+    "specific_failure": "The exact support-only Qwen KD candidate improves retrospective wrong-class output alignment but decreases native-head macro accuracy by 2.1296pp on the 72-task development replication.",
+    "competing_explanations": "Loss of visual category evidence recoverable by a fixed support classifier versus a larger mismatch between retained visual evidence and native image-text classification. Soft-target confidence and non-target allocation can contribute to either; they are not identified by this probe.",
+    "targeted_diagnostic_intervention": "Replace only the readout of each saved final visual representation by the same previously used unit/center/RMS/ridge-1 classifier fitted on its 25 support labels. No encoder, text head, loss or trained state is modified. This classifier is a diagnostic, not a proposed new method.",
+    "falsifiers_and_limits": "Positive common-ridge Qwen-minus-joint with a larger ridge/native interaction weakens a pure loss-of-recoverable-visual-evidence explanation. A precise negative common-ridge difference weakens an explanation confined to the native head. Wide intervals remain inconclusive. One ridge readout cannot establish information absence or identify a causal text/visual training mechanism; no hard continuation gate or control promotion."
+  },
+  "readout": "Float64 row L2 normalization; center and RMS using only the first 25 support rows; lambda=1, uniform class prior=.2, centered one-hot targets; same historical common readout. Predict each query independently; no query centering, batch adaptation or labels in fitting.",
+  "statistics": {
+    "bootstrap_samples": 8000,
+    "seed": 83973,
+    "primary": ["visual_Qwen_minus_joint", "readout_interaction"],
+    "interaction": "(Qwen_ridge-joint_ridge) - (Qwen_native-joint_native), per episode. Functional readout interaction, not an additive parameter-causal decomposition.",
+    "interval": "Two 97.5% paired bootstrap intervals, nominal family95; independently resample18episodes in each of4domains and average domains equally. Adaptive development reuse is not corrected. Descriptive95 intervals, all5arms and the3KD controls reported separately.",
+    "practical_references_pp": {"visual_difference": 0.5, "readout_interaction": 1.0},
+    "selection": "No hyperparameter, checkpoint, seed, subset or classifier selection. No new method training or automatic expansion follows this diagnostic."
+  },
+  "budget": {"GPU_seconds": 0, "CPU_threads": 2, "CPU_total_seconds": 480, "CPU_prepare_seconds": 60, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 240, "new_neural_fits": 0, "new_encoder_forwards": 0, "raw_image_reads": 0, "downloads": 0, "readout_fits": 360},
+  "verification": "Parent audits/source/data provenance and all360cached outputs hash-checked; synthetic primal/dual and real query-batch-independence smoke before full analysis. Independent SVD readouts and output/count/paired-bootstrap replay for all360fits. Not a second neural rerun."
+}

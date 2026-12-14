@@ -1,0 +1,50 @@
+{
+  "study": "joint_frozen_and_adapted_feature_readout",
+  "date": "2026-10-18",
+  "source_run": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "way": 5,
+  "shot": 5,
+  "query_per_class": 15,
+  "primary": "joint_frozen_B",
+  "methods": {
+    "native_joint": "Cached native joint CoOp+LoRA scores; SDR off, both encoders, 100 support-only steps",
+    "adapted_F": "Cached adapted final unit global CLS, ridge",
+    "frozen_F": "Cached frozen final unit global CLS, ridge; reference",
+    "frozen_B": "Cached fixed unit fusion of F,H,I,P8,P12 /sqrt(5), ridge; reference",
+    "joint_frozen_F": "Concatenate adapted_F and frozen_F /sqrt(2), jointly fitted ridge",
+    "joint_frozen_B": "Concatenate adapted_F and frozen_B /sqrt(2), jointly fitted ridge",
+    "adapted_F_copy": "Concatenate adapted_F with itself /sqrt(2); kernel and predictions must equal adapted_F"
+  },
+  "ridge": {
+    "lambda": 1.0,
+    "dtype": "float64",
+    "fit": "Center features and five one-hot labels using only the first25 support rows; free intercept; each episode independently refitted",
+    "fusion": "Fixed equal branch kernel average, exactly equivalent to the specified concatenation; no score-level mixture or per-query gate",
+    "normalization": "Reuse previously fixed per-branch L2 normalization; no query centering, fitted feature scaling, layer search or weight search"
+  },
+  "statistics": {
+    "bootstrap_samples": 4000,
+    "bootstrap_seed": 2080,
+    "unit": "Paired episode bootstrap within each dataset,20 episodes per domain; equal four-domain macro; percentile95 intervals; conditional on previously examined development episodes"
+  },
+  "gates": {
+    "useful_gain_vs_native": "joint_frozen_B-native_joint macro>=2pp, paired95 lower>0, at least2domains mean>0, no domain mean<-1pp",
+    "beyond_adapted_readout": "joint_frozen_B-adapted_F paired macro95 lower>0",
+    "beyond_frozen_global": "joint_frozen_B-joint_frozen_F paired macro95 lower>0",
+    "continuation": "All three components above and exact duplicate-control equivalence; no automatic extension if failed",
+    "interpretation": "A pass only supports learnable incremental evidence in this fixed joint readout; it is not a new method or proof of semantic parts. A failure stops this fixed representation/readout branch, not all possible frozen information."
+  },
+  "budget": {"GPU_seconds": 0, "CPU_wall_seconds_including_smoke_and_independent_audit": 600, "cpu_threads": 2, "downloads": 0, "new_adaptations": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limitations": [
+    "Previously examined development episodes, not untouched final evaluation",
+    "Image-level split; no patient/lesion generalization claim",
+    "CropDiseases raw/color equivalence to historical Kaggle pool remains unverified",
+    "Contextual patch features are not verified semantic parts",
+    "Fusion combines frozen and episode-adapted representations; model scores alone do not bound its attainable predictions",
+    "The duplicate control checks arithmetic, norm and repeated-dimension effects; it does not match the8192-dimensional frozen branch with independent noise"
+  ]
+}

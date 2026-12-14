@@ -1,0 +1,49 @@
+{
+  "UTC": "2026-10-25T08:55:00.485389+00:00",
+  "purpose": "Read non-CDFSL precedents on distillation and context dependence while the fixed target transfer runs. Clarify what would establish useful transfer to a later support-conditioned learner, without adding an intervention.",
+  "papers": [
+    {
+      "title": "Distilled Pretraining: A modern lens of Data, In-Context Learning and Test-Time Scaling",
+      "authors": ["Sachin Goyal", "David Lopez-Paz", "Kartik Ahuja"],
+      "venue": "ICLR 2026 main conference, official proceedings and accepted PDF verified; first arxiv version September 2025",
+      "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/3c7435bc2086a5fe2421dfd1dfc6e407-Abstract-Conference.html",
+      "primary_pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/3c7435bc2086a5fe2421dfd1dfc6e407-Paper-Conference.pdf",
+      "local_pdf": "experiments/runtime/literature_20261025/DPT_ICLR2026.pdf",
+      "pdf_sha256": "37ad7780895371ef49d9202db3a0c0fd10b0db79a29e0f09aaf5465ba8fb1159",
+      "read_scope": "Accepted PDF introduction, 1.1-2, full 3.1, selected 3.2, full 4.1-4.2 and 5; Appendix D proof, E sandbox settings and selected pretraining settings. Also checked corresponding arxiv HTML and routing appendix. Not all remaining appendices, figures, source code or benchmark reproduction.",
+      "actual_evidence": "With teacher/student trained on the same token data, some standard-task gains coexist with worse copying/context QA. A trigger-token sandbox contrasts deterministic within-sequence copying with stochastic transitions; imperfect soft targets can hinder copying. Routing the lowest-entropy 15percent of teacher targets to hard supervision partially helps two context tasks; 30percent also hurts standard outcomes.",
+      "proof_boundary": "The matrix proof copies an observed teacher row and estimates empirical ground-truth rows under sparse transitions. Recovering a teacher row is not proof that it is correct, nor a guarantee for finite nonlinear optimization. The sandbox uses more teacher data than student data. Teacher entropy is not identical to true conditional entropy.",
+      "transfer_boundary": "Our joint CoOp and LoRA update is not language-model induction-head inference. No CLIP copying circuit, deterministic visual posterior, adaptation damage or entropy gate has been established. This paper motivates separating endpoints, not borrowing its mechanism as our conclusion."
+    },
+    {
+      "title": "Distillation of Tabular Foundation Models into Efficient Predictors",
+      "authors": ["Minho Jeong", "Dooho Lee", "Jinmo Lee", "Jaemin Yoo"],
+      "status": "arxiv2610.01435v1, 1 October 2026 preprint; accepted venue not verified",
+      "primary": "https://arxiv.org/html/2610.01435v1",
+      "read_scope": "Primary introduction, sections 3.1-3.2, 4.1-4.2 and Appendix A.1-A.2, plus selected Appendix C claim and protocol boundaries. Not full source code, every table or a reproduction.",
+      "actual_evidence": "Compares full training-context versus out-of-fold teacher targets and label mixtures, then synthetic query coverage. Full-context teacher-only targets perform best among tested aggregate recipes. Appendix explicitly excludes validation/test labels and separates design splits from later reporting. The student is dataset-specific and served without context.",
+      "transfer_boundary": "Full-context querying of a training row includes its known label. This is a different conditioning operation from our disjoint source query with shared or independent teacher/student support. It does not authorize target-query labels or show that adding image perturbations is useful for our four domains."
+    }
+  ],
+  "single_chain_interpretation": {
+    "question_retained": "Which real teacher class changes supply useful new-image corrections beyond matched student supervision, and which teacher errors or fixed-readout effects offset them?",
+    "lesson": "A teacher can improve a fixed learned function while the student becomes no better at using new task evidence. Conversely, distilling a fixed context-conditioned predictor and learning an algorithm that will accept new contexts are different objectives. These distinctions are established outside CDFSL; naming them is not our novelty.",
+    "existing_endpoint_check": "The registered initial text, frozen ridge, joint text and joint ridge readouts already address part of this scope. In particular, a frozen-readout gain need not survive the final imported joint classifier. We will report all prescribed endpoints after full completion.",
+    "competing_explanations_if_gain_disappears": [
+      "The source change may already be incompatible with text-classifier geometry before target adaptation.",
+      "The changed visual prior may interact poorly with finite support optimization.",
+      "Different fixed versus trained readouts may explain the apparent discrepancy.",
+      "Teacher errors or nontransferable source distinctions may offset useful information."
+    ],
+    "identification_boundary": "A difference between endpoints alone does not distinguish these explanations or prove that adaptation forgot useful knowledge. Matching teacher entropy or removing class assignment does not certify preserved task-conditioning ability. No extra training schedule, source loss, teacher selector or memory architecture is selected from this reading.",
+    "novelty_boundary": "Any eventual contribution must identify a concrete CDFSL failure under novel support and show a targeted remedy against existing distillation/meta-learning controls. Generic entropy routing, context distillation, support retrieval and adaptation-aware training already have precedents."
+  },
+  "active_experiment": "experiments/runs/20261025T063307_458422Z_source_identity_target_transfer",
+  "scientific_settings_unchanged": true,
+  "target_query_outcomes_opened": false,
+  "new_neural_fits": 0,
+  "new_GPU_seconds": 0,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

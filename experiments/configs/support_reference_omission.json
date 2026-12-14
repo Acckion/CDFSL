@@ -1,0 +1,17 @@
+{
+  "study": "support_reference_omission_association_after_subbagging_failure",
+  "date": "2026-10-19",
+  "stage_A_source": "experiments/results/support_subbagging_20261019.json",
+  "frozen_feature_source": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episodes": [0, 1],
+  "reference": "Nearest fitting-support image of the true query class by frozen_F cosine. Farthest same-class reference is a specificity control. Stable lowest-ordinal tie break.",
+  "outcome": "True-class log probability under3cached4-shot models; omitted ordinal0/1/2. Query labels used only for this retrospective mechanism analysis, never for a predictor, selection or adaptation.",
+  "estimator": "Within each task, OLS of true log probability on reference-is-omitted, query fixed effects and true-class-by-fold fixed effects. Report negative coefficient as omission penalty. Compute by within-class query/fold double-centering, independently replay via explicit225x86 design OLS.",
+  "controls": ["farthest same-class reference omitted", "1000within-episode/class permutations of nearest-reference ordinal among queries, preserving ordinal counts and treatment frequencies", "classification accuracy coefficient descriptive only"],
+  "gates": {"nearest_NLL_penalty_min": 0.05, "nearest_minus_farthest_NLL_penalty_min": 0.05, "both_paired_lower_positive": true, "permutation_one_sided_p_max": 0.05, "minimum_positive_domains": 2, "all8tasks_estimable": true},
+  "statistics": {"bootstrap": 4000, "bootstrap_seed": 2090, "permutations": 1000, "permutation_seed": 84219, "unit": "paired episode within domain, equal-domain macro"},
+  "budget": {"GPU_seconds": 0, "new_network_fits": 0, "CPU_total_seconds": 60, "CPU_threads": 2},
+  "conditional_replication": "Only if StageA passes: extract frozen_F for the existing8confirmation tasks100/101 under a separate bounded no-training GPU plan and repeat unchanged. No positive-weight training justified before that result.",
+  "limits": ["Retrospective association, not randomized removal of a single class reference: every model removes one image from all5classes", "Frozen cosine nearest is a visual proxy, not verified semantic role or lesion subtype", "Query labels enter diagnostic definition; the reference cannot be deployed as an inference rule", "Fixed effects remove average query difficulty and class/fold skill, not every confound", "No claim that every sample omission is harmful or that positive weighting will improve accuracy", "If gate fails, stop this proxy; do not change metric, layer, reference or thresholds on these queries"]
+}

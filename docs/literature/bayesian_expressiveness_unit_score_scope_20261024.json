@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-24",
+  "paper": "SGD-Based Knowledge Distillation with Bayesian Teachers: Theory and Guidelines",
+  "venue": "ICLR2026",
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/0bdbfac7d9df70021d694e5ac795bf9d-Abstract-Conference.html",
+  "previous_reading": "docs/literature/kd_bayesian_teacher_scope_20261020.json",
+  "PDF_sha256": "55e568d8f154e96a113c7ecf29bdc9b8dc92071b09846c70801f62e38f2c5688",
+  "reading_status": "Prior detailedreading reused;newdownload is byte-identical. Main assumptions/BCPdefinitions rechecked. Not counted as a newly read paper or a full proof audit.",
+  "paper_assumptions_reused": "The BCP results require sufficient student probability expressiveness and optimization assumptions;they do not guarantee our restricted CoOp/LoRA episodic pipeline.",
+  "own_new_math_audit": {
+    "record": "experiments/results/source_ce_kl_target_geometry_20261024.json",
+    "family_identity": "For centeredunitu,softmax(4u)=p iff norm(center(logp))=4. Thus the family cannot express arbitrary probability vectors,although it can preserve arbitrary strict classorders.",
+    "actual_mixed_targets": "All12800fixed source CE/KL mixtures have centeredlognorm differentfrom4. An explicitly feasible fixednormscore still selects every trueclass. Probability interpolation and classification feasibility are different propositions.",
+    "old_objective_contrast": "Oldequalunit-MSEtargets have14wrong pointwiseoptimum rankings;new equalCE/KLmixtures havezero. This is a limitedsource-target algebra difference,not an observed neural accuracy gain.",
+    "feasible_KL_warning": "The recorded0.0073646meanKL belongs to one explicit feasible score construction. It is an upperbound on best feasible KL,not the computed irreducible minimum or a number to subtract from trainingloss.",
+    "BCP_boundary": "Actual Bayesposteriors areunknown. The expressiveness restriction doesnot prove the trueposterior isoutside thefamily or establish a calibration failure.",
+    "mechanism_boundary": "These14source-target conflicts cannot alone explain teacher-correct held-source losses. No global neural feasibility,optimizationcause,newmethod or four-target benefit is claimed."
+  },
+  "effect_on_active_experiment": "No changes to the3fixedCE/KLsourcearms,schedule,coefficients,checkpoints or40minbudget. Thecontroltestsobjectiveform,notremovaloflogitnormalizationorallconventionalKDrecipes.",
+  "goal_complete": false
+}

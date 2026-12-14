@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Recheck the closest functional-transfer control before interpreting the active source reference experiment; this is not a newly discovered paper.",
+  "title": "A Functional Perspective on Knowledge Distillation in Neural Networks",
+  "primary_metadata": "https://arxiv.org/abs/2510.12615",
+  "primary_method": "https://arxiv.org/html/2510.12615v2",
+  "verified_version": "v2,16March2026; title unchanged in primary record; acceptance unverified",
+  "earlier_reading": "docs/literature/functional_transfer_interpretation_20261022.json",
+  "read_scope_this_recheck": "Primary abstract metadata and Sections1-3.3 including Equations1-6; full experiments and code not newly audited.",
+  "coverage": "The paper compares KD with independent training and a class-uniform distillation target, separates teacher-function alignment from accuracy, and partitions agreement changes into teacher-correct and teacher-incorrect cases. Its random-control target is uniform, not an image permutation. These generic controls and asymmetric-error-transfer questions are prior art.",
+  "limits_for_current_interpretation": [
+    "Our within-class whole-vector permutation preserves teacher target vectors and source class labels while disturbing image binding conditional on class. It does not remove all teacher class information or equalize optimization trajectories. It is a diagnostic control, not a novel KD method.",
+    "Comparing conditional agreement rates on teacher-correct and teacher-wrong groups is not identical to the net accuracy contribution after weighting by their population frequencies. Report actual rescues, damage and subgroup counts together.",
+    "Our source teacher is a finite-reference ridge classifier over fixed cached features. Its correctness can change while its encoder stays fixed. The current matched27-reference control addresses that specific variable; generic teacher-error copying was already known.",
+    "Source new-image fidelity and accuracy still cannot establish four-target jointCoOp+LoRA gains. No training condition or analysis in the live experiment changes following this recheck."
+  ],
+  "current_run": "experiments/runs/20261024T232256_581463Z_source_teacher_context_control",
+  "new_method_claim": false,
+  "goal_complete": false
+}

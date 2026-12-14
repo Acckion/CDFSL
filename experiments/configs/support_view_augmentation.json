@@ -1,0 +1,19 @@
+{
+  "study": "joint_support_horizontal_flip_training_vs_test_time_averaging",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "training": "Identical joint CoOp+LoRA, SDRoff, original100steps and25supportimages/step. Replace each normalized center crop with its exact horizontal flip in50of100steps per image, independently balanced using NumPy default_rng2140, generated outside the optimizer RNG stream. No cropping, color changes, extra batch images, consistency loss, query training, or new parameters.",
+  "mask_seed": 2140,
+  "primary": "flip-trained native classifier on original canonical query view",
+  "controls": ["archived joint baseline canonical view", "same archived baseline with equal canonical/flip probability averaging", "flip-trained equal canonical/flip probability averaging secondary only"],
+  "technical": "CPU verify images/hashes and flip involution. GPU4step stock versus zero-flip loop bit-exact parity on CropDiseases andChestX, plus flip training forward/backward. Full100step baseline replay on those2episode0tasks matches archived trained tensors and original logits bit-exactly; all8archived logits replayed before interpretation. Frozen parameters unchanged each fit.",
+  "gates_all_required": {"primary_minus_baseline_min_pp": 1.0, "primary_minus_baseline_bootstrap_lower_strict_min_pp": 0.0, "primary_minus_baseline_TTA_min_pp": 0.5, "primary_minus_baseline_TTA_bootstrap_lower_strict_min_pp": 0.0, "minimum_positive_domains": 2, "worst_domain_min_pp": -1.0},
+  "statistics": {"bootstrap_samples": 4000, "seed": 2141, "unit": "task-paired bootstrap within each dataset, equal-domain macro; two tasks/domain, reused development image pool"},
+  "budget": {"GPU_count": 1, "GPU_memory_GiB": 5, "minimum_free_GiB": 5.5, "GPU_total_seconds_including_smoke": 900, "CPU_prepare_max_seconds": 120, "CPU_audit_max_seconds": 180, "CPU_threads": 2, "formal_fits": 10, "smoke_fits": 6, "smoke_steps": 4, "new_weights_or_data_downloads": 0},
+  "conditional_confirmation": {"only_after_audited_pilot_gate_pass": true, "episode_ids": [200, 201], "conditions": ["joint", "flip"], "fits": 16, "GPU_total_seconds_max": 900, "same_memory_and_training": true, "gate": "Same fixed gates; no flip-strength, schedule, probability or inference-rule selection from query outcomes"},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limits": ["Standard augmentation and TTA are established baseline controls, not novel contributions.", "Horizontal reflection is a declared label-preservation assumption for these benchmark disease/landcover class names, not proof of biological invariance or a recommended clinical operation.", "A gain does not by itself identify spurious features, overfitting mechanism, or correct semantic correspondence.", "A failed fixed horizontal-flip candidate does not establish all augmentation is ineffective. No automatic transformation/strength/epoch sweep.", "Image-level manifests do not certify patient/lesion holdout. Existing prepared CropDiseases pool differs from unverified historical benchmark pool."]
+}

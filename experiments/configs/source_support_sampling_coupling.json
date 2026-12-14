@@ -1,0 +1,32 @@
+{
+  "study": "source_support_sampling_coupling",
+  "parent_run": "experiments/runs/20261025T023051_693380Z_source_support_mean_control",
+  "binding_run": "experiments/runs/20261025T004714_366436Z_source_support_target_binding",
+  "baseline_features": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping/source_features.npz",
+  "teacher_features": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison/source_qwen_features.npz",
+  "literature": "docs/literature/support_sampling_coupling_scope_20261025.json",
+  "protocol": {
+    "source_task_ids": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],
+    "draws_per_fixed_task": 32,
+    "independent_two_draw_blocks": 16,
+    "way": 5,
+    "shot": 5,
+    "query_per_class": 5,
+    "source_images_per_class": 32,
+    "sampling_seed": 20261201,
+    "bootstrap_seed": 20261202,
+    "bootstrap_draws": 4000,
+    "teacher_probability": "softmax(4*FP32(centered_unit(raw_ridge_scores))) in FP64,matching archived diagnostic",
+    "student_log_probability": "log_softmax(8*raw_ridge_scores)",
+    "ridge": 1,
+    "policies": ["disjoint","independent"],
+    "coupling": "A is uniform5from27; B_independent is the first5of an independent permutation of27; B_disjoint is the first5of the same permutation excludingA. Every head excludes all fixed query images.",
+    "covariance_estimation": "Within each independent two-draw block, subtract the symmetric cross-draw product of pair means. This is unbiased for the product of conditional means. Average over the fixed16tasks/25queries; uncertainty resamples16independent MonteCarlo blocks, not query images.",
+    "primary": "Qwen probability-vector cross_covariance(disjoint)-cross_covariance(independent)",
+    "secondary": "Teacher self_variance,cross_covariance/covariance scale,pair_mean_variance; five fixed student logprobability covariance summaries and coupling. No accuracy analysis."
+  },
+  "budget": {"CPU_compute_seconds":120,"CPU_audit_seconds":120,"CPU_threads":2,"host_RSS_GiB":3,"GPU_seconds":0,"new_neural_fits":0,"new_visual_forwards":0,"new_target_fits":0},
+  "boundary": "Exposed source training classes/images with fixed cached networks. Conditional MonteCarlo uncertainty only. No new validation/test/target images,query-label selection or causal classification mediation claim.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

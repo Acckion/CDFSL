@@ -1,0 +1,52 @@
+{
+  "study": "One matched source control:reassign binary teacher mass,retain original conditional KL weights",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T101021_705774Z_source_ce_kl_objective_control",
+  "binding_run": "experiments/runs/20261024T142141_939843Z_source_teacher_binding_evaluation_recovery",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "loss_audit_run": "experiments/runs/20261024T145754_062109Z_source_binary_weight_audit",
+  "literature": "docs/literature/source_binary_relation_weight_scope_20261024.json",
+  "condition": "ce_kd_binary_mass_shuffled_weight_original",
+  "four_part_card": {
+    "failure": "Mass reassignment improved source point accuracy but lost29of52old teacher-exclusive correct allocations,retaining23andgaining17. It moved both binary supervision and conditional loss weights.",
+    "mechanisms": [
+      "Loss of appropriate per-image conditional weighting contributed to those lost corrections.",
+      "Original binary confidence or its interaction with shared-feature/readout learning is necessary;restoring relation weight will not separate correction and repair costs."
+    ],
+    "targeted_control": "Keep the previous mass-shuffled binary targets and original conditional relations;restore only the original(1-a)conditionalKLweights. Same per-step/class weight multiset,source schedule,hardlabels,optimizer,seed,horizon and finalcheckpoint. One additional source fit.",
+    "support": "Relative to mass-shuffled,more teacher-exclusive corrections and recovery of fixed29lost cases,while retaining CE-label repairs and overall classification. Track new breaks and reciprocal tradeoffs.",
+    "falsifier": "Failure to recover the predicted useful corrections at sufficient precision weakens the weight-binding explanation. Recovery that only restores the old repair cost leaves the central tradeoff unresolved. Wide intervals are inconclusive."
+  },
+  "source": "Identical archived512source tasks,within-class donors,hardlabels,originalCLIPViT-B/16,72visualqkvLoRA tensors,AdamW,LR.0002,weightdecay.01,allmodel/dropoutseeds,FP32forward and512steps. Student score remains rowcenter/L2withscale4. Finalcheckpoint only;canonical original mixed precision deployment. No text learning or SDR.",
+  "loss": "1000*[CE+originalKL+(a-a_donor)*(logp_y-logp_rest)+H(a)-H(a_donor)]. Student-dependent correction changes binary supervision only;original conditionalKDweight/content retained. Same unconstrained optimum as completed mass-shuffled arm;no newcoefficient or tuning.",
+  "evaluation": {
+    "scope": "Same384fixedsourcecontexts,4096images,3584uniquequeries/16exposedclasses,5shot. Exposed development,not independent confirmation. No targetimages or source test classes.",
+    "primary": [
+      "new_minus_mass_shuffled_uniform_focal_accuracy_pp",
+      "new_minus_mass_shuffled_uniform_teacher_exclusive_conditional_accuracy_pp"
+    ],
+    "statistics": "Same4000pairedunique-query-image-block draws as prior study. Two97.5%conditional descriptive intervals;independent integer scalar replay,random denominator for teacher-exclusive cell. Class sensitivity reported separately;not training-seed uncertainty.",
+    "secondary": "Allold8banks,new/real/mass-shuffled/shuffle/self/labels means,all8B/L/Tcells,pairednewwins/losses,exactrecoveryof29previouslylost/retentionof23shared/17newteacher-exclusive decisions;similar/full contexts andCE-labelrepair retention. No subset promoted after results.",
+    "audit": "Oldreal andmass-shuffled two-update smokes bitexact. New2updates finite,frozenparams/canonicalmerge exact. Exactimplemented correction versus directbinary+conditional loss/gradients on all12800source targets. First10source/new-image feature parity. All384newclassifiers independently primal reconstructed;old8taskcounts and per-image/all8cell arrays replayed. Freeze features/scores before newcorrectness.",
+    "interpretation": "One matched known-loss control,no genericDKDnovelty. No automatic coefficient/temperature/horizon/seed search or target expansion."
+  },
+  "budget": {
+    "GPU_physical_index": 6,
+    "GPU_count": 1,
+    "GPU_total_seconds": 900,
+    "GPU_memory_GiB": 2.25,
+    "GPU_process_cap_GiB": 2.75,
+    "minimum_free_GiB": 3.125,
+    "host_RSS_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 180,
+    "CPU_analysis_seconds": 300,
+    "source_fits": 1,
+    "target_fits": 0,
+    "new_teacher_forwards": 0,
+    "downloads": 0,
+    "boundary": "Separate one-fit15minute unit under active research authorization;not remainingtime from completed30minute binding unit. Includes all replays/smokes,512step fit,and4096image extraction. No automatic extension or retry."
+  },
+  "new_method_claim": false,
+  "goal_complete": false
+}

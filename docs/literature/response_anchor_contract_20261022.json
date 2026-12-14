@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-22",
+  "single_chain": "Distinguish which decision information the current response-plus-retention objective identifies before changing another loss.",
+  "paper": {
+    "title": "Distillation of Large Language Models via Concrete Score Matching",
+    "authors": ["Yeongmin Kim", "Donghyeok Shin", "Mina Kang", "Byeonghu Na", "Il-chul Moon"],
+    "venue": "ICLR2026,officialacceptedproceedingsPDF",
+    "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/1bfc9f74afa91b9b8add5a97a97001a1-Abstract-Conference.html",
+    "PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/1bfc9f74afa91b9b8add5a97a97001a1-Paper-Conference.pdf",
+    "read_scope": "Introduction;sections2,3.1-3.2/equations7-9/Algorithm1;4.1setup;4.4/Table5;AppendixA.1-A.3proofs. Not all34pages,code orreproduction.",
+    "actual_method": "Matches differences between vocabulary logits at the SAME context. Strictly positive pair weights and a zero-loss/infinite-capacity solution identify the per-context teacher probability distribution while permitting a common scalar logit shift. Factorized weights admit linear-cost gradients;defaultweights use detachedstudentprobabilities.",
+    "limits": "Optimal-set statements are not finite-optimizer convergence guarantees or generalization to unseen contexts. Large-vocabulary softmax sparsity and student-weight benefits do not automatically apply to our5classR. The paper reports weighting-dependent calibration/limited-data failures;do not import a default weighting or a newloss.",
+    "transferable_question": "Which invariances remove only irrelevant coordinates,andwhich remove class-decision information?",
+    "novelty_boundary": "Class-pair logit matching,shift invariance andcenteredMSE are established. The old input-response class-vector ambiguity is already in our records;it is not rediscovered as a newcontribution."
+  },
+  "own_contract_analysis": {
+    "class_axis": "CSD matches z_a(x)-z_b(x),which identifies class probabilities at x up to a common scalar.",
+    "input_axis": "Our R matches softmax(z(x_view)-z(x_original));alone it permits a shared class-dependent vector on an image/view triplet,which can change originalclass predictions.",
+    "combined_objective_guard": "CurrentU40retention already anchors the ORIGINAL deterministic forward used by the response loss. On a Utriplet with both observedviews,adding thispointanchor eliminates the meaningful class-offset freedom in unconstrained endpoint space. It is false to describe the combined objective as having no point constraints on U.",
+    "reference_choice": "The actualUanchor is native100,not the externalteacher. At exactfit,its originalUdecisions remainnative evenif externalteacher disagrees. This contract doesnot byitself establish the cause ofEclassification failure.",
+    "support_mode_guard": "Originalsupport CE/KD uses a training forward with dropout/importedattention behavior;auxiliaryresponse andUanchor share a deterministicforward. Do not transfer the Utriplet rank argument to S without verifying the two functions coincide."
+  },
+  "potential_intervention_not_registered_as_training": "Only if qualification motivates it:change the Upoint reference fromnative to the explicitly definedexternalteachermeanprobability,with andwithout response supervision. The no-response arm is necessary to separate ordinary unlabeledKD from a response-specific effect. This is a diagnostic possibility,not a novelmethod or an authorizedGPUlaunch by thisfile.",
+  "new_neural_training": false,
+  "goal_complete": false
+}

@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-23",
+  "scope": "Primary-method reading and source-level mathematical clarification while the already registered finite control runs. No new fit, image forward, outcomes, target, coefficient or primary analysis.",
+  "active_run": "experiments/runs/20261022T160731_918310Z_standardized_decision_intervention",
+  "papers": [
+    {
+      "title": "Masking Teacher and Reinforcing Student for Distilling Vision-Language Models",
+      "venue": "CVPR2026",
+      "primary": "https://arxiv.org/html/2512.22238",
+      "read_scope": "Extend prior3.1-3.2 reading with complete3.3 equations6-8,4.1 implementation,4.2 step-wise discussion and4.3 selected ablation discussion. AppendixGRPO,full dataset descriptions and author code not read.",
+      "correction_of_overbroad_interpretation": "Its distillation reward measures teacher/student logit JSD similarity, reverse-minmax normalized among multiple answers. It is a proxy for transferability, not a direct test that a newly acquired rule improves unseen classification.",
+      "accuracy_reward": "The LLM judge receives the question, candidate answer and ground-truth answer. Training uses1.5M examples and multiple generated answers; the same selected model judges generated responses.",
+      "protocol_implication": "Correctness feedback and broad training coverage are substantial resources. The labeled-answer reward cannot be transplanted to our U40 or E35 by exposing their true labels. Matching teacher output alone cannot replace this reward's supervision.",
+      "no_failure_claim": "No reproduction or empirical refutation of Masters. Its rewards solve a different supervised generative setting, and paper results do not validate our scarce-support classification mechanism."
+    },
+    {
+      "title": "Logit Standardization in Knowledge Distillation",
+      "venue": "CVPR2024",
+      "primary": "https://arxiv.org/html/2403.01427",
+      "read_scope": "Recheck4.1.2,4.2 and Algorithm1 against the registered population-standard-deviation implementation; earlier4.3 reading retained.",
+      "coverage": "Raw probability matching constrains centered logit differences and scale. Permitting distinct per-example teacher/student temperatures and Z-score KL is established. No new loss or general first observation of misleading KL is claimed.",
+      "limit": "Keeping only rank is weaker than keeping a full centered unit logit direction; rank suffices for standalone argmax but not for the fixed native-plus-student unit-logit fusion. Our registered target preserves the stronger operating direction."
+    }
+  ],
+  "local_source_contract": {
+    "source": "clip_baseline/coop_lora_trainer.py",
+    "normalization_lines": [
+      443,
+      444
+    ],
+    "fixed_scale_lines": [
+      469,
+      470,
+      472
+    ],
+    "actual_setting": "The imported joint5shot forward normalizes image and text features and explicitly uses scale4. The stored pretrained CLIP logit_scale is not used in this forward. Do not substitute the common pretrained scale near100.",
+    "adaptation_source": "scripts/compare_adaptation.py:112-138",
+    "adaptation": "Only CoOp context and144 LoRA tensors are enabled; other named parameters are frozen. The active model constructor sets SDRfalse and both encoders.",
+    "functional_forward": "scripts/evidence_response_intervention.py:30-50 preserves the same classifier under differentiable merged LoRA values; it does not introduce a separately learnable temperature.",
+    "source_sha256": {
+      "clip_baseline/coop_lora_trainer.py": "1b90bf625bcf847be9f0e21bbd7a5d540ef6c9ae4360ccc3abd2bc993ccbb705",
+      "scripts/compare_adaptation.py": "a01bce5a97cdc858b9359506d32e28598c0e8ca554bf2e4da442a1ba9bec5027",
+      "scripts/evidence_response_intervention.py": "c245941fe01392c415a6f992d34cbb155ae6d00effbd0a0ec4e27b7483504a93",
+      "scripts/run_atha_specificity.py": "d2bb00eb68e1e975635fef2cc4fd66611975d6b8cc4ba38aefc01d65ce19db7b"
+    }
+  },
+  "mathematical_clarification_not_empirical_mechanism": {
+    "setup": "For fixed normalized class vectors t_c, put A=[t_c-mean_c(t_c)] in R^(d x5), normalized image feature v and imported scale s=4. Centered logits are s*A^T*v; rank(A)<=4.",
+    "construction": "Decompose v=v_parallel+v_perpendicular relative to span(A). For any unit u in ker(A^T), let v_a=a*v_parallel+sqrt(1-a^2*||v_parallel||^2)*u for a>0 with a*||v_parallel||<=1. Then ||v_a||=1 and centered_logits(v_a)=a*centered_logits(v).",
+    "implication": "There are normalized image-feature configurations with different raw teacher KL but identical standalone order and identical current fixed-native unit-logit fusion. This is realizable at the normalized-feature interface, not only in unconstrained abstract logits.",
+    "important_bounds": [
+      "This algebra does not show a single CoOp+LoRA parameter update can implement these per-image constructions simultaneously.",
+      "It does not show actual training rotates features into that nullspace or that its gradient budget is wasted.",
+      "The mixed support point loss is not scale invariant; only the registered auxiliary target's ideal operating direction is shared.",
+      "FP16 normalization and matrix products add rounding; the displayed identity is exact real arithmetic, not a new bitexact GPU claim.",
+      "Increasing fidelity can still reproduce harmful teacher changes. Classification utility and acquisition remain separate.",
+      "No source-level geometry observation establishes novelty over existing normalized, relational or conditional KD."
+    ]
+  },
+  "effect_on_current_research": "Keep the finite standardized teacher/native-rank factorial and all prespecified readouts unchanged. Interpret any result as a test of an established relaxation under this operating classifier; do not infer teacher semantics from lower own-target loss or reuse labeled correctness rewards on U/E.",
+  "new_experiment": false,
+  "registered_scientific_settings_changed": false,
+  "goal_complete": false,
+  "shared_support_supervision_contract": {
+    "verified_from": [
+      "scripts/response_native_anchor.py:train",
+      "scripts/standardized_decision_intervention.py:prepare",
+      "experiments/configs/standardized_decision_intervention.json"
+    ],
+    "shared_S25_loss": "All four arms retain .5 FP16 hard-label CE plus .5 FP32 teacher soft-label cross entropy on S25. The native-ranked U control is not a student without teacher supervision.",
+    "primary_estimand": "Incremental effect of true teacher class assignment in U40, beyond the common S25 teacher supervision, comparing normalized versus raw auxiliary matching under a fixed readout.",
+    "rank_control_information": "The native-ranked target retains the teacher probability multiset per image and therefore still carries teacher-derived confidence information. It replaces their class assignment by the fixed native order.",
+    "ideal_rank_operating_rule": "Because rank target and native share class order, standalone ideal rank and positive-weight native-plus-rank logit fusion both keep the native top class. Finite trained rank students can differ through parameter learning and shared S supervision.",
+    "interpretation_limits": [
+      "Equal normalized teacher/rank gains would not show all teacher semantics are useless; support teacher semantics are present in both.",
+      "A teacher/rank interaction concerns U-class-assignment transfer conditional on the common S target; it is not an isolated causal estimate of radial-gradient waste.",
+      "A lower own-target KL compares different targets in teacher/rank arms and cannot substitute for common-actual-teacher direction and classification measurements."
+    ],
+    "primary_analysis_changed": false,
+    "new_outcomes_opened": false
+  }
+}

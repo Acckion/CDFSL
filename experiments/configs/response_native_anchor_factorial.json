@@ -1,0 +1,45 @@
+{
+  "study": "Relative teacher responses and native original-decision preservation: one finite factorial diagnosis",
+  "date": "2026-10-22",
+  "parent_run": "experiments/runs/20261021T124521_949593Z_response_input_coverage_recovery",
+  "point_control_run": "experiments/runs/20261021T090520_839328Z_response_target_recovery",
+  "literature": "docs/literature/native_anchor_factorial_20261022.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4,8,12,16],
+  "four_part_card": {
+    "specific_failure": "The existingjointSDRoff learner matches some teacherresponse behavior buthasno establishedclassification gain. Pureincrement constraints permit changing originalclass-scorelevels. Same-cohortexternalteacher utility andpoint-supportfit do notshowthoselevels arepreserved.",
+    "competing_mechanisms": {
+      "response_endpoint_drift": "Realresponse training compromisesoriginaldecisionlevels beyondordinarypointKD. Original-U nativeanchoringcanpreserveusefuldecisionbehavior whileallowingresponse acquisition. Predicts realresponse gainoveranchor-only,realoverreassignedresponse,andpositiveanchor-by-real-response interaction atadequatefit.",
+      "generic_point_KD_retention": "TheanchorhelpsbycounteractingordinarypointKDdrift. Similarbenefitwithoutresponse,orbenefitwithoutreal-over-shuffledadvantage,doesnotestablish the proposed response-specific mechanism.",
+      "acquisition_conflict": "Bothanchorandresponsecannotbeadequatelyfitunderthisfixedlearner/budget. This is a failedmanipulation at100steps,not evidenceof fullyacquiredbutunused knowledge.",
+      "insufficient_response_utility": "Evenwithadequatefit andpreservedoriginalbehavior,realresponse mayprovide noadditionalclassificationutility atadequateprecision. Thisrestricts the candidate's sufficiency,not allcomparisonlearning."
+    },
+    "targeted_modification": "Add KL(nativeoriginalprobabilities || currentstudentoriginalprobabilities) onlyon the same15Uslots alreadyin eachauxiliaryschedule. Native is the frozenjointCoOp+LoRA baseline trainedon theoriginal25supportlabels. No newexternalteacher pointtargets. Cross withnone/real/existingwhole-image-shuffledresponse;keepallothertrainingfixed.",
+    "what_would_overturn_it": "Ifnativeanchoringhasthesameeffect inpoint-only andresponsecells,theresponse-specific account isunsupported. Ifrealdoesnotbeatanchor-only andshuffled atadequatefit/precision,no evidence-specificrepair isestablished. Iforiginalpreservationandresponsefitcannotcoexist,themanipulation didnot testtheclaimedretention mechanism. Wideintervalsareuncertain;noautomaticsweep,checkpointselection orbroadroutestop."
+  },
+  "new_conditions": ["anchor_only", "real_response_anchor", "shuffled_response_anchor"],
+  "archived_conditions": {"point_only":"RAW_full", "real_response":"U40", "shuffled_response":"U40_shuffled"},
+  "training": {
+    "architecture": "PreservedjointCoOp,visual/textLoRA,SDRoff;freshmodelandoptimizersperfit",
+    "steps": 100,
+    "point_loss": "Unchanged0.5nativeFP16hardCE+0.5FP32teacherCE onoriginal25support only",
+    "response_weight": 0.05,
+    "anchor_weight": 1.0,
+    "anchor_weight_reason": "Onefixedfiniteintervention,not tunedonquerylabels. Independentlynormalized KLweight1 follows thetransparenttwo-objectivepreservationdesign;not importedas an optimalCLIPvalue.",
+    "schedule": "ReuseparentU40exact100stepindices,10S+15Uslots,5imageauxiliarymicrobatches,alternatingexistinghigh/lowview",
+    "response_target": "Unchangedparentrealorshuffledcommon-coordinatetargets;originalsupportenergydenominatorfloor1e-4",
+    "anchor_target": "softmax(frozen native original logits) onU40only;zero targetstorageonS/E;no hardpseudolabelornewteacherdecisiontarget",
+    "loss": "point + indicator(response)*0.05*mean25(responseMSE/den) + indicator(anchor)*1.0*mean15U(KL(native||student)); reuse the original forwardalreadycomputedforresponse",
+    "zero_response_control": "SameforwardviewsandRNGinanchor-oncells;zeroweightedresponsebackward retainsfixedcomputationstructure",
+    "replay": "NewdrivermustreproduceRAW_full,U40,U40_shuffled100stepadapterstatesandoriginaloutputs onCropDiseases/ChestXbeforeformal48fits"
+  },
+  "primary_accuracy_contrasts": ["real_anchor_minus_anchor_only", "real_anchor_minus_shuffled_anchor", "anchor_by_real_response_interaction", "real_anchor_minus_native"],
+  "secondary": ["Anchor-by-real-vs-shuffledinteraction", "Ecommon-responseMSErealanchorversusarchivedrealresponse", "U40/Sresponsefit", "U40nativeanchorKL", "EoriginalnativeKL", "SoriginalpointKL", "Nativecorrectbreaks/wrongrescues", "Fourdomainandperepisodeoutcomes"],
+  "statistics": {"seed":84579,"bootstrap_samples":8000,"primary_interval":0.9875,"secondary_interval":0.95,"accuracy_reference_pp":0.5,"response_noninferiority_reference":0.05,"fit_references":{"support_point_KL":0.05,"U_native_anchor_KL":0.05,"S_and_U_response_MSE":0.05},"interpretation":"Fourpairedprimary98.75%intervals,equal4domainmacro. Fitreferencesarefinite diagnosticbenchmarks,notuniversal thresholds. Alltasksdevelopment;noindependentconfirmation."},
+  "budget": {"physical_GPU":6,"GPU_count":1,"GPU_total_seconds_including_all_attempts":10800,"GPU_memory_GiB":3,"minimum_free_GiB":3.1,"host_memory_GiB":6,"CPU_threads":2,"CPU_prepare_seconds":600,"CPU_analysis_seconds":240,"CPU_audit_seconds":300,"smoke_fits":6,"smoke_steps":2,"full_replay_fits":6,"formal_fits":48,"training_steps_total":5412,"basis":"One6cellfactorial with3archivedcells,not aparametersweep. Existing5012steps took153.8minutes;5412expectedabout166minutes,capped180includingallfailures. Noautomatedextensionorrestart."},
+  "runtime_allocator_config": "expandable_segments:True",
+  "protocol": "Separateunlabeled-accessdiagnosis;identicalU40andE35. Only25supporttruthlabels enterupdates. NativeU40predictionsaretargets,Eimagesandtruth areexcludedfromupdates. Sameolddevelopmenttasks. Anygain isnotoriginalinductive5shotimprovement.",
+  "scope_limits": ["GenericKLpreservationispriorart,nottheproposednovelcontribution.","Nativereferencecanbewrong;preservingscoresdoesnotcertifycorrectclassrules.","Finite100stepfit/optimizationmaylimitinterpretation;no broadnegativefromunderfit.","ExtraUobservationsandteacherprobesremainexplicitdiagnosticresources.","No targetedmodificationselectedfromquerylabelsornativecorrectnessstrata."],
+  "new_method_claim": false,
+  "query_label_tuning": false
+}

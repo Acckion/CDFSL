@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-20",
+  "role": "Read-only officialcodecheck while fixedbindingcontrol trains;not a new intervention.",
+  "repository": "https://github.com/Jingchensun/beta-kd",
+  "commit": "634a631392407b7afd07a22421c390d499570094",
+  "files": [
+    {
+      "commit": "634a631392407b7afd07a22421c390d499570094",
+      "path": "mobilevlm/train/weighting.py",
+      "sha256": "5e910c0c36b33e8b6404abd81ae53ebb79b5880a05491c320b4d7a1808e5b660",
+      "primary": "https://github.com/Jingchensun/beta-kd/blob/634a631392407b7afd07a22421c390d499570094/mobilevlm/train/weighting.py"
+    },
+    {
+      "path": "mobilevlm/train/trainer.py",
+      "sha256": "0ef76d17cafd1539179c514850a37084d9829909a468f8182a05949df4c48035",
+      "primary": "https://github.com/Jingchensun/beta-kd/blob/634a631392407b7afd07a22421c390d499570094/mobilevlm/train/trainer.py"
+    }
+  ],
+  "read_scope": "Completeweighting.py;selectedtrainer setup/lossaggregation/caller. Noexecution,fulltrainingconfiguration,datasetorreportedresult audit.",
+  "findings": [
+    "Instanceweightsarepredicted from detachedteacherfeatures,sequence-averaged ifneeded;not direct inputs of teachercorrectness or heldoutqueryutility.",
+    "Bothstrategies clamp logvariance to[-5,5];precision isbounded. Do notclaimunboundedprecisioncollapse explains thiscode.",
+    "Ifcaller passes scalarbatchlosses,the instance module repeats them overbatchbeforeweighting. Then only averageprecision perchannel affectsthe weighted batchloss. This differs from weighting eachsample loss whenB>1;B=1 doesnot have that distinction. The inspectedtrainer has scalarmean featureloss andpasses losschannels jointly."
+  ],
+  "limits": "Not a refutationofreportedBetaKD gains. Publishedbatchsizes/perexamplelossesforallbranches notfullyaudited. No adaptationofthismodule to our25supportbatch orclaimthat learnedprecision ranks usefulclassrules.",
+  "protocol_changed": false,
+  "query_accuracy_opened": false,
+  "recorded_UTC": "2026-10-20T10:12:10.312390+00:00"
+}

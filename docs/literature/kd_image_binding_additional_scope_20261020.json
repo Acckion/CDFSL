@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-20",
+  "primary": "https://openaccess.thecvf.com/content/CVPR2026/html/Dey_Rethinking_Dataset_Distillation_Hard_Truths_about_Soft_Labels_CVPR_2026_paper.html",
+  "title": "Rethinking Dataset Distillation: Hard Truths About Soft Labels",
+  "venue": "CVPR2026 official open access,pp178-187",
+  "pdf_sha256": "f41843617b26bc0efdb1806b22127744d6e42937ea2735c7dc5cc0e82f431ec6",
+  "read_scope": "Primaryabstract/introduction,2setup,3.1SL+KD,3.2and3.2.1fixedSL,3.3HL,and4DCSdefinition/selectedfindings. Not5CAD-Prune/CA2Dalgorithm,fullsupplementaryderivationorofficialcodereproduction.",
+  "findings": [
+    "The paper compares hardlabels,fixedteacher softlabels and augmented-image teacher supervision under matched compute. Several coreset-quality advantages become small under soft supervision; this is a benchmark/confounding observation within its setting.",
+    "Section3.2.1 defines EL2N-SL from output-probability residual norms and observes a tighter scoredistribution. This is an importance proxy,not direct equality of nonlinear full-parameter gradients or proof of a universal cause.",
+    "Section4defines DCS as Spearman association between precomputedsubset-trained models' test losses and surrogate distillation losses. Lowassociation shows the surrogate neednot rank useful subsets; the metric itself uses downstreamoutcomes."
+  ],
+  "transfer": "The relevant research lesson is to hold the strength and format of teacher supervision constant before attributing gains to particular support content. This supports the existing planned target-multiset-preserving binding diagnostic,not a new component or independent research route.",
+  "boundaries": [
+    "ImageNet1K/TinyImageNet from-scratch classification,mostlyIPC10orabove andlargeclasscounts,doesnot establish saturation or sample-importancehomogeneity for our5way5shotpretrainedCoOp+LoRA.",
+    "Their claimregardlessofquality explicitly concerns real-image subsets,not arbitrarynoise. Their augmentedteacher regime alsochanges the number of teacher measurements; ourstudykeepsonefixedtarget/supportimage.",
+    "Do not use targetqueryDCS or correlations to select losses,checkpoints or hyperparameters. No pruning,cropstitching,viewaugmentationorDCSselector was implemented.",
+    "Softsupervision masking subset-quality differences doesnot imply that individual target-image binding is irrelevant. Our counterfactual classification outcomes are still required."
+  ],
+  "registration_scope": "Additionalreadingafterfixedbindingconfig;no scientificsettings ormethods changed. Separatefile to preserve the original run's pinned sources."
+}

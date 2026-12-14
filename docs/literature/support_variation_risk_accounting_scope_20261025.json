@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Consolidate the completed independent-support controls before choosing a remedy. The loss identities below are standard conditioning and risk decompositions, not a new theorem or method.",
+  "nearest_precedents_revisited": [
+    {"title": "Few-Shot Learning with a Strong Teacher", "method": "LastShot", "venue": "TPAMI 2024; initial arXiv 2021", "primary": "https://arxiv.org/html/2107.00197v2", "actual_scope_this_turn": "Sections III-C and III-D, equations5-8; existing full method reading reused.", "finding": "Teacher NC/LR uses ample base-class examples, rather than the current few-shot support alone. This already covers source privileged-reference distillation; independence from a tiny student support is not a generic novel idea.", "limit": "This is not an explicit query-disjoint finite-reference teacher reproduction. Teacher pretraining and base-class classifier data can include source queries. No claim that LastShot fails on our datasets."},
+    {"title": "FS-BAN: Born-Again Networks for Domain Generalization Few-Shot Classification", "primary": "https://arxiv.org/html/2208.10930v2", "status": "Historical August2022 primary; accepted venue not newly verified", "actual_scope_this_turn": "III-B,IV,openingV and V-A, equations5-8 reread.", "finding": "The same episode support conditions teacher and student; query soft predictions are matched with JS plus hard-label loss. Mutual teacher/student regularization already addresses teacher overfitting.", "limit": "Our exact covariance algebra concerns forward KL, not JS. A forward-KL control is not evidence of the full FS-BAN method failing."},
+    {"title": "Two Mathematical Models of Knowledge Distillation", "venue": "AISTATS 2026", "primary": "https://proceedings.mlr.press/v300/xie26b.html", "previous_scope": "docs/literature/independent_reference_optimization_scope_20261025.json", "reuse_not_new_read": true, "limit": "Same-dataset GLM score equations and iid SGD assumptions do not describe these paired nonlinear LoRA/AdamW trajectories."}
+  ],
+  "new_paper_preview_only": {"title": "Beyond Dark Knowledge: Mixup-Based Distillation for Reliable Predictions", "primary": "https://arxiv.org/html/2606.12171v1", "status": "June2026 preprint; acceptance not verified", "actual_scope": "Abstract, introduction, background and related-work opening only. Full methods/results not read; no implementation or finding imported."},
+  "fixed_parameter_population_algebra": {
+    "conditioning": "Hold the query image, class identities, teacher, student parameters and finite sampling pools fixed. Draw A and C independently from the same support law. Let q(S) be teacher probabilities, l(S)=log p_theta(S), mu_q=E q and mu_l=E l.",
+    "covariance": "V(theta)=E[(q-mu_q) dot (l-mu_l)]",
+    "identity": "E KL(q(A)||p(A)) - E KL(q(C)||p(A)) = -V(theta). Teacher entropy terms cancel because support marginals agree.",
+    "interpretation": "Forward-KL matching rewards shared support variation, whether or not that variation improves classification. This alone neither labels it noise nor establishes harmful causal mediation.",
+    "fixed_pair_limit": "Conditioning on one realized A/C pair, a deterministic swap is not an independent draw from that two-point empirical support law. With C_pair=.5*(qA-qC) dot (logpA-logpC), L_M=L_mean+JS-C_pair/2 and L_X=L_mean+JS+C_pair/2. Only averaging matched and crossed losses yields the full two-by-two teacher/student pairing law.",
+    "optimization_limit": "The exact identities hold at fixed parameters. Consecutive source updates share a query and optimizer state; neither independent initial support sampling nor equality in population expectation gives equal finite training trajectories or iid gradient noise.",
+    "prior_math": "Fixed-pair identities and the paired-update counterexample are already verified locally. The current diagnostic adds mean-risk versus variation-risk accounting, not another covariance measurement."
+  },
+  "empirical_question": "Does the crossed student's average A/C classification gain arise through a smaller measured variation cost, a better mean probability judgment, or both? Confidence/proper-score decompositions and zero-one classification must be reported separately.",
+  "new_method_claim": false, "new_neural_fits": 0, "goal_complete": false
+}

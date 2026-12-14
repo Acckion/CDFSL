@@ -1,0 +1,279 @@
+{
+  "UTC": "2026-10-26T10:36:12.259533+00:00",
+  "status": "source_cohort_and_CPU_contract_ready;actual_source_images_unavailable;no_neural_evaluation",
+  "parent_research_card": "docs/literature/conditional_comparison_teacher_scope_20261026.json",
+  "research_goal_scope": "One teacher-utility evidence chain for CropDiseases,EuroSAT RGB,ISIC 2018 Task 3,ChestX. No main-baseline change or new intervention selected.",
+  "specific_question": "With the intended comparison aspect supplied,does the existing teacher actually change the answer correctly when the same images require an aspect-specific answer different from their overall answer?",
+  "competing_explanations": [
+    "Wrong question induced from support.",
+    "Correct question supplied,but measurement follows overall appearance or fails to understand the aspect.",
+    "Measurement correct,but offers no useful class information beyond jointCoOp+LoRA."
+  ],
+  "source_implementation_audit": {
+    "primary_code": "https://github.com/adobe-research/TPIPS",
+    "pypi": "https://pypi.org/project/tpips/0.1.2/",
+    "wheel_sha256": "8f731ad8eb5ae5e0d531f0247d1a1acc37f708ad05b94d202ce6e83434446da1",
+    "read_scope": "Selected public package loader,embedding construction/prompt/preprocessing/pooling/normalization and public evaluation scoring,resize,main setup. Not full implementation or model validation.",
+    "verified": [
+      "Odd-one-out logit order is [s12,s02,s01] for pair scores[s01,s02,s12].",
+      "Embedding API defaults normalized=False,whereas similarity uses unit vectors.",
+      "Native TPIPS released embedding model is8B,bfloat16,LoRAr16,alpha32,last-token pooling; fullcheckpoint16,446,034,099bytes at pinned modelrevision86a1493c60121e656a1c075bc7aed88f25fcd4d4.",
+      "Current standalone evaluate.py directly reads annotation rows and human_vote[argmax(pred)]; feeding explicit uncertain zero-vote rows counts0. The Dataset class separately filters non-p0/p1/p2 labels. We have not established how the published paper handled every uncertain row.",
+      "Current evaluation SE treats item/factor rows as units. Our diagnostic instead bootstraps paired image triplets."
+    ],
+    "evaluate_download_sha256": "5b1e518ae6a06f9f21b2bf6ffad36c547ab1c28b891cb594ab7635a02811dcde",
+    "version_guard": "PyPI0.1.2 upload31July2026,arxivv2 17August2026,and currentmain source may differ. Content hashes recorded;no byte-identical paper-code reproduction claim."
+  },
+  "fixed_source_cohort": {
+    "inventory": {
+      "status": "frozen_source_cohort_no_model_predictions",
+      "source_revision": "7cb263583a36a39a473c8fcf1482153050c1965f",
+      "source_sha256": "d05c391e6ffa425547335eed8874c9be6dd0ae7bd57adfd1d6e788649488dad2",
+      "selection_seed": "conditional-override-source-v1-20261026",
+      "counts": {
+        "all_high_vote_agreement_factors": 511,
+        "all_high_vote_conflict_factors": 290,
+        "no_matched_agreement_conflict_pair": 17,
+        "overall_tied_or_uncertain": 13,
+        "overall_below_vote_threshold": 52
+      },
+      "source_triplets": 185,
+      "eligible_triplets": 103,
+      "selected_triplets": 32,
+      "selected_unique_image_paths": 96,
+      "conditions_per_triplet": 3,
+      "maximum_image_condition_embeddings_per_model": 288,
+      "image_pixels_checked": false,
+      "source_test_opened": false,
+      "new_model_forwards": 0,
+      "new_GPU_seconds": 0,
+      "new_target_outcomes": 0,
+      "run": "experiments/runs/20261026T101118_871778Z_conditional_override_manifest",
+      "manifest_sha256": "4077a50832a76ee3c01e02d97261b2f20f3b43b618c28f4ba2444edadba98dff",
+      "script_sha256": "0a2c37ef4272b695537eb53bc5365d32a350387f97d80d377715bc8bac5c34ef",
+      "independent_eligibility_check": true,
+      "elapsed_seconds": 0.12078874511644244,
+      "CPU_seconds": 0.10969696599999999,
+      "peak_host_RSS_MiB": 16.9375,
+      "getrusage_lifetime_max_RSS_MiB": 717.88671875,
+      "goal_complete": false
+    },
+    "manifest": "experiments/runs/20261026T101118_871778Z_conditional_override_manifest/manifest.json",
+    "selection": "Human topvote>=0.75,one overall-agreeing aspect and one conflicting aspect on sameimages;hash-selected32of103eligible. No model outcome used.",
+    "source_split": "Publicvalidation,already development;no source-test labels opened.",
+    "intended_readout": "Triplet-macro human vote agreement and paired10000triplet bootstrap(seed0). Correct aspect vs same-model overall and preselected wrong aspect; report actual switches,ties,overall-attractor error witnesses.",
+    "not_inferred": "No causal object-identity explanation,clinical attribute truth or CDFSL utility follows from this annotation cohort."
+  },
+  "prepared_lightweight_probe": {
+    "model": "Existing Qwen3-VL-2B-Instruct revision89644892e4d85e24eaac8bacfd4f463576704203;language-only NF4,visual/lm_headBF16;not TPIPS8B.",
+    "rationale": "Test the existing teacher through a full conditional-answer interface. Earlier frozen visualfeature+ridge studies and20image binding failures do not answer this3image question.",
+    "protocol": "PaperTPIPSAppendixC.4 answer-word softmax and six image-order permutations,with separately recorded fixed paraphrased prompt. Complete images contained/padded to512panels and concatenated1536x512,no crop.",
+    "model_output_diagnostics": "Preserve everypermutation,conditional3word probabilities,unrestricted answer-word probabilitymass,greedy topword and imagegrid. Native2B/NF4/prompt/resolution failures remain competing explanations;not allteachers failure.",
+    "CPU_contract": {
+      "status": "passed_CPU_tokenization_and_synthetic_panel_geometry_only",
+      "target_word_ids": [
+        2359,
+        19656,
+        1291
+      ],
+      "script_sha256": "a09a97ef2ffa841326c25feb6f6fe3aafb0ae385d06f39dabdcc0a3d93b1a261",
+      "model_download_manifest_sha256": "210ac7033cd0c5ea0eec7b12ab589ca68f2388940dec5073a5a31b101acb51a9",
+      "cases": [
+        {
+          "permutation": [
+            0,
+            1,
+            2
+          ],
+          "input_shape": [
+            1,
+            814
+          ],
+          "image_grid_thw": [
+            [
+              1,
+              32,
+              96
+            ]
+          ],
+          "pixel_values_sha256": "eac8f573babb369ef80b4a82c19921ed5d0e313da263d617889f267cfa07e063",
+          "prompt_sha256": "20edd232aeab2d4f5ffac4102c5e072256a4f35c030b5514fceaeccd513bff18"
+        },
+        {
+          "permutation": [
+            0,
+            2,
+            1
+          ],
+          "input_shape": [
+            1,
+            814
+          ],
+          "image_grid_thw": [
+            [
+              1,
+              32,
+              96
+            ]
+          ],
+          "pixel_values_sha256": "eaba6d43f9eff61c236a15f53a4a82aec9b69b85f1d6e2d46547ebb89bbf6314",
+          "prompt_sha256": "20edd232aeab2d4f5ffac4102c5e072256a4f35c030b5514fceaeccd513bff18"
+        },
+        {
+          "permutation": [
+            1,
+            0,
+            2
+          ],
+          "input_shape": [
+            1,
+            814
+          ],
+          "image_grid_thw": [
+            [
+              1,
+              32,
+              96
+            ]
+          ],
+          "pixel_values_sha256": "4eedf2d57572472fea40abd98a177d9eb7891576686fa3de6bdcb68f00c2f580",
+          "prompt_sha256": "20edd232aeab2d4f5ffac4102c5e072256a4f35c030b5514fceaeccd513bff18"
+        },
+        {
+          "permutation": [
+            1,
+            2,
+            0
+          ],
+          "input_shape": [
+            1,
+            814
+          ],
+          "image_grid_thw": [
+            [
+              1,
+              32,
+              96
+            ]
+          ],
+          "pixel_values_sha256": "9f460e06f0a76fd1c39b51668687d0a441cece48bb99f22d04c67b4b3c736469",
+          "prompt_sha256": "20edd232aeab2d4f5ffac4102c5e072256a4f35c030b5514fceaeccd513bff18"
+        },
+        {
+          "permutation": [
+            2,
+            0,
+            1
+          ],
+          "input_shape": [
+            1,
+            814
+          ],
+          "image_grid_thw": [
+            [
+              1,
+              32,
+              96
+            ]
+          ],
+          "pixel_values_sha256": "de9ea1e554af06fdd5ac29a46c16d4528c9d397913a4c2ea35aa6462e7079f63",
+          "prompt_sha256": "20edd232aeab2d4f5ffac4102c5e072256a4f35c030b5514fceaeccd513bff18"
+        },
+        {
+          "permutation": [
+            2,
+            1,
+            0
+          ],
+          "input_shape": [
+            1,
+            814
+          ],
+          "image_grid_thw": [
+            [
+              1,
+              32,
+              96
+            ]
+          ],
+          "pixel_values_sha256": "8cadaca3a98c9add8935a235ca149527fcbb59a809c1c44de46741a4a3345406",
+          "prompt_sha256": "20edd232aeab2d4f5ffac4102c5e072256a4f35c030b5514fceaeccd513bff18"
+        }
+      ],
+      "python": "3.11.16 (main, Sep  2 2026, 23:39:52) [GCC 15.3.0]",
+      "elapsed_seconds": 6.448972285026684,
+      "new_model_forwards": 0,
+      "neural_weights_loaded": false,
+      "new_GPU_seconds": 0
+    },
+    "GPU_plan_not_authorization": {
+      "GPU_count": 1,
+      "suggested_device": 5,
+      "process_memory_GiB_cap": 5,
+      "total_job_wall_seconds_cap": 1800,
+      "maximum_forwards_including_repeat_smoke": 577,
+      "new_training": 0,
+      "target_data": 0,
+      "requires_explicit_new_budget": true
+    },
+    "pre_GPU_prerequisites": [
+      "All96exact source images decode and hash correctly.",
+      "prepare stage snapshots model and image hashes,script hashes,commit and configuration.",
+      "New explicit resource budget;closed U and earlier GPU approvals do not apply."
+    ],
+    "readiness": "CPU tokenizer/panel contract passed. No real-image forward smoke or nativeGPU run. execute path is untested and gated behind preparation and a new budget."
+  },
+  "interpretation_and_falsifiers": {
+    "positive_measurement_result": "A correct-aspect advantage and correct answer switches show execution of supplied questions in this source scope,not support induction or class gains.",
+    "specific_failure_witness": "Overall prediction agrees with high-vote humanoverall,but the same prediction persists for a high-vote conflicting aspect. Visual inspection and readout/resolution checks precede any claim that irrelevant content caused it.",
+    "if_errors_generic": "Errors on both agreement and conflicting aspects may reflect basic measurement/readout competence. Do not immediately prescribe disentanglement or another trainingloss.",
+    "if_no_clear_effect": "32triplets gives limited precision;cross-zero intervals do not reject the teacher route. Correct conditional ranking undermines the proposed measurementfailure only in the observed setting.",
+    "CDFSL_bridge": "Qualified measurements still must show support can identify the right comparison,and useful new-image evidence beyond the same jointCoOp+LoRA baseline. Final four-domain confirmation requires fresh exposure-audited outcomes.",
+    "novelty_guard": "Conditional similarity,aspect steering,hard negatives and answer switches already appear in CLAY,SteerViT,TPIPS and older CSN. This preparation is not an idea contribution.",
+    "historical_cancellation_guard": "This prospective conditional interface has not explained X379rescues versus370harms. The historical class-score distillation and source/adapter interaction evidence is unchanged."
+  },
+  "data_access": {
+    "status": "Tar first-member metadata reachable;nonzero-range reads repeatedly failTLS. No exact source images retrieved or silently replaced.",
+    "failed_runs": [
+      "experiments/runs/20261026T102214_815198Z_conditional_override_image_smoke",
+      "experiments/runs/20261026T102348_679974Z_conditional_override_image_smoke",
+      "experiments/runs/20261026T102552_076187Z_conditional_override_image_smoke"
+    ],
+    "no_full_archive_download": true,
+    "no_TPIPS_model_weights_downloaded": true,
+    "full_archive_hash_not_verified": true,
+    "integrity": "Exact membername plus tarchecksum,HTTPContentRange,PNGdecode and localSHA required for any sparse-fetched image;an expected archiveSHA from HFmetadata is not claimed verified."
+  },
+  "verification": {
+    "command": "CUDA_VISIBLE_DEVICES='' python -m unittest discover -s tests -p 'test_conditional_override_*.py' -v",
+    "tests_passed": 7,
+    "observed_exit_code": 0,
+    "coverage": [
+      "No falseconditioninggain from fixedscores",
+      "Correct complementarypair mapping",
+      "Image-order invariance",
+      "Ties not first-index labels",
+      "Direct probabilities not complemented twice",
+      "Exact first/middle/last PAX-tar members",
+      "Badchecksum rejection"
+    ],
+    "py_compile": "passed on4new scripts",
+    "git_diff_check": "passed"
+  },
+  "preparation_error_correction": "Two annotation-preparation attempts failed an RSS validator: getrusage lifetime maximum reported717.89MiB while executable /proc VmHWM was~17MiB. Preserve both failures;fresh validrun uses and records/proc VmHWM16.94MiB with the old statistic separate. Not a mechanism rejection.",
+  "source_hashes": {
+    "scripts/prepare_conditional_override_manifest.py": "0a2c37ef4272b695537eb53bc5365d32a350387f97d80d377715bc8bac5c34ef",
+    "scripts/score_conditional_override.py": "47deb4a883379fed153c6cca68395931d167f825cd1f09be60d1e364957bd0ee",
+    "scripts/fetch_conditional_override_images.py": "f51e705c8a08df1aadb624012a52214123c2c37ab7e7253f4f140955f710d976",
+    "scripts/conditional_vlm_override_probe.py": "a09a97ef2ffa841326c25feb6f6fe3aafb0ae385d06f39dabdcc0a3d93b1a261",
+    "tests/test_conditional_override_scoring.py": "ba0f20cd2630add4aa7c8c16d58c335e3d5ecc46b3975d8bbebe9e0e5dfd01ec",
+    "tests/test_conditional_override_tar_search.py": "ebced68bc07b6debc68b8835570c7421c2dad4d408ef2769f6ae4a997c0b154e"
+  },
+  "new_model_forwards": 0,
+  "new_neural_fits": 0,
+  "new_GPU_seconds": 0,
+  "new_target_query_outcome_analysis": false,
+  "new_classification_results": 0,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

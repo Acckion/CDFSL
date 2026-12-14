@@ -1,0 +1,40 @@
+{
+  "question": "Can explicitly cross-predictive representation training from initialization improve new-image classification, despite a failed local comparison at the fitted endpoint?",
+  "papers": [
+    {
+      "title": "Selective, Regularized, and Calibrated: Harnessing Vision Foundation Models for Cross-Domain Few-Shot Segmentation",
+      "method": "HERA",
+      "venue_verified": "CVPR2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Ma_Selective_Regularized_and_Calibrated_Harnessing_Vision_Foundation_Models_for_Cross-Domain_CVPR_2026_paper.pdf",
+      "pdf_sha256": "c39ec2e9479f7d5986680dadd310d330a4e3cdf3ca2020af4c31dda58aad7f63",
+      "read_scope": "Focused reread3.2.2-3.2.3 Eq1-3,Algorithm1; prior reading documented in balanced_predictive_objective_20261020.json.",
+      "actual_operation": "Rotate support image/mask into pseudoquery, construct prototypes without that image, route layers, then adapt selected smallMLP parameters with leave-one-out BCE and remaining backbone frozen.",
+      "overlap": "Pseudoquery training and optimizing prediction instead of same-readout fitting are already present. Generic leaveout adaptation is not our novelty.",
+      "transfer_boundary": "Dense binary masks and selectedDINOlayerMLPs provide different supervision/capacity from25image labels and native jointCoOp+LoRA. No layer-selection or segmentation reproduction claimed."
+    },
+    {
+      "title": "Test-Time Meta-Adaptation with Self-Synthesis",
+      "method": "MASS",
+      "venue_verified": "ICLR2026 DATA-FM workshop, also author-listed RSI/LIT workshops; NOT verified ICLR main conference",
+      "url": "https://arxiv.org/html/2603.03524v1",
+      "venue_evidence": "https://openreview.net/pdf/d479ca2caceb0b70ca95e57375046ca9572f63b7.pdf",
+      "author_evidence": "https://www.zeynebnk.com/",
+      "primary_HTML_sha256": "7cc66262c90486829d8711e63c02cbc7496de116fe5bee0b44bbbf3b4d97f79d",
+      "local_HTML": "/tmp/cdfsl_predictive_training_20261020/mass.html",
+      "read_scope": "Full short maintext1-3.2, especially2.1-2.3 inner/outer equations; not code reproduced.",
+      "actual_operation": "A generator synthesizes auxiliary math examples, scorer weights them, temporary LoRA updates are differentiated through, and outer target performance trains scorer/generator. Llama3.1-8B,1000source math tasks, two innersteps, described train/test settings differ.",
+      "transfer": "Judge an adaptation mechanism through downstream predictive outcomes rather than the auxiliary fit alone; separate initial-trajectory training from an endpoint directional check.",
+      "limits": "We do NOT implement MASS, synthesize images, meta-train a scorer, differentiate through nativeAdamW steps, or import its performance claims. It is methodological inspiration outside vision, not an equivalent method or main-conference novelty endorsement."
+    },
+    {
+      "title": "Meta-learning with differentiable closed-form solvers",
+      "method": "R2D2",
+      "venue_verified": "ICLR2019 historical direct overlap",
+      "url": "https://arxiv.org/html/1805.08136v2",
+      "read_scope": "Previously focused3.1-3.2 Eq1-6, not a new2026reading.",
+      "overlap": "Differentiating predictive loss through closed-form ridge and learning an encoder is established. This pilot only tests practical utility in our unchanged CLIP baseline."
+    }
+  ],
+  "rationale_from_current_evidence": "The audited native100 local cross/self gradients were similar and failed the registered endpoint gate. The newer finite calibration shows strong step-size dependence and reproduced nonlinear deviations inFP32. Neither result proves from-initialization cross-prediction ineffective or effective. A locked100step training intervention is necessary to resolve that distinct question.",
+  "novelty_status": "Generic episodic/pseudoquery training, ridge differentiation and norm matching are established. Only robust actual gains plus a specific, independently verified failure mechanism could support a subsequent paper claim. No new generic concept claimed."
+}

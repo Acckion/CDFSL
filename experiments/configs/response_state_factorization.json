@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-21",
+  "question": "Does the observed finite conversion-gain shift reflect the original-logit distribution, the logit-increment distribution, or their within-image association?",
+  "parent": "experiments/runs/20261020T235315_646862Z_evidence_response_replication",
+  "previous_gain_audit": "experiments/runs/20261021T041114_164005Z_response_link_audit",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  "conditions": ["native", "RAW_full", "response"],
+  "data_role": "Exploratory diagnosis on the same64 already inspected development tasks. Quantities fixed before this decomposition is computed; no independent confirmation.",
+  "definitions": {
+    "cells": "SS,SQ,QS,QQ; first index gives original-logit population, second gives centered changed-minus-original logit population. Each cell averages every Cartesian pair within the same ground-truth class, both fixed views, equal class weights. Include diagonal pairs in population products.",
+    "gain": "G_AB=mean squared synthetic probability increment / mean squared centered logit increment. No teacher denominator is needed because it cancels.",
+    "base_factor": "sqrt((G_QS/G_SS)*(G_QQ/G_SQ))",
+    "increment_factor": "sqrt((G_SQ/G_SS)*(G_QQ/G_QS))",
+    "association_factor": "(G_actualQ/G_actualS)/(G_QQ/G_SS)",
+    "identity": "Actual gain growth = base_factor * increment_factor * association_factor. Symmetric factorization in log space; factors need not be nonnegative log contributions or causal shares.",
+    "aggregation": "Per-episode logs, equal four-domain macro and exponentiated confidence intervals; never average raw ratios then substitute for geometric factors."
+  },
+  "mechanism_scope": "A base factor near1 with other large factors would weaken an explanation solely from marginal original-state shift. A large base factor would support compatibility, not prove that confidence alone or a neural intervention causes accuracy gain. Increment geometry and association remain explicit competitors.",
+  "limitations": "Synthetic crossed logits are not attainable neural counterfactuals. Class conditioning uses query truth solely for offline diagnosis, not adaptation, routing or method selection. The three archived CLIP functions are compared; no new teacher or neural forwards. The running two-arm training design remains unchanged; no new finite intervention is authorized by this calculation.",
+  "statistics": {"seed": 84373, "bootstrap_samples": 8000, "episodes_per_dataset": 16, "level": 0.95},
+  "budget": {"CPU_seconds": 120, "CPU_threads": 2, "host_GiB": 1.5, "GPU_seconds": 0, "new_fits": 0},
+  "audit": "Independent scalar reconstruction of all384000 crossed image pairs and all within-image gains, prior192 gain-growth values, exact factor identity and bootstrap intervals."
+}

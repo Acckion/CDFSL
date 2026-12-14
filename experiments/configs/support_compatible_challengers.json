@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-23",
+  "study": "Constrained competing explanations versus overlapping teacher-head agreement",
+  "source_feature_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "source_task_run": "experiments/runs/20261019T175942_599809Z_source_comparison_coverage",
+  "source_score_run": "experiments/runs/20261022T201631_932743Z_source_teacher_state_coverage",
+  "target_feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "target_score_run": "experiments/runs/20261023T014019_959281Z_teacher_pooling_order",
+  "extra_reference_run": "experiments/runs/20261022T230800_318925Z_teacher_independent_audit",
+  "extra_assignment_run": "experiments/runs/20261023T033555_374263Z_teacher_soft_audit",
+  "literature": "docs/literature/support_compatible_challengers_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "family": {
+    "anchor": "Full A25 frozen-Qwen ridge classifier,not the deployed five4-shot probability mean. Report the full-A point disagreement control separately. Uniform prior,original ridge.8 and logit factor4.",
+    "coordinates": "Only the rank24 centered A25 feature span plus a free intercept. Fix A center/RMS. No unrestricted2048dim null directions. Squared-loss sum plus.8 times slope Frobenius norm;intercept unpenalized. Anchor is the exact minimizer.",
+    "radius": "Fit the independent source B25(original source query) reference with the original own-center/RMS ridge protocol,project its affine rule into A coordinates,and measure its A-objective excess. On the128uniform source-training tasks set the sole budget to the ceil(.95*(128+1))th sorted excess. Freeze before validation or target outcomes. This empirical source quantile is not a95percent target coverage guarantee.",
+    "validity": "A concrete challenger must lie inside the fixed objective ellipsoid AND classify all25 A labels correctly. Invalid anchors are reported separately. No source quantile refit after target outcomes.",
+    "construction": "For each unchanged native a to fusion b proposal,compute the minimum-energy unconstrained perturbation making b-minus-a margin=-1e-8. If it fits all A labels and its excess is within budget,it is a valid witness. If even the unconstrained minimum exceeds budget,the pair order is certified only within this declared family. Otherwise report unresolved,not certified. Full-A anchor already opposing b is a separate point witness.",
+    "scope": "One concrete witness is sufficient to refute uniqueness;failure of this witness to preserve A labels is not proof no other constrained witness exists. This is not a full convex-program solver or posterior uncertainty."
+  },
+  "cohorts": "Use all224fixed uniform source tasks(128train64classes,96validation16classes)and all80old target ep0-19 tasks. Keep source train/validation class and image separation. Original source A25/B25 are disjoint;source B labels calibrate budget only in train and diagnose inclusion in validation. Target extra B25 for8ep0/1tasks is used only AFTER prediction freeze to audit independent-reference inclusion,never to choose budget or actions.",
+  "controls": ["original_native", "original_five_head_fusion", "full_A_point_reject", "valid_challenger_reject", "unconstrained_ellipse_reject", "raw_margin_matched_count", "normalized_margin_matched_count", "head_min_margin_matched_count", "same_count_random_expectation"],
+  "policy": "For original fusion changes only,reject to native on a valid point or new challenger witness;accept unresolved cases in this fixed diagnostic. Controls rank within each task and reject the same count,using no correctness labels. Negative point margin ranks first;remaining normalized margins are algebraically tied to ridge ellipsoid widths. Teacher remains available at query;this is qualification diagnostic,not single-student gain.",
+  "analysis": "Report source and target independent-reference ellipsoid inclusion separately from A-label consistency;all states and selection counts;rescues/breaks,retained helpful and avoided harmful guidance,especially original unanimous-head events;matched-count controls;all per-episode outcomes. No AUROC threshold search. Actual constrained witnesses are checked on all A images. Old target tasks remain development,patient/lesion separation unverified.",
+  "statistics": {"seed": 20261023, "bootstrap_draws": 4000, "primary_contrasts": ["valid_challenger-minus-fusion", "valid_challenger-minus-raw_margin_matched", "valid_challenger-minus-normalized_margin_matched"], "family_alpha": 0.05, "scope": "Target taskcluster bootstrap,20/domain,stratified;per-domain intervals descriptive. Source repeated tasks/images not independent confirmation."},
+  "four_part_card": {
+    "failure": "Five overlapping teacher heads can unanimously propose harmful class changes;raw soft tie-breaks have not qualified useful guidance. Agreement may cover only one fitting program's narrow perturbations.",
+    "competing_mechanisms": ["Plausible support-compatible alternatives expose shared errors missed by refit consensus.", "The analytic score simply reproduces low/standardized-margin filtering and adds no decision information.", "A broad family also challenges nearly every helpful correction,or source calibration fails in medical domains.", "An overly narrow source-defined family can certify a wrong order;family stability is not truth or student learnability."],
+    "targeted_diagnostic": "Use an established ridge Rashomon ellipsoid with source-only budget and concrete A-label-preserving opposing witnesses. Keep deployed teacher/student predictions fixed;compare within the same proposed-change population at matched rejection counts.",
+    "decision": "No automatic GPU expansion. A useful lead must retain nontrivial helpful corrections,avoid harmful changes beyond matched confidence controls,and have a defensible family. Vacuity,source-reference inclusion failure or no added information determines which specific explanation needs revision;it does not reject teacher learning. Uncertain paired intervals are not equivalence. Any positive result still needs actual student acquisition and fresh confirmation."
+  },
+  "budget": {"CPU_prepare_seconds": 240, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 240, "CPU_threads": 2, "host_memory_MiB": 2048, "new_full_readout_fits": 536, "GPU_seconds": 0, "new_neural_fits": 0, "new_visual_forwards": 0},
+  "target_query_label_fitting": false,
+  "target_unlabeled_pool_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

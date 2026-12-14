@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-19",
+  "scope": "Focused direct accepted-PDF method reading; no full-proof or exhaustive novelty-clearance claim. Read while parameter-gradient probe ran; no preregistered target, threshold, seed, or budget changes.",
+  "papers": [
+    {
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "venue": "CVPR2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Mind_the_Discriminability_Trap_in_Source-Free_Cross-domain_Few-shot_Learning_CVPR_2026_paper.pdf",
+      "pdf_sha256": "c2526d3e1d56ab1ad640fee51b02d0b4c4791537964abce6748bb85a0b9c29b8",
+      "reading": "Reread Sections5.1–5.3, Eq8–11 and exact early-Lra explanation; prior reading also coveredSections4/6.",
+      "finding": "Section5.2 explicitly interprets near-self-target relationship divergence as inhibiting changes in visual relationships; Section5.3 deliberately suppresses visual learning early and later removes both auxiliary losses.",
+      "transfer_limit": "As-written pinned official raw-cosine operator differs from normalized distribution KL. This contract check does not refute their accuracy or make generic early suppression a new idea. Joint CoOp+LoRA is a different baseline; controlled partial derivative is not full official runtime."
+    },
+    {
+      "title": "Streamlined Knowledge Distillation",
+      "venue": "CVPR2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Jeong_Streamlined_Knowledge_Distillation_CVPR_2026_paper.pdf",
+      "pdf_sha256": "2495b25dc1137608f2bb6262de2a80ff1069e99b44def93eeed90bcd92cbdea7",
+      "reading": "Sections1,3.1–3.4, Eq1–12 and Algorithm1; no complete experiments/proof reproduction.",
+      "finding": "Separates instance KD from normalized-logit Gram directions, estimates covariance of current Gram differences, and uses regularized Mahalanobis/Cholesky directional loss.",
+      "transfer_limit": "Gram alignment, covariance whitening and nonuniform relation weighting are already established. Their supervised largebatch teacher-student setting does not supply reliable25support covariance or a CDFSL benefit. Do not copy pseudocode KL calls without checking actual operator contracts; official implementation not read here."
+    },
+    {
+      "title": "Two Mathematical Models of Knowledge Distillation",
+      "venue": "AISTATS2026",
+      "url": "https://proceedings.mlr.press/v300/xie26b.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v300/main/assets/xie26b/xie26b.pdf",
+      "pdf_sha256": "59f64d37e3ff3b13a1456fb9173249d5fd17e48dc932eea10f33a20a3659c0d0",
+      "reading": "Introduction, Section2.2 setup/2.3 overview, Section3.1 Assumptions3.0.1–3.0.2 and Theorems3.1–3.2; no appendix proof validation.",
+      "finding": "In specified generalized linear models, teacher-generated targets can improve optimization efficiency/asymptotic covariance while sharing the same limiting population optimum; rank1 matrix setup is another analyzed optimization mechanism.",
+      "transfer": "Include optimization-strength and common-update controls before attributing a benefit to richer relational knowledge.",
+      "transfer_limit": "Strong convexity, smoothness, iid data, population teacher and step-size/asymptotic conditions do not hold automatically for5shot nonlinear LoRA. No theorem or accuracy guarantee imported."
+    },
+    {
+      "title": "Relational Visual Similarity",
+      "venue": "CVPR2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Nguyen_Relational_Visual_Similarity_CVPR_2026_paper.pdf",
+      "pdf_sha256": "c1a24766b5b1385c300706a0042d3951b537855d1af70e22eebed4158ffd7c53",
+      "reading": "Introduction and Sections3,3.1–3.2; not full results/supplement.",
+      "finding": "Uses grouped images to obtain anonymous relational captions, human verification, a tuned Qwen2.5VL-based filter/captioner, then contrastive training on114881images. Relational similarity describes internal abstract relations/functions, not ordinary sample-affinity matrices.",
+      "transfer": "Shared abstraction can be identified by comparing a group rather than one isolated image.",
+      "transfer_limit": "Additional human groups/labels, large MLLM training and nonclinical relational imagery are extra information. Not evidence of a reliable clinical role detector; do not conflate its object/function relations with MDT sample-pair Gram geometry. No model download or target run queued."
+    }
+  ],
+  "active_experiment": "experiments/runs/20261018T223628_377215Z_relation_parameter_gradient",
+  "new_training_runs": 0
+}

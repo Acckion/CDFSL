@@ -1,0 +1,44 @@
+{
+  "study": "Class-conditional mean and within-class components of actual source teacher fidelity",
+  "date": "2026-10-24",
+  "parent_run": "experiments/runs/20261024T060733_351499Z_source_shared_label_kd",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "Source teacher-direction MSE improves without a demonstrated held-class classification advantage over shared source labels. Total MSE does not identify the acquired type of teacher behavior.",
+    "competing_mechanisms": [
+      "Lower MSE mainly reflects matching each class's common response, rather than image-specific teacher distinctions within that class.",
+      "Lower within-class MSE may reflect student variation contraction, rather than increased agreement with teacher within-class variation.",
+      "Real teacher binding increases within-class alignment beyond labels and matched shared-label shuffle, including held source classes; poor classification then needs a decision-relevance or transfer explanation."
+    ],
+    "targeted_diagnostic": "Use all already frozen source scores:128training and96validation tasks,7banks. Center and unit-normalize each five-class score exactly as the original objective. Decompose total teacher MSE into class-conditional-mean MSE and within-class MSE; split the latter into teacher variance plus student variance minus twice covariance. Report all banks and paired changes versus all matched controls. No fitting, new predictions, target-query analysis, weighting or method selection.",
+    "conditional_modification_not_selected": "If only common class responses explain fidelity, a class-mean teacher control becomes necessary before claiming image-specific acquisition. If within-class covariance improves beyond labels/shuffle, do not replace real targets by class means or call the signal unacquired; examine classification-relevant margins and generalization instead. Neither loss decomposition itself nor residual distillation is a new method.",
+    "falsifiers_and_limits": [
+      "Within-class covariance improvement beyond labels and matched shuffle on held source classes contradicts a claim that only class templates were acquired.",
+      "Within-class discrepancy decreasing mainly by student variance contraction does not establish teacher-specific image discrimination; report its covariance term separately.",
+      "A positive covariance is not useful classification knowledge, causal attribution, or proof of transfer to the four target datasets. The true source query class is used solely to define diagnostic groups; no class-mean oracle is deployed or evaluated as a classifier.",
+      "All tasks and outcomes are development data. Repeated images and overlapping classes preclude independent-image or patient claims. Inconclusive effects do not reject broad teacher approaches."
+    ]
+  },
+  "protocol": {
+    "teacher": "Archived raw-Qwen-visual full5shot ridge score bank, not VLM text predictions.",
+    "methods": ["baseline", "Qwen", "labels", "teacher", "within_class_shuffle", "shared_label_teacher", "shared_label_shuffle"],
+    "splits": ["train", "validation"],
+    "scores_per_task": [25, 5],
+    "normalization": "Row-center and divide by row L2; equal to archived unit() for the source direction objective. No component renormalization.",
+    "grouping": "The25query rows are five consecutive groups of5per true source class. Per-class means are diagnostic statistics over query labels, never usable support predictions or training targets in this analysis.",
+    "identities": [
+      "D=mean_c||sbar_c-tbar_c||^2/5 + mean_i||s_i-sbar_yi-(t_i-tbar_yi)||^2/5",
+      "Dwithin=Vs+Vt-2Cov",
+      "Dreference-Dmethod=(Breference-Bmethod)+(Vs_reference-Vs_method)+2(Cov_method-Cov_reference)"
+    ],
+    "readout_refits": 0,
+    "inferential_tests": 0,
+    "statistics": "Exact task-level and pooled arithmetic,all methods and both splits. No posthoc threshold,bootstrap winner or target-domain effect claims. Training and held-class validation remain separate.",
+    "audit": "Verify all1568archived correctness/MSE values, all output pin hashes, and exact component identities with a separate explicit scalar-loop calculation. Replay class-label direction special case as a math smoke before analysis."
+  },
+  "budget": {"CPU_wall_seconds": 120, "CPU_threads": 2, "host_RSS_MiB": 512, "GPU_seconds": 0, "new_fits": 0, "new_visual_forwards": 0},
+  "old_outcomes_exposed": true,
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

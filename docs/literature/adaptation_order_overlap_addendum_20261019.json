@@ -1,0 +1,13 @@
+{
+  "date":"2026-10-19",
+  "timing":"Read while development training was running, before inspecting query outcomes. No numeric gate or schedule changes.",
+  "title":"Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+  "venue":"CVPR2026 main",
+  "url":"https://openaccess.thecvf.com/content/CVPR2026/papers/Zhang_Mind_the_Discriminability_Trap_in_Source-Free_Cross-domain_Few-shot_Learning_CVPR_2026_paper.pdf",
+  "pdf_sha256":"c2526d3e1d56ab1ad640fee51b02d0b4c4791537964abce6748bb85a0b9c29b8",
+  "reading":"Direct accepted CVPR PDF Sections4.2.2,4.3.1-4.3.2,4.4 and5.2-5.3, specifically Eq11. Earlier local reading record covered4.1-4.3 and overview;5.3 was verified now.",
+  "critical_overlap":"Section5.3 explicitly restricts visual learning during early epochs with Lad/Lra, removes those terms later and permits visual learning. Relationship alignment gradually adds text-relationship information. Early cross-modal priority followed by visual release is already in this exact CDFSL literature.",
+  "difference_is_not_yet_contribution":"Our gradient-None pause prevents all imageLoRA updates, whereas SVL constrains discriminability within joint visual/cross-modal optimization; these are not identical interventions. Equal80update timing controls are diagnostic safeguards, not by themselves a new mechanism or method.",
+  "reclassification":"Current prefix/tail/spread run is a bounded baseline/control diagnosis of an established training principle. Do not claim a new warm-up idea or independent discovery. Complete ongoing comparisons and audit, interpret fixed gates unchanged.",
+  "continuation_limit":"Even a numeric development pass alone does not establish a paper contribution. Before conditional extraGPU work reassess whether a meaningful distinct mechanism is being tested rather than confirming only a known schedule. No query-selected new pause/control promotion."
+}

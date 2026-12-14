@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-23",
+  "source": {
+    "title": "Complementing Self-Consistency with Cross-Model Disagreement for Uncertainty Quantification",
+    "venue": "ICLR 2026; official accepted proceedings verified",
+    "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/83e9c3ea5d0b5de331708058637ada10-Abstract-Conference.html",
+    "PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/83e9c3ea5d0b5de331708058637ada10-Paper-Conference.pdf",
+    "read_scope": "Introduction; complete3.1-3.3 uncertainty definitions,ensemble assumptions and estimates; experimentalsetup4;5.1-5.3;6limitations; AppendixA.5 noise-perturbed auxiliary models. Not all proofs,appendices or an implementation audit.",
+    "actual_method": "Response-semantic similarity defines within-model uncertainty and cross-model total uncertainty; epistemic score is total minus within-model uncertainty. Uses a scale-matched cross-family LLM ensemble and evaluates correctness ranking and abstention.",
+    "assumptions": "The ideal ensemble definition assumes its average conditional response distribution equals the true distribution. Practical support richness,non-collapsing diversity and calibrated mixing are motivated conditions,not a guarantee for an arbitrary small set of experts. Ranking AUROC is not a probability-calibration guarantee.",
+    "relevant_result": "Self-consistent errors can remain confidently wrong. Auxiliary-model diversity can help,but high disagreement is not uniformly useful: task complementarity and many valid answers complicate it. Shared pretraining/architectural bias remains an explicit limitation.",
+    "transfer_boundary": "Our deterministic five-class visual comparisons and correlated support-reference fits are not sampled language responses. Do not label fold disagreement aleatoric/epistemic uncertainty by analogy,copy the semantic-similarity score or declare a calibrated correctness estimate. Generic cross-model disagreement is already prior art."
+  },
+  "existing_local_coverage": [
+    "kd_partition_sensitivity_20261020 already measures finite cross-fit variability;stable targets need not be useful.",
+    "reference_rule_variation_20261021 already studies independent references with adapted encoders and richer label access;its averaging gains do not isolate variance cancellation.",
+    "The current comparison concerns the actual frozenQwen teacher family and specific teacher/native decision changes. Do not rediscover generic support uncertainty or ensemble KD."
+  ],
+  "specific_question": "Are harmful comparisons stable only conditional on one overlapping support inventory,or do they persist after replacing that inventory while holding the frozen visual encoder and classifier procedure fixed?",
+  "scope": "Characterization and a fixed CPU reference-replacement diagnostic;not a new teacher method or independent confirmation.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

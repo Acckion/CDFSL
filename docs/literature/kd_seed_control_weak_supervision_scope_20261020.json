@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-20",
+  "role": "Focused primary reading while the registered seedcontrol trains. No newmethod,seed,filter,loss,budget oroutcomeanalysischange.",
+  "papers": [
+    {
+      "title": "Trust Functions: Near-Lossless Weak-to-Strong Generalization by Learning When to Trust the Weak Teacher",
+      "venue": "ICML2026,PMLR306:123176-123202;official record verified",
+      "primary": "https://proceedings.mlr.press/v306/uzunoglu26a.html",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/uzunoglu26a/uzunoglu26a.pdf",
+      "PDF_sha256": "e46d37bbd286084f1de0d0ae4115779e7011d32b10ac90acacb08bad9451f28a",
+      "read_scope": "Primarysections2.1-2.2,3.2regimes/baselines,selected6.1/6.3and7calibrationformula;notfullappendix,codeorallresultsaudit.",
+      "method": "ResidualRMSNorm-SwiGLUMLPpredictsweaklabelcorrectnessfromtheteacher'slastgeneratedtokenhiddenstate. Trainswithlabeledsourcecorrectnesslabels;filtersanunlabeleddeploymentpoolunderafixedretentionbudget. OODdistributionclaimskeepthesametaskinterface;changedinterfacesdegrade. Optionalriskcalibrationusesanadditional labeledtargetcalibrationset.",
+      "mechanism_precision": "Gradientcoherencemeasuredin6.3isper-examplelabellossgradientwithrespecttostudentlast-layerhiddenstates,notfullparameterAdamWupdates. Low-rankenergyconcentrationisdescriptive;theempiricalstudentperformancecomparisonisaseparateclaim. Section7explicitlyusesuncorrectedper-thresholdHoeffdingboundsasapracticalruleanddoesnotclaimuniformvalidityafterthresholdsearch.",
+      "transfer_limit": "Ourteacherisafrozenvisualencoderplusafewshotridgehead,withoutgeneratedreasoningtokenstates. Wehave25targetsupportlabels,notanindependentcorrectnesscalibrationsetandalargeweaklylabeledtargetpool. Mostimportantly,ouractualmixedtarget.5e_y+.5qhasGTargmaxevenwhenqiswrong. Teacherlabelcorrectnessandutilityofnon-targetallocationarenotthesamequestion. Thepaperdoesnotjustifyaddingaconfidencegateorclaiming25supportcertifyreliability.",
+      "prior_overlap": "Theoldqwen_source_comparisonalreadyattemptedsourceepisodicutilityselection;itslimitedresultwasnotbroadproofthatallsourcelearnedtrustfails. Thispaperdoesnotbyitselfreopenthatroutineorjustifyrenamingit."
+    },
+    {
+      "title": "Does Weak-to-strong Generalization Happen under Spurious Correlations?",
+      "venue": "ICLR2026;official proceedings verified",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/375a22d76e1c7d30c42bca9be47aab76-Abstract-Conference.html",
+      "PDF_sha256": "d6671da132b39ffc52c77026ba102bd2dea12f83fceedad0bdeff9ea757d2417",
+      "read_scope": "Primary2.1Definitions1-2,2.2Assumption1/Theorems1-2andRemark2,3.1empiricalsetup,4method/GCEconstruction;notfullproofs,appendixorcompleteempiricalaudit.",
+      "method_and_result": "Regressionwithspecifiedcore/groupfeaturetensorstructure;proportionalasymptoticsinwhichsamplecounts exceedintrinsicdimensions. Teacherlabeledpopulationandstudentpseudo-labeledpopulationhavedifferentminorityfractions. W2Sgaincanfailunderthatmismatch. Experimentsfreezepretrainedvisionbackbonesandtrainheads;remedyretrainsonhighstudentconfidencepseudo-labeledsubsetwithGCE.",
+      "transfer_limit": "No latentgroupstructure,minorityfractions,systematicsupport/queryconditionalshiftorfixedfeatureapproximationhasbeenverifiedforourCDFSLsystem. OurstudenthasGTsupervisiononthesame25supportinputsandnonlinearjointadapters. Differentencoderagreementorclassificationerrorsdonotidentifyspuriouscorrelation. NoGCE,groupbalancingorhighconfidencefilterlaunched."
+    }
+  ],
+  "exact_interface_observation": "Atour.5mixture,t_y-t_j=.5*(1+q_y-q_j)>0forfinitepositivecategoricalq. Thuswrongteacherargmaxdoesnotcreateanincorrecthardmixedlabel. Itcanalterparticulartrainingmarginsandrelations;thisisnotproofthosechangesharmnewimages. DKDandTPKDalreadyanalyzetarget/non-targetcouplingandtask-preservingupdates.",
+  "one_chain": "Completeordinaryensemblecontrol,theninterpretremainingteacher-specificutilityunderactualsupportinterface. Neitherteacherreliabilitynoragreementalonereplacesfiniteclassificationevidence."
+}

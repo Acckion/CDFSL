@@ -1,0 +1,21 @@
+{
+  "study": "source_learned_support_pair_comparison_questions",
+  "source": "miniImageNet learn2learn Zenodo record 7978538; derived source_dedup_v1 indices",
+  "source_train_subset": "32 images/class from 64 train classes, fixed seed 410; 2048 images",
+  "source_validation_subset": "16 images/class from 16 validation classes, fixed seed 410; 256 images",
+  "source_test": "downloaded and audited, never used for training, validation or selection",
+  "backbone": "official frozen CLIP ViT-B/16; raw visual block8 patch features; average 2x2 cells from14x14 to7x7",
+  "head": "12 learned slots, 128-d key/value linear maps, 4-head pair-conditioned cross-attention, support-instance cosine evidence and symmetric rejection MLP",
+  "support_scope": "slot questions generated from both classes together, independently of query; answers retain all support image instances",
+  "source_training": "600 fixed episodes, 5-way 5-shot plus5 query/class; AdamW lr0.001 weight_decay0.0001 gradient_clip5; multiclass CE on4*scores plus mean pair 3-way NLL",
+  "seeds": {"source_subset": 410, "head_initialization": 510, "training_episodes": 710, "source_validation": 920},
+  "rejection_supervision": "source query belongs to neither candidate class; not ground-truth evidence visibility or semantic uncertainty",
+  "checkpoint_selection": "fixed final step600; source validation40 episodes reported only; no target labels for settings/selection",
+  "targets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "target_episodes": "same seed0 manifests, episode IDs0-1 per domain, 5-way5-shot15 queries/class; 8 episodes",
+  "stages": "initial imported model and joint CoOp+LoRA support adaptation100steps; SDR disabled as in earlier diagnostic; source head frozen both stages",
+  "controls": ["native", "global_visual", "shared", "independent", "prototype", "no_reject", "fixed_native_fusion_of_each_head_mode", "fixed_native_global_fusion"],
+  "fusion": "per-image row-standardization, coefficient1, no threshold/weight sweep",
+  "budgets": "one configuration; GPU3 preferred;6GiB cap; source2700seconds, target1800seconds, smoke600seconds each; no process stopped",
+  "limitations": "restricted source subset/steps feasibility pilot; contextual slots lack semantic role annotations; initial imported visual forward is half precision versus float32 source extraction; source-frozen/target-adapted feature shift; two episodes per target domain"
+}

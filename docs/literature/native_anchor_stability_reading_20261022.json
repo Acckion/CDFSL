@@ -1,0 +1,15 @@
+{
+  "date": "2026-10-22",
+  "timing": "Readwhilethealreadyfrozen native-anchorcontrolreplaysrun;no training,targets,analysis orbudgetchange.",
+  "paper": {
+    "title": "StPR: Spatiotemporal Preservation and Routing for Exemplar-Free Video Class-Incremental Learning",
+    "venue": "ICLR2026,officialacceptedPDFread",
+    "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b653f34d576d1790481e3797cb740214-Paper-Conference.pdf",
+    "scope": "Problemsetup,3.1-3.2equations1-7,Algorithm1,GaussianFisherderivationopeningB.1,andselectedroutingdefinition. Notfullproof,experiments orcodeaudit.",
+    "method": "CLIPwithsharedadapters. FSSDweightsold/currentfeaturesbytext-channelcontributiontimesinverseframevariance;separatetemporalexpertsproviderouting.",
+    "relevance": "Featurestabilityandclass-scorecontributionareseparatecriteriaforpreservation.",
+    "limits": "UsesCLIP,soisnon-CDFSLbutnotnon-CLIP. GaussianmeanFisher1/varianceisnotclassifier-outputFisherorvalidatedcausalimportance. Temporalstationaritydoesnotfollowfromfailuretorejectatinyframetest. Target-classscorecontributionisnotheld-outclassificationgain. Videoframestatistics,labelledcurrentclassesandgrowingexpertsdifferfromour5shotsetting. Signedimportance/numericalimplementationnotaudited;noformulaimported.",
+    "novelty": "Selectivefeaturepreservationwithstabilityandclassificationcontributionisalreadycovered. Nochannelweight,routerornewexperimentadopted."
+  },
+  "current_unit": "Theexistingnone/real/shuffledresponsebyanchoroff/onfactorialremainsunchanged. Functionalretentionandusefulevidenceacquisitionremainseparatehypotheses."
+}

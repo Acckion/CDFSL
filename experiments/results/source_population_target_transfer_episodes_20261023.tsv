@@ -1,0 +1,961 @@
+task_id	dataset	episode_id	cohort	n	changes	method	correct	accepted	rescues	breaks	selection_excess	Brier_sum	NLL_sum
+ChestX_ep00	ChestX	0	target_frozen	75	26	native	20	0	0	0	0.0		
+ChestX_ep00	ChestX	0	target_frozen	75	26	point_fusion	20	26	6	6	0.0		
+ChestX_ep00	ChestX	0	target_frozen	75	26	C_class	19	25	5	6	-1.0	24.078176434751104	43.33652477266246
+ChestX_ep00	ChestX	0	target_frozen	75	26	X_class	20	20	4	4	0.0	23.7554532815958	42.80514299030132
+ChestX_ep00	ChestX	0	target_frozen	75	26	C_prior	20	26	6	6	0.0	24.03416928216955	37.785981298742534
+ChestX_ep00	ChestX	0	target_frozen	75	26	X_prior	20	26	6	6	0.0	25.59995434700759	40.95927468281645
+ChestX_ep00	ChestX	0	target_joint	75	18	native	12	0	0	0	0.0		
+ChestX_ep00	ChestX	0	target_joint	75	18	point_fusion	15	18	6	3	0.0		
+ChestX_ep00	ChestX	0	target_joint	75	18	C_class	14	17	5	3	-0.833333333333333	15.550568388449229	26.84135916977705
+ChestX_ep00	ChestX	0	target_joint	75	18	X_class	14	15	5	3	-0.5	15.633893735837397	27.507266888415693
+ChestX_ep00	ChestX	0	target_joint	75	18	C_prior	15	18	6	3	0.0	14.836446259709035	23.662972813198536
+ChestX_ep00	ChestX	0	target_joint	75	18	X_prior	15	18	6	3	0.0	15.753842450200622	25.62502777053536
+ChestX_ep01	ChestX	1	target_frozen	75	31	native	24	0	0	0	0.0		
+ChestX_ep01	ChestX	1	target_frozen	75	31	point_fusion	23	31	6	7	0.0		
+ChestX_ep01	ChestX	1	target_frozen	75	31	C_class	25	28	6	5	1.903225806451613	21.15427173203049	35.381356926758585
+ChestX_ep01	ChestX	1	target_frozen	75	31	X_class	24	16	3	3	0.5161290322580645	21.800861650469347	36.147690274847996
+ChestX_ep01	ChestX	1	target_frozen	75	31	C_prior	23	31	6	7	0.0	29.7771788329253	46.59655678260575
+ChestX_ep01	ChestX	1	target_frozen	75	31	X_prior	23	31	6	7	0.0	31.828360544130618	50.78725556256438
+ChestX_ep01	ChestX	1	target_joint	75	19	native	18	0	0	0	0.0		
+ChestX_ep01	ChestX	1	target_joint	75	19	point_fusion	23	19	7	2	0.0		
+ChestX_ep01	ChestX	1	target_joint	75	19	C_class	23	18	7	2	0.2631578947368425	12.736484794220292	19.97493461590295
+ChestX_ep01	ChestX	1	target_joint	75	19	X_class	21	7	3	0	1.1578947368421053	15.322900066574364	24.61277577130535
+ChestX_ep01	ChestX	1	target_joint	75	19	C_prior	23	19	7	2	0.0	15.004984543136962	24.062073934353624
+ChestX_ep01	ChestX	1	target_joint	75	19	X_prior	23	19	7	2	0.0	15.98188596575309	26.271512483854337
+ChestX_ep02	ChestX	2	target_frozen	75	31	native	20	0	0	0	0.0		
+ChestX_ep02	ChestX	2	target_frozen	75	31	point_fusion	16	31	5	9	0.0		
+ChestX_ep02	ChestX	2	target_frozen	75	31	C_class	17	27	5	8	0.4838709677419355	23.520229353583485	39.901695415272215
+ChestX_ep02	ChestX	2	target_frozen	75	31	X_class	16	17	2	6	-1.806451612903226	24.785590791046523	40.478083530539614
+ChestX_ep02	ChestX	2	target_frozen	75	31	C_prior	16	31	5	9	0.0	30.762332597506433	47.97447802185922
+ChestX_ep02	ChestX	2	target_frozen	75	31	X_prior	16	31	5	9	0.0	32.77780511452282	51.88321131358608
+ChestX_ep02	ChestX	2	target_joint	75	29	native	20	0	0	0	0.0		
+ChestX_ep02	ChestX	2	target_joint	75	29	point_fusion	14	29	2	8	0.0		
+ChestX_ep02	ChestX	2	target_joint	75	29	C_class	16	26	2	6	1.3793103448275863	20.778150574560023	34.81734005599244
+ChestX_ep02	ChestX	2	target_joint	75	29	X_class	19	16	2	3	2.310344827586207	19.966016445586167	33.050544466751056
+ChestX_ep02	ChestX	2	target_joint	75	29	C_prior	14	29	2	8	0.0	31.378596433619823	48.46102662107806
+ChestX_ep02	ChestX	2	target_joint	75	29	X_prior	14	29	2	8	0.0	33.697369863059684	53.080920835525525
+ChestX_ep03	ChestX	3	target_frozen	75	29	native	13	0	0	0	0.0		
+ChestX_ep03	ChestX	3	target_frozen	75	29	point_fusion	20	29	10	3	0.0		
+ChestX_ep03	ChestX	3	target_frozen	75	29	C_class	20	29	10	3	0.0	18.553988519120622	37.59335720223851
+ChestX_ep03	ChestX	3	target_frozen	75	29	X_class	19	23	9	3	0.4482758620689653	19.074312123972884	37.491138643839385
+ChestX_ep03	ChestX	3	target_frozen	75	29	C_prior	20	29	10	3	0.0	23.567355712516964	37.6426315820441
+ChestX_ep03	ChestX	3	target_frozen	75	29	X_prior	20	29	10	3	0.0	25.164157439572953	41.244883792729404
+ChestX_ep03	ChestX	3	target_joint	75	21	native	18	0	0	0	0.0		
+ChestX_ep03	ChestX	3	target_joint	75	21	point_fusion	23	21	7	2	0.0		
+ChestX_ep03	ChestX	3	target_joint	75	21	C_class	23	20	7	2	0.23809523809523814	17.24207916434209	33.089393525821045
+ChestX_ep03	ChestX	3	target_joint	75	21	X_class	22	15	5	1	0.4285714285714284	18.342174169512695	34.02631138031635
+ChestX_ep03	ChestX	3	target_joint	75	21	C_prior	23	21	7	2	0.0	17.299643294510314	27.578850496080953
+ChestX_ep03	ChestX	3	target_joint	75	21	X_prior	23	21	7	2	0.0	18.50734502134227	30.31428269155797
+ChestX_ep04	ChestX	4	target_frozen	75	26	native	18	0	0	0	0.0		
+ChestX_ep04	ChestX	4	target_frozen	75	26	point_fusion	19	26	8	7	0.0		
+ChestX_ep04	ChestX	4	target_frozen	75	26	C_class	19	26	8	7	0.0	20.684470916778768	34.32011133098982
+ChestX_ep04	ChestX	4	target_frozen	75	26	X_class	18	21	6	6	-0.8076923076923077	21.113338777665486	34.95354701705433
+ChestX_ep04	ChestX	4	target_frozen	75	26	C_prior	19	26	8	7	0.0	22.095675114619187	35.12330921796005
+ChestX_ep04	ChestX	4	target_frozen	75	26	X_prior	19	26	8	7	0.0	23.274857996973584	37.372639983217354
+ChestX_ep04	ChestX	4	target_joint	75	24	native	18	0	0	0	0.0		
+ChestX_ep04	ChestX	4	target_joint	75	24	point_fusion	22	24	8	4	0.0		
+ChestX_ep04	ChestX	4	target_joint	75	24	C_class	22	23	8	4	0.16666666666666652	19.797872232329432	31.815237290458434
+ChestX_ep04	ChestX	4	target_joint	75	24	X_class	19	18	5	4	-2.0	20.94470951864445	33.816282769594565
+ChestX_ep04	ChestX	4	target_joint	75	24	C_prior	22	24	8	4	0.0	19.78192834627871	31.550630417598043
+ChestX_ep04	ChestX	4	target_joint	75	24	X_prior	22	24	8	4	0.0	21.005123266934163	34.16670369404714
+ChestX_ep05	ChestX	5	target_frozen	75	25	native	15	0	0	0	0.0		
+ChestX_ep05	ChestX	5	target_frozen	75	25	point_fusion	20	25	9	4	0.0		
+ChestX_ep05	ChestX	5	target_frozen	75	25	C_class	20	24	9	4	0.20000000000000018	12.809615219253518	22.677468828850643
+ChestX_ep05	ChestX	5	target_frozen	75	25	X_class	21	20	9	3	2.0	13.37810312078639	23.2369371244861
+ChestX_ep05	ChestX	5	target_frozen	75	25	C_prior	20	25	9	4	0.0	19.956829302029014	31.968365618298026
+ChestX_ep05	ChestX	5	target_frozen	75	25	X_prior	20	25	9	4	0.0	21.14792534063671	34.53424376785499
+ChestX_ep05	ChestX	5	target_joint	75	21	native	18	0	0	0	0.0		
+ChestX_ep05	ChestX	5	target_joint	75	21	point_fusion	22	21	8	4	0.0		
+ChestX_ep05	ChestX	5	target_joint	75	21	C_class	22	19	8	4	0.38095238095238093	14.631786130645663	26.1270304742744
+ChestX_ep05	ChestX	5	target_joint	75	21	X_class	21	17	7	4	-0.23809523809523814	16.47103341618315	27.477825332143087
+ChestX_ep05	ChestX	5	target_joint	75	21	C_prior	22	21	8	4	0.0	16.33994021921869	26.275465575007058
+ChestX_ep05	ChestX	5	target_joint	75	21	X_prior	22	21	8	4	0.0	17.216934683550388	28.102548382491708
+ChestX_ep06	ChestX	6	target_frozen	75	29	native	11	0	0	0	0.0		
+ChestX_ep06	ChestX	6	target_frozen	75	29	point_fusion	19	29	11	3	0.0		
+ChestX_ep06	ChestX	6	target_frozen	75	29	C_class	18	27	10	3	-0.4482758620689653	15.785752434260205	26.606584258299563
+ChestX_ep06	ChestX	6	target_frozen	75	29	X_class	17	19	8	2	0.7586206896551726	17.778638116793683	29.8529083941569
+ChestX_ep06	ChestX	6	target_frozen	75	29	C_prior	19	29	11	3	0.0	22.594927292580586	36.30197850188042
+ChestX_ep06	ChestX	6	target_frozen	75	29	X_prior	19	29	11	3	0.0	24.04422998548091	39.59103876268543
+ChestX_ep06	ChestX	6	target_joint	75	22	native	15	0	0	0	0.0		
+ChestX_ep06	ChestX	6	target_joint	75	22	point_fusion	18	22	6	3	0.0		
+ChestX_ep06	ChestX	6	target_joint	75	22	C_class	17	19	5	3	-0.5909090909090908	16.40516538934417	27.501687710565534
+ChestX_ep06	ChestX	6	target_joint	75	22	X_class	16	10	3	2	-0.36363636363636354	18.154892832060423	29.81474573573292
+ChestX_ep06	ChestX	6	target_joint	75	22	C_prior	18	22	6	3	0.0	19.42576376245573	30.6965259366532
+ChestX_ep06	ChestX	6	target_joint	75	22	X_prior	18	22	6	3	0.0	20.804760561378984	33.71056818594262
+ChestX_ep07	ChestX	7	target_frozen	75	25	native	24	0	0	0	0.0		
+ChestX_ep07	ChestX	7	target_frozen	75	25	point_fusion	26	25	8	6	0.0		
+ChestX_ep07	ChestX	7	target_frozen	75	25	C_class	27	24	8	5	1.08	17.654147437459685	29.731776056593972
+ChestX_ep07	ChestX	7	target_frozen	75	25	X_class	25	14	5	4	-0.1200000000000001	18.341292178654147	29.452583337765795
+ChestX_ep07	ChestX	7	target_frozen	75	25	C_prior	26	25	8	6	0.0	20.941983066610135	33.34628685755149
+ChestX_ep07	ChestX	7	target_frozen	75	25	X_prior	26	25	8	6	0.0	22.097369911028913	35.63019951887668
+ChestX_ep07	ChestX	7	target_joint	75	18	native	28	0	0	0	0.0		
+ChestX_ep07	ChestX	7	target_joint	75	18	point_fusion	28	18	7	7	0.0		
+ChestX_ep07	ChestX	7	target_joint	75	18	C_class	28	18	7	7	0.0	18.38681781108433	36.9952891751085
+ChestX_ep07	ChestX	7	target_joint	75	18	X_class	28	9	3	3	0.0	16.36005629731719	31.63667668023501
+ChestX_ep07	ChestX	7	target_joint	75	18	C_prior	28	18	7	7	0.0	13.889468529062162	22.39685605121442
+ChestX_ep07	ChestX	7	target_joint	75	18	X_prior	28	18	7	7	0.0	14.292949228708896	22.855404182446826
+ChestX_ep08	ChestX	8	target_frozen	75	26	native	17	0	0	0	0.0		
+ChestX_ep08	ChestX	8	target_frozen	75	26	point_fusion	18	26	7	6	0.0		
+ChestX_ep08	ChestX	8	target_frozen	75	26	C_class	19	22	7	5	1.1538461538461537	17.124135595634147	29.617790858238912
+ChestX_ep08	ChestX	8	target_frozen	75	26	X_class	16	13	3	4	-1.5	18.594429428396467	30.776177323159743
+ChestX_ep08	ChestX	8	target_frozen	75	26	C_prior	18	26	7	6	0.0	23.06174086223318	36.445328218578844
+ChestX_ep08	ChestX	8	target_frozen	75	26	X_prior	18	26	7	6	0.0	24.480026892915546	39.305429652772474
+ChestX_ep08	ChestX	8	target_joint	75	22	native	19	0	0	0	0.0		
+ChestX_ep08	ChestX	8	target_joint	75	22	point_fusion	20	22	6	5	0.0		
+ChestX_ep08	ChestX	8	target_joint	75	22	C_class	18	19	4	5	-1.8636363636363638	19.536129357196575	31.682763270160574
+ChestX_ep08	ChestX	8	target_joint	75	22	X_class	15	9	0	4	-4.409090909090909	21.167947407573077	35.12445150519938
+ChestX_ep08	ChestX	8	target_joint	75	22	C_prior	20	22	6	5	0.0	19.438489107100484	30.733794095742983
+ChestX_ep08	ChestX	8	target_joint	75	22	X_prior	20	22	6	5	0.0	20.63427767767914	33.15267890692034
+ChestX_ep09	ChestX	9	target_frozen	75	22	native	18	0	0	0	0.0		
+ChestX_ep09	ChestX	9	target_frozen	75	22	point_fusion	25	22	10	3	0.0		
+ChestX_ep09	ChestX	9	target_frozen	75	22	C_class	24	20	9	3	-0.3636363636363633	16.843157491795385	26.455646504561553
+ChestX_ep09	ChestX	9	target_frozen	75	22	X_class	21	11	5	2	-0.5	18.512247355095777	30.354272955399928
+ChestX_ep09	ChestX	9	target_frozen	75	22	C_prior	25	22	10	3	0.0	15.536050082710242	25.333913615998455
+ChestX_ep09	ChestX	9	target_frozen	75	22	X_prior	25	22	10	3	0.0	16.325050745010817	27.095188065766706
+ChestX_ep09	ChestX	9	target_joint	75	27	native	16	0	0	0	0.0		
+ChestX_ep09	ChestX	9	target_joint	75	27	point_fusion	25	27	11	2	0.0		
+ChestX_ep09	ChestX	9	target_joint	75	27	C_class	26	24	11	1	2.0	17.91823258410596	28.06600763184411
+ChestX_ep09	ChestX	9	target_joint	75	27	X_class	20	13	5	1	-0.33333333333333304	20.16729825094321	33.51593257689063
+ChestX_ep09	ChestX	9	target_joint	75	27	C_prior	25	27	11	2	0.0	20.293905868884867	32.7665678606082
+ChestX_ep09	ChestX	9	target_joint	75	27	X_prior	25	27	11	2	0.0	21.60401237174165	35.82721319449294
+ChestX_ep10	ChestX	10	target_frozen	75	30	native	15	0	0	0	0.0		
+ChestX_ep10	ChestX	10	target_frozen	75	30	point_fusion	18	30	9	6	0.0		
+ChestX_ep10	ChestX	10	target_frozen	75	30	C_class	18	29	9	6	0.10000000000000009	22.405271540818866	35.70663657334811
+ChestX_ep10	ChestX	10	target_frozen	75	30	X_class	20	17	7	2	3.3	22.910161340538895	37.517913516220034
+ChestX_ep10	ChestX	10	target_frozen	75	30	C_prior	18	30	9	6	0.0	25.70620152510714	40.79757518170613
+ChestX_ep10	ChestX	10	target_frozen	75	30	X_prior	18	30	9	6	0.0	27.291090095909823	44.08328000809177
+ChestX_ep10	ChestX	10	target_joint	75	21	native	17	0	0	0	0.0		
+ChestX_ep10	ChestX	10	target_joint	75	21	point_fusion	19	21	7	5	0.0		
+ChestX_ep10	ChestX	10	target_joint	75	21	C_class	18	19	6	5	-0.8095238095238095	18.618852472594085	32.971080379736485
+ChestX_ep10	ChestX	10	target_joint	75	21	X_class	18	10	3	2	0.04761904761904767	18.59121312308279	33.78704735035632
+ChestX_ep10	ChestX	10	target_joint	75	21	C_prior	19	21	7	5	0.0	17.318731311477435	27.634752734715637
+ChestX_ep10	ChestX	10	target_joint	75	21	X_prior	19	21	7	5	0.0	18.25162069579251	29.477448773024545
+ChestX_ep11	ChestX	11	target_frozen	75	18	native	20	0	0	0	0.0		
+ChestX_ep11	ChestX	11	target_frozen	75	18	point_fusion	15	18	1	6	0.0		
+ChestX_ep11	ChestX	11	target_frozen	75	18	C_class	16	16	1	5	0.44444444444444464	12.339999567879827	21.29158912403971
+ChestX_ep11	ChestX	11	target_frozen	75	18	X_class	19	6	1	2	0.6666666666666665	12.89553700162968	21.215605149857197
+ChestX_ep11	ChestX	11	target_frozen	75	18	C_prior	15	18	1	6	0.0	19.71767637635802	30.422140452651647
+ChestX_ep11	ChestX	11	target_frozen	75	18	X_prior	15	18	1	6	0.0	21.097755395111072	33.05741900222183
+ChestX_ep11	ChestX	11	target_joint	75	16	native	23	0	0	0	0.0		
+ChestX_ep11	ChestX	11	target_joint	75	16	point_fusion	22	16	3	4	0.0		
+ChestX_ep11	ChestX	11	target_joint	75	16	C_class	23	14	3	3	0.875	11.177780148234168	18.436977034600734
+ChestX_ep11	ChestX	11	target_joint	75	16	X_class	24	7	2	1	1.4375	11.901887986068077	19.104114187329117
+ChestX_ep11	ChestX	11	target_joint	75	16	C_prior	22	16	3	4	0.0	15.465435440467179	24.186789571507155
+ChestX_ep11	ChestX	11	target_joint	75	16	X_prior	22	16	3	4	0.0	16.502924315037646	26.264848013452525
+ChestX_ep12	ChestX	12	target_frozen	75	31	native	18	0	0	0	0.0		
+ChestX_ep12	ChestX	12	target_frozen	75	31	point_fusion	25	31	12	5	0.0		
+ChestX_ep12	ChestX	12	target_frozen	75	31	C_class	25	30	12	5	0.22580645161290303	19.224911434078138	31.11666273148543
+ChestX_ep12	ChestX	12	target_frozen	75	31	X_class	24	19	9	3	1.709677419354839	20.671975941922756	33.59284239092791
+ChestX_ep12	ChestX	12	target_frozen	75	31	C_prior	25	31	12	5	0.0	23.929882968662312	38.51537014253384
+ChestX_ep12	ChestX	12	target_frozen	75	31	X_prior	25	31	12	5	0.0	25.27927870327821	41.422074661322796
+ChestX_ep12	ChestX	12	target_joint	75	24	native	16	0	0	0	0.0		
+ChestX_ep12	ChestX	12	target_joint	75	24	point_fusion	17	24	7	6	0.0		
+ChestX_ep12	ChestX	12	target_joint	75	24	C_class	16	22	6	6	-0.9166666666666666	15.190890849648085	26.363751360250767
+ChestX_ep12	ChestX	12	target_joint	75	24	X_class	17	10	4	3	0.5833333333333333	16.41990327940236	27.660941467205163
+ChestX_ep12	ChestX	12	target_joint	75	24	C_prior	17	24	7	6	0.0	20.76708211085984	32.92855165685151
+ChestX_ep12	ChestX	12	target_joint	75	24	X_prior	17	24	7	6	0.0	21.954567837326366	35.26265944506885
+ChestX_ep13	ChestX	13	target_frozen	75	26	native	15	0	0	0	0.0		
+ChestX_ep13	ChestX	13	target_frozen	75	26	point_fusion	19	26	8	4	0.0		
+ChestX_ep13	ChestX	13	target_frozen	75	26	C_class	20	19	8	3	2.076923076923077	14.642215474316105	24.54645708925007
+ChestX_ep13	ChestX	13	target_frozen	75	26	X_class	17	3	2	0	1.5384615384615383	18.7277147312581	30.509022683474974
+ChestX_ep13	ChestX	13	target_frozen	75	26	C_prior	19	26	8	4	0.0	22.07658709765206	35.06740697932537
+ChestX_ep13	ChestX	13	target_frozen	75	26	X_prior	19	26	8	4	0.0	23.530582322523344	38.209473901750776
+ChestX_ep13	ChestX	13	target_joint	75	26	native	18	0	0	0	0.0		
+ChestX_ep13	ChestX	13	target_joint	75	26	point_fusion	18	26	6	6	0.0		
+ChestX_ep13	ChestX	13	target_joint	75	26	C_class	16	16	3	5	-2.0	17.39753561623206	31.976253023146874
+ChestX_ep13	ChestX	13	target_joint	75	26	X_class	17	4	1	2	-1.0	20.15085274132445	34.976061171835475
+ChestX_ep13	ChestX	13	target_joint	75	26	C_prior	18	26	6	6	0.0	24.03416928216955	37.785981298742534
+ChestX_ep13	ChestX	13	target_joint	75	26	X_prior	18	26	6	6	0.0	25.59995434700759	40.95927468281645
+ChestX_ep14	ChestX	14	target_frozen	75	33	native	18	0	0	0	0.0		
+ChestX_ep14	ChestX	14	target_frozen	75	33	point_fusion	16	33	9	11	0.0		
+ChestX_ep14	ChestX	14	target_frozen	75	33	C_class	14	22	5	9	-2.666666666666667	25.999497062918376	43.724514430969464
+ChestX_ep14	ChestX	14	target_frozen	75	33	X_class	15	14	2	5	-2.1515151515151514	26.038501303433517	43.079573431200316
+ChestX_ep14	ChestX	14	target_frozen	75	33	C_prior	16	33	9	11	0.0	29.18000301377904	46.1659104220216
+ChestX_ep14	ChestX	14	target_frozen	75	33	X_prior	16	33	9	11	0.0	30.653071470044	48.75271212209151
+ChestX_ep14	ChestX	14	target_joint	75	29	native	16	0	0	0	0.0		
+ChestX_ep14	ChestX	14	target_joint	75	29	point_fusion	19	29	7	4	0.0		
+ChestX_ep14	ChestX	14	target_joint	75	29	C_class	16	23	4	4	-2.3793103448275863	17.96975864106998	30.09551265700377
+ChestX_ep14	ChestX	14	target_joint	75	29	X_class	17	8	3	2	0.1724137931034483	23.934681235018356	39.349637285975895
+ChestX_ep14	ChestX	14	target_joint	75	29	C_prior	19	29	7	4	0.0	26.491003644648462	41.68322490208005
+ChestX_ep14	ChestX	14	target_joint	75	29	X_prior	19	29	7	4	0.0	28.43869835999916	45.92747424335019
+ChestX_ep15	ChestX	15	target_frozen	75	24	native	14	0	0	0	0.0		
+ChestX_ep15	ChestX	15	target_frozen	75	24	point_fusion	14	24	6	6	0.0		
+ChestX_ep15	ChestX	15	target_frozen	75	24	C_class	14	20	5	5	0.0	17.308879856332606	28.376887235650642
+ChestX_ep15	ChestX	15	target_frozen	75	24	X_class	15	6	2	1	1.0	18.060791013748762	29.900487047698885
+ChestX_ep15	ChestX	15	target_frozen	75	24	C_prior	14	24	6	6	0.0	21.73951053079621	34.2692047370152
+ChestX_ep15	ChestX	15	target_frozen	75	24	X_prior	14	24	6	6	0.0	23.07449529141841	36.91650447511282
+ChestX_ep15	ChestX	15	target_joint	75	16	native	15	0	0	0	0.0		
+ChestX_ep15	ChestX	15	target_joint	75	16	point_fusion	17	16	4	2	0.0		
+ChestX_ep15	ChestX	15	target_joint	75	16	C_class	16	11	2	1	-0.375	10.416039427099378	17.582033285894216
+ChestX_ep15	ChestX	15	target_joint	75	16	X_class	14	5	0	1	-1.625	12.958379604555049	21.75497103593233
+ChestX_ep15	ChestX	15	target_joint	75	16	C_prior	17	16	4	2	0.0	14.480281675886054	22.80886833225368
+ChestX_ep15	ChestX	15	target_joint	75	16	X_prior	17	16	4	2	0.0	15.553479744645445	25.16889226243083
+ChestX_ep16	ChestX	16	target_frozen	75	19	native	20	0	0	0	0.0		
+ChestX_ep16	ChestX	16	target_frozen	75	19	point_fusion	21	19	6	5	0.0		
+ChestX_ep16	ChestX	16	target_frozen	75	19	C_class	22	17	6	4	1.1052631578947367	16.444635484370572	32.32664228783523
+ChestX_ep16	ChestX	16	target_frozen	75	19	X_class	21	14	5	4	0.26315789473684215	16.10162313236142	29.98340136722499
+ChestX_ep16	ChestX	16	target_frozen	75	19	C_prior	21	19	6	5	0.0	15.996500980040459	25.45862925315199
+ChestX_ep16	ChestX	16	target_frozen	75	19	X_prior	21	19	6	5	0.0	16.846089094295372	27.088523595364894
+ChestX_ep16	ChestX	16	target_joint	75	27	native	18	0	0	0	0.0		
+ChestX_ep16	ChestX	16	target_joint	75	27	point_fusion	21	27	7	4	0.0		
+ChestX_ep16	ChestX	16	target_joint	75	27	C_class	21	26	7	4	0.11111111111111116	21.378735138838582	36.03089105818968
+ChestX_ep16	ChestX	16	target_joint	75	27	X_class	21	17	6	3	1.1111111111111112	22.26735412543769	36.37907563817985
+ChestX_ep16	ChestX	16	target_joint	75	27	C_prior	21	27	7	4	0.0	24.196344893275114	38.16644834035273
+ChestX_ep16	ChestX	16	target_joint	75	27	X_prior	21	27	7	4	0.0	25.913239304409977	41.88470403564657
+ChestX_ep17	ChestX	17	target_frozen	75	22	native	9	0	0	0	0.0		
+ChestX_ep17	ChestX	17	target_frozen	75	22	point_fusion	14	22	9	4	0.0		
+ChestX_ep17	ChestX	17	target_frozen	75	22	C_class	14	20	9	4	0.45454545454545503	12.993313122492319	22.991887030815462
+ChestX_ep17	ChestX	17	target_frozen	75	22	X_class	12	12	5	2	0.27272727272727293	13.082649900834003	22.88941046765652
+ChestX_ep17	ChestX	17	target_frozen	75	22	C_prior	14	22	9	4	0.0	16.51484117496899	26.693200775707034
+ChestX_ep17	ChestX	17	target_frozen	75	22	X_prior	14	22	9	4	0.0	17.35973675725294	28.47008845629955
+ChestX_ep17	ChestX	17	target_joint	75	29	native	13	0	0	0	0.0		
+ChestX_ep17	ChestX	17	target_joint	75	29	point_fusion	17	29	9	5	0.0		
+ChestX_ep17	ChestX	17	target_joint	75	29	C_class	17	29	9	5	0.0	19.737890428197105	34.32400341118551
+ChestX_ep17	ChestX	17	target_joint	75	29	X_class	14	16	4	3	-1.206896551724138	20.738697291400758	36.0468213855499
+ChestX_ep17	ChestX	17	target_joint	75	29	C_prior	17	29	9	5	0.0	24.552509477098084	39.02055282129757
+ChestX_ep17	ChestX	17	target_joint	75	29	X_prior	17	29	9	5	0.0	26.113602009965156	42.3408395437511
+ChestX_ep18	ChestX	18	target_frozen	75	26	native	18	0	0	0	0.0		
+ChestX_ep18	ChestX	18	target_frozen	75	26	point_fusion	18	26	6	6	0.0		
+ChestX_ep18	ChestX	18	target_frozen	75	26	C_class	19	22	6	5	1.0	18.173551648260826	30.938011115900125
+ChestX_ep18	ChestX	18	target_frozen	75	26	X_class	19	10	3	2	1.0	21.107200765281448	33.569103832542645
+ChestX_ep18	ChestX	18	target_frozen	75	26	C_prior	18	26	6	6	0.0	24.03416928216956	37.78598129874253
+ChestX_ep18	ChestX	18	target_frozen	75	26	X_prior	18	26	6	6	0.0	25.599954347007586	40.95927468281646
+ChestX_ep18	ChestX	18	target_joint	75	17	native	26	0	0	0	0.0		
+ChestX_ep18	ChestX	18	target_joint	75	17	point_fusion	22	17	2	6	0.0		
+ChestX_ep18	ChestX	18	target_joint	75	17	C_class	21	15	1	6	-1.4705882352941178	13.767106778375362	25.066982138006615
+ChestX_ep18	ChestX	18	target_joint	75	17	X_class	23	6	1	4	-1.588235294117647	14.737022391722313	24.795252299377495
+ChestX_ep18	ChestX	18	target_joint	75	17	C_prior	22	17	2	6	0.0	17.597918580734977	27.323099091624293
+ChestX_ep18	ChestX	18	target_joint	75	17	X_prior	22	17	2	6	0.0	18.71509841322444	29.382188868326036
+ChestX_ep19	ChestX	19	target_frozen	75	28	native	15	0	0	0	0.0		
+ChestX_ep19	ChestX	19	target_frozen	75	28	point_fusion	19	28	9	5	0.0		
+ChestX_ep19	ChestX	19	target_frozen	75	28	C_class	17	25	7	5	-1.5714285714285716	18.954952904721676	32.32515866312687
+ChestX_ep19	ChestX	19	target_frozen	75	28	X_class	16	15	4	3	-1.1428571428571428	20.859777140056867	34.73267585072037
+ChestX_ep19	ChestX	19	target_frozen	75	28	C_prior	19	28	9	5	0.0	23.40518010141141	37.26216454043391
+ChestX_ep19	ChestX	19	target_frozen	75	28	X_prior	19	28	9	5	0.0	24.850872482170566	40.31945443989928
+ChestX_ep19	ChestX	19	target_joint	75	26	native	21	0	0	0	0.0		
+ChestX_ep19	ChestX	19	target_joint	75	26	point_fusion	21	26	8	8	0.0		
+ChestX_ep19	ChestX	19	target_joint	75	26	C_class	21	23	7	7	0.0	20.807331855487387	34.150378157130476
+ChestX_ep19	ChestX	19	target_joint	75	26	X_class	19	8	1	3	-2.0	18.832666092679556	32.70039193836259
+ChestX_ep19	ChestX	19	target_joint	75	26	C_prior	21	26	8	8	0.0	22.10203778694156	35.141943297504945
+ChestX_ep19	ChestX	19	target_joint	75	26	X_prior	21	26	8	8	0.0	23.189616555123663	37.093695343706216
+CropDiseases_ep00	CropDiseases	0	target_frozen	75	4	native	72	0	0	0	0.0		
+CropDiseases_ep00	CropDiseases	0	target_frozen	75	4	point_fusion	74	4	3	1	0.0		
+CropDiseases_ep00	CropDiseases	0	target_frozen	75	4	C_class	74	4	3	1	0.0	1.6061056007911096	2.417960946993125
+CropDiseases_ep00	CropDiseases	0	target_frozen	75	4	X_class	74	4	3	1	0.0	1.582997846372395	2.3779373096658074
+CropDiseases_ep00	CropDiseases	0	target_frozen	75	4	C_prior	74	4	3	1	0.0	1.678394915259955	3.0302279625084942
+CropDiseases_ep00	CropDiseases	0	target_frozen	75	4	X_prior	74	4	3	1	0.0	1.6058943070523166	2.845060685764182
+CropDiseases_ep00	CropDiseases	0	target_joint	75	0	native	75	0	0	0	0.0		
+CropDiseases_ep00	CropDiseases	0	target_joint	75	0	point_fusion	75	0	0	0	0.0		
+CropDiseases_ep00	CropDiseases	0	target_joint	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep01	CropDiseases	1	target_frozen	75	3	native	72	0	0	0	0.0		
+CropDiseases_ep01	CropDiseases	1	target_frozen	75	3	point_fusion	72	3	1	1	0.0		
+CropDiseases_ep01	CropDiseases	1	target_frozen	75	3	C_class	72	3	1	1	0.0	3.792936146244644	8.070736344310273
+CropDiseases_ep01	CropDiseases	1	target_frozen	75	3	X_class	72	3	1	1	0.0	3.807575888572572	7.839358006873594
+CropDiseases_ep01	CropDiseases	1	target_frozen	75	3	C_prior	72	3	1	1	0.0	2.4759223794460268	3.953145841972202
+CropDiseases_ep01	CropDiseases	1	target_frozen	75	3	X_prior	72	3	1	1	0.0	2.5830196874418103	4.131365642000324
+CropDiseases_ep01	CropDiseases	1	target_joint	75	1	native	72	0	0	0	0.0		
+CropDiseases_ep01	CropDiseases	1	target_joint	75	1	point_fusion	73	1	1	0	0.0		
+CropDiseases_ep01	CropDiseases	1	target_joint	75	1	C_class	73	1	1	0	0.0	0.008626856700255236	0.07451575335158582
+CropDiseases_ep01	CropDiseases	1	target_joint	75	1	X_class	73	1	1	0	0.0	0.008311877828817253	0.07468343438632231
+CropDiseases_ep01	CropDiseases	1	target_joint	75	1	C_prior	73	1	1	0	0.0	0.17490095575030173	0.4177352006999788
+CropDiseases_ep01	CropDiseases	1	target_joint	75	1	X_prior	73	1	1	0	0.0	0.14280207370254877	0.3675400738078364
+CropDiseases_ep02	CropDiseases	2	target_frozen	75	9	native	60	0	0	0	0.0		
+CropDiseases_ep02	CropDiseases	2	target_frozen	75	9	point_fusion	67	9	7	0	0.0		
+CropDiseases_ep02	CropDiseases	2	target_frozen	75	9	C_class	67	9	7	0	0.0	2.031410170195909	3.6995733440495635
+CropDiseases_ep02	CropDiseases	2	target_frozen	75	9	X_class	67	9	7	0	0.0	1.9828186606360103	3.603888495291814
+CropDiseases_ep02	CropDiseases	2	target_frozen	75	9	C_prior	67	9	7	0	0.0	3.518965441625462	6.440922966627182
+CropDiseases_ep02	CropDiseases	2	target_frozen	75	9	X_prior	67	9	7	0	0.0	3.5250735715070234	6.6155507243584815
+CropDiseases_ep02	CropDiseases	2	target_joint	75	5	native	72	0	0	0	0.0		
+CropDiseases_ep02	CropDiseases	2	target_joint	75	5	point_fusion	71	5	2	3	0.0		
+CropDiseases_ep02	CropDiseases	2	target_joint	75	5	C_class	71	5	2	3	0.0	4.356132075349076	7.455980446577042
+CropDiseases_ep02	CropDiseases	2	target_joint	75	5	X_class	71	5	2	3	0.0	4.631043651682768	7.753031138646545
+CropDiseases_ep02	CropDiseases	2	target_joint	75	5	C_prior	71	5	2	3	0.0	3.810878055527754	6.166537482625631
+CropDiseases_ep02	CropDiseases	2	target_joint	75	5	X_prior	71	5	2	3	0.0	3.818068405239109	5.962401540637693
+CropDiseases_ep03	CropDiseases	3	target_frozen	75	4	native	59	0	0	0	0.0		
+CropDiseases_ep03	CropDiseases	3	target_frozen	75	4	point_fusion	63	4	4	0	0.0		
+CropDiseases_ep03	CropDiseases	3	target_frozen	75	4	C_class	63	4	4	0	0.0	0.6704023768487101	1.3541000710268545
+CropDiseases_ep03	CropDiseases	3	target_frozen	75	4	X_class	63	4	4	0	0.0	0.45903609129584283	1.1117825232887162
+CropDiseases_ep03	CropDiseases	3	target_frozen	75	4	C_prior	63	4	4	0	0.0	0.6996038230012069	1.6709408027999153
+CropDiseases_ep03	CropDiseases	3	target_frozen	75	4	X_prior	63	4	4	0	0.0	0.5712082948101952	1.4701602952313455
+CropDiseases_ep03	CropDiseases	3	target_joint	75	0	native	68	0	0	0	0.0		
+CropDiseases_ep03	CropDiseases	3	target_joint	75	0	point_fusion	68	0	0	0	0.0		
+CropDiseases_ep03	CropDiseases	3	target_joint	75	0	C_class	68	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep03	CropDiseases	3	target_joint	75	0	X_class	68	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep03	CropDiseases	3	target_joint	75	0	C_prior	68	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep03	CropDiseases	3	target_joint	75	0	X_prior	68	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_frozen	75	0	native	75	0	0	0	0.0		
+CropDiseases_ep04	CropDiseases	4	target_frozen	75	0	point_fusion	75	0	0	0	0.0		
+CropDiseases_ep04	CropDiseases	4	target_frozen	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_frozen	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_frozen	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_frozen	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_joint	75	0	native	75	0	0	0	0.0		
+CropDiseases_ep04	CropDiseases	4	target_joint	75	0	point_fusion	75	0	0	0	0.0		
+CropDiseases_ep04	CropDiseases	4	target_joint	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_joint	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_joint	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep04	CropDiseases	4	target_joint	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep05	CropDiseases	5	target_frozen	75	2	native	73	0	0	0	0.0		
+CropDiseases_ep05	CropDiseases	5	target_frozen	75	2	point_fusion	75	2	2	0	0.0		
+CropDiseases_ep05	CropDiseases	5	target_frozen	75	2	C_class	75	2	2	0	0.0	0.0010840165194587403	0.03726077220557551
+CropDiseases_ep05	CropDiseases	5	target_frozen	75	2	X_class	75	2	2	0	0.0	0.0007480375398551706	0.03042181433099796
+CropDiseases_ep05	CropDiseases	5	target_frozen	75	2	C_prior	75	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+CropDiseases_ep05	CropDiseases	5	target_frozen	75	2	X_prior	75	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+CropDiseases_ep05	CropDiseases	5	target_joint	75	1	native	74	0	0	0	0.0		
+CropDiseases_ep05	CropDiseases	5	target_joint	75	1	point_fusion	75	1	1	0	0.0		
+CropDiseases_ep05	CropDiseases	5	target_joint	75	1	C_class	75	1	1	0	0.0	0.0022614362015692846	0.03848410919843487
+CropDiseases_ep05	CropDiseases	5	target_joint	75	1	X_class	75	1	1	0	0.0	0.0020010005963788263	0.036773497058565446
+CropDiseases_ep05	CropDiseases	5	target_joint	75	1	C_prior	75	1	1	0	0.0	0.17490095575030173	0.4177352006999788
+CropDiseases_ep05	CropDiseases	5	target_joint	75	1	X_prior	75	1	1	0	0.0	0.14280207370254877	0.3675400738078364
+CropDiseases_ep06	CropDiseases	6	target_frozen	75	1	native	73	0	0	0	0.0		
+CropDiseases_ep06	CropDiseases	6	target_frozen	75	1	point_fusion	73	1	0	0	0.0		
+CropDiseases_ep06	CropDiseases	6	target_frozen	75	1	C_class	73	1	0	0	0.0	1.5766019821887727	2.5835987893529286
+CropDiseases_ep06	CropDiseases	6	target_frozen	75	1	X_class	73	1	0	0	0.0	1.5370843279249309	2.574056038799131
+CropDiseases_ep06	CropDiseases	6	target_frozen	75	1	C_prior	73	1	0	0	0.0	1.147329375686675	1.7583882808636653
+CropDiseases_ep06	CropDiseases	6	target_frozen	75	1	X_prior	73	1	0	0	0.0	1.262729527794591	2.021385103851814
+CropDiseases_ep06	CropDiseases	6	target_joint	75	3	native	72	0	0	0	0.0		
+CropDiseases_ep06	CropDiseases	6	target_joint	75	3	point_fusion	73	3	2	1	0.0		
+CropDiseases_ep06	CropDiseases	6	target_joint	75	3	C_class	73	3	2	1	0.0	1.5954557338422943	2.2986713644394072
+CropDiseases_ep06	CropDiseases	6	target_joint	75	3	X_class	73	3	2	1	0.0	1.8515895929598352	2.6505180415460226
+CropDiseases_ep06	CropDiseases	6	target_joint	75	3	C_prior	73	3	2	1	0.0	1.5034939595096535	2.6124927618085154
+CropDiseases_ep06	CropDiseases	6	target_joint	75	3	X_prior	73	3	2	1	0.0	1.463092233349768	2.4775206119563458
+CropDiseases_ep07	CropDiseases	7	target_frozen	75	11	native	59	0	0	0	0.0		
+CropDiseases_ep07	CropDiseases	7	target_frozen	75	11	point_fusion	60	11	5	4	0.0		
+CropDiseases_ep07	CropDiseases	7	target_frozen	75	11	C_class	60	11	5	4	0.0	10.257434511890617	16.993107313024225
+CropDiseases_ep07	CropDiseases	7	target_frozen	75	11	X_class	60	11	5	4	0.0	10.272560025490803	16.975344541305642
+CropDiseases_ep07	CropDiseases	7	target_frozen	75	11	C_prior	60	11	5	4	0.0	7.783931722161058	12.71354200686146
+CropDiseases_ep07	CropDiseases	7	target_frozen	75	11	X_prior	60	11	5	4	0.0	7.949421767880608	12.850232434105502
+CropDiseases_ep07	CropDiseases	7	target_joint	75	5	native	64	0	0	0	0.0		
+CropDiseases_ep07	CropDiseases	7	target_joint	75	5	point_fusion	64	5	2	2	0.0		
+CropDiseases_ep07	CropDiseases	7	target_joint	75	5	C_class	64	5	2	2	0.0	5.017670153060196	9.594322354355466
+CropDiseases_ep07	CropDiseases	7	target_joint	75	5	X_class	64	5	2	2	0.0	5.038134072189459	9.748585170325178
+CropDiseases_ep07	CropDiseases	7	target_joint	75	5	C_prior	64	5	2	2	0.0	3.8045153832053793	6.147903403080739
+CropDiseases_ep07	CropDiseases	7	target_joint	75	5	X_prior	64	5	2	2	0.0	3.90330984708903	6.241346180148833
+CropDiseases_ep08	CropDiseases	8	target_frozen	75	3	native	70	0	0	0	0.0		
+CropDiseases_ep08	CropDiseases	8	target_frozen	75	3	point_fusion	73	3	3	0	0.0		
+CropDiseases_ep08	CropDiseases	8	target_frozen	75	3	C_class	73	3	3	0	0.0	0.004731148041086933	0.08096541612617773
+CropDiseases_ep08	CropDiseases	8	target_frozen	75	3	X_class	73	3	3	0	0.0	0.00310303115042784	0.07037389435660338
+CropDiseases_ep08	CropDiseases	8	target_frozen	75	3	C_prior	73	3	3	0	0.0	0.5247028672509052	1.2532056020999365
+CropDiseases_ep08	CropDiseases	8	target_frozen	75	3	X_prior	73	3	3	0	0.0	0.4284062211076463	1.1026202214235092
+CropDiseases_ep08	CropDiseases	8	target_joint	75	2	native	71	0	0	0	0.0		
+CropDiseases_ep08	CropDiseases	8	target_joint	75	2	point_fusion	71	2	1	1	0.0		
+CropDiseases_ep08	CropDiseases	8	target_joint	75	2	C_class	71	2	1	1	0.0	1.4609542352332872	2.2720035422502773
+CropDiseases_ep08	CropDiseases	8	target_joint	75	2	X_class	71	2	1	1	0.0	1.562792763372506	2.675234880605469
+CropDiseases_ep08	CropDiseases	8	target_joint	75	2	C_prior	71	2	1	1	0.0	1.3285930037593519	2.1947575611085366
+CropDiseases_ep08	CropDiseases	8	target_joint	75	2	X_prior	71	2	1	1	0.0	1.3202901596472192	2.1099805381485095
+CropDiseases_ep09	CropDiseases	9	target_frozen	75	4	native	69	0	0	0	0.0		
+CropDiseases_ep09	CropDiseases	9	target_frozen	75	4	point_fusion	73	4	4	0	0.0		
+CropDiseases_ep09	CropDiseases	9	target_frozen	75	4	C_class	73	4	4	0	0.0	0.3735767434358206	0.9958615872939408
+CropDiseases_ep09	CropDiseases	9	target_frozen	75	4	X_class	73	4	4	0	0.0	0.24388117983306729	0.7836555968181419
+CropDiseases_ep09	CropDiseases	9	target_frozen	75	4	C_prior	73	4	4	0	0.0	0.6996038230012069	1.6709408027999153
+CropDiseases_ep09	CropDiseases	9	target_frozen	75	4	X_prior	73	4	4	0	0.0	0.5712082948101952	1.4701602952313455
+CropDiseases_ep09	CropDiseases	9	target_joint	75	0	native	75	0	0	0	0.0		
+CropDiseases_ep09	CropDiseases	9	target_joint	75	0	point_fusion	75	0	0	0	0.0		
+CropDiseases_ep09	CropDiseases	9	target_joint	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep09	CropDiseases	9	target_joint	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep09	CropDiseases	9	target_joint	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep09	CropDiseases	9	target_joint	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep10	CropDiseases	10	target_frozen	75	4	native	71	0	0	0	0.0		
+CropDiseases_ep10	CropDiseases	10	target_frozen	75	4	point_fusion	75	4	4	0	0.0		
+CropDiseases_ep10	CropDiseases	10	target_frozen	75	4	C_class	75	4	4	0	0.0	0.017499187819014404	0.16947772567077124
+CropDiseases_ep10	CropDiseases	10	target_frozen	75	4	X_class	75	4	4	0	0.0	0.021135854217609076	0.1811265421815384
+CropDiseases_ep10	CropDiseases	10	target_frozen	75	4	C_prior	75	4	4	0	0.0	0.6996038230012069	1.6709408027999153
+CropDiseases_ep10	CropDiseases	10	target_frozen	75	4	X_prior	75	4	4	0	0.0	0.5712082948101952	1.4701602952313455
+CropDiseases_ep10	CropDiseases	10	target_joint	75	3	native	72	0	0	0	0.0		
+CropDiseases_ep10	CropDiseases	10	target_joint	75	3	point_fusion	75	3	3	0	0.0		
+CropDiseases_ep10	CropDiseases	10	target_joint	75	3	C_class	75	3	3	0	0.0	0.014738586652422456	0.15185844626195633
+CropDiseases_ep10	CropDiseases	10	target_joint	75	3	X_class	75	3	3	0	0.0	0.014422047129742203	0.1452084671497044
+CropDiseases_ep10	CropDiseases	10	target_joint	75	3	C_prior	75	3	3	0	0.0	0.5247028672509052	1.2532056020999365
+CropDiseases_ep10	CropDiseases	10	target_joint	75	3	X_prior	75	3	3	0	0.0	0.4284062211076463	1.1026202214235092
+CropDiseases_ep11	CropDiseases	11	target_frozen	75	7	native	67	0	0	0	0.0		
+CropDiseases_ep11	CropDiseases	11	target_frozen	75	7	point_fusion	73	7	6	0	0.0		
+CropDiseases_ep11	CropDiseases	11	target_frozen	75	7	C_class	73	7	6	0	0.0	1.1964434543686184	2.4804390485156
+CropDiseases_ep11	CropDiseases	11	target_frozen	75	7	X_class	73	7	6	0	0.0	1.1296422953908618	2.3814847733116604
+CropDiseases_ep11	CropDiseases	11	target_frozen	75	7	C_prior	73	7	6	0	0.0	2.1967351101884853	4.264799485063538
+CropDiseases_ep11	CropDiseases	11	target_frozen	75	7	X_prior	73	7	6	0	0.0	2.1195419700098834	4.226625546698832
+CropDiseases_ep11	CropDiseases	11	target_joint	75	0	native	75	0	0	0	0.0		
+CropDiseases_ep11	CropDiseases	11	target_joint	75	0	point_fusion	75	0	0	0	0.0		
+CropDiseases_ep11	CropDiseases	11	target_joint	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep11	CropDiseases	11	target_joint	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep11	CropDiseases	11	target_joint	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep11	CropDiseases	11	target_joint	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep12	CropDiseases	12	target_frozen	75	3	native	71	0	0	0	0.0		
+CropDiseases_ep12	CropDiseases	12	target_frozen	75	3	point_fusion	74	3	3	0	0.0		
+CropDiseases_ep12	CropDiseases	12	target_frozen	75	3	C_class	74	3	3	0	0.0	0.5739900117993781	1.1257563730896916
+CropDiseases_ep12	CropDiseases	12	target_frozen	75	3	X_class	74	3	3	0	0.0	0.3721089732308674	0.8940710298544847
+CropDiseases_ep12	CropDiseases	12	target_frozen	75	3	C_prior	74	3	3	0	0.0	0.5247028672509052	1.2532056020999365
+CropDiseases_ep12	CropDiseases	12	target_frozen	75	3	X_prior	74	3	3	0	0.0	0.4284062211076463	1.1026202214235092
+CropDiseases_ep12	CropDiseases	12	target_joint	75	6	native	68	0	0	0	0.0		
+CropDiseases_ep12	CropDiseases	12	target_joint	75	6	point_fusion	74	6	6	0	0.0		
+CropDiseases_ep12	CropDiseases	12	target_joint	75	6	C_class	74	6	6	0	0.0	0.5870826540976235	1.238314790052484
+CropDiseases_ep12	CropDiseases	12	target_joint	75	6	X_class	74	6	6	0	0.0	0.546500627669637	1.2147245642703852
+CropDiseases_ep12	CropDiseases	12	target_joint	75	6	C_prior	74	6	6	0	0.0	1.0494057345018104	2.506411204199873
+CropDiseases_ep12	CropDiseases	12	target_joint	75	6	X_prior	74	6	6	0	0.0	0.8568124422152926	2.205240442847018
+CropDiseases_ep13	CropDiseases	13	target_frozen	75	4	native	64	0	0	0	0.0		
+CropDiseases_ep13	CropDiseases	13	target_frozen	75	4	point_fusion	68	4	4	0	0.0		
+CropDiseases_ep13	CropDiseases	13	target_frozen	75	4	C_class	68	4	4	0	0.0	0.25199856429834094	0.5957665207531249
+CropDiseases_ep13	CropDiseases	13	target_frozen	75	4	X_class	68	4	4	0	0.0	0.15906402849752502	0.4663316801324983
+CropDiseases_ep13	CropDiseases	13	target_frozen	75	4	C_prior	68	4	4	0	0.0	0.6996038230012069	1.6709408027999153
+CropDiseases_ep13	CropDiseases	13	target_frozen	75	4	X_prior	68	4	4	0	0.0	0.5712082948101952	1.4701602952313455
+CropDiseases_ep13	CropDiseases	13	target_joint	75	4	native	67	0	0	0	0.0		
+CropDiseases_ep13	CropDiseases	13	target_joint	75	4	point_fusion	69	4	3	1	0.0		
+CropDiseases_ep13	CropDiseases	13	target_joint	75	4	C_class	69	4	3	1	0.0	0.8582079742640775	1.3990157961678698
+CropDiseases_ep13	CropDiseases	13	target_joint	75	4	X_class	69	4	3	1	0.0	0.9190866637288058	1.4390173341147776
+CropDiseases_ep13	CropDiseases	13	target_joint	75	4	C_prior	69	4	3	1	0.0	1.678394915259955	3.0302279625084942
+CropDiseases_ep13	CropDiseases	13	target_joint	75	4	X_prior	69	4	3	1	0.0	1.6058943070523166	2.8450606857641825
+CropDiseases_ep14	CropDiseases	14	target_frozen	75	5	native	69	0	0	0	0.0		
+CropDiseases_ep14	CropDiseases	14	target_frozen	75	5	point_fusion	71	5	3	1	0.0		
+CropDiseases_ep14	CropDiseases	14	target_frozen	75	5	C_class	71	5	3	1	0.0	2.3119617333891913	4.394994826592481
+CropDiseases_ep14	CropDiseases	14	target_frozen	75	5	X_class	71	5	3	1	0.0	2.447108241673869	4.5413206311740275
+CropDiseases_ep14	CropDiseases	14	target_frozen	75	5	C_prior	71	5	3	1	0.0	2.825724290946631	4.78861624337216
+CropDiseases_ep14	CropDiseases	14	target_frozen	75	5	X_prior	71	5	3	1	0.0	2.868623834846908	4.866445789615996
+CropDiseases_ep14	CropDiseases	14	target_joint	75	1	native	72	0	0	0	0.0		
+CropDiseases_ep14	CropDiseases	14	target_joint	75	1	point_fusion	71	1	0	1	0.0		
+CropDiseases_ep14	CropDiseases	14	target_joint	75	1	C_class	71	1	0	1	0.0	0.7718380394490706	0.9936178165987938
+CropDiseases_ep14	CropDiseases	14	target_joint	75	1	X_class	71	1	0	1	0.0	0.8378670391132886	1.0695494665300531
+CropDiseases_ep14	CropDiseases	14	target_joint	75	1	C_prior	71	1	0	1	0.0	1.15369204800905	1.7770223604085578
+CropDiseases_ep14	CropDiseases	14	target_joint	75	1	X_prior	71	1	0	1	0.0	1.1774880859446704	1.7424404643406732
+CropDiseases_ep15	CropDiseases	15	target_frozen	75	4	native	69	0	0	0	0.0		
+CropDiseases_ep15	CropDiseases	15	target_frozen	75	4	point_fusion	73	4	4	0	0.0		
+CropDiseases_ep15	CropDiseases	15	target_frozen	75	4	C_class	73	4	4	0	0.0	0.03074118830698621	0.27241656000895087
+CropDiseases_ep15	CropDiseases	15	target_frozen	75	4	X_class	73	4	4	0	0.0	0.0287800761112104	0.25333619845036176
+CropDiseases_ep15	CropDiseases	15	target_frozen	75	4	C_prior	73	4	4	0	0.0	0.6996038230012069	1.6709408027999153
+CropDiseases_ep15	CropDiseases	15	target_frozen	75	4	X_prior	73	4	4	0	0.0	0.5712082948101952	1.4701602952313455
+CropDiseases_ep15	CropDiseases	15	target_joint	75	5	native	68	0	0	0	0.0		
+CropDiseases_ep15	CropDiseases	15	target_joint	75	5	point_fusion	73	5	5	0	0.0		
+CropDiseases_ep15	CropDiseases	15	target_joint	75	5	C_class	73	5	5	0	0.0	0.22985831495641962	0.777541715813546
+CropDiseases_ep15	CropDiseases	15	target_joint	75	5	X_class	73	5	5	0	0.0	0.22678266952323614	0.7860410543181132
+CropDiseases_ep15	CropDiseases	15	target_joint	75	5	C_prior	73	5	5	0	0.0	0.8745047787515087	2.088676003499894
+CropDiseases_ep15	CropDiseases	15	target_joint	75	5	X_prior	73	5	5	0	0.0	0.714010368512744	1.8377003690391818
+CropDiseases_ep16	CropDiseases	16	target_frozen	75	7	native	68	0	0	0	0.0		
+CropDiseases_ep16	CropDiseases	16	target_frozen	75	7	point_fusion	75	7	7	0	0.0		
+CropDiseases_ep16	CropDiseases	16	target_frozen	75	7	C_class	75	7	7	0	0.0	0.6718513527972677	1.6896341510369755
+CropDiseases_ep16	CropDiseases	16	target_frozen	75	7	X_class	75	7	7	0	0.0	0.6351162417570416	1.581028472160053
+CropDiseases_ep16	CropDiseases	16	target_frozen	75	7	C_prior	75	7	7	0	0.0	1.224306690252112	2.924146404899852
+CropDiseases_ep16	CropDiseases	16	target_frozen	75	7	X_prior	75	7	7	0	0.0	0.9996145159178415	2.5727805166548543
+CropDiseases_ep16	CropDiseases	16	target_joint	75	1	native	72	0	0	0	0.0		
+CropDiseases_ep16	CropDiseases	16	target_joint	75	1	point_fusion	73	1	1	0	0.0		
+CropDiseases_ep16	CropDiseases	16	target_joint	75	1	C_class	73	1	1	0	0.0	0.0034670817279278893	0.048348797668743324
+CropDiseases_ep16	CropDiseases	16	target_joint	75	1	X_class	73	1	1	0	0.0	0.0033623334168598152	0.04817464932810945
+CropDiseases_ep16	CropDiseases	16	target_joint	75	1	C_prior	73	1	1	0	0.0	0.17490095575030173	0.4177352006999788
+CropDiseases_ep16	CropDiseases	16	target_joint	75	1	X_prior	73	1	1	0	0.0	0.14280207370254877	0.3675400738078364
+CropDiseases_ep17	CropDiseases	17	target_frozen	75	0	native	75	0	0	0	0.0		
+CropDiseases_ep17	CropDiseases	17	target_frozen	75	0	point_fusion	75	0	0	0	0.0		
+CropDiseases_ep17	CropDiseases	17	target_frozen	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep17	CropDiseases	17	target_frozen	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep17	CropDiseases	17	target_frozen	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep17	CropDiseases	17	target_frozen	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep17	CropDiseases	17	target_joint	75	1	native	74	0	0	0	0.0		
+CropDiseases_ep17	CropDiseases	17	target_joint	75	1	point_fusion	75	1	1	0	0.0		
+CropDiseases_ep17	CropDiseases	17	target_joint	75	1	C_class	75	1	1	0	0.0	0.25897183656759015	0.48324328469563466
+CropDiseases_ep17	CropDiseases	17	target_joint	75	1	X_class	75	1	1	0	0.0	0.33284372205864343	0.5641512973467849
+CropDiseases_ep17	CropDiseases	17	target_joint	75	1	C_prior	75	1	1	0	0.0	0.17490095575030173	0.4177352006999788
+CropDiseases_ep17	CropDiseases	17	target_joint	75	1	X_prior	75	1	1	0	0.0	0.14280207370254877	0.3675400738078364
+CropDiseases_ep18	CropDiseases	18	target_frozen	75	2	native	64	0	0	0	0.0		
+CropDiseases_ep18	CropDiseases	18	target_frozen	75	2	point_fusion	66	2	2	0	0.0		
+CropDiseases_ep18	CropDiseases	18	target_frozen	75	2	C_class	66	2	2	0	0.0	0.00353804236345642	0.06068811099396282
+CropDiseases_ep18	CropDiseases	18	target_frozen	75	2	X_class	66	2	2	0	0.0	0.004026949026597535	0.062266292130032784
+CropDiseases_ep18	CropDiseases	18	target_frozen	75	2	C_prior	66	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+CropDiseases_ep18	CropDiseases	18	target_frozen	75	2	X_prior	66	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+CropDiseases_ep18	CropDiseases	18	target_joint	75	2	native	64	0	0	0	0.0		
+CropDiseases_ep18	CropDiseases	18	target_joint	75	2	point_fusion	66	2	2	0	0.0		
+CropDiseases_ep18	CropDiseases	18	target_joint	75	2	C_class	66	2	2	0	0.0	0.2112720658265778	0.43185319852370696
+CropDiseases_ep18	CropDiseases	18	target_joint	75	2	X_class	66	2	2	0	0.0	0.23779756353295567	0.4836418428859275
+CropDiseases_ep18	CropDiseases	18	target_joint	75	2	C_prior	66	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+CropDiseases_ep18	CropDiseases	18	target_joint	75	2	X_prior	66	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+CropDiseases_ep19	CropDiseases	19	target_frozen	75	5	native	68	0	0	0	0.0		
+CropDiseases_ep19	CropDiseases	19	target_frozen	75	5	point_fusion	72	5	4	0	0.0		
+CropDiseases_ep19	CropDiseases	19	target_frozen	75	5	C_class	72	5	4	0	0.0	1.1276836525342993	2.169403633942057
+CropDiseases_ep19	CropDiseases	19	target_frozen	75	5	X_class	72	5	4	0	0.0	1.09533621043258	2.1064946751234297
+CropDiseases_ep19	CropDiseases	19	target_frozen	75	5	C_prior	72	5	4	0	0.0	1.8469331986878816	3.4293290836635806
+CropDiseases_ep19	CropDiseases	19	target_frozen	75	5	X_prior	72	5	4	0	0.0	1.8339378226047858	3.491545399083159
+CropDiseases_ep19	CropDiseases	19	target_joint	75	0	native	75	0	0	0	0.0		
+CropDiseases_ep19	CropDiseases	19	target_joint	75	0	point_fusion	75	0	0	0	0.0		
+CropDiseases_ep19	CropDiseases	19	target_joint	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep19	CropDiseases	19	target_joint	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep19	CropDiseases	19	target_joint	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+CropDiseases_ep19	CropDiseases	19	target_joint	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	75	3	native	64	0	0	0	0.0		
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	75	3	point_fusion	67	3	3	0	0.0		
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	75	3	C_class	67	3	3	0	0.0	0.30257701669034165	0.7641650104456303
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	75	3	X_class	67	3	3	0	0.0	0.3057303716418047	0.7795911106192094
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	75	3	C_prior	67	3	3	0	0.0	0.5247028672509052	1.2532056020999365
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	75	3	X_prior	67	3	3	0	0.0	0.4284062211076463	1.1026202214235092
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	75	2	native	69	0	0	0	0.0		
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	75	2	point_fusion	71	2	2	0	0.0		
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	75	2	C_class	71	2	2	0	0.0	0.012309922134711085	0.1245669591256223
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	75	2	X_class	71	2	2	0	0.0	0.01360464471657947	0.13083948799542708
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	75	2	C_prior	71	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	75	2	X_prior	71	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	75	11	native	60	0	0	0	0.0		
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	75	11	point_fusion	69	11	10	1	0.0		
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	75	11	C_class	69	11	10	1	0.0	1.9210288010700427	3.527148210984994
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	75	11	X_class	69	11	10	1	0.0	1.6741141820385932	3.1558460725340547
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	75	11	C_prior	69	11	10	1	0.0	2.9027016055120676	5.954374367408346
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	75	11	X_prior	69	11	10	1	0.0	2.6055088229701586	5.417841202419037
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	75	2	native	70	0	0	0	0.0		
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	75	2	point_fusion	72	2	2	0	0.0		
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	75	2	C_class	72	2	2	0	0.0	0.028440503174447993	0.17242449977361823
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	75	2	X_class	72	2	2	0	0.0	0.019422116415820718	0.15129596749966084
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	75	2	C_prior	72	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	75	2	X_prior	72	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	75	6	native	58	0	0	0	0.0		
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	75	6	point_fusion	62	6	4	0	0.0		
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	75	6	C_class	62	6	4	0	0.0	3.565785853313872	7.16122770498075
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	75	6	X_class	62	6	4	0	0.0	3.5206797542648243	6.6711348192714786
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	75	6	C_prior	62	6	4	0	0.0	2.994262574374557	5.187717364527246
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	75	6	X_prior	62	6	4	0	0.0	3.0966673503993776	5.512930502934973
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	75	3	native	70	0	0	0	0.0		
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	75	3	point_fusion	69	3	1	2	0.0		
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	75	3	C_class	69	3	1	2	0.0	2.7245228184189596	4.145711834555449
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	75	3	X_class	69	3	1	2	0.0	2.6705582229753992	4.160417436708934
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	75	3	C_prior	69	3	1	2	0.0	2.482285051768402	3.9717799215170944
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	75	3	X_prior	69	3	1	2	0.0	2.4977782455918898	3.8524210024891827
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	75	4	native	69	0	0	0	0.0		
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	75	4	point_fusion	71	4	3	1	0.0		
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	75	4	C_class	71	4	3	1	0.0	2.018948582997498	4.554903930373049
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	75	4	X_class	71	4	3	1	0.0	2.036225272610137	5.256344780581385
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	75	4	C_prior	71	4	3	1	0.0	1.678394915259955	3.0302279625084942
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	75	4	X_prior	71	4	3	1	0.0	1.6058943070523166	2.8450606857641825
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	75	1	native	70	0	0	0	0.0		
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	75	1	point_fusion	70	1	0	0	0.0		
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	75	1	C_class	70	1	0	0	0.0	1.9660126053058833	5.718965484127226
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	75	1	X_class	70	1	0	0	0.0	1.9687316178587437	5.415195460122096
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	75	1	C_prior	70	1	0	0	0.0	1.147329375686675	1.7583882808636653
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	75	1	X_prior	70	1	0	0	0.0	1.262729527794591	2.021385103851814
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	75	12	native	51	0	0	0	0.0		
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	75	12	point_fusion	57	12	8	2	0.0		
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	75	12	C_class	56	11	7	2	-0.5	8.024185263543346	17.210436088304235
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	75	12	X_class	57	12	8	2	0.0	7.66068217124579	16.930278979460617
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	75	12	C_prior	57	12	8	2	0.0	6.001250493393862	10.412702888144278
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	75	12	X_prior	57	12	8	2	0.0	6.022851817098912	10.467971726847663
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	75	6	native	70	0	0	0	0.0		
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	75	6	point_fusion	68	6	2	4	0.0		
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	75	6	C_class	68	6	2	4	0.0	6.758043227705536	11.92124109088717
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	75	6	X_class	68	6	2	4	0.0	6.536645499831195	10.507136342664644
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	75	6	C_prior	68	6	2	4	0.0	4.964570103536803	7.943559843034189
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	75	6	X_prior	68	6	2	4	0.0	4.9955564911837795	7.7048420049783655
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	75	4	native	67	0	0	0	0.0		
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	75	4	point_fusion	66	4	1	2	0.0		
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	75	4	C_class	66	4	1	2	0.0	2.787795928174728	3.9753713360937133
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	75	4	X_class	66	4	1	2	0.0	2.6847764334966526	3.8597745044350704
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	75	4	C_prior	66	4	1	2	0.0	3.6296144274550772	5.73016820238076
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	75	4	X_prior	66	4	1	2	0.0	3.7605077733864807	5.8738061063409965
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	75	1	native	72	0	0	0	0.0		
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	75	1	point_fusion	73	1	1	0	0.0		
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	75	1	C_class	73	1	1	0	0.0	0.02391615630393614	0.13458735560307844
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	75	1	X_class	73	1	1	0	0.0	0.04577581930222422	0.18833954084418636
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	75	1	C_prior	73	1	1	0	0.0	0.17490095575030173	0.4177352006999788
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	75	1	X_prior	73	1	1	0	0.0	0.14280207370254877	0.3675400738078364
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	75	3	native	70	0	0	0	0.0		
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	75	3	point_fusion	71	3	2	1	0.0		
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	75	3	C_class	71	3	2	1	0.0	0.913766289250754	1.5497719548197217
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	75	3	X_class	71	3	2	1	0.0	0.9173403372379813	1.5669724788046984
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	75	3	C_prior	71	3	2	1	0.0	1.5034939595096535	2.6124927618085154
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	75	3	X_prior	71	3	2	1	0.0	1.463092233349768	2.477520611956346
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	75	3	native	70	0	0	0	0.0		
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	75	3	point_fusion	71	3	2	1	0.0		
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	75	3	C_class	71	3	2	1	0.0	1.0337175164501826	1.6314029942923893
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	75	3	X_class	71	3	2	1	0.0	1.2909880202435358	1.9877453901159146
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	75	3	C_prior	71	3	2	1	0.0	1.5034939595096535	2.6124927618085154
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	75	3	X_prior	71	3	2	1	0.0	1.463092233349768	2.4775206119563458
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	75	6	native	68	0	0	0	0.0		
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	75	6	point_fusion	69	6	3	2	0.0		
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	75	6	C_class	69	6	3	2	0.0	3.474861569941611	5.437081453029503
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	75	6	X_class	70	5	3	1	1.1666666666666665	3.0757804863281533	4.7670248735410246
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	75	6	C_prior	69	6	3	2	0.0	3.979416338955681	6.565638603780718
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	75	6	X_prior	69	6	3	2	0.0	4.046111920791579	6.608886253956669
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	75	2	native	71	0	0	0	0.0		
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	75	2	point_fusion	73	2	2	0	0.0		
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	75	2	C_class	73	2	2	0	0.0	0.0072728825153508606	0.08550364313784516
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	75	2	X_class	73	2	2	0	0.0	0.008578707924422873	0.09284195096357285
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	75	2	C_prior	73	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	75	2	X_prior	73	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	75	5	native	62	0	0	0	0.0		
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	75	5	point_fusion	67	5	5	0	0.0		
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	75	5	C_class	67	5	5	0	0.0	1.0446794724305664	1.77624152438085
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	75	5	X_class	67	5	5	0	0.0	1.0728538950667297	1.8187135841106967
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	75	5	C_prior	67	5	5	0	0.0	0.8745047787515087	2.088676003499894
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	75	5	X_prior	67	5	5	0	0.0	0.714010368512744	1.8377003690391818
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	75	2	native	70	0	0	0	0.0		
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	75	2	point_fusion	72	2	2	0	0.0		
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	75	2	C_class	72	2	2	0	0.0	0.1764179620135485	0.41083922812315093
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	75	2	X_class	72	2	2	0	0.0	0.16322681270249356	0.3980133908314097
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	75	2	C_prior	72	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	75	2	X_prior	72	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	75	6	native	63	0	0	0	0.0		
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	75	6	point_fusion	66	6	4	1	0.0		
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	75	6	C_class	65	5	3	1	-0.5	4.203700090637558	7.640864577670507
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	75	6	X_class	66	6	4	1	0.0	4.018325954488473	7.841782148421589
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	75	6	C_prior	66	6	4	1	0.0	3.000625246696932	5.206351444072139
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	75	6	X_prior	66	6	4	1	0.0	3.0114259085494566	5.2339858634238325
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	75	3	native	68	0	0	0	0.0		
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	75	3	point_fusion	67	3	1	2	0.0		
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	75	3	C_class	67	3	1	2	0.0	3.4582296731419127	6.354467332741946
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	75	3	X_class	67	3	1	2	0.0	3.363801320122843	6.158558715649719
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	75	3	C_prior	67	3	1	2	0.0	2.482285051768402	3.9717799215170944
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	75	3	X_prior	67	3	1	2	0.0	2.4977782455918898	3.8524210024891827
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	75	5	native	65	0	0	0	0.0		
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	75	5	point_fusion	68	5	4	1	0.0		
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	75	5	C_class	68	5	4	1	0.0	1.9313224363987804	3.4301137735442397
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	75	5	X_class	68	5	4	1	0.0	1.8739812008733674	3.2372797276719054
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	75	5	C_prior	68	5	4	1	0.0	1.8532958710102567	3.447963163208473
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	75	5	X_prior	68	5	4	1	0.0	1.748696380754865	3.2126007595720183
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	75	2	native	69	0	0	0	0.0		
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	75	2	point_fusion	71	2	2	0	0.0		
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	75	2	C_class	71	2	2	0	0.0	0.0052587057475723935	0.07892252512911418
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	75	2	X_class	71	2	2	0	0.0	0.0042347708346229885	0.07062360425966219
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	75	2	C_prior	71	2	2	0	0.0	0.3498019115006034	0.8354704013999577
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	75	2	X_prior	71	2	2	0	0.0	0.2856041474050975	0.7350801476156728
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	75	4	native	66	0	0	0	0.0		
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	75	4	point_fusion	68	4	3	1	0.0		
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	75	4	C_class	68	4	3	1	0.0	0.9729396288197097	1.496835237927411
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	75	4	X_class	68	4	3	1	0.0	0.9963061033032184	1.5291772090683478
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	75	4	C_prior	68	4	3	1	0.0	1.678394915259955	3.0302279625084942
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	75	4	X_prior	68	4	3	1	0.0	1.6058943070523164	2.845060685764182
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	75	0	native	73	0	0	0	0.0		
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	75	0	point_fusion	73	0	0	0	0.0		
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	75	0	C_class	73	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	75	0	X_class	73	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	75	0	C_prior	73	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	75	0	X_prior	73	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	75	5	native	68	0	0	0	0.0		
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	75	5	point_fusion	71	5	4	1	0.0		
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	75	5	C_class	72	4	4	0	1.5999999999999996	1.5705019052221314	2.752214528185883
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	75	5	X_class	71	3	3	0	1.2000000000000002	1.9200997831082467	3.2372672288132
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	75	5	C_prior	71	5	4	1	0.0	1.8532958710102567	3.447963163208473
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	75	5	X_prior	71	5	4	1	0.0	1.748696380754865	3.2126007595720183
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	75	0	native	75	0	0	0	0.0		
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	75	0	point_fusion	75	0	0	0	0.0		
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	75	0	C_class	75	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	75	0	X_class	75	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	75	0	C_prior	75	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	75	0	X_prior	75	0	0	0	0.0	0.0	-0.0
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	75	8	native	66	0	0	0	0.0		
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	75	8	point_fusion	66	8	4	4	0.0		
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	75	8	C_class	66	8	4	4	0.0	4.82963835408451	7.9821265509088555
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	75	8	X_class	66	8	4	4	0.0	4.347060142512694	6.8680832059620975
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	75	8	C_prior	66	8	4	4	0.0	5.3143720150374065	8.779030244434146
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	75	8	X_prior	66	8	4	4	0.0	5.281160638588878	8.439922152594038
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	75	2	native	71	0	0	0	0.0		
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	75	2	point_fusion	71	2	1	1	0.0		
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	75	2	C_class	71	2	1	1	0.0	1.5141229922711814	2.649837965891105
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	75	2	X_class	71	2	1	1	0.0	1.4894927052908538	2.4400560490158187
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	75	2	C_prior	71	2	1	1	0.0	1.3285930037593516	2.1947575611085366
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	75	2	X_prior	71	2	1	1	0.0	1.320290159647219	2.1099805381485095
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	75	5	native	65	0	0	0	0.0		
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	75	5	point_fusion	66	5	3	2	0.0		
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	75	5	C_class	66	5	3	2	0.0	2.8344511578980907	4.928309925928373
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	75	5	X_class	66	5	3	2	0.0	3.2893529536948405	6.3117028280206044
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	75	5	C_prior	66	5	3	2	0.0	2.832086963269006	4.807250322917052
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	75	5	X_prior	66	5	3	2	0.0	2.783382392996988	4.587501150104855
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	75	3	native	70	0	0	0	0.0		
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	75	3	point_fusion	71	3	2	1	0.0		
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	75	3	C_class	71	3	2	1	0.0	1.162493295969706	1.902851577643003
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	75	3	X_class	71	3	2	1	0.0	1.1539810432450397	1.8945798141048693
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	75	3	C_prior	71	3	2	1	0.0	1.5034939595096535	2.6124927618085154
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	75	3	X_prior	71	3	2	1	0.0	1.4630922333497678	2.4775206119563458
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	75	8	native	64	0	0	0	0.0		
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	75	8	point_fusion	65	8	4	3	0.0		
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	75	8	C_class	65	8	4	3	0.0	6.091739966874163	12.138806428254735
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	75	8	X_class	65	8	4	3	0.0	5.704285777319819	10.947213647742679
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	75	8	C_prior	65	8	4	3	0.0	5.308009342715032	8.760396164889254
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	75	8	X_prior	65	8	4	3	0.0	5.366402080438798	8.718866792105178
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	75	3	native	69	0	0	0	0.0		
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	75	3	point_fusion	70	3	2	1	0.0		
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	75	3	C_class	70	3	2	1	0.0	1.2930517160527055	2.232566540996235
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	75	3	X_class	70	3	2	1	0.0	0.887875147432063	1.3905767269303093
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	75	3	C_prior	70	3	2	1	0.0	1.5034939595096535	2.6124927618085154
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	75	3	X_prior	70	3	2	1	0.0	1.463092233349768	2.477520611956346
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	75	14	native	59	0	0	0	0.0		
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	75	14	point_fusion	70	14	12	1	0.0		
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	75	14	C_class	70	14	12	1	0.0	2.893215934946804	5.5751738018002035
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	75	14	X_class	70	14	12	1	0.0	2.711461024978324	5.1945920468002384
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	75	14	C_prior	70	14	12	1	0.0	4.399832892699346	8.548233049671971
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	75	14	X_prior	70	14	12	1	0.0	4.153842498169847	8.174306453886524
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	75	1	native	74	0	0	0	0.0		
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	75	1	point_fusion	73	1	0	1	0.0		
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	75	1	C_class	73	1	0	1	0.0	0.9810573085742498	1.3315299705995025
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	75	1	X_class	73	1	0	1	0.0	0.7697567421173875	1.052712939796968
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	75	1	C_prior	73	1	0	1	0.0	1.15369204800905	1.7770223604085578
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	75	1	X_prior	73	1	0	1	0.0	1.1774880859446704	1.7424404643406732
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	75	9	native	57	0	0	0	0.0		
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	75	9	point_fusion	59	9	4	2	0.0		
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	75	9	C_class	59	9	4	2	0.0	7.991748201478377	14.549448011387495
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	75	9	X_class	59	9	4	2	0.0	7.831162624431215	14.66214158012486
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	75	9	C_prior	59	9	4	2	0.0	6.4489760460793315	10.500150366208025
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	75	9	X_prior	59	9	4	2	0.0	6.714373050083309	11.019196535468135
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	75	5	native	67	0	0	0	0.0		
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	75	5	point_fusion	68	5	2	1	0.0		
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	75	5	C_class	68	5	2	1	0.0	5.1961021537671455	9.67615141723233
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	75	5	X_class	68	5	2	1	0.0	5.042908720021521	9.132458179687479
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	75	5	C_prior	68	5	2	1	0.0	3.7981527108830044	6.129269323535846
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	75	5	X_prior	68	5	2	1	0.0	3.98855128893895	6.520290819659974
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	75	9	native	56	0	0	0	0.0		
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	75	9	point_fusion	61	9	6	1	0.0		
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	75	9	C_class	61	9	6	1	0.0	3.923713163020955	6.5395618674280325
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	75	9	X_class	61	9	6	1	0.0	3.963425389791911	6.658828046778224
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	75	9	C_prior	61	9	6	1	0.0	4.49775653388421	7.800210126335762
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	75	9	X_prior	61	9	6	1	0.0	4.559759583749146	7.990451114891319
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	75	6	native	63	0	0	0	0.0		
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	75	6	point_fusion	66	6	4	1	0.0		
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	75	6	C_class	66	6	4	1	0.0	2.1397244324047624	3.3947954963611524
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	75	6	X_class	66	4	3	0	1.0	2.6374531538811676	4.1743425531555705
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	75	6	C_prior	66	6	4	1	0.0	3.000625246696932	5.206351444072139
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	75	6	X_prior	66	6	4	1	0.0	3.011425908549457	5.2339858634238325
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	75	8	native	61	0	0	0	0.0		
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	75	8	point_fusion	65	8	6	2	0.0		
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	75	8	C_class	65	8	6	2	0.0	3.0528519282965743	4.9693772183721086
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	75	8	X_class	65	8	6	2	0.0	2.9622024817534953	4.859347077246962
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	75	8	C_prior	65	8	6	2	0.0	3.3567898305199106	6.0604559250169885
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	75	8	X_prior	65	8	6	2	0.0	3.211788614104634	5.690121371528365
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	75	2	native	73	0	0	0	0.0		
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	75	2	point_fusion	71	2	0	2	0.0		
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	75	2	C_class	71	2	0	2	0.0	3.3313755463225627	5.9575231905910915
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	75	2	X_class	71	2	0	2	0.0	2.994070418573277	4.906222871239927
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	75	2	C_prior	71	2	0	2	0.0	2.3073840960181005	3.5540447208171155
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	75	2	X_prior	71	2	0	2	0.0	2.354976171889341	3.4848809286813465
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	75	19	native	41	0	0	0	0.0		
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	75	19	point_fusion	47	19	9	3	0.0		
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	75	19	C_class	47	18	9	3	0.3157894736842106	13.633733811906811	24.033648763320013
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	75	19	X_class	45	16	7	3	-1.0526315789473681	13.759660839128758	25.342382234327683
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	75	19	C_prior	47	19	9	3	0.0	13.06649037558659	21.399401853571142
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	75	19	X_prior	47	19	9	3	0.0	13.656789615719084	22.684877784255242
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	75	10	native	49	0	0	0	0.0		
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	75	10	point_fusion	52	10	4	1	0.0		
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	75	10	C_class	52	10	4	1	0.0	6.8449116681257625	10.629842437616041
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	75	10	X_class	52	10	4	1	0.0	7.06703130216236	11.15782300131902
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	75	10	C_prior	52	10	4	1	0.0	7.589942749443631	12.239904567526798
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	75	10	X_prior	52	10	4	1	0.0	8.06234401972782	13.319526278831088
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	75	19	native	43	0	0	0	0.0		
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	75	19	point_fusion	54	19	13	2	0.0		
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	75	19	C_class	54	19	13	2	0.0	11.302571787429935	18.312342175050052
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	75	19	X_class	50	12	9	2	0.05263157894736903	11.328388378036593	19.38904593217319
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	75	19	C_prior	54	19	13	2	0.0	9.170414023518722	16.018155453371502
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	75	19	X_prior	54	19	13	2	0.0	9.262321241200837	16.348442303590474
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	75	6	native	42	0	0	0	0.0		
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	75	6	point_fusion	45	6	3	0	0.0		
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	75	6	C_class	45	6	3	0	0.0	2.6343292783033037	4.393365094324641
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	75	6	X_class	44	4	2	0	0.0	3.5512874480922285	5.915217136652582
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	75	6	C_prior	45	6	3	0	0.0	3.96669099431093	6.528370444690932
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	75	6	X_prior	45	6	3	0	0.0	4.216594804491419	7.16677553297895
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	75	14	native	38	0	0	0	0.0		
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	75	14	point_fusion	39	14	4	3	0.0		
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	75	14	C_class	39	14	4	3	0.0	9.456388100773005	14.841153029703827
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	75	14	X_class	39	13	4	3	0.0714285714285714	9.419800349265392	15.293530878307566
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	75	14	C_prior	39	14	4	3	0.0	12.191985596835082	19.310725850071243
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	75	14	X_prior	39	14	4	3	0.0	12.942779247206342	20.84717741521606
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	75	8	native	32	0	0	0	0.0		
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	75	8	point_fusion	35	8	4	1	0.0		
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	75	8	C_class	35	8	4	1	0.0	5.5874392476082235	8.331364733997141
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	75	8	X_class	34	7	3	1	-0.625	5.679467814019585	8.917723922287614
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	75	8	C_prior	35	8	4	1	0.0	5.295283998070281	8.723128005799468
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	75	8	X_prior	35	8	4	1	0.0	5.536884964138638	9.276756071127458
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	75	17	native	40	0	0	0	0.0		
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	75	17	point_fusion	46	17	10	4	0.0		
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	75	17	C_class	46	17	10	4	0.0	10.372124817020323	17.39405414104092
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	75	17	X_class	44	14	8	4	-0.9411764705882355	10.26475337944847	17.342209419890143
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	75	17	C_prior	46	17	10	4	0.0	9.805765876599244	16.560606291225017
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	75	17	X_prior	46	17	10	4	0.0	9.92616166418794	16.7093179069965
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	75	12	native	48	0	0	0	0.0		
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	75	12	point_fusion	50	12	5	3	0.0		
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	75	12	C_class	50	12	5	3	0.0	8.677953850447684	14.431595975973707
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	75	12	X_class	48	8	3	3	-1.3333333333333333	8.615227826444574	13.99255254187633
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	75	12	C_prior	50	12	5	3	0.0	8.92489842552536	14.45329620818023
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	75	12	X_prior	50	12	5	3	0.0	9.297392737525117	15.150562177468457
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	75	24	native	39	0	0	0	0.0		
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	75	24	point_fusion	46	24	11	4	0.0		
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	75	24	C_class	46	24	11	4	0.0	14.048441076641947	24.338137209986037
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	75	24	X_class	46	24	11	4	0.0	13.78489102939303	23.879600520968395
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	75	24	C_prior	46	24	11	4	0.0	16.86464308646959	27.528671177106986
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	75	24	X_prior	46	24	11	4	0.0	17.645340904658035	29.20516860391522
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	75	15	native	43	0	0	0	0.0		
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	75	15	point_fusion	46	15	6	3	0.0		
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	75	15	C_class	46	15	6	3	0.0	12.13801387646275	20.42517269776364
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	75	15	X_class	47	14	6	2	1.2000000000000002	11.727311888559337	19.998907721096334
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	75	15	C_prior	46	15	6	3	0.0	11.39445813264901	18.38780797060754
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	75	15	X_prior	46	15	6	3	0.0	11.965653866816849	19.560872458979922
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	75	16	native	36	0	0	0	0.0		
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	75	16	point_fusion	37	16	5	4	0.0		
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	75	16	C_class	36	15	4	4	-0.9375	13.505695756574756	23.693234892405876
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	75	16	X_class	36	13	4	4	-0.8125	13.165410060651727	23.307125281619214
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	75	16	C_prior	37	16	5	4	0.0	13.520578600594433	21.50548341117978
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	75	16	X_prior	37	16	5	4	0.0	14.26306940685356	22.95715795336457
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	75	12	native	37	0	0	0	0.0		
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	75	12	point_fusion	37	12	4	4	0.0		
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	75	12	C_class	37	12	4	4	0.0	10.88928455758923	18.86258170061752
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	75	12	X_class	37	11	4	4	0.0	10.466786916137467	18.319720441929505
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	75	12	C_prior	37	12	4	4	0.0	9.903689517784109	15.81258336788881
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	75	12	X_prior	37	12	4	4	0.0	10.332078749767238	16.525462568001295
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	75	14	native	37	0	0	0	0.0		
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	75	14	point_fusion	46	14	10	1	0.0		
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	75	14	C_class	46	14	10	1	0.0	3.971144121792697	7.17378453759474
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	75	14	X_class	45	12	9	1	0.2857142857142865	4.676078324160513	8.334188153045691
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	75	14	C_prior	46	14	10	1	0.0	6.344689732572092	11.229539209999345
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	75	14	X_prior	46	14	10	1	0.0	6.3936974063539305	11.481996513974478
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	75	11	native	50	0	0	0	0.0		
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	75	11	point_fusion	52	11	5	3	0.0		
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	75	11	C_class	52	11	5	3	0.0	7.440322554609311	11.61180833596101
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	75	11	X_class	52	9	4	2	0.36363636363636354	6.942709443753171	10.690690964008803
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	75	11	C_prior	52	11	5	3	0.0	7.777569049838683	12.694907927316564
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	75	11	X_prior	52	11	5	3	0.0	8.034663209730528	13.129177073616642
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	75	26	native	31	0	0	0	0.0		
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	75	26	point_fusion	37	26	10	4	0.0		
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	75	26	C_class	37	26	10	4	0.0	19.62250709116475	33.78423558400651
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	75	26	X_class	37	23	9	3	0.6923076923076925	19.590749205069145	34.567220223734324
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	75	26	C_prior	37	26	10	4	0.0	20.131730257779314	32.386100818998
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	75	26	X_prior	37	26	10	4	0.0	21.29072741433926	34.90178384166282
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	75	23	native	36	0	0	0	0.0		
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	75	23	point_fusion	43	23	11	4	0.0		
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	75	23	C_class	43	23	11	4	0.0	18.43962123873556	31.512417172791817
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	75	23	X_class	40	20	8	4	-2.08695652173913	18.646411472415572	31.790424208097537
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	75	23	C_prior	43	23	11	4	0.0	15.71731371078292	25.77028289624333
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	75	23	X_prior	43	23	11	4	0.0	16.382611376863444	27.18378350006341
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	75	16	native	38	0	0	0	0.0		
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	75	16	point_fusion	44	16	8	2	0.0		
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	75	16	C_class	44	16	8	2	0.0	8.18392148580729	13.841301647837673
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	75	16	X_class	44	15	8	2	0.375	8.445630670517149	14.681823255437529
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	75	16	C_prior	44	16	8	2	0.0	10.590567996140564	17.446256011598937
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	75	16	X_prior	44	16	8	2	0.0	11.073769928277276	18.55351214225492
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	75	11	native	42	0	0	0	0.0		
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	75	11	point_fusion	43	11	5	4	0.0		
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	75	11	C_class	43	11	5	4	0.0	8.793975330090394	13.32737475701291
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	75	11	X_class	44	10	5	3	1.0909090909090908	7.6460630488770125	11.878607224542618
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	75	11	C_prior	43	11	5	4	0.0	7.783931722161058	12.71354200686146
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	75	11	X_prior	43	11	5	4	0.0	7.949421767880608	12.850232434105502
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	75	14	native	38	0	0	0	0.0		
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	75	14	point_fusion	41	14	6	3	0.0		
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	75	14	C_class	41	14	6	3	0.0	6.8339447062121925	10.900972622942302
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	75	14	X_class	42	12	6	2	1.4285714285714288	7.289448464738839	11.568969764604617
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	75	14	C_prior	41	14	6	3	0.0	10.247128756962335	16.629419689743873
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	75	14	X_prior	41	14	6	3	0.0	10.702924339022257	17.539487355128106
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	75	12	native	42	0	0	0	0.0		
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	75	12	point_fusion	43	12	4	3	0.0		
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	75	12	C_class	43	12	4	3	0.0	8.53610333180078	13.108144469611702
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	75	12	X_class	44	11	4	2	1.0833333333333335	8.486882739266063	13.342170753972152
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	75	12	C_prior	43	12	4	3	0.0	9.897326845461732	15.793949288343915
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	75	12	X_prior	43	12	4	3	0.0	10.41732019161716	16.804407207512433
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	75	10	native	37	0	0	0	0.0		
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	75	10	point_fusion	40	10	5	2	0.0		
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	75	10	C_class	40	8	4	1	0.5999999999999996	5.4457308651044	9.181932951593
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	75	10	X_class	37	4	1	1	-1.2000000000000002	5.953463230909335	10.216107705181113
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	75	10	C_prior	40	10	5	2	0.0	6.623877001829632	10.917885566908005
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	75	10	X_prior	40	10	5	2	0.0	6.857175123785857	11.386736609275967
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	75	16	native	34	0	0	0	0.0		
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	75	16	point_fusion	34	16	5	5	0.0		
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	75	16	C_class	35	12	5	4	1.0	9.08418725277939	14.96194431865131
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	75	16	X_class	36	3	2	0	2.0	8.526550917092775	14.25301187928319
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	75	16	C_prior	34	16	5	5	0.0	13.526941272916808	21.524117490724674
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	75	16	X_prior	34	16	5	5	0.0	14.17782796500364	22.67821331385343
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	75	16	native	26	0	0	0	0.0		
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	75	16	point_fusion	30	16	5	1	0.0		
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	75	16	C_class	29	15	4	1	-0.75	10.513223225397175	17.25048114985675
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	75	16	X_class	29	7	3	0	1.25	11.92245580921282	20.358126429684916
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	75	16	C_prior	30	16	5	1	0.0	13.501490583627307	21.449581172545102
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	75	16	X_prior	30	16	5	1	0.0	14.518793732403322	23.793991871897994
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	75	19	native	30	0	0	0	0.0		
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	75	19	point_fusion	30	19	5	5	0.0		
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	75	19	C_class	29	17	4	5	-1.0	15.257363184943392	26.264192868871923
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	75	19	X_class	29	13	3	4	-1.0	16.05712376656282	27.409830221480895
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	75	19	C_prior	30	19	5	5	0.0	16.968929399976833	26.799282333315674
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	75	19	X_prior	30	19	5	5	0.0	17.966016548387415	28.742368625408872
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	75	14	native	44	0	0	0	0.0		
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	75	14	point_fusion	50	14	9	3	0.0		
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	75	14	C_class	50	14	9	3	0.0	6.960460238266287	11.320130757287542
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	75	14	X_class	50	14	9	3	0.0	7.048864858370156	11.332796118953821
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	75	14	C_prior	50	14	9	3	0.0	7.329843497153216	12.607460449252816
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	75	14	X_prior	50	14	9	3	0.0	7.343141976746133	12.577952264996174
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	75	8	native	47	0	0	0	0.0		
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	75	8	point_fusion	50	8	4	1	0.0		
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	75	8	C_class	50	8	4	1	0.0	3.795431304947458	6.554900677714379
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	75	8	X_class	50	6	4	1	0.75	4.312655697695139	7.3931324637355225
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	75	8	C_prior	50	8	4	1	0.0	5.295283998070281	8.72312800579947
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	75	8	X_prior	50	8	4	1	0.0	5.536884964138638	9.27675607112746
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	75	24	native	34	0	0	0	0.0		
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	75	24	point_fusion	38	24	8	4	0.0		
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	75	24	C_class	38	24	8	4	0.0	14.952480275471416	24.913430966871548
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	75	24	X_class	38	21	8	4	0.5	16.00427320451627	26.599394821037592
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	75	24	C_prior	38	24	8	4	0.0	19.78192834627871	31.550630417598043
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	75	24	X_prior	38	24	8	4	0.0	21.005123266934163	34.16670369404715
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	75	18	native	37	0	0	0	0.0		
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	75	18	point_fusion	40	18	7	4	0.0		
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	75	18	C_class	40	16	7	4	0.3333333333333335	12.558825702132353	19.993210368483183
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	75	18	X_class	41	14	7	3	1.6666666666666665	12.120158645694156	19.99280330617624
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	75	18	C_prior	40	18	7	4	0.0	13.87038051209504	22.34095381257974
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	75	18	X_prior	40	18	7	4	0.0	14.548673554258656	23.692238100980248
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	75	20	native	23	0	0	0	0.0		
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	75	20	point_fusion	27	20	8	4	0.0		
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	75	20	C_class	27	18	8	4	0.3999999999999999	13.732285548837929	22.279175505204588
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	75	20	X_class	29	15	8	2	3.0	14.147641100663204	22.826000893039204
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	75	20	C_prior	27	20	8	4	0.0	15.192610843532014	24.517077294143387
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	75	20	X_prior	27	20	8	4	0.0	15.954205155755798	26.0811632786399
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	75	15	native	34	0	0	0	0.0		
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	75	15	point_fusion	32	15	2	4	0.0		
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	75	15	C_class	33	14	2	3	0.8666666666666667	14.176830239500287	22.636254195140907
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	75	15	X_class	34	10	1	1	1.3333333333333333	13.513863144403425	23.2202663751942
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	75	15	C_prior	32	15	2	4	0.0	15.290534484716877	23.76905437080718
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	75	15	X_prior	32	15	2	4	0.0	16.360122241335095	25.897307939644694
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	75	21	native	34	0	0	0	0.0		
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	75	21	point_fusion	42	21	10	2	0.0		
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	75	21	C_class	41	20	9	2	-0.6190476190476186	12.633087097015425	19.972543322843297
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	75	21	X_class	40	17	8	2	-0.4761904761904763	13.694695402634784	21.843323319753058
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	75	21	C_prior	42	21	10	2	0.0	14.382358034701193	23.556891255589893
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	75	21	X_prior	42	21	10	2	0.0	15.147562659066145	25.35274760142604
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	75	13	native	44	0	0	0	0.0		
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	75	13	point_fusion	48	13	6	2	0.0		
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	75	13	C_class	48	13	6	2	0.0	8.814245408788237	14.14924421314166
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	75	13	X_class	46	10	4	2	-1.076923076923077	9.162746133141887	15.10471326553019
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	75	13	C_prior	48	13	6	2	0.0	9.093436708953286	14.852397329335314
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	75	13	X_prior	48	13	6	2	0.0	9.525436253077586	15.797046890787433
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	75	15	native	16	0	0	0	0.0		
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	75	15	point_fusion	20	15	6	2	0.0		
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	75	15	C_class	21	14	6	1	1.2666666666666666	11.06682839421564	17.20280678033328
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	75	15	X_class	20	10	4	0	1.3333333333333335	11.226664892507376	18.48037749163756
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	75	15	C_prior	20	15	6	2	0.0	11.388095460326635	18.369173891062648
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	75	15	X_prior	20	15	6	2	0.0	12.050895308666767	19.839817098491064
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	75	16	native	22	0	0	0	0.0		
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	75	16	point_fusion	21	16	2	3	0.0		
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	75	16	C_class	21	16	2	3	0.0	10.09017375080572	17.041075677667525
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	75	16	X_class	22	11	2	2	0.6875	10.2722683200674	18.170513394447134
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	75	16	C_prior	21	16	2	3	0.0	16.431501188081175	25.508808572125947
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	75	16	X_prior	21	16	2	3	0.0	17.708093210979605	28.197637683007645
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	75	15	native	37	0	0	0	0.0		
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	75	15	point_fusion	42	15	7	2	0.0		
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	75	15	C_class	42	15	7	2	0.0	11.371279858070361	19.320165055131447
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	75	15	X_class	42	12	6	1	1.0	11.414874326220698	19.703216499963617
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	75	15	C_prior	42	15	7	2	0.0	10.415667040390263	17.02852081089896
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	75	15	X_prior	42	15	7	2	0.0	10.930967854574728	18.185972068447082
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	75	20	native	32	0	0	0	0.0		
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	75	20	point_fusion	42	20	13	3	0.0		
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	75	20	C_class	42	19	13	3	0.5	11.298502701928966	19.0795586175975
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	75	20	X_class	39	16	10	3	-1.0	12.046598198830365	21.154385696917103
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	75	20	C_prior	42	20	13	3	0.0	10.324106071527774	17.795177813780064
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	75	20	X_prior	42	20	13	3	0.0	10.439809327145507	18.090882767931145
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	75	22	native	36	0	0	0	0.0		
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	75	22	point_fusion	36	22	8	8	0.0		
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	75	22	C_class	38	20	8	6	2.0	14.422644762092107	24.18198564347961
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	75	22	X_class	38	13	6	4	2.0	13.132998103799922	22.34130213512986
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	75	22	C_prior	36	22	8	8	0.0	17.512720284194867	28.108390174050292
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	75	22	X_prior	36	22	8	8	0.0	18.138698443945295	29.008154928298964
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	75	20	native	32	0	0	0	0.0		
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	75	20	point_fusion	39	20	10	3	0.0		
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	75	20	C_class	38	18	9	3	-0.2999999999999998	9.344167947140743	16.139351027949118
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	75	20	X_class	38	10	7	1	2.5	10.282787925984206	17.77614653992853
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	75	20	C_prior	39	20	10	3	0.0	13.241391331336892	21.817137054271125
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	75	20	X_prior	39	20	10	3	0.0	13.799591689421636	23.052417858063084
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	75	14	native	32	0	0	0	0.0		
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	75	14	point_fusion	37	14	7	2	0.0		
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	75	14	C_class	37	14	7	2	0.0	7.531228294807367	12.073643107620224
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	75	14	X_class	36	12	6	2	-0.2857142857142856	8.063195916860238	13.007448529680005
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	75	14	C_prior	37	14	7	2	0.0	9.268337664703589	15.270132530035294
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	75	14	X_prior	37	14	7	2	0.0	9.668238326780136	16.16458696459527
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	75	15	native	37	0	0	0	0.0		
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	75	15	point_fusion	44	15	10	3	0.0		
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	75	15	C_class	43	14	9	3	-0.5333333333333332	9.904950937869653	18.481493007580912
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	75	15	X_class	41	11	7	3	-1.1333333333333329	10.23299121583026	18.43173543298417
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	75	15	C_prior	44	15	10	3	0.0	7.504744452903517	13.025195649952796
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	75	15	X_prior	44	15	10	3	0.0	7.485944050448681	12.945492338804009

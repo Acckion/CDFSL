@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-22",
+  "prior_goal_turn": "progress: decision-reference finite training and independent target audit completed; class decisions acquired on44/45U disagreements but unique E classification increment unestablished",
+  "papers": [
+    {
+      "title": "Readout Representation: Redefining Neural Codes by Input Recovery",
+      "venue": "ICLR2026, official proceedings verified",
+      "official": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/5f326d2e040a20d52438873f5d727e58-Abstract-Conference.html",
+      "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5f326d2e040a20d52438873f5d727e58-Paper-Conference.pdf",
+      "local_pdf": "/tmp/cdfsl_readout_20261022/paper.pdf",
+      "pdf_sha256": "fb421a9349ee93144daf272136f97f66dcfeea342a6e5d39cdf4e766cff4e996",
+      "access": "Web parser rejected39MB PDF; downloaded primary PDF and extracted text locally. No method reading inferred from abstract alone.",
+      "focused_read": "Section3.1 definitions and permissible-readout discussion;3.2 examples;section4 feature-inversion protocol and4.1 model/64-sample/perturbation setting. Not all31pages or appendices.",
+      "actual_method": "Define represented content relative to a permitted readout. Empirically invert perturbed features by optimizing inputs to match the encoder feature; vision uses Deep Image Prior, not a pretrained generative decoder. Quantify recoverability and representation size with modality-specific reconstruction tolerances.",
+      "inspiration": "Recoverability under a specified readout and what the original model actually uses are different questions. Our fixed readout is a constrained accessibility witness, not a test of all information in CLIP or a causal explanation of its computation.",
+      "limit": "Image inversion on ImageNet and language reconstruction do not certify novel-class discrimination. Their optimization-based inverse has different access and expressivity from a40-target linear probe. No reconstruction algorithm or representation-size measure transplanted."
+    },
+    {
+      "title": "Trust Functions: Near-Lossless Weak-to-Strong Generalization by Learning When to Trust the Weak Teacher",
+      "venue": "ICML2026, PMLR306 verified",
+      "official": "https://proceedings.mlr.press/v306/uzunoglu26a.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/uzunoglu26a/uzunoglu26a.pdf",
+      "local_pdf": "/tmp/cdfsl_trust_20261022/paper.pdf",
+      "pdf_sha256": "e46d37bbd286084f1de0d0ae4115779e7011d32b10ac90acacb08bad9451f28a",
+      "focused_read": "Section2.2 source-correctness training, final-token cached feature input, residual MLP, class-reweighted BCE and prerequisite labeled source; beginning3.1; selected3.2 interfaces/generalization regimes. Not complete filtering protocol, all experiments or proofs.",
+      "actual_method_in_read_scope": "Train a neural trust predictor from cached weak-teacher hidden states and source correctness labels; apply it to weak labels on an unlabeled target. Source supervision, task interface and type of distribution shift are explicit.",
+      "inspiration": "The teacher's useful confidence/correctness information may require another trained readout; raw confidence is not that readout. Correctness supervision and out-of-domain transfer must be checked, not assumed from our25support.",
+      "limit": "Not CDFSL or CLIP. No correctness labels, source trust network, confidence filter or new teacher implemented. The paper reports weaker transfer across task interfaces; it does not prove a miniImageNet trust function transfers to medical/remote-sensing images."
+    }
+  ],
+  "search_only": ["Generalization Analysis of Linear Knowledge Distillation: located an under-review HiLD2026 version; aggregator ICML status not verified, no method claim.","Several secondary paper listings were search leads only; no conclusions rely on them."],
+  "planned_probe_scope": "A single fixed regularizer and U-only linear log-probability readout over cached feature families; teacher-feature competence and a constant predictor required before any negative interpretation. Comparison to finite adapter training is an accessibility witness, not matched-objective optimization causality.",
+  "new_method_claim": false
+}

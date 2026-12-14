@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Scope expert competence,receiver-relative risk and candidate-set coverage before a frozen-cache observability diagnostic.",
+  "papers": [
+    {
+      "title": "Racer:Role-Aligned Competence Estimation for Human-AI Routing",
+      "venue_status": "September18,2026arXivv1,explicitwork-in-progress;acceptedvenueunverified",
+      "primary": "https://arxiv.org/html/2609.21953",
+      "read_scope": "Full2.1-2.6and3.1-3.7including assumptions,nonparametric/learnedkernel estimators,propercompetenceBCE,summaryprojection,plug-in riskbounds anddetachment caveats. Not3.8-3.9,completeexperiments,appendixproofs orcode.",
+      "method": "Role-conditioned expertcorrectnessGamma isestimatedfromsame-role context,thenmarginalizedagainstclassifierclassposterior. Querygeometry androleconstraintsareexplicit;classwisecompetencealoneisnotnew.",
+      "limits_for_transfer": "Populationexpertwarmupcontextdiffersfroma25labeldatasetusedtofitanewteacher. Context-posterior invarianceisexplicitandhasanextension,so do notclaimthepaperignorescontextshift. Itsproper-scoringregretstatementsneedcorrectconditionalprobabilitytargets,notmerely marginalcalibration. TeacherfusionA/Bactionvalueisnotidenticaltoexpert-top1correctness."
+    },
+    {
+      "title": "Identity-Free Deferral For Unseen Experts",
+      "venue": "ICLR2026",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4cddc8fc57039f8fe44e23aba1e4df40-Paper-Conference.pdf",
+      "read_scope": "Reuse priorfull4.1-4.4andD.3reading from reference_conditional_value_20261023.json;primaryabstract rechecked.",
+      "coverage": "Few-context Bayesianclasscompetenceprofiles androle-indexedtransferarepriorart. Theassumptions/estimands mustnotbe silentlychangedwhencontextisalsoteachertrainingdata."
+    },
+    {
+      "title": "Leveraging Unlabeled Data to Predict Out-of-Distribution Performance",
+      "primary": "https://arxiv.org/html/2201.04234",
+      "read_scope": "Problem/introductionandfull3.1possibilitydiscussion/4ATCmethod. Notproofverification orcompleteexperiments.",
+      "coverage": "Sourceconfidence-basedtargetaccuracyestimationdepends onshiftassumptions. ATCchoosesathresholdonsourcevalidationandappliesitto unlabeledtargetconfidence;notimplementedhere. Do notimport itsimpossibilitystatement asaboundforCDFSLwithtargetsupportlabels."
+    }
+  ],
+  "prior_workspace_scope": ["experiments/results/qwen_opportunity_decomposition_20261020.json", "experiments/results/kd_error_overlap_20261020.json", "experiments/results/native_error_cohorts_20261020.json", "experiments/results/decision_readout_contract_20261022.json"],
+  "novelty_boundary": "Erroroverlap,teachercomplementarity,roleprofiles,querycontextattention,andcandidateprobabilitydecompositionareknown. Herewecharacterizewhetherhonestsupportobserves theparticularvaluegap before anotherintervention.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

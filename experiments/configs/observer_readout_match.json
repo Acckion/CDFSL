@@ -1,0 +1,27 @@
+{
+  "study": "matched_readouts_for_frozen_observer_identity",
+  "date": "2026-10-19",
+  "dino_run": "experiments/runs/20261018T174244_095789Z_independent_visual_evidence",
+  "qwen_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "scope": "Eight previously observed development tasks only. Correct a readout mismatch before interpreting observer identity. No new comparison algorithm, causal pretraining explanation, new confirmation or best-observer selection.",
+  "primary": "J_DINO_avg",
+  "banks": {
+    "F0": "Cached initial CLIP F512",
+    "A": "Cached100step native CoOp+bothencoderLoRA adaptedF512,SDRoff",
+    "DINO_avg": "Cached frozen DINOv3-B default patch-average768; model default fixes primary, not target outcomes",
+    "DINO_CLS": "Cached frozen DINOv3-B CLS768; descriptive fixed historical pooling control",
+    "V": "Cached Qwen3-VL2B frozen visual mergermean2048"
+  },
+  "common_readout": "Float64 rowunit normalization, center and RMS on25support only, centered onehot balancedridge lambda1 and uniformintercept. Classcenter andL2normalize each score vector and average equally with archived native logits.",
+  "controls": ["native", "J_F0", "J_A", "J_V", "J_DINO_CLS", "DINO_avg_ridge", "DINO_CLS_ridge", "V_ridge", "DINO_avg_jointkernel", "A_DINO_avg_late", "old_archived_DINO_CLS_concat"],
+  "jointkernel": "AdaptedCLIP plus DINOmean support-normalized equaladditivekernels,ridge1; an early-fit control with identical featurebanks. The A_ridge plusDINO ridge normalizedscore control holdsimageheads fixed. Neither is a reproduction of original unscaledconcat or a newprimary.",
+  "generic_observer_gate": {"primary_minus_native_min_pp": 1.0, "primary_minus_J_F0_min_pp": 0.5, "paired_lower_positive": true, "minimum_positive_domains_vs_native": 2, "worst_domain_vs_native_min_pp": -1.0},
+  "observer_specificity_gate": {"J_V_minus_primary_min_pp": 1.0, "paired_lower_positive": true, "interpretation": "A pass only supports further observer-identity diagnosis underthisfixedsetting; not language-reasoning, causal pretraining or sizecontrolled evidence."},
+  "statistics": {"draws": 4000, "seed": 83526, "unit": "Paired2episodes/domain, equal4domainmacro. Small development intervals can be degenerate; no independence or freshconfirmatory claim."},
+  "budget": {"CPU_threads": 2, "CPU_prepare_max_seconds": 90, "CPU_diagnosis_max_seconds": 60, "CPU_audit_max_seconds": 90, "CPU_total_seconds": 240, "GPU_seconds": 0, "downloads": 0, "new_neural_fits": 0},
+  "limits": ["DINOv3-B and Qwen visualtower differ in architecture, capacity, pretraining and precision; observercontrast doesnot isolate anyonefactor.", "The eight old development tasks cannot choose hyperparameters or justify a fourdomain paper claim.", "Stop generic DINOmean replication ifitsfixed gatefails. Do not promoteCLS or anotherreadoutbasedonqueryresults.", "No heldout supportvalidation on adaptedfeatures and no querybatchadaptation.", "Any expansion to unseen observer/task combinations requires a new fixed protocol and explicit budget, not an automatic model sweep."],
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false
+}

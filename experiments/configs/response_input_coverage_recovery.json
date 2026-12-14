@@ -1,0 +1,103 @@
+{
+  "study": "Fixed-learner response extension under controlled unlabeled image exposure",
+  "date": "2026-10-21",
+  "parent_run": "experiments/runs/20261021T090520_839328Z_response_target_recovery",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episode_ids": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "four_part_card": {
+    "specific_failure": "The fixed pure-response model closely fits25support images but fails to repair held-out-image response prediction. A separate native-prior affine model failed without fitting support equally well, so that result does not distinguish information coverage from learning limitations.",
+    "competing_mechanisms": "Hcoverage:independent teacher-response observations,not additional labels or a new comparator,repair extension under the fixed neural learner. Hmarginal:apparent repair follows a changed response prior or generic regularization rather than image-specific teaching. Hlearner:the fixed learner/objective does not acquire/extend the added observations at this finite budget. Hutility:better response execution still does not improve original-image decisions. These are separable finite predictions,not an exhaustive identification theorem.",
+    "targeted_intervention": "Keep labeled support25,original point loss,initialization,optimizer,100steps,auxiliary25image slots andweight fixed. Compare10versus40distinct unlabeled images in those slots,with a40image whole-pair target-reassignment control and pool-mean response references. Evaluate on35other images never used in these fits. The prior supervised-only model remains an archived reference.",
+    "falsifiers": "Failure tofit the added targets is a failed acquisition manipulation. Successful fitting without held-out repair limits coverage-only sufficiency at10/40images. Improvement only against the small pool,butnot reassignment or pool-mean references,doesnot establish image-specific extension. Better execution without sufficiently precise classification gain doesnot settle usefulness;wide intervals remain inconclusive. No negative result rejects the broad comparison-learning route."
+  },
+  "protocol": {
+    "role": "Separate target-domain unlabeled-access mechanism diagnostic; NOT the original inductive5shot comparison andNOT a new-method performance claim.",
+    "split": "For each task use task-ID-seeded permutation of the75existing query identities;first40form the unlabeled observation pool U40,first10ofthose U10;remaining35form E. Do not stratify,filter or select using query labels. All original25support images and labels remain fixed.",
+    "exposure": "All16tasks and their labels/results have been inspected historically. E is excluded from this training,not a fresh or independent research holdout. Current splits and all analysis are fixed before new model outcomes.",
+    "query_labels": "Only original25support labels enter any optimizer. U/E truth is never used in targets,normalization,splitting,checkpoint choice or training. Original E labels are used only after all fits for final accuracy evaluation.",
+    "teacher_query_access": "Use already cached frozen teacher original/changed outputs and previously constructed views. No newteacher inference. U images and teacher responses enter adaptation; E images/teacher outputs enter evaluation only. Existing diagnostic masks already require external query evidence.",
+    "raw_data": "Same immutable images,crops,view hashes,prompts,class order and source manifest. No added image pool,download or class filtering."
+  },
+  "split_seed": 84560,
+  "schedule_seed": 84561,
+  "permutation_seed": 84562,
+  "conditions": [
+    "U10",
+    "U40",
+    "U40_shuffled"
+  ],
+  "training": {
+    "architecture": "Preserved jointCoOp plus visual/textLoRA,SDRoff;all states reset between fits.",
+    "steps": 100,
+    "point_loss": "Unchanged .5nativeFP16hardCE+.5FP32softCE(q0) on the25labeledsupport images only.",
+    "auxiliary_weight": 0.05,
+    "support_slots": 10,
+    "unlabeled_slots": 15,
+    "auxiliary_microbatch": 5,
+    "schedule": "Precomputed100steps:10support indices sampled without replacement plus15unlabeled slots with replacement. U10/U40share the same uniform draws transformed to the nested pool. Alternate existing high/low view each step. Schedules use independent RNG anddo not change point-training permutations or torch RNG.",
+    "target": "Student softmax(zv-z0)-.2. Support target is unchanged own image-excluded teacher response. U target is the mean across thefiveactual teacher functions of softmax(teacher_zv-teacher_z0)-.2. Squared error to this mean has the same student gradient as expected teacher error;it doesnot prescribe mean teacher log-odds or pair-probability magnitude.",
+    "denominator": "Allarms use the SAME originalsupport pure-common response energy,floor1e-4. U/E cannot alter its scale.",
+    "shuffle": "One fixed full derangement of U40image rows;move both high/low target vectors together. Preserve the target multiset,view means andtotalenergy;S targets and all input/sampling schedules identical toU40. This is not a parameter-gradient norm control.",
+    "replay": "New training path in S-only canonical mode must exactly reproduce two archived pure_common100step states and original outputs before formal runs. No weight/checkpoint search."
+  },
+  "evaluation": {
+    "primary": [
+      "EcommonMSE(U10)-EcommonMSE(U40)",
+      "EcommonMSE(U40_shuffled)-EcommonMSE(U40)",
+      "EcommonMSE(U40pool_mean)-EcommonMSE(U40)"
+    ],
+    "response_metric": "Expected pure-common response MSE over fiveactualteacherfunctions on identical E35images,normalized by originalsupport energy. Teacher disagreement floor cancels inpairedmodeldifferences.",
+    "fit_checks": "Support own-target MSE;U10/U40target-mean fitting errors;shuffledown-target versus true-target errors;both support and taught-pool errors below0.05are a prespecified adequate-fit reference,not proof of identifiability.",
+    "secondary": "Eoriginalclassification versus native,archivedpure,U10andshuffle;nativebreak/rescue counts;purelog-score response MSE as a secondary behavior,not exact mean-target contract. Fixed native+actualteacher reference on E reports available complementarity;its benefit isnot assumed from the full75cohort.",
+    "means": "For each high/lowview,the constantresponse reference is .4support_target_mean+.6pool_target_mean;U10andU40use only their own taught observations. Also retain support-only view-mean and zero references. These are response predictors,not classifiers.",
+    "limits": "Higheraccuracy here isnot same-information inductive improvement. It would isolate a finite effect of unlabeledbehavioral observations,not establish the novelmethod requested for the paper. No new method is automatically promoted."
+  },
+  "statistics": {
+    "seed": 84563,
+    "bootstrap_samples": 8000,
+    "primary_interval": 0.9833333333333333,
+    "primary_family": "Three prespecified pairedmechanismcontrasts;Bonferroni two-sided intervals for familyalpha.05.",
+    "secondary_interval": 0.95,
+    "unit": "Episode bootstrap within each domain,4tasks per domain,equaldomainmacro;views/teacherfolds/imagesare not independentreplicates.",
+    "practical_MSE_reference": 0.05,
+    "classification_reference_pp": 0.5,
+    "decision": "Report direction,magnitude,precision andfitmanipulation separately;intervalscrossingzeroare uncertainty,not broad-route rejection."
+  },
+  "budget": {
+    "physical_GPU": 6,
+    "GPU_count": 1,
+    "GPU_total_seconds_including_smoke_replays_full": 10797.536721820012,
+    "GPU_memory_GiB": 3,
+    "minimum_free_GiB": 3.1,
+    "host_memory_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 600,
+    "CPU_analysis_seconds": 240,
+    "CPU_audit_seconds": 300,
+    "formal_fits": 48,
+    "smoke_fits": 6,
+    "smoke_steps": 2,
+    "complete_replay_fits": 2,
+    "basis": "Fixed three-arm exposure intervention,not a hyperparameter sweep. Prior32fits usedabout100minutes;48fits pluschecks expectedabout160minutes,capped180. Allattempts count;technicalfailure doesnot authorize a restart or extension."
+  },
+  "runtime_allocator_config": "expandable_segments:True",
+  "literature": "docs/literature/response_input_coverage_20261021.json",
+  "target_unlabeled_adaptation": true,
+  "heldout_E_used_for_adaptation": false,
+  "new_teacher_forwards": 0,
+  "new_method_claim": false,
+  "prior_attempt": "experiments/runs/20261021T123016_465843Z_response_input_coverage",
+  "prior_GPU_seconds": 2.463278179988265,
+  "GPU_all_attempts_cap_seconds": 10800,
+  "resource_recovery": "PreviousGPU5guardfailed withzero modelforwards;switch tocurrently moreavailableGPU6ofthesameRTX3090type. Model,loss,data,splits,schedules,optimizer,seeds,100steps,3GiBcap andtotal180minutes unchanged. Replaysmustverifybitexact onthisdevice beforeformal fits."
+}

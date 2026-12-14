@@ -1,0 +1,25 @@
+{
+  "study": "Separate class-level teacher coding from image-specific support targets",
+  "date": "2026-10-22",
+  "timing": "Specified while the fixed64task replication was running,before opening its output. This is development analysis,not independent preregistration or confirmation.",
+  "replication_config": "experiments/configs/teacher_head_transport_replication.json",
+  "replication_run_source": "Resolve the unique completed replication execution started from that config in this turn;pin its result,heads and predictions before analysis.",
+  "question": "Does a teacher-content increment reflect class-level soft coding,or the binding between individual support images and their teacher comparison outputs?",
+  "decomposition": "On S25,Yteacher=onehot(Slabels)*M+R,where M is the5x25per-class teacher logit mean and R has zero within-class mean. The affine least-squares operator is linear in targets,so predicted logits decompose exactly into class-code and within-class-residual components. Obtain the label-prediction operator from the already fitted hard-label control and compose it with M;no new fitting.",
+  "conditions": ["actual_teacher", "class_code_only", "within_class_residual_only"],
+  "families": ["frozen_CLIP_F", "native_CLIP_F", "native_centered_logits", "teacher_Qwen_V"],
+  "readout": "Retain each component's five-fold logits,apply per-fold softmax and average probabilities,then historical half unit-logit native fusion. Norm<=1e-12 gives a zero direction,which leaves native ranking unchanged,and is counted explicitly. Do not add component accuracies or regard nonlinear fused predictions as additive.",
+  "controls": "Verify the predicted class-code+residual identity on all100images;independently verify every fitted coefficient decomposition and target class means. Within-class target cycling preserves M,so the same class-code prediction must serve that control too. Do not infer actual neural students learn only class means from this analytic decomposition.",
+  "evaluation": "Freeze all component predictions before new accuracy accounting. Report all64tasks plus primary60ep5-19 on the same75queries. Actual-minus-class-code paired bootstrap interval is descriptive95percent,not a fourth confirmatory contrast or a replacement of the replication's three prespecified98.333percent contrasts.",
+  "falsifiers": [
+    "If class-code-only reproduces the useful corrections,individual-image comparison targets are not necessary to explain those corrections under this fixed mapping.",
+    "If actual targets outperform class coding and within-class cycling,the binding adds task-specific evidence here,but the actual CoOp/LoRA generalization mechanism remains unproven.",
+    "If correctness differs despite exact additive logits,the effect is from nonlinear decision composition;do not conflate additive targets with additive classification utility.",
+    "A code derived from teacher support outputs is still external teacher information. Class-code sufficiency is not evidence that no teacher knowledge was used."
+  ],
+  "budget": {"CPU_seconds": 90, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_fits": 0, "new_neural_training": 0, "new_model_forwards": 0},
+  "seed": 20261022,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

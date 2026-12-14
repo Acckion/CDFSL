@@ -1,0 +1,29 @@
+{
+  "study": "Fixed response-rule replay: calibration versus correspondence",
+  "status": "protocol_ready_for_registration",
+  "date": "2026-10-22",
+  "parent_run": "experiments/runs/20261022T011022_393256Z_response_target_qualification",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "literature": "docs/literature/response_correspondence_scope_20261022.json",
+  "scope": "Outcome-informed diagnostic after the completed response qualification. Freeze this analysis before computing its new constant/reassignment outcomes. All tasks and query outcomes remain development data.",
+  "response_families": ["true_teacher_response", "native_response100", "real_student_response100", "real_student_response200"],
+  "fixed": "Use the archived teacher-response S mean,RMS scale and W exactly. Recipient native100context and half-weight centered/unit-norm fusion are unchanged. No refitting,lambda search,query calibration or best-shift selection.",
+  "controls": {
+    "zero_response": "Supply R=0 before the existing head. This is distinct from a zero head score.",
+    "own_S_mean_response": "For each family,use its S25mean response on every E image,computed without E statistics or labels. Teacher-S mean must give exactly zero head scores.",
+    "teacher_S_mean_response": "Use the archived teacher-S mean as a shared zero-head identity control for all families.",
+    "all_nonzero_cyclic_shifts": "On fixed E order,enumerate shifts1..34,move whole2viewx5class packets,retain recipient context and truth. Each shift is a bijection. Average individual classification outcomes,not responses or logits. This equals all35x34ordered off-diagonal recipient/donor pairs.",
+    "posthoc_evaluation_strata": "Only after every cross-pair prediction is fixed,report same-class versus different-class donor outcomes using E truth as an evaluation stratum. Truth never constructs a score,mapping,method or selection. These strata do not define a deployable donor rule."
+  },
+  "analysis": {
+    "primary": ["correct_correspondence minus mean_of_all_nonzero_shifts", "correct_correspondence minus own_S_mean_response", "correct_correspondence minus zero_response"],
+    "report": "All4families,all4tasks,all34shifts,constants,original-readout replication,per-recipient outcomes and full prediction matrices. Descriptive macro contrasts only;no image/shift pseudo replication or population CI.",
+    "claim_limit": "Reassignment simultaneously changes donor image,class,probe context and response values;it tests dependence on the observed correspondence,not a unique causal attribute or response-training effect. Native/teacher/student comparisons include their existing training differences.",
+    "decision": "Use this result to correct the mechanism attribution. No automatic new loss,context interaction module,weight tuning,GPU fit or task expansion."
+  },
+  "verification": ["Verify frozen parent code/arrays/metadata hashes and reconstruct each S mean from source logits or targets.", "Synthetic zero-response versus zero-head distinction.", "All diagonal replay scores and predictions must match the completed parent exactly.", "Independent scalar calculation of every recipient/donor score and integer correct count.", "Each cyclic shift is a bijection;off-diagonal and shift-averaged accuracy agree exactly up to floating-point tolerance.", "Teacher-S-mean input gives zero head scores and native predictions."],
+  "budget": {"CPU_total_seconds":60,"CPU_threads":2,"host_memory_GiB":1,"GPU_seconds":0,"new_model_forwards":0,"new_fits":0,"automatic_extension":false},
+  "new_method_claim": false,
+  "goal_complete": false
+}

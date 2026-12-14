@@ -1,0 +1,22 @@
+{
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "source_native_run": "experiments/runs/20261022T235058_627754Z_source_native_receiver_state",
+  "source_feature_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "source_cohort_run": "experiments/runs/20261019T175942_599809Z_source_comparison_coverage",
+  "target_feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "target_context_run": "experiments/runs/20261020T152226_742622Z_crossed_reference_roles",
+  "target_independent_run": "experiments/runs/20261022T230800_318925Z_teacher_independent_audit",
+  "origin_run": "experiments/runs/20261023T002923_731939Z_teacher_correction_origin_transport",
+  "literature": "docs/literature/teacher_reference_budget_20261023.json",
+  "reference_counts_common": [1, 2, 4, 5, 7],
+  "reference_counts_target_extension": [10, 15],
+  "orders": 5,
+  "seed": 20261023,
+  "ridge_controls": ["fixed_sum_penalty", "fixed_mean_penalty"],
+  "ridge_base": 0.8,
+  "ridge_mean_anchor_shot": 4,
+  "logit_factor": 4.0,
+  "technical_recovery_from": "experiments/runs/20261023T011056_958294Z_teacher_reference_budget",
+  "budget": {"CPU_prepare_seconds": 180, "CPU_fit_seconds": 600, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 600, "host_memory_MiB": 2048, "GPU_seconds": 0, "new_neural_fits": 0, "new_visual_forwards": 0},
+  "protocol": "Old development only. Student and query fixed. Below five references use five balanced cyclic subsets of original A with a shared original-slot permutation across classes, exactly retaining the original four-shot head set; five uses original A; seven adds two cached independent references per class. Source excludes cohort anchors and query. Target extensions ten/fifteen use cached B/C. Extra labels are mechanism-only, not a fair five-shot gain. No selector or new KD loss is fitted."
+}

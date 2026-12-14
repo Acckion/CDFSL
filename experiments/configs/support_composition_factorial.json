@@ -1,0 +1,28 @@
+{
+  "study": "Class-resolved explanation of useful and harmful support-composition fragility",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T120915_327273Z_teacher_function_consistency",
+  "gate_run": "experiments/runs/20261020T123045_371528Z_composition_checked_evidence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "Same72 development tasks, episodes2-19/domain. Retrospective mechanism characterization, not independent confirmation. No new classifier or router.",
+  "four_part_question": {
+    "specific_failure": "The fixed composition gate rejected133 valid fusion rescues while avoiding93 harmful changes. Its five folds simultaneously remove one support from each class, confounding which evidence was removed.",
+    "competing_mechanisms": "Hlocal: losing a query-near candidate-class example reduces its relative evidence, for useful and possibly harmful overrides. Hcoupled: other-class deletions and their interactions dominate. Hstatistics: recomputing support mean/RMS is essential to the apparent locality. Geometry-based localization cannot distinguish valid semantic coverage from a shared spurious cue.",
+    "targeted_diagnostic": "For each of the original five folds, evaluate all32 subsets of its five class-specific deletions. Give the four remaining examples in a deleted class weight1.25 and the omitted example0; undeleted classes retain weight1. Each class always has mass5, total25, prior.2 and ridge1. The all-five endpoint is exactly the original20-support/ridge.8 teacher. Compute exact Shapley class contributions to the SAME fixed c-versus-b fusion margin. Repeat with full-support mean/RMS frozen to separate normalization changes. No resulting weighting is proposed as a method.",
+    "falsifiers_and_limits": "Compare deleting the nearest candidate-class support against the other four candidate-class deletions, separately for the previously rejected rescues and breaks. Positive effects in both would characterize shared geometric locality, not a correctness selector. No resolved locality weakens this operational coverage explanation; wide intervals remain insufficient. If locality depends on refitted statistics, the normalization explanation stays live. Exact Shapley allocation is a chosen intervention accounting, not a unique causal decomposition of semantic cues. Do not expand a gate or reject the wider idea from this diagnostic."
+  },
+  "query_labels": "Only classify already-fixed outcomes as rescue, break or both-wrong and evaluate prespecified retrospective contrasts. Labels never fit weights, features, thresholds, references or experts. Candidate c and baseline b are fixed without query labels.",
+  "measurements": "Use unit frozen Qwen features. Candidate support nearest by cosine among its five labeled support examples, stable ordinal tie-break. Locality effect = mean(other four single-class deletion margins) minus nearest-deletion margin; positive means deleting the nearest example is more damaging. Both policies preserve known class mass. Exact class Shapley values sum to each full-to-fold margin change; center each class over the five folds to reconstruct the old anchored margins. At the original worst fold, summarize candidate, baseline-reference and other-three-class contributions, with interaction remainder recorded separately.",
+  "statistics": {
+    "seed": 84151,
+    "bootstrap_samples": 8000,
+    "primary": ["refit_rejected_rescue_locality", "refit_rejected_break_locality"],
+    "primary_interval": 0.975,
+    "practical_reference_margin_units": 0.01,
+    "method": "Paired episode-cluster bootstrap, resample18 episodes separately within each of4 domains. Outcome-group means are pooled query-assignment ratios with task-level sums and counts, not an equal-domain macro or independent-query CI. Frozen-statistics, group differences, class allocations and domain summaries are descriptive95% where provided. No primary equivalence or broad keep/kill gate."
+  },
+  "budget": {"GPU_seconds": 0, "new_encoder_forwards": 0, "new_neural_fits": 0, "CPU_threads": 2, "prepare_wall_seconds": 30, "analysis_wall_seconds": 180, "audit_wall_seconds": 180, "CPU_total_wall_seconds": 390, "memory_GiB": 1},
+  "audit": "Synthetic weighted-dual versus independent primal checks before data. Hash-pin inputs and source. Reconstruct full5shot and all five actual4shot endpoints. Independently replay all23040 weighted readouts in the25-dimensional full-support span using a primal solve, class-count/weight checks, Shapley permutation reconstruction, anchored-margin and bootstrap verification. No neural reproduction.",
+  "query_batch_adaptation": false,
+  "new_method_claim": false
+}

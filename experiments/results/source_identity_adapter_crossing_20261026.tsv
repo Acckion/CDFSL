@@ -1,0 +1,1601 @@
+task_id	dataset	corner	head	correct	query_n	accuracy_pct
+CropDiseases_ep00	CropDiseases	S0_A0	joint_text	75	75	100.0
+CropDiseases_ep00	CropDiseases	S0_A0	joint_ridge	75	75	100.0
+CropDiseases_ep00	CropDiseases	SX_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep00	CropDiseases	SX_AX	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep00	CropDiseases	SP_AP	joint_text	73	75	97.33333333333333
+CropDiseases_ep00	CropDiseases	SP_AP	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep00	CropDiseases	SN_AN	joint_text	75	75	100.0
+CropDiseases_ep00	CropDiseases	SN_AN	joint_ridge	75	75	100.0
+CropDiseases_ep00	CropDiseases	SX_A0	joint_text	75	75	100.0
+CropDiseases_ep00	CropDiseases	SX_A0	joint_ridge	75	75	100.0
+CropDiseases_ep00	CropDiseases	S0_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep00	CropDiseases	S0_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep00	CropDiseases	SP_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep00	CropDiseases	SP_A0	joint_ridge	75	75	100.0
+CropDiseases_ep00	CropDiseases	S0_AP	joint_text	72	75	96.0
+CropDiseases_ep00	CropDiseases	S0_AP	joint_ridge	72	75	96.0
+CropDiseases_ep00	CropDiseases	SN_A0	joint_text	75	75	100.0
+CropDiseases_ep00	CropDiseases	SN_A0	joint_ridge	75	75	100.0
+CropDiseases_ep00	CropDiseases	S0_AN	joint_text	73	75	97.33333333333333
+CropDiseases_ep00	CropDiseases	S0_AN	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep00	EuroSAT RGB	S0_A0	joint_text	69	75	92.0
+EuroSAT_ep00	EuroSAT RGB	S0_A0	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SX_AX	joint_text	71	75	94.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SX_AX	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SP_AP	joint_text	69	75	92.0
+EuroSAT_ep00	EuroSAT RGB	SP_AP	joint_ridge	69	75	92.0
+EuroSAT_ep00	EuroSAT RGB	SN_AN	joint_text	65	75	86.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SN_AN	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SX_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SX_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep00	EuroSAT RGB	S0_AX	joint_text	67	75	89.33333333333333
+EuroSAT_ep00	EuroSAT RGB	S0_AX	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SP_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep00	EuroSAT RGB	SP_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep00	EuroSAT RGB	S0_AP	joint_text	61	75	81.33333333333333
+EuroSAT_ep00	EuroSAT RGB	S0_AP	joint_ridge	64	75	85.33333333333333
+EuroSAT_ep00	EuroSAT RGB	SN_A0	joint_text	64	75	85.33333333333333
+EuroSAT_ep00	EuroSAT RGB	SN_A0	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep00	EuroSAT RGB	S0_AN	joint_text	69	75	92.0
+EuroSAT_ep00	EuroSAT RGB	S0_AN	joint_ridge	69	75	92.0
+ISIC_ep00	ISIC 2018 Task 3	S0_A0	joint_text	49	75	65.33333333333333
+ISIC_ep00	ISIC 2018 Task 3	S0_A0	joint_ridge	50	75	66.66666666666666
+ISIC_ep00	ISIC 2018 Task 3	SX_AX	joint_text	42	75	56.0
+ISIC_ep00	ISIC 2018 Task 3	SX_AX	joint_ridge	42	75	56.0
+ISIC_ep00	ISIC 2018 Task 3	SP_AP	joint_text	44	75	58.666666666666664
+ISIC_ep00	ISIC 2018 Task 3	SP_AP	joint_ridge	43	75	57.33333333333333
+ISIC_ep00	ISIC 2018 Task 3	SN_AN	joint_text	47	75	62.666666666666664
+ISIC_ep00	ISIC 2018 Task 3	SN_AN	joint_ridge	47	75	62.666666666666664
+ISIC_ep00	ISIC 2018 Task 3	SX_A0	joint_text	42	75	56.0
+ISIC_ep00	ISIC 2018 Task 3	SX_A0	joint_ridge	45	75	60.0
+ISIC_ep00	ISIC 2018 Task 3	S0_AX	joint_text	47	75	62.666666666666664
+ISIC_ep00	ISIC 2018 Task 3	S0_AX	joint_ridge	44	75	58.666666666666664
+ISIC_ep00	ISIC 2018 Task 3	SP_A0	joint_text	46	75	61.33333333333333
+ISIC_ep00	ISIC 2018 Task 3	SP_A0	joint_ridge	48	75	64.0
+ISIC_ep00	ISIC 2018 Task 3	S0_AP	joint_text	42	75	56.0
+ISIC_ep00	ISIC 2018 Task 3	S0_AP	joint_ridge	41	75	54.666666666666664
+ISIC_ep00	ISIC 2018 Task 3	SN_A0	joint_text	45	75	60.0
+ISIC_ep00	ISIC 2018 Task 3	SN_A0	joint_ridge	48	75	64.0
+ISIC_ep00	ISIC 2018 Task 3	S0_AN	joint_text	46	75	61.33333333333333
+ISIC_ep00	ISIC 2018 Task 3	S0_AN	joint_ridge	45	75	60.0
+ChestX_ep00	ChestX	S0_A0	joint_text	12	75	16.0
+ChestX_ep00	ChestX	S0_A0	joint_ridge	13	75	17.333333333333332
+ChestX_ep00	ChestX	SX_AX	joint_text	17	75	22.666666666666664
+ChestX_ep00	ChestX	SX_AX	joint_ridge	16	75	21.333333333333332
+ChestX_ep00	ChestX	SP_AP	joint_text	18	75	24.0
+ChestX_ep00	ChestX	SP_AP	joint_ridge	17	75	22.666666666666664
+ChestX_ep00	ChestX	SN_AN	joint_text	13	75	17.333333333333332
+ChestX_ep00	ChestX	SN_AN	joint_ridge	13	75	17.333333333333332
+ChestX_ep00	ChestX	SX_A0	joint_text	13	75	17.333333333333332
+ChestX_ep00	ChestX	SX_A0	joint_ridge	11	75	14.666666666666666
+ChestX_ep00	ChestX	S0_AX	joint_text	20	75	26.666666666666664
+ChestX_ep00	ChestX	S0_AX	joint_ridge	22	75	29.333333333333332
+ChestX_ep00	ChestX	SP_A0	joint_text	12	75	16.0
+ChestX_ep00	ChestX	SP_A0	joint_ridge	15	75	20.0
+ChestX_ep00	ChestX	S0_AP	joint_text	16	75	21.333333333333332
+ChestX_ep00	ChestX	S0_AP	joint_ridge	14	75	18.666666666666664
+ChestX_ep00	ChestX	SN_A0	joint_text	12	75	16.0
+ChestX_ep00	ChestX	SN_A0	joint_ridge	12	75	16.0
+ChestX_ep00	ChestX	S0_AN	joint_text	13	75	17.333333333333332
+ChestX_ep00	ChestX	S0_AN	joint_ridge	14	75	18.666666666666664
+CropDiseases_ep01	CropDiseases	S0_A0	joint_text	72	75	96.0
+CropDiseases_ep01	CropDiseases	S0_A0	joint_ridge	72	75	96.0
+CropDiseases_ep01	CropDiseases	SX_AX	joint_text	74	75	98.66666666666666
+CropDiseases_ep01	CropDiseases	SX_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep01	CropDiseases	SP_AP	joint_text	73	75	97.33333333333333
+CropDiseases_ep01	CropDiseases	SP_AP	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep01	CropDiseases	SN_AN	joint_text	73	75	97.33333333333333
+CropDiseases_ep01	CropDiseases	SN_AN	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep01	CropDiseases	SX_A0	joint_text	72	75	96.0
+CropDiseases_ep01	CropDiseases	SX_A0	joint_ridge	72	75	96.0
+CropDiseases_ep01	CropDiseases	S0_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep01	CropDiseases	S0_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep01	CropDiseases	SP_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep01	CropDiseases	SP_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep01	CropDiseases	S0_AP	joint_text	71	75	94.66666666666666
+CropDiseases_ep01	CropDiseases	S0_AP	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep01	CropDiseases	SN_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep01	CropDiseases	SN_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep01	CropDiseases	S0_AN	joint_text	72	75	96.0
+CropDiseases_ep01	CropDiseases	S0_AN	joint_ridge	72	75	96.0
+EuroSAT_ep01	EuroSAT RGB	S0_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	S0_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	SX_AX	joint_text	71	75	94.66666666666666
+EuroSAT_ep01	EuroSAT RGB	SX_AX	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep01	EuroSAT RGB	SP_AP	joint_text	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	SP_AP	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	SN_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep01	EuroSAT RGB	SN_AN	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep01	EuroSAT RGB	SX_A0	joint_text	69	75	92.0
+EuroSAT_ep01	EuroSAT RGB	SX_A0	joint_ridge	69	75	92.0
+EuroSAT_ep01	EuroSAT RGB	S0_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	S0_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	SP_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep01	EuroSAT RGB	SP_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep01	EuroSAT RGB	S0_AP	joint_text	66	75	88.0
+EuroSAT_ep01	EuroSAT RGB	S0_AP	joint_ridge	66	75	88.0
+EuroSAT_ep01	EuroSAT RGB	SN_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	SN_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep01	EuroSAT RGB	S0_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep01	EuroSAT RGB	S0_AN	joint_ridge	71	75	94.66666666666666
+ISIC_ep01	ISIC 2018 Task 3	S0_A0	joint_text	42	75	56.0
+ISIC_ep01	ISIC 2018 Task 3	S0_A0	joint_ridge	41	75	54.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	SX_AX	joint_text	44	75	58.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	SX_AX	joint_ridge	44	75	58.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	SP_AP	joint_text	45	75	60.0
+ISIC_ep01	ISIC 2018 Task 3	SP_AP	joint_ridge	45	75	60.0
+ISIC_ep01	ISIC 2018 Task 3	SN_AN	joint_text	41	75	54.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	SN_AN	joint_ridge	41	75	54.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	SX_A0	joint_text	43	75	57.33333333333333
+ISIC_ep01	ISIC 2018 Task 3	SX_A0	joint_ridge	43	75	57.33333333333333
+ISIC_ep01	ISIC 2018 Task 3	S0_AX	joint_text	43	75	57.33333333333333
+ISIC_ep01	ISIC 2018 Task 3	S0_AX	joint_ridge	41	75	54.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	SP_A0	joint_text	40	75	53.33333333333333
+ISIC_ep01	ISIC 2018 Task 3	SP_A0	joint_ridge	41	75	54.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	S0_AP	joint_text	44	75	58.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	S0_AP	joint_ridge	43	75	57.33333333333333
+ISIC_ep01	ISIC 2018 Task 3	SN_A0	joint_text	44	75	58.666666666666664
+ISIC_ep01	ISIC 2018 Task 3	SN_A0	joint_ridge	43	75	57.33333333333333
+ISIC_ep01	ISIC 2018 Task 3	S0_AN	joint_text	40	75	53.33333333333333
+ISIC_ep01	ISIC 2018 Task 3	S0_AN	joint_ridge	41	75	54.666666666666664
+ChestX_ep01	ChestX	S0_A0	joint_text	18	75	24.0
+ChestX_ep01	ChestX	S0_A0	joint_ridge	19	75	25.333333333333332
+ChestX_ep01	ChestX	SX_AX	joint_text	23	75	30.666666666666664
+ChestX_ep01	ChestX	SX_AX	joint_ridge	23	75	30.666666666666664
+ChestX_ep01	ChestX	SP_AP	joint_text	20	75	26.666666666666664
+ChestX_ep01	ChestX	SP_AP	joint_ridge	19	75	25.333333333333332
+ChestX_ep01	ChestX	SN_AN	joint_text	20	75	26.666666666666664
+ChestX_ep01	ChestX	SN_AN	joint_ridge	18	75	24.0
+ChestX_ep01	ChestX	SX_A0	joint_text	17	75	22.666666666666664
+ChestX_ep01	ChestX	SX_A0	joint_ridge	19	75	25.333333333333332
+ChestX_ep01	ChestX	S0_AX	joint_text	19	75	25.333333333333332
+ChestX_ep01	ChestX	S0_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep01	ChestX	SP_A0	joint_text	18	75	24.0
+ChestX_ep01	ChestX	SP_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep01	ChestX	S0_AP	joint_text	16	75	21.333333333333332
+ChestX_ep01	ChestX	S0_AP	joint_ridge	15	75	20.0
+ChestX_ep01	ChestX	SN_A0	joint_text	15	75	20.0
+ChestX_ep01	ChestX	SN_A0	joint_ridge	14	75	18.666666666666664
+ChestX_ep01	ChestX	S0_AN	joint_text	11	75	14.666666666666666
+ChestX_ep01	ChestX	S0_AN	joint_ridge	14	75	18.666666666666664
+CropDiseases_ep02	CropDiseases	S0_A0	joint_text	72	75	96.0
+CropDiseases_ep02	CropDiseases	S0_A0	joint_ridge	72	75	96.0
+CropDiseases_ep02	CropDiseases	SX_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep02	CropDiseases	SX_AX	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep02	CropDiseases	SP_AP	joint_text	72	75	96.0
+CropDiseases_ep02	CropDiseases	SP_AP	joint_ridge	72	75	96.0
+CropDiseases_ep02	CropDiseases	SN_AN	joint_text	68	75	90.66666666666666
+CropDiseases_ep02	CropDiseases	SN_AN	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep02	CropDiseases	SX_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep02	CropDiseases	SX_A0	joint_ridge	72	75	96.0
+CropDiseases_ep02	CropDiseases	S0_AX	joint_text	69	75	92.0
+CropDiseases_ep02	CropDiseases	S0_AX	joint_ridge	69	75	92.0
+CropDiseases_ep02	CropDiseases	SP_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep02	CropDiseases	SP_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep02	CropDiseases	S0_AP	joint_text	72	75	96.0
+CropDiseases_ep02	CropDiseases	S0_AP	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep02	CropDiseases	SN_A0	joint_text	71	75	94.66666666666666
+CropDiseases_ep02	CropDiseases	SN_A0	joint_ridge	72	75	96.0
+CropDiseases_ep02	CropDiseases	S0_AN	joint_text	68	75	90.66666666666666
+CropDiseases_ep02	CropDiseases	S0_AN	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep02	EuroSAT RGB	S0_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep02	EuroSAT RGB	S0_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep02	EuroSAT RGB	SX_AX	joint_text	72	75	96.0
+EuroSAT_ep02	EuroSAT RGB	SX_AX	joint_ridge	72	75	96.0
+EuroSAT_ep02	EuroSAT RGB	SP_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep02	EuroSAT RGB	SP_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep02	EuroSAT RGB	SN_AN	joint_text	65	75	86.66666666666666
+EuroSAT_ep02	EuroSAT RGB	SN_AN	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep02	EuroSAT RGB	SX_A0	joint_text	72	75	96.0
+EuroSAT_ep02	EuroSAT RGB	SX_A0	joint_ridge	72	75	96.0
+EuroSAT_ep02	EuroSAT RGB	S0_AX	joint_text	72	75	96.0
+EuroSAT_ep02	EuroSAT RGB	S0_AX	joint_ridge	72	75	96.0
+EuroSAT_ep02	EuroSAT RGB	SP_A0	joint_text	72	75	96.0
+EuroSAT_ep02	EuroSAT RGB	SP_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep02	EuroSAT RGB	S0_AP	joint_text	64	75	85.33333333333333
+EuroSAT_ep02	EuroSAT RGB	S0_AP	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep02	EuroSAT RGB	SN_A0	joint_text	69	75	92.0
+EuroSAT_ep02	EuroSAT RGB	SN_A0	joint_ridge	69	75	92.0
+EuroSAT_ep02	EuroSAT RGB	S0_AN	joint_text	65	75	86.66666666666666
+EuroSAT_ep02	EuroSAT RGB	S0_AN	joint_ridge	65	75	86.66666666666666
+ISIC_ep02	ISIC 2018 Task 3	S0_A0	joint_text	32	75	42.666666666666664
+ISIC_ep02	ISIC 2018 Task 3	S0_A0	joint_ridge	33	75	44.0
+ISIC_ep02	ISIC 2018 Task 3	SX_AX	joint_text	34	75	45.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SX_AX	joint_ridge	34	75	45.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SP_AP	joint_text	36	75	48.0
+ISIC_ep02	ISIC 2018 Task 3	SP_AP	joint_ridge	36	75	48.0
+ISIC_ep02	ISIC 2018 Task 3	SN_AN	joint_text	31	75	41.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SN_AN	joint_ridge	31	75	41.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SX_A0	joint_text	31	75	41.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SX_A0	joint_ridge	31	75	41.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	S0_AX	joint_text	33	75	44.0
+ISIC_ep02	ISIC 2018 Task 3	S0_AX	joint_ridge	34	75	45.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SP_A0	joint_text	33	75	44.0
+ISIC_ep02	ISIC 2018 Task 3	SP_A0	joint_ridge	32	75	42.666666666666664
+ISIC_ep02	ISIC 2018 Task 3	S0_AP	joint_text	33	75	44.0
+ISIC_ep02	ISIC 2018 Task 3	S0_AP	joint_ridge	31	75	41.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SN_A0	joint_text	31	75	41.33333333333333
+ISIC_ep02	ISIC 2018 Task 3	SN_A0	joint_ridge	33	75	44.0
+ISIC_ep02	ISIC 2018 Task 3	S0_AN	joint_text	30	75	40.0
+ISIC_ep02	ISIC 2018 Task 3	S0_AN	joint_ridge	32	75	42.666666666666664
+ChestX_ep02	ChestX	S0_A0	joint_text	20	75	26.666666666666664
+ChestX_ep02	ChestX	S0_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep02	ChestX	SX_AX	joint_text	17	75	22.666666666666664
+ChestX_ep02	ChestX	SX_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep02	ChestX	SP_AP	joint_text	19	75	25.333333333333332
+ChestX_ep02	ChestX	SP_AP	joint_ridge	19	75	25.333333333333332
+ChestX_ep02	ChestX	SN_AN	joint_text	23	75	30.666666666666664
+ChestX_ep02	ChestX	SN_AN	joint_ridge	24	75	32.0
+ChestX_ep02	ChestX	SX_A0	joint_text	21	75	28.0
+ChestX_ep02	ChestX	SX_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep02	ChestX	S0_AX	joint_text	19	75	25.333333333333332
+ChestX_ep02	ChestX	S0_AX	joint_ridge	21	75	28.0
+ChestX_ep02	ChestX	SP_A0	joint_text	19	75	25.333333333333332
+ChestX_ep02	ChestX	SP_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep02	ChestX	S0_AP	joint_text	22	75	29.333333333333332
+ChestX_ep02	ChestX	S0_AP	joint_ridge	21	75	28.0
+ChestX_ep02	ChestX	SN_A0	joint_text	20	75	26.666666666666664
+ChestX_ep02	ChestX	SN_A0	joint_ridge	21	75	28.0
+ChestX_ep02	ChestX	S0_AN	joint_text	15	75	20.0
+ChestX_ep02	ChestX	S0_AN	joint_ridge	18	75	24.0
+CropDiseases_ep03	CropDiseases	S0_A0	joint_text	68	75	90.66666666666666
+CropDiseases_ep03	CropDiseases	S0_A0	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep03	CropDiseases	SX_AX	joint_text	64	75	85.33333333333333
+CropDiseases_ep03	CropDiseases	SX_AX	joint_ridge	64	75	85.33333333333333
+CropDiseases_ep03	CropDiseases	SP_AP	joint_text	65	75	86.66666666666666
+CropDiseases_ep03	CropDiseases	SP_AP	joint_ridge	65	75	86.66666666666666
+CropDiseases_ep03	CropDiseases	SN_AN	joint_text	68	75	90.66666666666666
+CropDiseases_ep03	CropDiseases	SN_AN	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep03	CropDiseases	SX_A0	joint_text	67	75	89.33333333333333
+CropDiseases_ep03	CropDiseases	SX_A0	joint_ridge	67	75	89.33333333333333
+CropDiseases_ep03	CropDiseases	S0_AX	joint_text	65	75	86.66666666666666
+CropDiseases_ep03	CropDiseases	S0_AX	joint_ridge	65	75	86.66666666666666
+CropDiseases_ep03	CropDiseases	SP_A0	joint_text	67	75	89.33333333333333
+CropDiseases_ep03	CropDiseases	SP_A0	joint_ridge	67	75	89.33333333333333
+CropDiseases_ep03	CropDiseases	S0_AP	joint_text	64	75	85.33333333333333
+CropDiseases_ep03	CropDiseases	S0_AP	joint_ridge	64	75	85.33333333333333
+CropDiseases_ep03	CropDiseases	SN_A0	joint_text	65	75	86.66666666666666
+CropDiseases_ep03	CropDiseases	SN_A0	joint_ridge	64	75	85.33333333333333
+CropDiseases_ep03	CropDiseases	S0_AN	joint_text	67	75	89.33333333333333
+CropDiseases_ep03	CropDiseases	S0_AN	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep03	EuroSAT RGB	S0_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep03	EuroSAT RGB	S0_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep03	EuroSAT RGB	SX_AX	joint_text	69	75	92.0
+EuroSAT_ep03	EuroSAT RGB	SX_AX	joint_ridge	69	75	92.0
+EuroSAT_ep03	EuroSAT RGB	SP_AP	joint_text	68	75	90.66666666666666
+EuroSAT_ep03	EuroSAT RGB	SP_AP	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep03	EuroSAT RGB	SN_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep03	EuroSAT RGB	SN_AN	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep03	EuroSAT RGB	SX_A0	joint_text	68	75	90.66666666666666
+EuroSAT_ep03	EuroSAT RGB	SX_A0	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep03	EuroSAT RGB	S0_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep03	EuroSAT RGB	S0_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep03	EuroSAT RGB	SP_A0	joint_text	69	75	92.0
+EuroSAT_ep03	EuroSAT RGB	SP_A0	joint_ridge	69	75	92.0
+EuroSAT_ep03	EuroSAT RGB	S0_AP	joint_text	67	75	89.33333333333333
+EuroSAT_ep03	EuroSAT RGB	S0_AP	joint_ridge	69	75	92.0
+EuroSAT_ep03	EuroSAT RGB	SN_A0	joint_text	68	75	90.66666666666666
+EuroSAT_ep03	EuroSAT RGB	SN_A0	joint_ridge	69	75	92.0
+EuroSAT_ep03	EuroSAT RGB	S0_AN	joint_text	70	75	93.33333333333333
+EuroSAT_ep03	EuroSAT RGB	S0_AN	joint_ridge	70	75	93.33333333333333
+ISIC_ep03	ISIC 2018 Task 3	S0_A0	joint_text	48	75	64.0
+ISIC_ep03	ISIC 2018 Task 3	S0_A0	joint_ridge	48	75	64.0
+ISIC_ep03	ISIC 2018 Task 3	SX_AX	joint_text	47	75	62.666666666666664
+ISIC_ep03	ISIC 2018 Task 3	SX_AX	joint_ridge	46	75	61.33333333333333
+ISIC_ep03	ISIC 2018 Task 3	SP_AP	joint_text	47	75	62.666666666666664
+ISIC_ep03	ISIC 2018 Task 3	SP_AP	joint_ridge	45	75	60.0
+ISIC_ep03	ISIC 2018 Task 3	SN_AN	joint_text	39	75	52.0
+ISIC_ep03	ISIC 2018 Task 3	SN_AN	joint_ridge	42	75	56.0
+ISIC_ep03	ISIC 2018 Task 3	SX_A0	joint_text	47	75	62.666666666666664
+ISIC_ep03	ISIC 2018 Task 3	SX_A0	joint_ridge	52	75	69.33333333333333
+ISIC_ep03	ISIC 2018 Task 3	S0_AX	joint_text	47	75	62.666666666666664
+ISIC_ep03	ISIC 2018 Task 3	S0_AX	joint_ridge	46	75	61.33333333333333
+ISIC_ep03	ISIC 2018 Task 3	SP_A0	joint_text	49	75	65.33333333333333
+ISIC_ep03	ISIC 2018 Task 3	SP_A0	joint_ridge	50	75	66.66666666666666
+ISIC_ep03	ISIC 2018 Task 3	S0_AP	joint_text	45	75	60.0
+ISIC_ep03	ISIC 2018 Task 3	S0_AP	joint_ridge	46	75	61.33333333333333
+ISIC_ep03	ISIC 2018 Task 3	SN_A0	joint_text	47	75	62.666666666666664
+ISIC_ep03	ISIC 2018 Task 3	SN_A0	joint_ridge	51	75	68.0
+ISIC_ep03	ISIC 2018 Task 3	S0_AN	joint_text	32	75	42.666666666666664
+ISIC_ep03	ISIC 2018 Task 3	S0_AN	joint_ridge	34	75	45.33333333333333
+ChestX_ep03	ChestX	S0_A0	joint_text	18	75	24.0
+ChestX_ep03	ChestX	S0_A0	joint_ridge	18	75	24.0
+ChestX_ep03	ChestX	SX_AX	joint_text	20	75	26.666666666666664
+ChestX_ep03	ChestX	SX_AX	joint_ridge	20	75	26.666666666666664
+ChestX_ep03	ChestX	SP_AP	joint_text	22	75	29.333333333333332
+ChestX_ep03	ChestX	SP_AP	joint_ridge	22	75	29.333333333333332
+ChestX_ep03	ChestX	SN_AN	joint_text	17	75	22.666666666666664
+ChestX_ep03	ChestX	SN_AN	joint_ridge	17	75	22.666666666666664
+ChestX_ep03	ChestX	SX_A0	joint_text	18	75	24.0
+ChestX_ep03	ChestX	SX_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep03	ChestX	S0_AX	joint_text	22	75	29.333333333333332
+ChestX_ep03	ChestX	S0_AX	joint_ridge	21	75	28.0
+ChestX_ep03	ChestX	SP_A0	joint_text	23	75	30.666666666666664
+ChestX_ep03	ChestX	SP_A0	joint_ridge	23	75	30.666666666666664
+ChestX_ep03	ChestX	S0_AP	joint_text	23	75	30.666666666666664
+ChestX_ep03	ChestX	S0_AP	joint_ridge	25	75	33.33333333333333
+ChestX_ep03	ChestX	SN_A0	joint_text	23	75	30.666666666666664
+ChestX_ep03	ChestX	SN_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep03	ChestX	S0_AN	joint_text	16	75	21.333333333333332
+ChestX_ep03	ChestX	S0_AN	joint_ridge	13	75	17.333333333333332
+CropDiseases_ep04	CropDiseases	S0_A0	joint_text	75	75	100.0
+CropDiseases_ep04	CropDiseases	S0_A0	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	SX_AX	joint_text	74	75	98.66666666666666
+CropDiseases_ep04	CropDiseases	SX_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep04	CropDiseases	SP_AP	joint_text	75	75	100.0
+CropDiseases_ep04	CropDiseases	SP_AP	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	SN_AN	joint_text	75	75	100.0
+CropDiseases_ep04	CropDiseases	SN_AN	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	SX_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep04	CropDiseases	SX_A0	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	S0_AX	joint_text	75	75	100.0
+CropDiseases_ep04	CropDiseases	S0_AX	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	SP_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep04	CropDiseases	SP_A0	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	S0_AP	joint_text	75	75	100.0
+CropDiseases_ep04	CropDiseases	S0_AP	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	SN_A0	joint_text	75	75	100.0
+CropDiseases_ep04	CropDiseases	SN_A0	joint_ridge	75	75	100.0
+CropDiseases_ep04	CropDiseases	S0_AN	joint_text	75	75	100.0
+CropDiseases_ep04	CropDiseases	S0_AN	joint_ridge	75	75	100.0
+EuroSAT_ep04	EuroSAT RGB	S0_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep04	EuroSAT RGB	S0_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep04	EuroSAT RGB	SX_AX	joint_text	68	75	90.66666666666666
+EuroSAT_ep04	EuroSAT RGB	SX_AX	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep04	EuroSAT RGB	SP_AP	joint_text	67	75	89.33333333333333
+EuroSAT_ep04	EuroSAT RGB	SP_AP	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep04	EuroSAT RGB	SN_AN	joint_text	68	75	90.66666666666666
+EuroSAT_ep04	EuroSAT RGB	SN_AN	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep04	EuroSAT RGB	SX_A0	joint_text	69	75	92.0
+EuroSAT_ep04	EuroSAT RGB	SX_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep04	EuroSAT RGB	S0_AX	joint_text	66	75	88.0
+EuroSAT_ep04	EuroSAT RGB	S0_AX	joint_ridge	66	75	88.0
+EuroSAT_ep04	EuroSAT RGB	SP_A0	joint_text	65	75	86.66666666666666
+EuroSAT_ep04	EuroSAT RGB	SP_A0	joint_ridge	72	75	96.0
+EuroSAT_ep04	EuroSAT RGB	S0_AP	joint_text	66	75	88.0
+EuroSAT_ep04	EuroSAT RGB	S0_AP	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep04	EuroSAT RGB	SN_A0	joint_text	66	75	88.0
+EuroSAT_ep04	EuroSAT RGB	SN_A0	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep04	EuroSAT RGB	S0_AN	joint_text	69	75	92.0
+EuroSAT_ep04	EuroSAT RGB	S0_AN	joint_ridge	67	75	89.33333333333333
+ISIC_ep04	ISIC 2018 Task 3	S0_A0	joint_text	43	75	57.33333333333333
+ISIC_ep04	ISIC 2018 Task 3	S0_A0	joint_ridge	43	75	57.33333333333333
+ISIC_ep04	ISIC 2018 Task 3	SX_AX	joint_text	44	75	58.666666666666664
+ISIC_ep04	ISIC 2018 Task 3	SX_AX	joint_ridge	43	75	57.33333333333333
+ISIC_ep04	ISIC 2018 Task 3	SP_AP	joint_text	42	75	56.0
+ISIC_ep04	ISIC 2018 Task 3	SP_AP	joint_ridge	42	75	56.0
+ISIC_ep04	ISIC 2018 Task 3	SN_AN	joint_text	39	75	52.0
+ISIC_ep04	ISIC 2018 Task 3	SN_AN	joint_ridge	37	75	49.33333333333333
+ISIC_ep04	ISIC 2018 Task 3	SX_A0	joint_text	39	75	52.0
+ISIC_ep04	ISIC 2018 Task 3	SX_A0	joint_ridge	39	75	52.0
+ISIC_ep04	ISIC 2018 Task 3	S0_AX	joint_text	45	75	60.0
+ISIC_ep04	ISIC 2018 Task 3	S0_AX	joint_ridge	42	75	56.0
+ISIC_ep04	ISIC 2018 Task 3	SP_A0	joint_text	42	75	56.0
+ISIC_ep04	ISIC 2018 Task 3	SP_A0	joint_ridge	41	75	54.666666666666664
+ISIC_ep04	ISIC 2018 Task 3	S0_AP	joint_text	45	75	60.0
+ISIC_ep04	ISIC 2018 Task 3	S0_AP	joint_ridge	42	75	56.0
+ISIC_ep04	ISIC 2018 Task 3	SN_A0	joint_text	43	75	57.33333333333333
+ISIC_ep04	ISIC 2018 Task 3	SN_A0	joint_ridge	45	75	60.0
+ISIC_ep04	ISIC 2018 Task 3	S0_AN	joint_text	39	75	52.0
+ISIC_ep04	ISIC 2018 Task 3	S0_AN	joint_ridge	39	75	52.0
+ChestX_ep04	ChestX	S0_A0	joint_text	18	75	24.0
+ChestX_ep04	ChestX	S0_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep04	ChestX	SX_AX	joint_text	18	75	24.0
+ChestX_ep04	ChestX	SX_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep04	ChestX	SP_AP	joint_text	19	75	25.333333333333332
+ChestX_ep04	ChestX	SP_AP	joint_ridge	20	75	26.666666666666664
+ChestX_ep04	ChestX	SN_AN	joint_text	21	75	28.0
+ChestX_ep04	ChestX	SN_AN	joint_ridge	19	75	25.333333333333332
+ChestX_ep04	ChestX	SX_A0	joint_text	17	75	22.666666666666664
+ChestX_ep04	ChestX	SX_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep04	ChestX	S0_AX	joint_text	17	75	22.666666666666664
+ChestX_ep04	ChestX	S0_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep04	ChestX	SP_A0	joint_text	22	75	29.333333333333332
+ChestX_ep04	ChestX	SP_A0	joint_ridge	22	75	29.333333333333332
+ChestX_ep04	ChestX	S0_AP	joint_text	16	75	21.333333333333332
+ChestX_ep04	ChestX	S0_AP	joint_ridge	21	75	28.0
+ChestX_ep04	ChestX	SN_A0	joint_text	23	75	30.666666666666664
+ChestX_ep04	ChestX	SN_A0	joint_ridge	23	75	30.666666666666664
+ChestX_ep04	ChestX	S0_AN	joint_text	17	75	22.666666666666664
+ChestX_ep04	ChestX	S0_AN	joint_ridge	19	75	25.333333333333332
+CropDiseases_ep05	CropDiseases	S0_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	S0_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	SX_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	SX_AX	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	SP_AP	joint_text	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	SP_AP	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	SN_AN	joint_text	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	SN_AN	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	SX_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	SX_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	S0_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	S0_AX	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	SP_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	SP_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	S0_AP	joint_text	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	S0_AP	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep05	CropDiseases	SN_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	SN_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep05	CropDiseases	S0_AN	joint_text	75	75	100.0
+CropDiseases_ep05	CropDiseases	S0_AN	joint_ridge	75	75	100.0
+EuroSAT_ep05	EuroSAT RGB	S0_A0	joint_text	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	S0_A0	joint_ridge	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	SX_AX	joint_text	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	SX_AX	joint_ridge	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	SP_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep05	EuroSAT RGB	SP_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep05	EuroSAT RGB	SN_AN	joint_text	73	75	97.33333333333333
+EuroSAT_ep05	EuroSAT RGB	SN_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep05	EuroSAT RGB	SX_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep05	EuroSAT RGB	SX_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep05	EuroSAT RGB	S0_AX	joint_text	69	75	92.0
+EuroSAT_ep05	EuroSAT RGB	S0_AX	joint_ridge	69	75	92.0
+EuroSAT_ep05	EuroSAT RGB	SP_A0	joint_text	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	SP_A0	joint_ridge	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	S0_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep05	EuroSAT RGB	S0_AP	joint_ridge	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	SN_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep05	EuroSAT RGB	SN_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep05	EuroSAT RGB	S0_AN	joint_text	72	75	96.0
+EuroSAT_ep05	EuroSAT RGB	S0_AN	joint_ridge	72	75	96.0
+ISIC_ep05	ISIC 2018 Task 3	S0_A0	joint_text	37	75	49.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	S0_A0	joint_ridge	37	75	49.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	SX_AX	joint_text	41	75	54.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	SX_AX	joint_ridge	41	75	54.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	SP_AP	joint_text	39	75	52.0
+ISIC_ep05	ISIC 2018 Task 3	SP_AP	joint_ridge	37	75	49.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	SN_AN	joint_text	44	75	58.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	SN_AN	joint_ridge	42	75	56.0
+ISIC_ep05	ISIC 2018 Task 3	SX_A0	joint_text	38	75	50.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	SX_A0	joint_ridge	38	75	50.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	S0_AX	joint_text	37	75	49.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	S0_AX	joint_ridge	38	75	50.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	SP_A0	joint_text	36	75	48.0
+ISIC_ep05	ISIC 2018 Task 3	SP_A0	joint_ridge	37	75	49.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	S0_AP	joint_text	37	75	49.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	S0_AP	joint_ridge	37	75	49.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	SN_A0	joint_text	38	75	50.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	SN_A0	joint_ridge	40	75	53.33333333333333
+ISIC_ep05	ISIC 2018 Task 3	S0_AN	joint_text	44	75	58.666666666666664
+ISIC_ep05	ISIC 2018 Task 3	S0_AN	joint_ridge	45	75	60.0
+ChestX_ep05	ChestX	S0_A0	joint_text	18	75	24.0
+ChestX_ep05	ChestX	S0_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep05	ChestX	SX_AX	joint_text	18	75	24.0
+ChestX_ep05	ChestX	SX_AX	joint_ridge	18	75	24.0
+ChestX_ep05	ChestX	SP_AP	joint_text	22	75	29.333333333333332
+ChestX_ep05	ChestX	SP_AP	joint_ridge	22	75	29.333333333333332
+ChestX_ep05	ChestX	SN_AN	joint_text	20	75	26.666666666666664
+ChestX_ep05	ChestX	SN_AN	joint_ridge	20	75	26.666666666666664
+ChestX_ep05	ChestX	SX_A0	joint_text	15	75	20.0
+ChestX_ep05	ChestX	SX_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep05	ChestX	S0_AX	joint_text	19	75	25.333333333333332
+ChestX_ep05	ChestX	S0_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep05	ChestX	SP_A0	joint_text	19	75	25.333333333333332
+ChestX_ep05	ChestX	SP_A0	joint_ridge	19	75	25.333333333333332
+ChestX_ep05	ChestX	S0_AP	joint_text	22	75	29.333333333333332
+ChestX_ep05	ChestX	S0_AP	joint_ridge	20	75	26.666666666666664
+ChestX_ep05	ChestX	SN_A0	joint_text	18	75	24.0
+ChestX_ep05	ChestX	SN_A0	joint_ridge	19	75	25.333333333333332
+ChestX_ep05	ChestX	S0_AN	joint_text	15	75	20.0
+ChestX_ep05	ChestX	S0_AN	joint_ridge	17	75	22.666666666666664
+CropDiseases_ep06	CropDiseases	S0_A0	joint_text	72	75	96.0
+CropDiseases_ep06	CropDiseases	S0_A0	joint_ridge	72	75	96.0
+CropDiseases_ep06	CropDiseases	SX_AX	joint_text	75	75	100.0
+CropDiseases_ep06	CropDiseases	SX_AX	joint_ridge	75	75	100.0
+CropDiseases_ep06	CropDiseases	SP_AP	joint_text	73	75	97.33333333333333
+CropDiseases_ep06	CropDiseases	SP_AP	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep06	CropDiseases	SN_AN	joint_text	75	75	100.0
+CropDiseases_ep06	CropDiseases	SN_AN	joint_ridge	75	75	100.0
+CropDiseases_ep06	CropDiseases	SX_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep06	CropDiseases	SX_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep06	CropDiseases	S0_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep06	CropDiseases	S0_AX	joint_ridge	75	75	100.0
+CropDiseases_ep06	CropDiseases	SP_A0	joint_text	75	75	100.0
+CropDiseases_ep06	CropDiseases	SP_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep06	CropDiseases	S0_AP	joint_text	71	75	94.66666666666666
+CropDiseases_ep06	CropDiseases	S0_AP	joint_ridge	72	75	96.0
+CropDiseases_ep06	CropDiseases	SN_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep06	CropDiseases	SN_A0	joint_ridge	75	75	100.0
+CropDiseases_ep06	CropDiseases	S0_AN	joint_text	73	75	97.33333333333333
+CropDiseases_ep06	CropDiseases	S0_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	S0_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep06	EuroSAT RGB	S0_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep06	EuroSAT RGB	SX_AX	joint_text	72	75	96.0
+EuroSAT_ep06	EuroSAT RGB	SX_AX	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	SP_AP	joint_text	74	75	98.66666666666666
+EuroSAT_ep06	EuroSAT RGB	SP_AP	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep06	EuroSAT RGB	SN_AN	joint_text	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	SN_AN	joint_ridge	72	75	96.0
+EuroSAT_ep06	EuroSAT RGB	SX_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	SX_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	S0_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep06	EuroSAT RGB	S0_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep06	EuroSAT RGB	SP_A0	joint_text	72	75	96.0
+EuroSAT_ep06	EuroSAT RGB	SP_A0	joint_ridge	72	75	96.0
+EuroSAT_ep06	EuroSAT RGB	S0_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep06	EuroSAT RGB	S0_AP	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	SN_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	SN_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep06	EuroSAT RGB	S0_AN	joint_text	72	75	96.0
+EuroSAT_ep06	EuroSAT RGB	S0_AN	joint_ridge	72	75	96.0
+ISIC_ep06	ISIC 2018 Task 3	S0_A0	joint_text	50	75	66.66666666666666
+ISIC_ep06	ISIC 2018 Task 3	S0_A0	joint_ridge	49	75	65.33333333333333
+ISIC_ep06	ISIC 2018 Task 3	SX_AX	joint_text	41	75	54.666666666666664
+ISIC_ep06	ISIC 2018 Task 3	SX_AX	joint_ridge	41	75	54.666666666666664
+ISIC_ep06	ISIC 2018 Task 3	SP_AP	joint_text	44	75	58.666666666666664
+ISIC_ep06	ISIC 2018 Task 3	SP_AP	joint_ridge	45	75	60.0
+ISIC_ep06	ISIC 2018 Task 3	SN_AN	joint_text	38	75	50.666666666666664
+ISIC_ep06	ISIC 2018 Task 3	SN_AN	joint_ridge	39	75	52.0
+ISIC_ep06	ISIC 2018 Task 3	SX_A0	joint_text	49	75	65.33333333333333
+ISIC_ep06	ISIC 2018 Task 3	SX_A0	joint_ridge	49	75	65.33333333333333
+ISIC_ep06	ISIC 2018 Task 3	S0_AX	joint_text	44	75	58.666666666666664
+ISIC_ep06	ISIC 2018 Task 3	S0_AX	joint_ridge	44	75	58.666666666666664
+ISIC_ep06	ISIC 2018 Task 3	SP_A0	joint_text	46	75	61.33333333333333
+ISIC_ep06	ISIC 2018 Task 3	SP_A0	joint_ridge	45	75	60.0
+ISIC_ep06	ISIC 2018 Task 3	S0_AP	joint_text	46	75	61.33333333333333
+ISIC_ep06	ISIC 2018 Task 3	S0_AP	joint_ridge	48	75	64.0
+ISIC_ep06	ISIC 2018 Task 3	SN_A0	joint_text	42	75	56.0
+ISIC_ep06	ISIC 2018 Task 3	SN_A0	joint_ridge	43	75	57.33333333333333
+ISIC_ep06	ISIC 2018 Task 3	S0_AN	joint_text	42	75	56.0
+ISIC_ep06	ISIC 2018 Task 3	S0_AN	joint_ridge	45	75	60.0
+ChestX_ep06	ChestX	S0_A0	joint_text	15	75	20.0
+ChestX_ep06	ChestX	S0_A0	joint_ridge	15	75	20.0
+ChestX_ep06	ChestX	SX_AX	joint_text	18	75	24.0
+ChestX_ep06	ChestX	SX_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep06	ChestX	SP_AP	joint_text	16	75	21.333333333333332
+ChestX_ep06	ChestX	SP_AP	joint_ridge	16	75	21.333333333333332
+ChestX_ep06	ChestX	SN_AN	joint_text	22	75	29.333333333333332
+ChestX_ep06	ChestX	SN_AN	joint_ridge	22	75	29.333333333333332
+ChestX_ep06	ChestX	SX_A0	joint_text	16	75	21.333333333333332
+ChestX_ep06	ChestX	SX_A0	joint_ridge	14	75	18.666666666666664
+ChestX_ep06	ChestX	S0_AX	joint_text	19	75	25.333333333333332
+ChestX_ep06	ChestX	S0_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep06	ChestX	SP_A0	joint_text	17	75	22.666666666666664
+ChestX_ep06	ChestX	SP_A0	joint_ridge	16	75	21.333333333333332
+ChestX_ep06	ChestX	S0_AP	joint_text	18	75	24.0
+ChestX_ep06	ChestX	S0_AP	joint_ridge	17	75	22.666666666666664
+ChestX_ep06	ChestX	SN_A0	joint_text	14	75	18.666666666666664
+ChestX_ep06	ChestX	SN_A0	joint_ridge	16	75	21.333333333333332
+ChestX_ep06	ChestX	S0_AN	joint_text	19	75	25.333333333333332
+ChestX_ep06	ChestX	S0_AN	joint_ridge	20	75	26.666666666666664
+CropDiseases_ep07	CropDiseases	S0_A0	joint_text	64	75	85.33333333333333
+CropDiseases_ep07	CropDiseases	S0_A0	joint_ridge	65	75	86.66666666666666
+CropDiseases_ep07	CropDiseases	SX_AX	joint_text	62	75	82.66666666666666
+CropDiseases_ep07	CropDiseases	SX_AX	joint_ridge	62	75	82.66666666666666
+CropDiseases_ep07	CropDiseases	SP_AP	joint_text	62	75	82.66666666666666
+CropDiseases_ep07	CropDiseases	SP_AP	joint_ridge	62	75	82.66666666666666
+CropDiseases_ep07	CropDiseases	SN_AN	joint_text	62	75	82.66666666666666
+CropDiseases_ep07	CropDiseases	SN_AN	joint_ridge	62	75	82.66666666666666
+CropDiseases_ep07	CropDiseases	SX_A0	joint_text	64	75	85.33333333333333
+CropDiseases_ep07	CropDiseases	SX_A0	joint_ridge	63	75	84.0
+CropDiseases_ep07	CropDiseases	S0_AX	joint_text	61	75	81.33333333333333
+CropDiseases_ep07	CropDiseases	S0_AX	joint_ridge	62	75	82.66666666666666
+CropDiseases_ep07	CropDiseases	SP_A0	joint_text	66	75	88.0
+CropDiseases_ep07	CropDiseases	SP_A0	joint_ridge	65	75	86.66666666666666
+CropDiseases_ep07	CropDiseases	S0_AP	joint_text	60	75	80.0
+CropDiseases_ep07	CropDiseases	S0_AP	joint_ridge	61	75	81.33333333333333
+CropDiseases_ep07	CropDiseases	SN_A0	joint_text	65	75	86.66666666666666
+CropDiseases_ep07	CropDiseases	SN_A0	joint_ridge	65	75	86.66666666666666
+CropDiseases_ep07	CropDiseases	S0_AN	joint_text	60	75	80.0
+CropDiseases_ep07	CropDiseases	S0_AN	joint_ridge	61	75	81.33333333333333
+EuroSAT_ep07	EuroSAT RGB	S0_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep07	EuroSAT RGB	S0_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep07	EuroSAT RGB	SX_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep07	EuroSAT RGB	SX_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep07	EuroSAT RGB	SP_AP	joint_text	69	75	92.0
+EuroSAT_ep07	EuroSAT RGB	SP_AP	joint_ridge	69	75	92.0
+EuroSAT_ep07	EuroSAT RGB	SN_AN	joint_text	69	75	92.0
+EuroSAT_ep07	EuroSAT RGB	SN_AN	joint_ridge	69	75	92.0
+EuroSAT_ep07	EuroSAT RGB	SX_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep07	EuroSAT RGB	SX_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep07	EuroSAT RGB	S0_AX	joint_text	67	75	89.33333333333333
+EuroSAT_ep07	EuroSAT RGB	S0_AX	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep07	EuroSAT RGB	SP_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep07	EuroSAT RGB	SP_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep07	EuroSAT RGB	S0_AP	joint_text	73	75	97.33333333333333
+EuroSAT_ep07	EuroSAT RGB	S0_AP	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep07	EuroSAT RGB	SN_A0	joint_text	67	75	89.33333333333333
+EuroSAT_ep07	EuroSAT RGB	SN_A0	joint_ridge	69	75	92.0
+EuroSAT_ep07	EuroSAT RGB	S0_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep07	EuroSAT RGB	S0_AN	joint_ridge	72	75	96.0
+ISIC_ep07	ISIC 2018 Task 3	S0_A0	joint_text	36	75	48.0
+ISIC_ep07	ISIC 2018 Task 3	S0_A0	joint_ridge	37	75	49.33333333333333
+ISIC_ep07	ISIC 2018 Task 3	SX_AX	joint_text	34	75	45.33333333333333
+ISIC_ep07	ISIC 2018 Task 3	SX_AX	joint_ridge	35	75	46.666666666666664
+ISIC_ep07	ISIC 2018 Task 3	SP_AP	joint_text	37	75	49.33333333333333
+ISIC_ep07	ISIC 2018 Task 3	SP_AP	joint_ridge	38	75	50.666666666666664
+ISIC_ep07	ISIC 2018 Task 3	SN_AN	joint_text	34	75	45.33333333333333
+ISIC_ep07	ISIC 2018 Task 3	SN_AN	joint_ridge	33	75	44.0
+ISIC_ep07	ISIC 2018 Task 3	SX_A0	joint_text	35	75	46.666666666666664
+ISIC_ep07	ISIC 2018 Task 3	SX_A0	joint_ridge	38	75	50.666666666666664
+ISIC_ep07	ISIC 2018 Task 3	S0_AX	joint_text	37	75	49.33333333333333
+ISIC_ep07	ISIC 2018 Task 3	S0_AX	joint_ridge	34	75	45.33333333333333
+ISIC_ep07	ISIC 2018 Task 3	SP_A0	joint_text	39	75	52.0
+ISIC_ep07	ISIC 2018 Task 3	SP_A0	joint_ridge	37	75	49.33333333333333
+ISIC_ep07	ISIC 2018 Task 3	S0_AP	joint_text	35	75	46.666666666666664
+ISIC_ep07	ISIC 2018 Task 3	S0_AP	joint_ridge	36	75	48.0
+ISIC_ep07	ISIC 2018 Task 3	SN_A0	joint_text	35	75	46.666666666666664
+ISIC_ep07	ISIC 2018 Task 3	SN_A0	joint_ridge	36	75	48.0
+ISIC_ep07	ISIC 2018 Task 3	S0_AN	joint_text	35	75	46.666666666666664
+ISIC_ep07	ISIC 2018 Task 3	S0_AN	joint_ridge	36	75	48.0
+ChestX_ep07	ChestX	S0_A0	joint_text	28	75	37.33333333333333
+ChestX_ep07	ChestX	S0_A0	joint_ridge	26	75	34.666666666666664
+ChestX_ep07	ChestX	SX_AX	joint_text	19	75	25.333333333333332
+ChestX_ep07	ChestX	SX_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep07	ChestX	SP_AP	joint_text	14	75	18.666666666666664
+ChestX_ep07	ChestX	SP_AP	joint_ridge	15	75	20.0
+ChestX_ep07	ChestX	SN_AN	joint_text	19	75	25.333333333333332
+ChestX_ep07	ChestX	SN_AN	joint_ridge	19	75	25.333333333333332
+ChestX_ep07	ChestX	SX_A0	joint_text	27	75	36.0
+ChestX_ep07	ChestX	SX_A0	joint_ridge	30	75	40.0
+ChestX_ep07	ChestX	S0_AX	joint_text	21	75	28.0
+ChestX_ep07	ChestX	S0_AX	joint_ridge	24	75	32.0
+ChestX_ep07	ChestX	SP_A0	joint_text	29	75	38.666666666666664
+ChestX_ep07	ChestX	SP_A0	joint_ridge	31	75	41.33333333333333
+ChestX_ep07	ChestX	S0_AP	joint_text	18	75	24.0
+ChestX_ep07	ChestX	S0_AP	joint_ridge	18	75	24.0
+ChestX_ep07	ChestX	SN_A0	joint_text	28	75	37.33333333333333
+ChestX_ep07	ChestX	SN_A0	joint_ridge	31	75	41.33333333333333
+ChestX_ep07	ChestX	S0_AN	joint_text	22	75	29.333333333333332
+ChestX_ep07	ChestX	S0_AN	joint_ridge	20	75	26.666666666666664
+CropDiseases_ep08	CropDiseases	S0_A0	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	S0_A0	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SX_AX	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SX_AX	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SP_AP	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SP_AP	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SN_AN	joint_text	73	75	97.33333333333333
+CropDiseases_ep08	CropDiseases	SN_AN	joint_ridge	72	75	96.0
+CropDiseases_ep08	CropDiseases	SX_A0	joint_text	69	75	92.0
+CropDiseases_ep08	CropDiseases	SX_A0	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep08	CropDiseases	S0_AX	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	S0_AX	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SP_A0	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SP_A0	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	S0_AP	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	S0_AP	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SN_A0	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	SN_A0	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	S0_AN	joint_text	71	75	94.66666666666666
+CropDiseases_ep08	CropDiseases	S0_AN	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep08	EuroSAT RGB	S0_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep08	EuroSAT RGB	S0_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep08	EuroSAT RGB	SX_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep08	EuroSAT RGB	SX_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep08	EuroSAT RGB	SP_AP	joint_text	72	75	96.0
+EuroSAT_ep08	EuroSAT RGB	SP_AP	joint_ridge	72	75	96.0
+EuroSAT_ep08	EuroSAT RGB	SN_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep08	EuroSAT RGB	SN_AN	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep08	EuroSAT RGB	SX_A0	joint_text	68	75	90.66666666666666
+EuroSAT_ep08	EuroSAT RGB	SX_A0	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep08	EuroSAT RGB	S0_AX	joint_text	67	75	89.33333333333333
+EuroSAT_ep08	EuroSAT RGB	S0_AX	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep08	EuroSAT RGB	SP_A0	joint_text	69	75	92.0
+EuroSAT_ep08	EuroSAT RGB	SP_A0	joint_ridge	69	75	92.0
+EuroSAT_ep08	EuroSAT RGB	S0_AP	joint_text	70	75	93.33333333333333
+EuroSAT_ep08	EuroSAT RGB	S0_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep08	EuroSAT RGB	SN_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep08	EuroSAT RGB	SN_A0	joint_ridge	72	75	96.0
+EuroSAT_ep08	EuroSAT RGB	S0_AN	joint_text	69	75	92.0
+EuroSAT_ep08	EuroSAT RGB	S0_AN	joint_ridge	68	75	90.66666666666666
+ISIC_ep08	ISIC 2018 Task 3	S0_A0	joint_text	42	75	56.0
+ISIC_ep08	ISIC 2018 Task 3	S0_A0	joint_ridge	42	75	56.0
+ISIC_ep08	ISIC 2018 Task 3	SX_AX	joint_text	49	75	65.33333333333333
+ISIC_ep08	ISIC 2018 Task 3	SX_AX	joint_ridge	48	75	64.0
+ISIC_ep08	ISIC 2018 Task 3	SP_AP	joint_text	49	75	65.33333333333333
+ISIC_ep08	ISIC 2018 Task 3	SP_AP	joint_ridge	49	75	65.33333333333333
+ISIC_ep08	ISIC 2018 Task 3	SN_AN	joint_text	45	75	60.0
+ISIC_ep08	ISIC 2018 Task 3	SN_AN	joint_ridge	45	75	60.0
+ISIC_ep08	ISIC 2018 Task 3	SX_A0	joint_text	39	75	52.0
+ISIC_ep08	ISIC 2018 Task 3	SX_A0	joint_ridge	41	75	54.666666666666664
+ISIC_ep08	ISIC 2018 Task 3	S0_AX	joint_text	50	75	66.66666666666666
+ISIC_ep08	ISIC 2018 Task 3	S0_AX	joint_ridge	47	75	62.666666666666664
+ISIC_ep08	ISIC 2018 Task 3	SP_A0	joint_text	33	75	44.0
+ISIC_ep08	ISIC 2018 Task 3	SP_A0	joint_ridge	38	75	50.666666666666664
+ISIC_ep08	ISIC 2018 Task 3	S0_AP	joint_text	49	75	65.33333333333333
+ISIC_ep08	ISIC 2018 Task 3	S0_AP	joint_ridge	48	75	64.0
+ISIC_ep08	ISIC 2018 Task 3	SN_A0	joint_text	38	75	50.666666666666664
+ISIC_ep08	ISIC 2018 Task 3	SN_A0	joint_ridge	38	75	50.666666666666664
+ISIC_ep08	ISIC 2018 Task 3	S0_AN	joint_text	47	75	62.666666666666664
+ISIC_ep08	ISIC 2018 Task 3	S0_AN	joint_ridge	46	75	61.33333333333333
+ChestX_ep08	ChestX	S0_A0	joint_text	19	75	25.333333333333332
+ChestX_ep08	ChestX	S0_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep08	ChestX	SX_AX	joint_text	19	75	25.333333333333332
+ChestX_ep08	ChestX	SX_AX	joint_ridge	21	75	28.0
+ChestX_ep08	ChestX	SP_AP	joint_text	20	75	26.666666666666664
+ChestX_ep08	ChestX	SP_AP	joint_ridge	20	75	26.666666666666664
+ChestX_ep08	ChestX	SN_AN	joint_text	19	75	25.333333333333332
+ChestX_ep08	ChestX	SN_AN	joint_ridge	20	75	26.666666666666664
+ChestX_ep08	ChestX	SX_A0	joint_text	18	75	24.0
+ChestX_ep08	ChestX	SX_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep08	ChestX	S0_AX	joint_text	15	75	20.0
+ChestX_ep08	ChestX	S0_AX	joint_ridge	18	75	24.0
+ChestX_ep08	ChestX	SP_A0	joint_text	20	75	26.666666666666664
+ChestX_ep08	ChestX	SP_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep08	ChestX	S0_AP	joint_text	21	75	28.0
+ChestX_ep08	ChestX	S0_AP	joint_ridge	21	75	28.0
+ChestX_ep08	ChestX	SN_A0	joint_text	16	75	21.333333333333332
+ChestX_ep08	ChestX	SN_A0	joint_ridge	16	75	21.333333333333332
+ChestX_ep08	ChestX	S0_AN	joint_text	18	75	24.0
+ChestX_ep08	ChestX	S0_AN	joint_ridge	18	75	24.0
+CropDiseases_ep09	CropDiseases	S0_A0	joint_text	75	75	100.0
+CropDiseases_ep09	CropDiseases	S0_A0	joint_ridge	75	75	100.0
+CropDiseases_ep09	CropDiseases	SX_AX	joint_text	75	75	100.0
+CropDiseases_ep09	CropDiseases	SX_AX	joint_ridge	75	75	100.0
+CropDiseases_ep09	CropDiseases	SP_AP	joint_text	75	75	100.0
+CropDiseases_ep09	CropDiseases	SP_AP	joint_ridge	75	75	100.0
+CropDiseases_ep09	CropDiseases	SN_AN	joint_text	75	75	100.0
+CropDiseases_ep09	CropDiseases	SN_AN	joint_ridge	75	75	100.0
+CropDiseases_ep09	CropDiseases	SX_A0	joint_text	75	75	100.0
+CropDiseases_ep09	CropDiseases	SX_A0	joint_ridge	75	75	100.0
+CropDiseases_ep09	CropDiseases	S0_AX	joint_text	74	75	98.66666666666666
+CropDiseases_ep09	CropDiseases	S0_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep09	CropDiseases	SP_A0	joint_text	75	75	100.0
+CropDiseases_ep09	CropDiseases	SP_A0	joint_ridge	75	75	100.0
+CropDiseases_ep09	CropDiseases	S0_AP	joint_text	71	75	94.66666666666666
+CropDiseases_ep09	CropDiseases	S0_AP	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep09	CropDiseases	SN_A0	joint_text	75	75	100.0
+CropDiseases_ep09	CropDiseases	SN_A0	joint_ridge	75	75	100.0
+CropDiseases_ep09	CropDiseases	S0_AN	joint_text	74	75	98.66666666666666
+CropDiseases_ep09	CropDiseases	S0_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep09	EuroSAT RGB	S0_A0	joint_text	68	75	90.66666666666666
+EuroSAT_ep09	EuroSAT RGB	S0_A0	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep09	EuroSAT RGB	SX_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep09	EuroSAT RGB	SX_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep09	EuroSAT RGB	SP_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep09	EuroSAT RGB	SP_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep09	EuroSAT RGB	SN_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep09	EuroSAT RGB	SN_AN	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep09	EuroSAT RGB	SX_A0	joint_text	66	75	88.0
+EuroSAT_ep09	EuroSAT RGB	SX_A0	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep09	EuroSAT RGB	S0_AX	joint_text	69	75	92.0
+EuroSAT_ep09	EuroSAT RGB	S0_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep09	EuroSAT RGB	SP_A0	joint_text	68	75	90.66666666666666
+EuroSAT_ep09	EuroSAT RGB	SP_A0	joint_ridge	69	75	92.0
+EuroSAT_ep09	EuroSAT RGB	S0_AP	joint_text	70	75	93.33333333333333
+EuroSAT_ep09	EuroSAT RGB	S0_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep09	EuroSAT RGB	SN_A0	joint_text	67	75	89.33333333333333
+EuroSAT_ep09	EuroSAT RGB	SN_A0	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep09	EuroSAT RGB	S0_AN	joint_text	69	75	92.0
+EuroSAT_ep09	EuroSAT RGB	S0_AN	joint_ridge	71	75	94.66666666666666
+ISIC_ep09	ISIC 2018 Task 3	S0_A0	joint_text	42	75	56.0
+ISIC_ep09	ISIC 2018 Task 3	S0_A0	joint_ridge	41	75	54.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	SX_AX	joint_text	39	75	52.0
+ISIC_ep09	ISIC 2018 Task 3	SX_AX	joint_ridge	39	75	52.0
+ISIC_ep09	ISIC 2018 Task 3	SP_AP	joint_text	34	75	45.33333333333333
+ISIC_ep09	ISIC 2018 Task 3	SP_AP	joint_ridge	35	75	46.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	SN_AN	joint_text	31	75	41.33333333333333
+ISIC_ep09	ISIC 2018 Task 3	SN_AN	joint_ridge	32	75	42.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	SX_A0	joint_text	38	75	50.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	SX_A0	joint_ridge	39	75	52.0
+ISIC_ep09	ISIC 2018 Task 3	S0_AX	joint_text	34	75	45.33333333333333
+ISIC_ep09	ISIC 2018 Task 3	S0_AX	joint_ridge	35	75	46.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	SP_A0	joint_text	36	75	48.0
+ISIC_ep09	ISIC 2018 Task 3	SP_A0	joint_ridge	40	75	53.33333333333333
+ISIC_ep09	ISIC 2018 Task 3	S0_AP	joint_text	30	75	40.0
+ISIC_ep09	ISIC 2018 Task 3	S0_AP	joint_ridge	32	75	42.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	SN_A0	joint_text	35	75	46.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	SN_A0	joint_ridge	38	75	50.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	S0_AN	joint_text	32	75	42.666666666666664
+ISIC_ep09	ISIC 2018 Task 3	S0_AN	joint_ridge	34	75	45.33333333333333
+ChestX_ep09	ChestX	S0_A0	joint_text	16	75	21.333333333333332
+ChestX_ep09	ChestX	S0_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep09	ChestX	SX_AX	joint_text	18	75	24.0
+ChestX_ep09	ChestX	SX_AX	joint_ridge	17	75	22.666666666666664
+ChestX_ep09	ChestX	SP_AP	joint_text	17	75	22.666666666666664
+ChestX_ep09	ChestX	SP_AP	joint_ridge	18	75	24.0
+ChestX_ep09	ChestX	SN_AN	joint_text	14	75	18.666666666666664
+ChestX_ep09	ChestX	SN_AN	joint_ridge	15	75	20.0
+ChestX_ep09	ChestX	SX_A0	joint_text	20	75	26.666666666666664
+ChestX_ep09	ChestX	SX_A0	joint_ridge	21	75	28.0
+ChestX_ep09	ChestX	S0_AX	joint_text	19	75	25.333333333333332
+ChestX_ep09	ChestX	S0_AX	joint_ridge	15	75	20.0
+ChestX_ep09	ChestX	SP_A0	joint_text	21	75	28.0
+ChestX_ep09	ChestX	SP_A0	joint_ridge	18	75	24.0
+ChestX_ep09	ChestX	S0_AP	joint_text	16	75	21.333333333333332
+ChestX_ep09	ChestX	S0_AP	joint_ridge	20	75	26.666666666666664
+ChestX_ep09	ChestX	SN_A0	joint_text	17	75	22.666666666666664
+ChestX_ep09	ChestX	SN_A0	joint_ridge	16	75	21.333333333333332
+ChestX_ep09	ChestX	S0_AN	joint_text	19	75	25.333333333333332
+ChestX_ep09	ChestX	S0_AN	joint_ridge	19	75	25.333333333333332
+CropDiseases_ep10	CropDiseases	S0_A0	joint_text	72	75	96.0
+CropDiseases_ep10	CropDiseases	S0_A0	joint_ridge	72	75	96.0
+CropDiseases_ep10	CropDiseases	SX_AX	joint_text	74	75	98.66666666666666
+CropDiseases_ep10	CropDiseases	SX_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep10	CropDiseases	SP_AP	joint_text	75	75	100.0
+CropDiseases_ep10	CropDiseases	SP_AP	joint_ridge	75	75	100.0
+CropDiseases_ep10	CropDiseases	SN_AN	joint_text	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	SN_AN	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	SX_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	SX_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	S0_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	S0_AX	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	SP_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	SP_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep10	CropDiseases	S0_AP	joint_text	75	75	100.0
+CropDiseases_ep10	CropDiseases	S0_AP	joint_ridge	75	75	100.0
+CropDiseases_ep10	CropDiseases	SN_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep10	CropDiseases	SN_A0	joint_ridge	72	75	96.0
+CropDiseases_ep10	CropDiseases	S0_AN	joint_text	74	75	98.66666666666666
+CropDiseases_ep10	CropDiseases	S0_AN	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep10	EuroSAT RGB	S0_A0	joint_text	69	75	92.0
+EuroSAT_ep10	EuroSAT RGB	S0_A0	joint_ridge	69	75	92.0
+EuroSAT_ep10	EuroSAT RGB	SX_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep10	EuroSAT RGB	SX_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep10	EuroSAT RGB	SP_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep10	EuroSAT RGB	SP_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep10	EuroSAT RGB	SN_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep10	EuroSAT RGB	SN_AN	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep10	EuroSAT RGB	SX_A0	joint_text	63	75	84.0
+EuroSAT_ep10	EuroSAT RGB	SX_A0	joint_ridge	64	75	85.33333333333333
+EuroSAT_ep10	EuroSAT RGB	S0_AX	joint_text	70	75	93.33333333333333
+EuroSAT_ep10	EuroSAT RGB	S0_AX	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep10	EuroSAT RGB	SP_A0	joint_text	65	75	86.66666666666666
+EuroSAT_ep10	EuroSAT RGB	SP_A0	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep10	EuroSAT RGB	S0_AP	joint_text	70	75	93.33333333333333
+EuroSAT_ep10	EuroSAT RGB	S0_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep10	EuroSAT RGB	SN_A0	joint_text	69	75	92.0
+EuroSAT_ep10	EuroSAT RGB	SN_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep10	EuroSAT RGB	S0_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep10	EuroSAT RGB	S0_AN	joint_ridge	71	75	94.66666666666666
+ISIC_ep10	ISIC 2018 Task 3	S0_A0	joint_text	34	75	45.33333333333333
+ISIC_ep10	ISIC 2018 Task 3	S0_A0	joint_ridge	35	75	46.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	SX_AX	joint_text	29	75	38.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	SX_AX	joint_ridge	30	75	40.0
+ISIC_ep10	ISIC 2018 Task 3	SP_AP	joint_text	28	75	37.33333333333333
+ISIC_ep10	ISIC 2018 Task 3	SP_AP	joint_ridge	27	75	36.0
+ISIC_ep10	ISIC 2018 Task 3	SN_AN	joint_text	28	75	37.33333333333333
+ISIC_ep10	ISIC 2018 Task 3	SN_AN	joint_ridge	28	75	37.33333333333333
+ISIC_ep10	ISIC 2018 Task 3	SX_A0	joint_text	28	75	37.33333333333333
+ISIC_ep10	ISIC 2018 Task 3	SX_A0	joint_ridge	31	75	41.33333333333333
+ISIC_ep10	ISIC 2018 Task 3	S0_AX	joint_text	29	75	38.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	S0_AX	joint_ridge	28	75	37.33333333333333
+ISIC_ep10	ISIC 2018 Task 3	SP_A0	joint_text	30	75	40.0
+ISIC_ep10	ISIC 2018 Task 3	SP_A0	joint_ridge	32	75	42.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	S0_AP	joint_text	24	75	32.0
+ISIC_ep10	ISIC 2018 Task 3	S0_AP	joint_ridge	26	75	34.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	SN_A0	joint_text	35	75	46.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	SN_A0	joint_ridge	35	75	46.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	S0_AN	joint_text	26	75	34.666666666666664
+ISIC_ep10	ISIC 2018 Task 3	S0_AN	joint_ridge	25	75	33.33333333333333
+ChestX_ep10	ChestX	S0_A0	joint_text	17	75	22.666666666666664
+ChestX_ep10	ChestX	S0_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep10	ChestX	SX_AX	joint_text	19	75	25.333333333333332
+ChestX_ep10	ChestX	SX_AX	joint_ridge	18	75	24.0
+ChestX_ep10	ChestX	SP_AP	joint_text	17	75	22.666666666666664
+ChestX_ep10	ChestX	SP_AP	joint_ridge	17	75	22.666666666666664
+ChestX_ep10	ChestX	SN_AN	joint_text	17	75	22.666666666666664
+ChestX_ep10	ChestX	SN_AN	joint_ridge	17	75	22.666666666666664
+ChestX_ep10	ChestX	SX_A0	joint_text	17	75	22.666666666666664
+ChestX_ep10	ChestX	SX_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep10	ChestX	S0_AX	joint_text	19	75	25.333333333333332
+ChestX_ep10	ChestX	S0_AX	joint_ridge	13	75	17.333333333333332
+ChestX_ep10	ChestX	SP_A0	joint_text	16	75	21.333333333333332
+ChestX_ep10	ChestX	SP_A0	joint_ridge	18	75	24.0
+ChestX_ep10	ChestX	S0_AP	joint_text	15	75	20.0
+ChestX_ep10	ChestX	S0_AP	joint_ridge	15	75	20.0
+ChestX_ep10	ChestX	SN_A0	joint_text	17	75	22.666666666666664
+ChestX_ep10	ChestX	SN_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep10	ChestX	S0_AN	joint_text	18	75	24.0
+ChestX_ep10	ChestX	S0_AN	joint_ridge	16	75	21.333333333333332
+CropDiseases_ep11	CropDiseases	S0_A0	joint_text	75	75	100.0
+CropDiseases_ep11	CropDiseases	S0_A0	joint_ridge	75	75	100.0
+CropDiseases_ep11	CropDiseases	SX_AX	joint_text	75	75	100.0
+CropDiseases_ep11	CropDiseases	SX_AX	joint_ridge	75	75	100.0
+CropDiseases_ep11	CropDiseases	SP_AP	joint_text	75	75	100.0
+CropDiseases_ep11	CropDiseases	SP_AP	joint_ridge	75	75	100.0
+CropDiseases_ep11	CropDiseases	SN_AN	joint_text	73	75	97.33333333333333
+CropDiseases_ep11	CropDiseases	SN_AN	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep11	CropDiseases	SX_A0	joint_text	75	75	100.0
+CropDiseases_ep11	CropDiseases	SX_A0	joint_ridge	75	75	100.0
+CropDiseases_ep11	CropDiseases	S0_AX	joint_text	75	75	100.0
+CropDiseases_ep11	CropDiseases	S0_AX	joint_ridge	75	75	100.0
+CropDiseases_ep11	CropDiseases	SP_A0	joint_text	75	75	100.0
+CropDiseases_ep11	CropDiseases	SP_A0	joint_ridge	75	75	100.0
+CropDiseases_ep11	CropDiseases	S0_AP	joint_text	72	75	96.0
+CropDiseases_ep11	CropDiseases	S0_AP	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep11	CropDiseases	SN_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep11	CropDiseases	SN_A0	joint_ridge	75	75	100.0
+CropDiseases_ep11	CropDiseases	S0_AN	joint_text	73	75	97.33333333333333
+CropDiseases_ep11	CropDiseases	S0_AN	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep11	EuroSAT RGB	S0_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep11	EuroSAT RGB	S0_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep11	EuroSAT RGB	SX_AX	joint_text	71	75	94.66666666666666
+EuroSAT_ep11	EuroSAT RGB	SX_AX	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep11	EuroSAT RGB	SP_AP	joint_text	70	75	93.33333333333333
+EuroSAT_ep11	EuroSAT RGB	SP_AP	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep11	EuroSAT RGB	SN_AN	joint_text	73	75	97.33333333333333
+EuroSAT_ep11	EuroSAT RGB	SN_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep11	EuroSAT RGB	SX_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep11	EuroSAT RGB	SX_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep11	EuroSAT RGB	S0_AX	joint_text	68	75	90.66666666666666
+EuroSAT_ep11	EuroSAT RGB	S0_AX	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep11	EuroSAT RGB	SP_A0	joint_text	69	75	92.0
+EuroSAT_ep11	EuroSAT RGB	SP_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep11	EuroSAT RGB	S0_AP	joint_text	68	75	90.66666666666666
+EuroSAT_ep11	EuroSAT RGB	S0_AP	joint_ridge	69	75	92.0
+EuroSAT_ep11	EuroSAT RGB	SN_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep11	EuroSAT RGB	SN_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep11	EuroSAT RGB	S0_AN	joint_text	73	75	97.33333333333333
+EuroSAT_ep11	EuroSAT RGB	S0_AN	joint_ridge	73	75	97.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	S0_A0	joint_text	30	75	40.0
+ISIC_ep11	ISIC 2018 Task 3	S0_A0	joint_ridge	29	75	38.666666666666664
+ISIC_ep11	ISIC 2018 Task 3	SX_AX	joint_text	34	75	45.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	SX_AX	joint_ridge	34	75	45.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	SP_AP	joint_text	34	75	45.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	SP_AP	joint_ridge	35	75	46.666666666666664
+ISIC_ep11	ISIC 2018 Task 3	SN_AN	joint_text	31	75	41.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	SN_AN	joint_ridge	31	75	41.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	SX_A0	joint_text	32	75	42.666666666666664
+ISIC_ep11	ISIC 2018 Task 3	SX_A0	joint_ridge	31	75	41.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	S0_AX	joint_text	32	75	42.666666666666664
+ISIC_ep11	ISIC 2018 Task 3	S0_AX	joint_ridge	36	75	48.0
+ISIC_ep11	ISIC 2018 Task 3	SP_A0	joint_text	30	75	40.0
+ISIC_ep11	ISIC 2018 Task 3	SP_A0	joint_ridge	30	75	40.0
+ISIC_ep11	ISIC 2018 Task 3	S0_AP	joint_text	31	75	41.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	S0_AP	joint_ridge	28	75	37.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	SN_A0	joint_text	31	75	41.33333333333333
+ISIC_ep11	ISIC 2018 Task 3	SN_A0	joint_ridge	33	75	44.0
+ISIC_ep11	ISIC 2018 Task 3	S0_AN	joint_text	30	75	40.0
+ISIC_ep11	ISIC 2018 Task 3	S0_AN	joint_ridge	30	75	40.0
+ChestX_ep11	ChestX	S0_A0	joint_text	23	75	30.666666666666664
+ChestX_ep11	ChestX	S0_A0	joint_ridge	24	75	32.0
+ChestX_ep11	ChestX	SX_AX	joint_text	21	75	28.0
+ChestX_ep11	ChestX	SX_AX	joint_ridge	21	75	28.0
+ChestX_ep11	ChestX	SP_AP	joint_text	18	75	24.0
+ChestX_ep11	ChestX	SP_AP	joint_ridge	18	75	24.0
+ChestX_ep11	ChestX	SN_AN	joint_text	18	75	24.0
+ChestX_ep11	ChestX	SN_AN	joint_ridge	19	75	25.333333333333332
+ChestX_ep11	ChestX	SX_A0	joint_text	22	75	29.333333333333332
+ChestX_ep11	ChestX	SX_A0	joint_ridge	23	75	30.666666666666664
+ChestX_ep11	ChestX	S0_AX	joint_text	24	75	32.0
+ChestX_ep11	ChestX	S0_AX	joint_ridge	24	75	32.0
+ChestX_ep11	ChestX	SP_A0	joint_text	19	75	25.333333333333332
+ChestX_ep11	ChestX	SP_A0	joint_ridge	19	75	25.333333333333332
+ChestX_ep11	ChestX	S0_AP	joint_text	21	75	28.0
+ChestX_ep11	ChestX	S0_AP	joint_ridge	24	75	32.0
+ChestX_ep11	ChestX	SN_A0	joint_text	22	75	29.333333333333332
+ChestX_ep11	ChestX	SN_A0	joint_ridge	21	75	28.0
+ChestX_ep11	ChestX	S0_AN	joint_text	23	75	30.666666666666664
+ChestX_ep11	ChestX	S0_AN	joint_ridge	21	75	28.0
+CropDiseases_ep12	CropDiseases	S0_A0	joint_text	68	75	90.66666666666666
+CropDiseases_ep12	CropDiseases	S0_A0	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep12	CropDiseases	SX_AX	joint_text	69	75	92.0
+CropDiseases_ep12	CropDiseases	SX_AX	joint_ridge	69	75	92.0
+CropDiseases_ep12	CropDiseases	SP_AP	joint_text	68	75	90.66666666666666
+CropDiseases_ep12	CropDiseases	SP_AP	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep12	CropDiseases	SN_AN	joint_text	74	75	98.66666666666666
+CropDiseases_ep12	CropDiseases	SN_AN	joint_ridge	72	75	96.0
+CropDiseases_ep12	CropDiseases	SX_A0	joint_text	69	75	92.0
+CropDiseases_ep12	CropDiseases	SX_A0	joint_ridge	69	75	92.0
+CropDiseases_ep12	CropDiseases	S0_AX	joint_text	68	75	90.66666666666666
+CropDiseases_ep12	CropDiseases	S0_AX	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep12	CropDiseases	SP_A0	joint_text	69	75	92.0
+CropDiseases_ep12	CropDiseases	SP_A0	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep12	CropDiseases	S0_AP	joint_text	69	75	92.0
+CropDiseases_ep12	CropDiseases	S0_AP	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep12	CropDiseases	SN_A0	joint_text	71	75	94.66666666666666
+CropDiseases_ep12	CropDiseases	SN_A0	joint_ridge	69	75	92.0
+CropDiseases_ep12	CropDiseases	S0_AN	joint_text	70	75	93.33333333333333
+CropDiseases_ep12	CropDiseases	S0_AN	joint_ridge	72	75	96.0
+EuroSAT_ep12	EuroSAT RGB	S0_A0	joint_text	75	75	100.0
+EuroSAT_ep12	EuroSAT RGB	S0_A0	joint_ridge	75	75	100.0
+EuroSAT_ep12	EuroSAT RGB	SX_AX	joint_text	73	75	97.33333333333333
+EuroSAT_ep12	EuroSAT RGB	SX_AX	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep12	EuroSAT RGB	SP_AP	joint_text	75	75	100.0
+EuroSAT_ep12	EuroSAT RGB	SP_AP	joint_ridge	75	75	100.0
+EuroSAT_ep12	EuroSAT RGB	SN_AN	joint_text	74	75	98.66666666666666
+EuroSAT_ep12	EuroSAT RGB	SN_AN	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep12	EuroSAT RGB	SX_A0	joint_text	74	75	98.66666666666666
+EuroSAT_ep12	EuroSAT RGB	SX_A0	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep12	EuroSAT RGB	S0_AX	joint_text	73	75	97.33333333333333
+EuroSAT_ep12	EuroSAT RGB	S0_AX	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep12	EuroSAT RGB	SP_A0	joint_text	74	75	98.66666666666666
+EuroSAT_ep12	EuroSAT RGB	SP_A0	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep12	EuroSAT RGB	S0_AP	joint_text	75	75	100.0
+EuroSAT_ep12	EuroSAT RGB	S0_AP	joint_ridge	75	75	100.0
+EuroSAT_ep12	EuroSAT RGB	SN_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep12	EuroSAT RGB	SN_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep12	EuroSAT RGB	S0_AN	joint_text	74	75	98.66666666666666
+EuroSAT_ep12	EuroSAT RGB	S0_AN	joint_ridge	74	75	98.66666666666666
+ISIC_ep12	ISIC 2018 Task 3	S0_A0	joint_text	47	75	62.666666666666664
+ISIC_ep12	ISIC 2018 Task 3	S0_A0	joint_ridge	47	75	62.666666666666664
+ISIC_ep12	ISIC 2018 Task 3	SX_AX	joint_text	51	75	68.0
+ISIC_ep12	ISIC 2018 Task 3	SX_AX	joint_ridge	51	75	68.0
+ISIC_ep12	ISIC 2018 Task 3	SP_AP	joint_text	52	75	69.33333333333333
+ISIC_ep12	ISIC 2018 Task 3	SP_AP	joint_ridge	52	75	69.33333333333333
+ISIC_ep12	ISIC 2018 Task 3	SN_AN	joint_text	45	75	60.0
+ISIC_ep12	ISIC 2018 Task 3	SN_AN	joint_ridge	45	75	60.0
+ISIC_ep12	ISIC 2018 Task 3	SX_A0	joint_text	50	75	66.66666666666666
+ISIC_ep12	ISIC 2018 Task 3	SX_A0	joint_ridge	50	75	66.66666666666666
+ISIC_ep12	ISIC 2018 Task 3	S0_AX	joint_text	46	75	61.33333333333333
+ISIC_ep12	ISIC 2018 Task 3	S0_AX	joint_ridge	49	75	65.33333333333333
+ISIC_ep12	ISIC 2018 Task 3	SP_A0	joint_text	45	75	60.0
+ISIC_ep12	ISIC 2018 Task 3	SP_A0	joint_ridge	45	75	60.0
+ISIC_ep12	ISIC 2018 Task 3	S0_AP	joint_text	47	75	62.666666666666664
+ISIC_ep12	ISIC 2018 Task 3	S0_AP	joint_ridge	46	75	61.33333333333333
+ISIC_ep12	ISIC 2018 Task 3	SN_A0	joint_text	50	75	66.66666666666666
+ISIC_ep12	ISIC 2018 Task 3	SN_A0	joint_ridge	49	75	65.33333333333333
+ISIC_ep12	ISIC 2018 Task 3	S0_AN	joint_text	39	75	52.0
+ISIC_ep12	ISIC 2018 Task 3	S0_AN	joint_ridge	46	75	61.33333333333333
+ChestX_ep12	ChestX	S0_A0	joint_text	16	75	21.333333333333332
+ChestX_ep12	ChestX	S0_A0	joint_ridge	15	75	20.0
+ChestX_ep12	ChestX	SX_AX	joint_text	13	75	17.333333333333332
+ChestX_ep12	ChestX	SX_AX	joint_ridge	14	75	18.666666666666664
+ChestX_ep12	ChestX	SP_AP	joint_text	22	75	29.333333333333332
+ChestX_ep12	ChestX	SP_AP	joint_ridge	22	75	29.333333333333332
+ChestX_ep12	ChestX	SN_AN	joint_text	14	75	18.666666666666664
+ChestX_ep12	ChestX	SN_AN	joint_ridge	14	75	18.666666666666664
+ChestX_ep12	ChestX	SX_A0	joint_text	10	75	13.333333333333332
+ChestX_ep12	ChestX	SX_A0	joint_ridge	11	75	14.666666666666666
+ChestX_ep12	ChestX	S0_AX	joint_text	15	75	20.0
+ChestX_ep12	ChestX	S0_AX	joint_ridge	13	75	17.333333333333332
+ChestX_ep12	ChestX	SP_A0	joint_text	9	75	12.0
+ChestX_ep12	ChestX	SP_A0	joint_ridge	12	75	16.0
+ChestX_ep12	ChestX	S0_AP	joint_text	19	75	25.333333333333332
+ChestX_ep12	ChestX	S0_AP	joint_ridge	20	75	26.666666666666664
+ChestX_ep12	ChestX	SN_A0	joint_text	12	75	16.0
+ChestX_ep12	ChestX	SN_A0	joint_ridge	9	75	12.0
+ChestX_ep12	ChestX	S0_AN	joint_text	19	75	25.333333333333332
+ChestX_ep12	ChestX	S0_AN	joint_ridge	20	75	26.666666666666664
+CropDiseases_ep13	CropDiseases	S0_A0	joint_text	67	75	89.33333333333333
+CropDiseases_ep13	CropDiseases	S0_A0	joint_ridge	67	75	89.33333333333333
+CropDiseases_ep13	CropDiseases	SX_AX	joint_text	69	75	92.0
+CropDiseases_ep13	CropDiseases	SX_AX	joint_ridge	69	75	92.0
+CropDiseases_ep13	CropDiseases	SP_AP	joint_text	67	75	89.33333333333333
+CropDiseases_ep13	CropDiseases	SP_AP	joint_ridge	67	75	89.33333333333333
+CropDiseases_ep13	CropDiseases	SN_AN	joint_text	69	75	92.0
+CropDiseases_ep13	CropDiseases	SN_AN	joint_ridge	69	75	92.0
+CropDiseases_ep13	CropDiseases	SX_A0	joint_text	67	75	89.33333333333333
+CropDiseases_ep13	CropDiseases	SX_A0	joint_ridge	66	75	88.0
+CropDiseases_ep13	CropDiseases	S0_AX	joint_text	71	75	94.66666666666666
+CropDiseases_ep13	CropDiseases	S0_AX	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep13	CropDiseases	SP_A0	joint_text	66	75	88.0
+CropDiseases_ep13	CropDiseases	SP_A0	joint_ridge	67	75	89.33333333333333
+CropDiseases_ep13	CropDiseases	S0_AP	joint_text	69	75	92.0
+CropDiseases_ep13	CropDiseases	S0_AP	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep13	CropDiseases	SN_A0	joint_text	64	75	85.33333333333333
+CropDiseases_ep13	CropDiseases	SN_A0	joint_ridge	65	75	86.66666666666666
+CropDiseases_ep13	CropDiseases	S0_AN	joint_text	67	75	89.33333333333333
+CropDiseases_ep13	CropDiseases	S0_AN	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep13	EuroSAT RGB	S0_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep13	EuroSAT RGB	S0_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep13	EuroSAT RGB	SX_AX	joint_text	73	75	97.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SX_AX	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SP_AP	joint_text	70	75	93.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SP_AP	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SN_AN	joint_text	73	75	97.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SN_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SX_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SX_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep13	EuroSAT RGB	S0_AX	joint_text	72	75	96.0
+EuroSAT_ep13	EuroSAT RGB	S0_AX	joint_ridge	72	75	96.0
+EuroSAT_ep13	EuroSAT RGB	SP_A0	joint_text	65	75	86.66666666666666
+EuroSAT_ep13	EuroSAT RGB	SP_A0	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep13	EuroSAT RGB	S0_AP	joint_text	74	75	98.66666666666666
+EuroSAT_ep13	EuroSAT RGB	S0_AP	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep13	EuroSAT RGB	SN_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep13	EuroSAT RGB	SN_A0	joint_ridge	72	75	96.0
+EuroSAT_ep13	EuroSAT RGB	S0_AN	joint_text	70	75	93.33333333333333
+EuroSAT_ep13	EuroSAT RGB	S0_AN	joint_ridge	72	75	96.0
+ISIC_ep13	ISIC 2018 Task 3	S0_A0	joint_text	37	75	49.33333333333333
+ISIC_ep13	ISIC 2018 Task 3	S0_A0	joint_ridge	37	75	49.33333333333333
+ISIC_ep13	ISIC 2018 Task 3	SX_AX	joint_text	32	75	42.666666666666664
+ISIC_ep13	ISIC 2018 Task 3	SX_AX	joint_ridge	31	75	41.33333333333333
+ISIC_ep13	ISIC 2018 Task 3	SP_AP	joint_text	42	75	56.0
+ISIC_ep13	ISIC 2018 Task 3	SP_AP	joint_ridge	41	75	54.666666666666664
+ISIC_ep13	ISIC 2018 Task 3	SN_AN	joint_text	39	75	52.0
+ISIC_ep13	ISIC 2018 Task 3	SN_AN	joint_ridge	37	75	49.33333333333333
+ISIC_ep13	ISIC 2018 Task 3	SX_A0	joint_text	38	75	50.666666666666664
+ISIC_ep13	ISIC 2018 Task 3	SX_A0	joint_ridge	36	75	48.0
+ISIC_ep13	ISIC 2018 Task 3	S0_AX	joint_text	35	75	46.666666666666664
+ISIC_ep13	ISIC 2018 Task 3	S0_AX	joint_ridge	32	75	42.666666666666664
+ISIC_ep13	ISIC 2018 Task 3	SP_A0	joint_text	39	75	52.0
+ISIC_ep13	ISIC 2018 Task 3	SP_A0	joint_ridge	41	75	54.666666666666664
+ISIC_ep13	ISIC 2018 Task 3	S0_AP	joint_text	41	75	54.666666666666664
+ISIC_ep13	ISIC 2018 Task 3	S0_AP	joint_ridge	39	75	52.0
+ISIC_ep13	ISIC 2018 Task 3	SN_A0	joint_text	37	75	49.33333333333333
+ISIC_ep13	ISIC 2018 Task 3	SN_A0	joint_ridge	36	75	48.0
+ISIC_ep13	ISIC 2018 Task 3	S0_AN	joint_text	30	75	40.0
+ISIC_ep13	ISIC 2018 Task 3	S0_AN	joint_ridge	31	75	41.33333333333333
+ChestX_ep13	ChestX	S0_A0	joint_text	18	75	24.0
+ChestX_ep13	ChestX	S0_A0	joint_ridge	19	75	25.333333333333332
+ChestX_ep13	ChestX	SX_AX	joint_text	20	75	26.666666666666664
+ChestX_ep13	ChestX	SX_AX	joint_ridge	20	75	26.666666666666664
+ChestX_ep13	ChestX	SP_AP	joint_text	19	75	25.333333333333332
+ChestX_ep13	ChestX	SP_AP	joint_ridge	19	75	25.333333333333332
+ChestX_ep13	ChestX	SN_AN	joint_text	21	75	28.0
+ChestX_ep13	ChestX	SN_AN	joint_ridge	21	75	28.0
+ChestX_ep13	ChestX	SX_A0	joint_text	18	75	24.0
+ChestX_ep13	ChestX	SX_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep13	ChestX	S0_AX	joint_text	16	75	21.333333333333332
+ChestX_ep13	ChestX	S0_AX	joint_ridge	14	75	18.666666666666664
+ChestX_ep13	ChestX	SP_A0	joint_text	22	75	29.333333333333332
+ChestX_ep13	ChestX	SP_A0	joint_ridge	18	75	24.0
+ChestX_ep13	ChestX	S0_AP	joint_text	20	75	26.666666666666664
+ChestX_ep13	ChestX	S0_AP	joint_ridge	15	75	20.0
+ChestX_ep13	ChestX	SN_A0	joint_text	21	75	28.0
+ChestX_ep13	ChestX	SN_A0	joint_ridge	14	75	18.666666666666664
+ChestX_ep13	ChestX	S0_AN	joint_text	16	75	21.333333333333332
+ChestX_ep13	ChestX	S0_AN	joint_ridge	16	75	21.333333333333332
+CropDiseases_ep14	CropDiseases	S0_A0	joint_text	72	75	96.0
+CropDiseases_ep14	CropDiseases	S0_A0	joint_ridge	72	75	96.0
+CropDiseases_ep14	CropDiseases	SX_AX	joint_text	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SX_AX	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SP_AP	joint_text	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SP_AP	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SN_AN	joint_text	69	75	92.0
+CropDiseases_ep14	CropDiseases	SN_AN	joint_ridge	69	75	92.0
+CropDiseases_ep14	CropDiseases	SX_A0	joint_text	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SX_A0	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	S0_AX	joint_text	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	S0_AX	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SP_A0	joint_text	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SP_A0	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	S0_AP	joint_text	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	S0_AP	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SN_A0	joint_text	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	SN_A0	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep14	CropDiseases	S0_AN	joint_text	69	75	92.0
+CropDiseases_ep14	CropDiseases	S0_AN	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep14	EuroSAT RGB	S0_A0	joint_text	70	75	93.33333333333333
+EuroSAT_ep14	EuroSAT RGB	S0_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep14	EuroSAT RGB	SX_AX	joint_text	72	75	96.0
+EuroSAT_ep14	EuroSAT RGB	SX_AX	joint_ridge	72	75	96.0
+EuroSAT_ep14	EuroSAT RGB	SP_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep14	EuroSAT RGB	SP_AP	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep14	EuroSAT RGB	SN_AN	joint_text	69	75	92.0
+EuroSAT_ep14	EuroSAT RGB	SN_AN	joint_ridge	69	75	92.0
+EuroSAT_ep14	EuroSAT RGB	SX_A0	joint_text	68	75	90.66666666666666
+EuroSAT_ep14	EuroSAT RGB	SX_A0	joint_ridge	69	75	92.0
+EuroSAT_ep14	EuroSAT RGB	S0_AX	joint_text	73	75	97.33333333333333
+EuroSAT_ep14	EuroSAT RGB	S0_AX	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep14	EuroSAT RGB	SP_A0	joint_text	69	75	92.0
+EuroSAT_ep14	EuroSAT RGB	SP_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep14	EuroSAT RGB	S0_AP	joint_text	71	75	94.66666666666666
+EuroSAT_ep14	EuroSAT RGB	S0_AP	joint_ridge	72	75	96.0
+EuroSAT_ep14	EuroSAT RGB	SN_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep14	EuroSAT RGB	SN_A0	joint_ridge	72	75	96.0
+EuroSAT_ep14	EuroSAT RGB	S0_AN	joint_text	72	75	96.0
+EuroSAT_ep14	EuroSAT RGB	S0_AN	joint_ridge	72	75	96.0
+ISIC_ep14	ISIC 2018 Task 3	S0_A0	joint_text	34	75	45.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	S0_A0	joint_ridge	34	75	45.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	SX_AX	joint_text	34	75	45.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	SX_AX	joint_ridge	34	75	45.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	SP_AP	joint_text	33	75	44.0
+ISIC_ep14	ISIC 2018 Task 3	SP_AP	joint_ridge	33	75	44.0
+ISIC_ep14	ISIC 2018 Task 3	SN_AN	joint_text	28	75	37.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	SN_AN	joint_ridge	27	75	36.0
+ISIC_ep14	ISIC 2018 Task 3	SX_A0	joint_text	38	75	50.666666666666664
+ISIC_ep14	ISIC 2018 Task 3	SX_A0	joint_ridge	37	75	49.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	S0_AX	joint_text	29	75	38.666666666666664
+ISIC_ep14	ISIC 2018 Task 3	S0_AX	joint_ridge	29	75	38.666666666666664
+ISIC_ep14	ISIC 2018 Task 3	SP_A0	joint_text	35	75	46.666666666666664
+ISIC_ep14	ISIC 2018 Task 3	SP_A0	joint_ridge	34	75	45.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	S0_AP	joint_text	32	75	42.666666666666664
+ISIC_ep14	ISIC 2018 Task 3	S0_AP	joint_ridge	34	75	45.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	SN_A0	joint_text	34	75	45.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	SN_A0	joint_ridge	36	75	48.0
+ISIC_ep14	ISIC 2018 Task 3	S0_AN	joint_text	28	75	37.33333333333333
+ISIC_ep14	ISIC 2018 Task 3	S0_AN	joint_ridge	30	75	40.0
+ChestX_ep14	ChestX	S0_A0	joint_text	16	75	21.333333333333332
+ChestX_ep14	ChestX	S0_A0	joint_ridge	16	75	21.333333333333332
+ChestX_ep14	ChestX	SX_AX	joint_text	15	75	20.0
+ChestX_ep14	ChestX	SX_AX	joint_ridge	14	75	18.666666666666664
+ChestX_ep14	ChestX	SP_AP	joint_text	21	75	28.0
+ChestX_ep14	ChestX	SP_AP	joint_ridge	20	75	26.666666666666664
+ChestX_ep14	ChestX	SN_AN	joint_text	11	75	14.666666666666666
+ChestX_ep14	ChestX	SN_AN	joint_ridge	11	75	14.666666666666666
+ChestX_ep14	ChestX	SX_A0	joint_text	12	75	16.0
+ChestX_ep14	ChestX	SX_A0	joint_ridge	14	75	18.666666666666664
+ChestX_ep14	ChestX	S0_AX	joint_text	17	75	22.666666666666664
+ChestX_ep14	ChestX	S0_AX	joint_ridge	20	75	26.666666666666664
+ChestX_ep14	ChestX	SP_A0	joint_text	15	75	20.0
+ChestX_ep14	ChestX	SP_A0	joint_ridge	16	75	21.333333333333332
+ChestX_ep14	ChestX	S0_AP	joint_text	21	75	28.0
+ChestX_ep14	ChestX	S0_AP	joint_ridge	17	75	22.666666666666664
+ChestX_ep14	ChestX	SN_A0	joint_text	17	75	22.666666666666664
+ChestX_ep14	ChestX	SN_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep14	ChestX	S0_AN	joint_text	16	75	21.333333333333332
+ChestX_ep14	ChestX	S0_AN	joint_ridge	16	75	21.333333333333332
+CropDiseases_ep15	CropDiseases	S0_A0	joint_text	68	75	90.66666666666666
+CropDiseases_ep15	CropDiseases	S0_A0	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep15	CropDiseases	SX_AX	joint_text	69	75	92.0
+CropDiseases_ep15	CropDiseases	SX_AX	joint_ridge	69	75	92.0
+CropDiseases_ep15	CropDiseases	SP_AP	joint_text	69	75	92.0
+CropDiseases_ep15	CropDiseases	SP_AP	joint_ridge	69	75	92.0
+CropDiseases_ep15	CropDiseases	SN_AN	joint_text	69	75	92.0
+CropDiseases_ep15	CropDiseases	SN_AN	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep15	CropDiseases	SX_A0	joint_text	67	75	89.33333333333333
+CropDiseases_ep15	CropDiseases	SX_A0	joint_ridge	67	75	89.33333333333333
+CropDiseases_ep15	CropDiseases	S0_AX	joint_text	66	75	88.0
+CropDiseases_ep15	CropDiseases	S0_AX	joint_ridge	66	75	88.0
+CropDiseases_ep15	CropDiseases	SP_A0	joint_text	69	75	92.0
+CropDiseases_ep15	CropDiseases	SP_A0	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep15	CropDiseases	S0_AP	joint_text	65	75	86.66666666666666
+CropDiseases_ep15	CropDiseases	S0_AP	joint_ridge	66	75	88.0
+CropDiseases_ep15	CropDiseases	SN_A0	joint_text	67	75	89.33333333333333
+CropDiseases_ep15	CropDiseases	SN_A0	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep15	CropDiseases	S0_AN	joint_text	69	75	92.0
+CropDiseases_ep15	CropDiseases	S0_AN	joint_ridge	69	75	92.0
+EuroSAT_ep15	EuroSAT RGB	S0_A0	joint_text	69	75	92.0
+EuroSAT_ep15	EuroSAT RGB	S0_A0	joint_ridge	69	75	92.0
+EuroSAT_ep15	EuroSAT RGB	SX_AX	joint_text	66	75	88.0
+EuroSAT_ep15	EuroSAT RGB	SX_AX	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep15	EuroSAT RGB	SP_AP	joint_text	67	75	89.33333333333333
+EuroSAT_ep15	EuroSAT RGB	SP_AP	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep15	EuroSAT RGB	SN_AN	joint_text	65	75	86.66666666666666
+EuroSAT_ep15	EuroSAT RGB	SN_AN	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep15	EuroSAT RGB	SX_A0	joint_text	69	75	92.0
+EuroSAT_ep15	EuroSAT RGB	SX_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep15	EuroSAT RGB	S0_AX	joint_text	65	75	86.66666666666666
+EuroSAT_ep15	EuroSAT RGB	S0_AX	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep15	EuroSAT RGB	SP_A0	joint_text	65	75	86.66666666666666
+EuroSAT_ep15	EuroSAT RGB	SP_A0	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep15	EuroSAT RGB	S0_AP	joint_text	63	75	84.0
+EuroSAT_ep15	EuroSAT RGB	S0_AP	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep15	EuroSAT RGB	SN_A0	joint_text	66	75	88.0
+EuroSAT_ep15	EuroSAT RGB	SN_A0	joint_ridge	66	75	88.0
+EuroSAT_ep15	EuroSAT RGB	S0_AN	joint_text	65	75	86.66666666666666
+EuroSAT_ep15	EuroSAT RGB	S0_AN	joint_ridge	69	75	92.0
+ISIC_ep15	ISIC 2018 Task 3	S0_A0	joint_text	44	75	58.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	S0_A0	joint_ridge	44	75	58.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	SX_AX	joint_text	49	75	65.33333333333333
+ISIC_ep15	ISIC 2018 Task 3	SX_AX	joint_ridge	49	75	65.33333333333333
+ISIC_ep15	ISIC 2018 Task 3	SP_AP	joint_text	47	75	62.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	SP_AP	joint_ridge	49	75	65.33333333333333
+ISIC_ep15	ISIC 2018 Task 3	SN_AN	joint_text	41	75	54.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	SN_AN	joint_ridge	41	75	54.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	SX_A0	joint_text	46	75	61.33333333333333
+ISIC_ep15	ISIC 2018 Task 3	SX_A0	joint_ridge	45	75	60.0
+ISIC_ep15	ISIC 2018 Task 3	S0_AX	joint_text	46	75	61.33333333333333
+ISIC_ep15	ISIC 2018 Task 3	S0_AX	joint_ridge	46	75	61.33333333333333
+ISIC_ep15	ISIC 2018 Task 3	SP_A0	joint_text	42	75	56.0
+ISIC_ep15	ISIC 2018 Task 3	SP_A0	joint_ridge	42	75	56.0
+ISIC_ep15	ISIC 2018 Task 3	S0_AP	joint_text	44	75	58.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	S0_AP	joint_ridge	43	75	57.33333333333333
+ISIC_ep15	ISIC 2018 Task 3	SN_A0	joint_text	41	75	54.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	SN_A0	joint_ridge	41	75	54.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	S0_AN	joint_text	41	75	54.666666666666664
+ISIC_ep15	ISIC 2018 Task 3	S0_AN	joint_ridge	43	75	57.33333333333333
+ChestX_ep15	ChestX	S0_A0	joint_text	15	75	20.0
+ChestX_ep15	ChestX	S0_A0	joint_ridge	14	75	18.666666666666664
+ChestX_ep15	ChestX	SX_AX	joint_text	13	75	17.333333333333332
+ChestX_ep15	ChestX	SX_AX	joint_ridge	11	75	14.666666666666666
+ChestX_ep15	ChestX	SP_AP	joint_text	17	75	22.666666666666664
+ChestX_ep15	ChestX	SP_AP	joint_ridge	17	75	22.666666666666664
+ChestX_ep15	ChestX	SN_AN	joint_text	15	75	20.0
+ChestX_ep15	ChestX	SN_AN	joint_ridge	13	75	17.333333333333332
+ChestX_ep15	ChestX	SX_A0	joint_text	13	75	17.333333333333332
+ChestX_ep15	ChestX	SX_A0	joint_ridge	11	75	14.666666666666666
+ChestX_ep15	ChestX	S0_AX	joint_text	13	75	17.333333333333332
+ChestX_ep15	ChestX	S0_AX	joint_ridge	14	75	18.666666666666664
+ChestX_ep15	ChestX	SP_A0	joint_text	14	75	18.666666666666664
+ChestX_ep15	ChestX	SP_A0	joint_ridge	13	75	17.333333333333332
+ChestX_ep15	ChestX	S0_AP	joint_text	19	75	25.333333333333332
+ChestX_ep15	ChestX	S0_AP	joint_ridge	18	75	24.0
+ChestX_ep15	ChestX	SN_A0	joint_text	9	75	12.0
+ChestX_ep15	ChestX	SN_A0	joint_ridge	12	75	16.0
+ChestX_ep15	ChestX	S0_AN	joint_text	17	75	22.666666666666664
+ChestX_ep15	ChestX	S0_AN	joint_ridge	17	75	22.666666666666664
+CropDiseases_ep16	CropDiseases	S0_A0	joint_text	72	75	96.0
+CropDiseases_ep16	CropDiseases	S0_A0	joint_ridge	72	75	96.0
+CropDiseases_ep16	CropDiseases	SX_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep16	CropDiseases	SX_AX	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep16	CropDiseases	SP_AP	joint_text	73	75	97.33333333333333
+CropDiseases_ep16	CropDiseases	SP_AP	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep16	CropDiseases	SN_AN	joint_text	72	75	96.0
+CropDiseases_ep16	CropDiseases	SN_AN	joint_ridge	72	75	96.0
+CropDiseases_ep16	CropDiseases	SX_A0	joint_text	72	75	96.0
+CropDiseases_ep16	CropDiseases	SX_A0	joint_ridge	72	75	96.0
+CropDiseases_ep16	CropDiseases	S0_AX	joint_text	73	75	97.33333333333333
+CropDiseases_ep16	CropDiseases	S0_AX	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep16	CropDiseases	SP_A0	joint_text	73	75	97.33333333333333
+CropDiseases_ep16	CropDiseases	SP_A0	joint_ridge	72	75	96.0
+CropDiseases_ep16	CropDiseases	S0_AP	joint_text	72	75	96.0
+CropDiseases_ep16	CropDiseases	S0_AP	joint_ridge	72	75	96.0
+CropDiseases_ep16	CropDiseases	SN_A0	joint_text	72	75	96.0
+CropDiseases_ep16	CropDiseases	SN_A0	joint_ridge	72	75	96.0
+CropDiseases_ep16	CropDiseases	S0_AN	joint_text	71	75	94.66666666666666
+CropDiseases_ep16	CropDiseases	S0_AN	joint_ridge	72	75	96.0
+EuroSAT_ep16	EuroSAT RGB	S0_A0	joint_text	74	75	98.66666666666666
+EuroSAT_ep16	EuroSAT RGB	S0_A0	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep16	EuroSAT RGB	SX_AX	joint_text	71	75	94.66666666666666
+EuroSAT_ep16	EuroSAT RGB	SX_AX	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep16	EuroSAT RGB	SP_AP	joint_text	73	75	97.33333333333333
+EuroSAT_ep16	EuroSAT RGB	SP_AP	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep16	EuroSAT RGB	SN_AN	joint_text	73	75	97.33333333333333
+EuroSAT_ep16	EuroSAT RGB	SN_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep16	EuroSAT RGB	SX_A0	joint_text	72	75	96.0
+EuroSAT_ep16	EuroSAT RGB	SX_A0	joint_ridge	72	75	96.0
+EuroSAT_ep16	EuroSAT RGB	S0_AX	joint_text	69	75	92.0
+EuroSAT_ep16	EuroSAT RGB	S0_AX	joint_ridge	69	75	92.0
+EuroSAT_ep16	EuroSAT RGB	SP_A0	joint_text	71	75	94.66666666666666
+EuroSAT_ep16	EuroSAT RGB	SP_A0	joint_ridge	71	75	94.66666666666666
+EuroSAT_ep16	EuroSAT RGB	S0_AP	joint_text	72	75	96.0
+EuroSAT_ep16	EuroSAT RGB	S0_AP	joint_ridge	72	75	96.0
+EuroSAT_ep16	EuroSAT RGB	SN_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep16	EuroSAT RGB	SN_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep16	EuroSAT RGB	S0_AN	joint_text	71	75	94.66666666666666
+EuroSAT_ep16	EuroSAT RGB	S0_AN	joint_ridge	71	75	94.66666666666666
+ISIC_ep16	ISIC 2018 Task 3	S0_A0	joint_text	22	75	29.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	S0_A0	joint_ridge	22	75	29.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	SX_AX	joint_text	18	75	24.0
+ISIC_ep16	ISIC 2018 Task 3	SX_AX	joint_ridge	17	75	22.666666666666664
+ISIC_ep16	ISIC 2018 Task 3	SP_AP	joint_text	19	75	25.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	SP_AP	joint_ridge	18	75	24.0
+ISIC_ep16	ISIC 2018 Task 3	SN_AN	joint_text	18	75	24.0
+ISIC_ep16	ISIC 2018 Task 3	SN_AN	joint_ridge	18	75	24.0
+ISIC_ep16	ISIC 2018 Task 3	SX_A0	joint_text	22	75	29.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	SX_A0	joint_ridge	22	75	29.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	S0_AX	joint_text	19	75	25.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	S0_AX	joint_ridge	18	75	24.0
+ISIC_ep16	ISIC 2018 Task 3	SP_A0	joint_text	22	75	29.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	SP_A0	joint_ridge	23	75	30.666666666666664
+ISIC_ep16	ISIC 2018 Task 3	S0_AP	joint_text	25	75	33.33333333333333
+ISIC_ep16	ISIC 2018 Task 3	S0_AP	joint_ridge	23	75	30.666666666666664
+ISIC_ep16	ISIC 2018 Task 3	SN_A0	joint_text	17	75	22.666666666666664
+ISIC_ep16	ISIC 2018 Task 3	SN_A0	joint_ridge	19	75	25.333333333333332
+ISIC_ep16	ISIC 2018 Task 3	S0_AN	joint_text	21	75	28.0
+ISIC_ep16	ISIC 2018 Task 3	S0_AN	joint_ridge	18	75	24.0
+ChestX_ep16	ChestX	S0_A0	joint_text	18	75	24.0
+ChestX_ep16	ChestX	S0_A0	joint_ridge	18	75	24.0
+ChestX_ep16	ChestX	SX_AX	joint_text	24	75	32.0
+ChestX_ep16	ChestX	SX_AX	joint_ridge	23	75	30.666666666666664
+ChestX_ep16	ChestX	SP_AP	joint_text	23	75	30.666666666666664
+ChestX_ep16	ChestX	SP_AP	joint_ridge	22	75	29.333333333333332
+ChestX_ep16	ChestX	SN_AN	joint_text	22	75	29.333333333333332
+ChestX_ep16	ChestX	SN_AN	joint_ridge	22	75	29.333333333333332
+ChestX_ep16	ChestX	SX_A0	joint_text	21	75	28.0
+ChestX_ep16	ChestX	SX_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep16	ChestX	S0_AX	joint_text	20	75	26.666666666666664
+ChestX_ep16	ChestX	S0_AX	joint_ridge	21	75	28.0
+ChestX_ep16	ChestX	SP_A0	joint_text	15	75	20.0
+ChestX_ep16	ChestX	SP_A0	joint_ridge	16	75	21.333333333333332
+ChestX_ep16	ChestX	S0_AP	joint_text	21	75	28.0
+ChestX_ep16	ChestX	S0_AP	joint_ridge	21	75	28.0
+ChestX_ep16	ChestX	SN_A0	joint_text	16	75	21.333333333333332
+ChestX_ep16	ChestX	SN_A0	joint_ridge	17	75	22.666666666666664
+ChestX_ep16	ChestX	S0_AN	joint_text	22	75	29.333333333333332
+ChestX_ep16	ChestX	S0_AN	joint_ridge	23	75	30.666666666666664
+CropDiseases_ep17	CropDiseases	S0_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	S0_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SX_AX	joint_text	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SX_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SP_AP	joint_text	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SP_AP	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SN_AN	joint_text	72	75	96.0
+CropDiseases_ep17	CropDiseases	SN_AN	joint_ridge	72	75	96.0
+CropDiseases_ep17	CropDiseases	SX_A0	joint_text	75	75	100.0
+CropDiseases_ep17	CropDiseases	SX_A0	joint_ridge	75	75	100.0
+CropDiseases_ep17	CropDiseases	S0_AX	joint_text	72	75	96.0
+CropDiseases_ep17	CropDiseases	S0_AX	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SP_A0	joint_text	75	75	100.0
+CropDiseases_ep17	CropDiseases	SP_A0	joint_ridge	75	75	100.0
+CropDiseases_ep17	CropDiseases	S0_AP	joint_text	72	75	96.0
+CropDiseases_ep17	CropDiseases	S0_AP	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SN_A0	joint_text	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	SN_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep17	CropDiseases	S0_AN	joint_text	72	75	96.0
+CropDiseases_ep17	CropDiseases	S0_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep17	EuroSAT RGB	S0_A0	joint_text	67	75	89.33333333333333
+EuroSAT_ep17	EuroSAT RGB	S0_A0	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep17	EuroSAT RGB	SX_AX	joint_text	65	75	86.66666666666666
+EuroSAT_ep17	EuroSAT RGB	SX_AX	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep17	EuroSAT RGB	SP_AP	joint_text	67	75	89.33333333333333
+EuroSAT_ep17	EuroSAT RGB	SP_AP	joint_ridge	67	75	89.33333333333333
+EuroSAT_ep17	EuroSAT RGB	SN_AN	joint_text	63	75	84.0
+EuroSAT_ep17	EuroSAT RGB	SN_AN	joint_ridge	63	75	84.0
+EuroSAT_ep17	EuroSAT RGB	SX_A0	joint_text	66	75	88.0
+EuroSAT_ep17	EuroSAT RGB	SX_A0	joint_ridge	66	75	88.0
+EuroSAT_ep17	EuroSAT RGB	S0_AX	joint_text	66	75	88.0
+EuroSAT_ep17	EuroSAT RGB	S0_AX	joint_ridge	64	75	85.33333333333333
+EuroSAT_ep17	EuroSAT RGB	SP_A0	joint_text	65	75	86.66666666666666
+EuroSAT_ep17	EuroSAT RGB	SP_A0	joint_ridge	66	75	88.0
+EuroSAT_ep17	EuroSAT RGB	S0_AP	joint_text	64	75	85.33333333333333
+EuroSAT_ep17	EuroSAT RGB	S0_AP	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep17	EuroSAT RGB	SN_A0	joint_text	66	75	88.0
+EuroSAT_ep17	EuroSAT RGB	SN_A0	joint_ridge	66	75	88.0
+EuroSAT_ep17	EuroSAT RGB	S0_AN	joint_text	61	75	81.33333333333333
+EuroSAT_ep17	EuroSAT RGB	S0_AN	joint_ridge	62	75	82.66666666666666
+ISIC_ep17	ISIC 2018 Task 3	S0_A0	joint_text	32	75	42.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	S0_A0	joint_ridge	33	75	44.0
+ISIC_ep17	ISIC 2018 Task 3	SX_AX	joint_text	41	75	54.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	SX_AX	joint_ridge	42	75	56.0
+ISIC_ep17	ISIC 2018 Task 3	SP_AP	joint_text	43	75	57.33333333333333
+ISIC_ep17	ISIC 2018 Task 3	SP_AP	joint_ridge	43	75	57.33333333333333
+ISIC_ep17	ISIC 2018 Task 3	SN_AN	joint_text	26	75	34.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	SN_AN	joint_ridge	26	75	34.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	SX_A0	joint_text	31	75	41.33333333333333
+ISIC_ep17	ISIC 2018 Task 3	SX_A0	joint_ridge	33	75	44.0
+ISIC_ep17	ISIC 2018 Task 3	S0_AX	joint_text	37	75	49.33333333333333
+ISIC_ep17	ISIC 2018 Task 3	S0_AX	joint_ridge	41	75	54.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	SP_A0	joint_text	34	75	45.33333333333333
+ISIC_ep17	ISIC 2018 Task 3	SP_A0	joint_ridge	32	75	42.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	S0_AP	joint_text	43	75	57.33333333333333
+ISIC_ep17	ISIC 2018 Task 3	S0_AP	joint_ridge	44	75	58.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	SN_A0	joint_text	29	75	38.666666666666664
+ISIC_ep17	ISIC 2018 Task 3	SN_A0	joint_ridge	33	75	44.0
+ISIC_ep17	ISIC 2018 Task 3	S0_AN	joint_text	34	75	45.33333333333333
+ISIC_ep17	ISIC 2018 Task 3	S0_AN	joint_ridge	34	75	45.33333333333333
+ChestX_ep17	ChestX	S0_A0	joint_text	13	75	17.333333333333332
+ChestX_ep17	ChestX	S0_A0	joint_ridge	13	75	17.333333333333332
+ChestX_ep17	ChestX	SX_AX	joint_text	10	75	13.333333333333332
+ChestX_ep17	ChestX	SX_AX	joint_ridge	11	75	14.666666666666666
+ChestX_ep17	ChestX	SP_AP	joint_text	11	75	14.666666666666666
+ChestX_ep17	ChestX	SP_AP	joint_ridge	13	75	17.333333333333332
+ChestX_ep17	ChestX	SN_AN	joint_text	14	75	18.666666666666664
+ChestX_ep17	ChestX	SN_AN	joint_ridge	13	75	17.333333333333332
+ChestX_ep17	ChestX	SX_A0	joint_text	15	75	20.0
+ChestX_ep17	ChestX	SX_A0	joint_ridge	15	75	20.0
+ChestX_ep17	ChestX	S0_AX	joint_text	14	75	18.666666666666664
+ChestX_ep17	ChestX	S0_AX	joint_ridge	12	75	16.0
+ChestX_ep17	ChestX	SP_A0	joint_text	18	75	24.0
+ChestX_ep17	ChestX	SP_A0	joint_ridge	18	75	24.0
+ChestX_ep17	ChestX	S0_AP	joint_text	14	75	18.666666666666664
+ChestX_ep17	ChestX	S0_AP	joint_ridge	14	75	18.666666666666664
+ChestX_ep17	ChestX	SN_A0	joint_text	13	75	17.333333333333332
+ChestX_ep17	ChestX	SN_A0	joint_ridge	12	75	16.0
+ChestX_ep17	ChestX	S0_AN	joint_text	17	75	22.666666666666664
+ChestX_ep17	ChestX	S0_AN	joint_ridge	20	75	26.666666666666664
+CropDiseases_ep18	CropDiseases	S0_A0	joint_text	64	75	85.33333333333333
+CropDiseases_ep18	CropDiseases	S0_A0	joint_ridge	64	75	85.33333333333333
+CropDiseases_ep18	CropDiseases	SX_AX	joint_text	70	75	93.33333333333333
+CropDiseases_ep18	CropDiseases	SX_AX	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep18	CropDiseases	SP_AP	joint_text	71	75	94.66666666666666
+CropDiseases_ep18	CropDiseases	SP_AP	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep18	CropDiseases	SN_AN	joint_text	68	75	90.66666666666666
+CropDiseases_ep18	CropDiseases	SN_AN	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep18	CropDiseases	SX_A0	joint_text	64	75	85.33333333333333
+CropDiseases_ep18	CropDiseases	SX_A0	joint_ridge	64	75	85.33333333333333
+CropDiseases_ep18	CropDiseases	S0_AX	joint_text	68	75	90.66666666666666
+CropDiseases_ep18	CropDiseases	S0_AX	joint_ridge	68	75	90.66666666666666
+CropDiseases_ep18	CropDiseases	SP_A0	joint_text	64	75	85.33333333333333
+CropDiseases_ep18	CropDiseases	SP_A0	joint_ridge	64	75	85.33333333333333
+CropDiseases_ep18	CropDiseases	S0_AP	joint_text	69	75	92.0
+CropDiseases_ep18	CropDiseases	S0_AP	joint_ridge	70	75	93.33333333333333
+CropDiseases_ep18	CropDiseases	SN_A0	joint_text	62	75	82.66666666666666
+CropDiseases_ep18	CropDiseases	SN_A0	joint_ridge	63	75	84.0
+CropDiseases_ep18	CropDiseases	S0_AN	joint_text	69	75	92.0
+CropDiseases_ep18	CropDiseases	S0_AN	joint_ridge	69	75	92.0
+EuroSAT_ep18	EuroSAT RGB	S0_A0	joint_text	63	75	84.0
+EuroSAT_ep18	EuroSAT RGB	S0_A0	joint_ridge	63	75	84.0
+EuroSAT_ep18	EuroSAT RGB	SX_AX	joint_text	61	75	81.33333333333333
+EuroSAT_ep18	EuroSAT RGB	SX_AX	joint_ridge	61	75	81.33333333333333
+EuroSAT_ep18	EuroSAT RGB	SP_AP	joint_text	63	75	84.0
+EuroSAT_ep18	EuroSAT RGB	SP_AP	joint_ridge	63	75	84.0
+EuroSAT_ep18	EuroSAT RGB	SN_AN	joint_text	59	75	78.66666666666666
+EuroSAT_ep18	EuroSAT RGB	SN_AN	joint_ridge	59	75	78.66666666666666
+EuroSAT_ep18	EuroSAT RGB	SX_A0	joint_text	59	75	78.66666666666666
+EuroSAT_ep18	EuroSAT RGB	SX_A0	joint_ridge	62	75	82.66666666666666
+EuroSAT_ep18	EuroSAT RGB	S0_AX	joint_text	58	75	77.33333333333333
+EuroSAT_ep18	EuroSAT RGB	S0_AX	joint_ridge	59	75	78.66666666666666
+EuroSAT_ep18	EuroSAT RGB	SP_A0	joint_text	63	75	84.0
+EuroSAT_ep18	EuroSAT RGB	SP_A0	joint_ridge	64	75	85.33333333333333
+EuroSAT_ep18	EuroSAT RGB	S0_AP	joint_text	67	75	89.33333333333333
+EuroSAT_ep18	EuroSAT RGB	S0_AP	joint_ridge	65	75	86.66666666666666
+EuroSAT_ep18	EuroSAT RGB	SN_A0	joint_text	58	75	77.33333333333333
+EuroSAT_ep18	EuroSAT RGB	SN_A0	joint_ridge	62	75	82.66666666666666
+EuroSAT_ep18	EuroSAT RGB	S0_AN	joint_text	58	75	77.33333333333333
+EuroSAT_ep18	EuroSAT RGB	S0_AN	joint_ridge	58	75	77.33333333333333
+ISIC_ep18	ISIC 2018 Task 3	S0_A0	joint_text	32	75	42.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	S0_A0	joint_ridge	32	75	42.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	SX_AX	joint_text	35	75	46.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	SX_AX	joint_ridge	36	75	48.0
+ISIC_ep18	ISIC 2018 Task 3	SP_AP	joint_text	41	75	54.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	SP_AP	joint_ridge	42	75	56.0
+ISIC_ep18	ISIC 2018 Task 3	SN_AN	joint_text	29	75	38.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	SN_AN	joint_ridge	29	75	38.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	SX_A0	joint_text	29	75	38.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	SX_A0	joint_ridge	28	75	37.33333333333333
+ISIC_ep18	ISIC 2018 Task 3	S0_AX	joint_text	37	75	49.33333333333333
+ISIC_ep18	ISIC 2018 Task 3	S0_AX	joint_ridge	39	75	52.0
+ISIC_ep18	ISIC 2018 Task 3	SP_A0	joint_text	32	75	42.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	SP_A0	joint_ridge	30	75	40.0
+ISIC_ep18	ISIC 2018 Task 3	S0_AP	joint_text	31	75	41.33333333333333
+ISIC_ep18	ISIC 2018 Task 3	S0_AP	joint_ridge	37	75	49.33333333333333
+ISIC_ep18	ISIC 2018 Task 3	SN_A0	joint_text	31	75	41.33333333333333
+ISIC_ep18	ISIC 2018 Task 3	SN_A0	joint_ridge	32	75	42.666666666666664
+ISIC_ep18	ISIC 2018 Task 3	S0_AN	joint_text	30	75	40.0
+ISIC_ep18	ISIC 2018 Task 3	S0_AN	joint_ridge	31	75	41.33333333333333
+ChestX_ep18	ChestX	S0_A0	joint_text	26	75	34.666666666666664
+ChestX_ep18	ChestX	S0_A0	joint_ridge	25	75	33.33333333333333
+ChestX_ep18	ChestX	SX_AX	joint_text	22	75	29.333333333333332
+ChestX_ep18	ChestX	SX_AX	joint_ridge	22	75	29.333333333333332
+ChestX_ep18	ChestX	SP_AP	joint_text	22	75	29.333333333333332
+ChestX_ep18	ChestX	SP_AP	joint_ridge	22	75	29.333333333333332
+ChestX_ep18	ChestX	SN_AN	joint_text	19	75	25.333333333333332
+ChestX_ep18	ChestX	SN_AN	joint_ridge	19	75	25.333333333333332
+ChestX_ep18	ChestX	SX_A0	joint_text	22	75	29.333333333333332
+ChestX_ep18	ChestX	SX_A0	joint_ridge	24	75	32.0
+ChestX_ep18	ChestX	S0_AX	joint_text	18	75	24.0
+ChestX_ep18	ChestX	S0_AX	joint_ridge	19	75	25.333333333333332
+ChestX_ep18	ChestX	SP_A0	joint_text	25	75	33.33333333333333
+ChestX_ep18	ChestX	SP_A0	joint_ridge	22	75	29.333333333333332
+ChestX_ep18	ChestX	S0_AP	joint_text	24	75	32.0
+ChestX_ep18	ChestX	S0_AP	joint_ridge	23	75	30.666666666666664
+ChestX_ep18	ChestX	SN_A0	joint_text	21	75	28.0
+ChestX_ep18	ChestX	SN_A0	joint_ridge	18	75	24.0
+ChestX_ep18	ChestX	S0_AN	joint_text	20	75	26.666666666666664
+ChestX_ep18	ChestX	S0_AN	joint_ridge	23	75	30.666666666666664
+CropDiseases_ep19	CropDiseases	S0_A0	joint_text	75	75	100.0
+CropDiseases_ep19	CropDiseases	S0_A0	joint_ridge	75	75	100.0
+CropDiseases_ep19	CropDiseases	SX_AX	joint_text	75	75	100.0
+CropDiseases_ep19	CropDiseases	SX_AX	joint_ridge	75	75	100.0
+CropDiseases_ep19	CropDiseases	SP_AP	joint_text	73	75	97.33333333333333
+CropDiseases_ep19	CropDiseases	SP_AP	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep19	CropDiseases	SN_AN	joint_text	75	75	100.0
+CropDiseases_ep19	CropDiseases	SN_AN	joint_ridge	75	75	100.0
+CropDiseases_ep19	CropDiseases	SX_A0	joint_text	72	75	96.0
+CropDiseases_ep19	CropDiseases	SX_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep19	CropDiseases	S0_AX	joint_text	72	75	96.0
+CropDiseases_ep19	CropDiseases	S0_AX	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep19	CropDiseases	SP_A0	joint_text	72	75	96.0
+CropDiseases_ep19	CropDiseases	SP_A0	joint_ridge	74	75	98.66666666666666
+CropDiseases_ep19	CropDiseases	S0_AP	joint_text	69	75	92.0
+CropDiseases_ep19	CropDiseases	S0_AP	joint_ridge	71	75	94.66666666666666
+CropDiseases_ep19	CropDiseases	SN_A0	joint_text	72	75	96.0
+CropDiseases_ep19	CropDiseases	SN_A0	joint_ridge	73	75	97.33333333333333
+CropDiseases_ep19	CropDiseases	S0_AN	joint_text	72	75	96.0
+CropDiseases_ep19	CropDiseases	S0_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep19	EuroSAT RGB	S0_A0	joint_text	73	75	97.33333333333333
+EuroSAT_ep19	EuroSAT RGB	S0_A0	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep19	EuroSAT RGB	SX_AX	joint_text	72	75	96.0
+EuroSAT_ep19	EuroSAT RGB	SX_AX	joint_ridge	72	75	96.0
+EuroSAT_ep19	EuroSAT RGB	SP_AP	joint_text	72	75	96.0
+EuroSAT_ep19	EuroSAT RGB	SP_AP	joint_ridge	72	75	96.0
+EuroSAT_ep19	EuroSAT RGB	SN_AN	joint_text	73	75	97.33333333333333
+EuroSAT_ep19	EuroSAT RGB	SN_AN	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep19	EuroSAT RGB	SX_A0	joint_text	67	75	89.33333333333333
+EuroSAT_ep19	EuroSAT RGB	SX_A0	joint_ridge	70	75	93.33333333333333
+EuroSAT_ep19	EuroSAT RGB	S0_AX	joint_text	73	75	97.33333333333333
+EuroSAT_ep19	EuroSAT RGB	S0_AX	joint_ridge	73	75	97.33333333333333
+EuroSAT_ep19	EuroSAT RGB	SP_A0	joint_text	63	75	84.0
+EuroSAT_ep19	EuroSAT RGB	SP_A0	joint_ridge	66	75	88.0
+EuroSAT_ep19	EuroSAT RGB	S0_AP	joint_text	74	75	98.66666666666666
+EuroSAT_ep19	EuroSAT RGB	S0_AP	joint_ridge	74	75	98.66666666666666
+EuroSAT_ep19	EuroSAT RGB	SN_A0	joint_text	68	75	90.66666666666666
+EuroSAT_ep19	EuroSAT RGB	SN_A0	joint_ridge	68	75	90.66666666666666
+EuroSAT_ep19	EuroSAT RGB	S0_AN	joint_text	69	75	92.0
+EuroSAT_ep19	EuroSAT RGB	S0_AN	joint_ridge	71	75	94.66666666666666
+ISIC_ep19	ISIC 2018 Task 3	S0_A0	joint_text	37	75	49.33333333333333
+ISIC_ep19	ISIC 2018 Task 3	S0_A0	joint_ridge	34	75	45.33333333333333
+ISIC_ep19	ISIC 2018 Task 3	SX_AX	joint_text	38	75	50.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	SX_AX	joint_ridge	37	75	49.33333333333333
+ISIC_ep19	ISIC 2018 Task 3	SP_AP	joint_text	37	75	49.33333333333333
+ISIC_ep19	ISIC 2018 Task 3	SP_AP	joint_ridge	35	75	46.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	SN_AN	joint_text	37	75	49.33333333333333
+ISIC_ep19	ISIC 2018 Task 3	SN_AN	joint_ridge	36	75	48.0
+ISIC_ep19	ISIC 2018 Task 3	SX_A0	joint_text	33	75	44.0
+ISIC_ep19	ISIC 2018 Task 3	SX_A0	joint_ridge	38	75	50.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	S0_AX	joint_text	35	75	46.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	S0_AX	joint_ridge	38	75	50.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	SP_A0	joint_text	36	75	48.0
+ISIC_ep19	ISIC 2018 Task 3	SP_A0	joint_ridge	37	75	49.33333333333333
+ISIC_ep19	ISIC 2018 Task 3	S0_AP	joint_text	36	75	48.0
+ISIC_ep19	ISIC 2018 Task 3	S0_AP	joint_ridge	35	75	46.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	SN_A0	joint_text	35	75	46.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	SN_A0	joint_ridge	35	75	46.666666666666664
+ISIC_ep19	ISIC 2018 Task 3	S0_AN	joint_text	33	75	44.0
+ISIC_ep19	ISIC 2018 Task 3	S0_AN	joint_ridge	36	75	48.0
+ChestX_ep19	ChestX	S0_A0	joint_text	21	75	28.0
+ChestX_ep19	ChestX	S0_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep19	ChestX	SX_AX	joint_text	22	75	29.333333333333332
+ChestX_ep19	ChestX	SX_AX	joint_ridge	23	75	30.666666666666664
+ChestX_ep19	ChestX	SP_AP	joint_text	21	75	28.0
+ChestX_ep19	ChestX	SP_AP	joint_ridge	19	75	25.333333333333332
+ChestX_ep19	ChestX	SN_AN	joint_text	13	75	17.333333333333332
+ChestX_ep19	ChestX	SN_AN	joint_ridge	13	75	17.333333333333332
+ChestX_ep19	ChestX	SX_A0	joint_text	25	75	33.33333333333333
+ChestX_ep19	ChestX	SX_A0	joint_ridge	26	75	34.666666666666664
+ChestX_ep19	ChestX	S0_AX	joint_text	21	75	28.0
+ChestX_ep19	ChestX	S0_AX	joint_ridge	20	75	26.666666666666664
+ChestX_ep19	ChestX	SP_A0	joint_text	23	75	30.666666666666664
+ChestX_ep19	ChestX	SP_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep19	ChestX	S0_AP	joint_text	20	75	26.666666666666664
+ChestX_ep19	ChestX	S0_AP	joint_ridge	17	75	22.666666666666664
+ChestX_ep19	ChestX	SN_A0	joint_text	18	75	24.0
+ChestX_ep19	ChestX	SN_A0	joint_ridge	20	75	26.666666666666664
+ChestX_ep19	ChestX	S0_AN	joint_text	13	75	17.333333333333332
+ChestX_ep19	ChestX	S0_AN	joint_ridge	16	75	21.333333333333332

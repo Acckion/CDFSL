@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-23",
+  "study": "Separate correlated-fold mean dispersion from reference-inventory mean variation",
+  "parent_result": "experiments/results/teacher_reference_replacement_20261023.json",
+  "moment_result": "experiments/results/teacher_reference_moments_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "Wrong comparisons can be unanimous across five overlapping reference heads, and the inherited full replacement changes the class-contrast block controlling seven corrected mean-teacher comparisons.",
+    "competing_mechanisms": "Fold spread and full-mean sampling variance have different scales even for linear class means. However a corrected scale may still fail to describe realized independent-reference shifts,or may describe their size without separating helpful from harmful comparisons.",
+    "targeted_diagnostic": "Using the same two reference inventories,measure all75class slots and150class pairs. Reconstruct exact class-mean jackknife variance from original5labels/class;compare predicted squared reference shifts against the one fixed replacement. Freeze support-only noise scores before joining old comparison outcomes. No gate,fit,teacher output or student is changed.",
+    "falsifiers": "If mean identities fail,numerical implementation is invalid. If corrected traces still fail to describe the fixed replacement,do not claim sampling calibration. If pair scores do not distinguish harmful/helpful events or the same pair has both kinds,do not claim a useful correctness gate. A constant scaling cannot change ranking; no bestscale is selected."
+  },
+  "means": "Actual frozenQwen reference features are unit normalized. For each class,m=mean5,S_trace=sum||x-m||^2/4,Var_mean_trace=S_trace/5,LOO_mean_spread_trace=S_trace/16. Verify explicit leaveoneout means and pseudo-values5m-4m_-j=xj. Newreference labels are diagnostic-only;query features and labels do not enter these statistics.",
+  "pairs": "For every unordered pairA/B,delta=mA-mB,noise_trace=(SA_trace+SB_trace)/5. Original-only expected squared change to an iid second5sample mean contrast is2*noise_trace. A matched naivefold scale is2*(SA_trace+SB_trace)/16. Also report a privileged two-inventory estimate noise_old+noise_new. None is claimed a calibrated coverage bound for selected historical reference pools.",
+  "measurements": [
+    "Perclass/perpair realized squared old-new mean shifts,ratio of pooled observed shifts to each predicted trace,oldfold-to-full andreplacement-to-old contrast cosine.",
+    "Originalsupport-only ratio noise_trace/||delta_old||^2 and noise-corrected squared contrast energy ||delta_old||^2-noise_trace,without clipping to choose a model.",
+    "After scoresfreeze,descriptive AUROC for originalharmful14versushelpful24unanimous events;compare negative absoluteoldteacher pairlogodds and the constantunanimityscore. Report repeated class-pair counts and mixed helpful/harmful pairs. No threshold or classifier is fitted.",
+    "Do not treat75classslots,150pairs or38events as independent trials;report domain summaries and no p-values or confirmation claims."
+  ],
+  "budget": {"CPU_wall_seconds": 60, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "new_fits": 0, "new_forwards": 0, "new_reference_families": 0},
+  "literature": "docs/literature/teacher_reference_sampling_scope_20261023.json",
+  "old_outcomes_exposed": true,
+  "new_method_claim": false,
+  "goal_complete": false
+}

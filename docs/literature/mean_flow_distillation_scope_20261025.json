@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Read an accepted2026non-CDFSL distillation paper during the fixed neutral-control run;check the conditions of averaging rather than importing an averaging guarantee.",
+  "paper": {
+    "title": "Mean Flow Distillation: Robust and Stable Distillation for Flow Matching Models",
+    "authors": [
+      "An Zhao",
+      "Shengyuan Zhang",
+      "Zhongjian Sun",
+      "Yixiang Zhou",
+      "Zejian Li",
+      "Ling Yang",
+      "Tianrun Chen",
+      "Lingyun Sun"
+    ],
+    "venue": "ICML2026,PMLR306;official proceedings record verified",
+    "official": "https://proceedings.mlr.press/v306/zhao26bx.html",
+    "primary_PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhao26bx/zhao26bx.pdf",
+    "local_reading_copy": "experiments/runtime/literature_20261025/MFD_ICML2026.pdf",
+    "PDF_sha256": "6c7cd2a367c8584b860a2ecbf487902ea1f6b3314d90f03aa1cc1bd693ab158a",
+    "read_scope": "Full introduction/relatedwork,3.1-3.2,4.1-4.4includingTheorems4.1/4.3,Eqs10-20,Algorithm1;opening5.1andTables1-2;AppendixB.3,closingB.5,B.6,C.1-C.4including PropositionC.1 and derivation53-64;AppendixF. Not all31pages,full empirical tables/figures,code audit or reproduction.",
+    "visual_formula_check": "Rendered PDFpage22andvisuallyconfirmed Eq46minus-sign/covariance issue;not an OCR-only criticism."
+  },
+  "method": "A one-step generator is accompanied by a flow model trained on its samples. Numerical integration from the same state supplies auxiliary/teacher interval-average velocities. A detached residual guides the generator;the auxiliary receives repeated updates. The deployed generator needs no auxiliary.",
+  "theorem_quantifiers": {
+    "actual_condition": "Expected nonnegative divergence E[D(U_P(X_s,s,t),U_Q(X_s,s,t))]=0 over states and a full-support interval distribution,with Lipschitz fields,a common initial law and a sufficiently exact auxiliary flow.",
+    "why_it_is_strong": "The interval distribution includes arbitrarily short intervals. Zero expected nonnegative divergence implies local AVF equality almost everywhere and recovers instantaneous field equality as t approaches s. The theorem is not merely equality of two unconditional average vectors.",
+    "not_the_same_condition": "D(E[U_P],E[U_Q])=0 is generally much weaker than E[D(U_P,U_Q)]=0. Likewise matching the mean classposterior does not match a teacher's reference/class joint law.",
+    "elementary_illustration": "For Z in{-1,+1}with equal probability,f(Z)=Z,g(Z)=0,the means agree but E[(f-g)^2]=1. This is our elementary quantifier illustration,not an empirical paper result or a new theorem."
+  },
+  "critical_limits": [
+    "AppendixC.3 obtains1/K scaling for averaging unbiased,IID error terms with constant isotropic variance. Correlated errors require Var(K^-1 sum xi)=K^-2 sum_ij Cov(xi,xj). A shared biased teacher need not improve through averaging.",
+    "Eq46as printed writes a difference of variances for a difference of noisy estimates;the correct identity includes both variances and covariance. Do not import that line as a quantitative guarantee for our parameter gradients.",
+    "The practical gradient omits the derivative of the integrated teacher/auxiliary residual. B.6explicitly provides no tight error bound. The exact zero-loss characterization is distinct from convergence of this surrogate finite training.",
+    "The response variations of two ridge heads on different support samples have no justified temporal-frequency ordering or IID noise model. Their common prediction errors remain possible. Our493novel contexts where both teachers make the same wrong prediction do not establish irreducible bias,but warn against treating agreement as truth.",
+    "MFD tests generative distribution transport,not5-shot classification or joint CoOp+LoRA. No auxiliary flow model,ODEsolver,low-pass feature filter or learning-rate change follows from this reading."
+  ],
+  "additional_proposition_check": {
+    "paper_claim_read": "AppendixC.4/PropositionC.1 asserts that directly matching the conditional interpolation velocity cannot provide the marginal-flow guarantee and that its optimum collapses to the teacher mean.",
+    "our_analytic_counterexample_under_the_displayed_deterministic_pair_setup": "Let X0~N(0,1),teacher u_Q(x,t)=c,targetQ=N(c,1),studentG(X0)=X0+c. Then Xt=X0+t*c and X1-X0=c=u_Q(Xt,t),so Lcond=0 with P=Q=N(c,1),a nondegenerate law. The constant generatorG=c has residual -X0 and positive loss. Thus the displayed universal constant-collapse conclusion is not supported under its stated deterministic-pair setup.",
+    "separate_zero_loss_logic": "More generally,when the displayed conditional velocity equals the teacher function of(Xt,t)almost surely,taking the conditional expectation given(Xt,t)also matches the marginal velocity. This uses the same integrability/flow regularity conditions,not a result about approximate conditional fitting.",
+    "boundary": "The implemented algorithm resamples interpolation noise and the reported ablation may still fail. This analytic check does not refute those empirical observations or the main AVF zero-loss theorem. It prevents using the appendix's universal-collapse claim as a theorem requiring an auxiliary module for our task.",
+    "numerical_experiment": false,
+    "new_method_claim": false
+  },
+  "transfer_to_current_single_chain": {
+    "useful_question": "Specify the task-relevant quantity and the conditioning information to preserve before averaging or copying a teacher's local variations. Separate removable variation from shared bias and from conditional information needed for classification.",
+    "current_control_is_narrower": "Mean-target control holds the true class set/local class order,query,sourceinput sequence and budget fixed,and only removes reference-target attachment. Its utility must be established by actual finite student classification. Its expected-gradient identity is elementary and does not rely on the MFD theorem.",
+    "what_this_reading_changes": "Do not justify neutral probability averaging by asserting that all mean-only objectives preserve task information or that arbitrary support variation is noise. Retain source accuracy,teacher-error costs,response correspondence and independent comparison as separate tests.",
+    "live_run": "experiments/runs/20261025T023051_693380Z_source_support_mean_control",
+    "new_neural_conditions": 0,
+    "GPU_cap_changed": false,
+    "new_control_classification_outcomes_opened": false
+  },
+  "new_method_claim": false,
+  "goal_complete": false
+}

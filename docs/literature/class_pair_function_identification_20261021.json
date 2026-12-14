@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Interpret the completed candidate-pair execution audit within the existing support-transfer chain; no new loss or probe experiment is registered here.",
+  "papers": [
+    {
+      "title": "2ndMatch: Finetuning Pruned Diffusion Models via Second-Order Jacobian Matching",
+      "venue": "CVPR 2026",
+      "primary_method": "https://arxiv.org/html/2506.05398v2",
+      "official_entry": "https://openaccess.thecvf.com/content/CVPR2026/papers/Zheng_2ndMatch_Finetuning_Pruned_Diffusion_Models_via_Second-Order_Jacobian_Matching_CVPR_2026_paper.pdf",
+      "version_guard": "Read v2, dated 2026-03-28, authors Caleb Zheng and Eli Shlizerman. The 2025 v1 has the old IGSM title and is not a second independent paper.",
+      "reading_scope": "Primary v2 introduction, related work, method section 4 including equations 7-9, and selected ablations in 5.4. Official CVF access returned 403; do not claim to have read the accepted PDF or all supplementary proofs/code.",
+      "mechanism": "Pruned diffusion models can match output samples yet differ in local sensitivity. The method retains prediction/output losses and matches directional energies of J^T J through random-direction JVPs. It uses a local per-timestep proxy, not full multistep Jacobian propagation or Hessian matching.",
+      "transfer_limit": "CLIP classification has no denoising trajectory. Our own algebraic observation: J^T J is invariant to orthogonal output rotations and alone cannot identify signed class ordering. A class-pair rule therefore needs direction and decision relevance, not sensitivity magnitude alone. This observation does not refute the paper's combined objective.",
+      "not_claimed": "No CLIP theorem, new Jacobian method, reproduction, or universal noise-matching equivalence. Nonlinear Taylor arguments need their assumptions."
+    },
+    {
+      "title": "Few-Shot Knowledge Distillation of LLMs With Counterfactual Explanations",
+      "short_name": "CoD",
+      "venue": "NeurIPS 2025 Main Conference",
+      "official_entry": "https://proceedings.nips.cc/paper_files/paper/2025/hash/dbb5b038bb6f396ede1da85307a13890-Abstract-Conference.html",
+      "primary_method": "https://arxiv.org/html/2510.21631v1",
+      "reading_scope": "Primary introduction, section 3, Algorithm 1, theorem assumptions, selected appendix proof passages and experimental teacher setup; not all experiments, proofs or code.",
+      "mechanism": "An LLM proposes minimally edited text and the actual teacher verifies a prediction flip. Original/counterfactual pairs supply boundary information for distillation. The teacher was trained on full task data, unlike our scarce-support ridge teacher.",
+      "theorem_limits": "Theorem 2 assumes small endpoint distance, exact student/teacher endpoint agreement, and crossing points covering BOTH boundaries in a compact region. Generating a few flips does not establish boundary coverage. The statistical argument also requires informative feature geometry, not just proximity to a boundary.",
+      "transfer_limit": "Medical image mixtures or edits have no automatic ground-truth label. A teacher flip is not evidence of a valid clinical class change. Any proposed probes need an explicit validity and generalization check. Generic counterfactual or boundary distillation is already covered by prior work.",
+      "not_claimed": "Not a 2026 paper, not an applicable generalization guarantee for 25 support images, and no external generation API was called."
+    },
+    {
+      "title": "Knowledge Transfer with Jacobian Matching",
+      "venue": "ICML 2018",
+      "primary_entry": "https://proceedings.mlr.press/v80/srinivas18a.html",
+      "primary_pdf": "https://proceedings.mlr.press/v80/srinivas18a/srinivas18a.pdf",
+      "reading_scope": "Primary PDF motivation, input-noise/Jacobian analysis and selected low-data discussion; official abstract revisited. Not all proofs or experiments.",
+      "relevance": "Direct derivative supervision and its relationship to noisy-input distillation are established. Simply adding input perturbations or Jacobian matching is not a new research contribution. Local analysis does not identify which changes are class evidence in our four domains."
+    }
+  ],
+  "search_only_not_method_read": [
+    "Knowledge Distillation with Adversarial Samples Supporting Decision Boundary, AAAI 2019: searched for overlap, not a completed method reading this turn.",
+    "Streamlined Knowledge Distillation, CVPR 2026: abstract and indexed code snippets only; no full-method claim.",
+    "CVPD, BMVC 2026 author project: project/introduction only; no full-method claim."
+  ],
+  "current_identification_guard": "The actual teacher reference uses full five-class scores. The current conditional learner is not supervised on teacher ground-truth probability. Thus a useful full-score fusion is not by itself proof that the conditional targets contain all information required for that decision. Earlier nonwinner permutation and confidence-binding controls retain their exact definitions and uncertainty; they do not remove this distinction.",
+  "research_requirement": "A function-response hypothesis must distinguish missing supervised information, poor extension of supplied information, teacher boundary error, and generic extra-input regularization. It must predict held-out real-image decision utility beyond matched point-only and input/compute controls. No loss, probe generator, confirmation set or GPU run is authorized by this literature record alone.",
+  "new_experiments": 0,
+  "new_method_claim": false
+}

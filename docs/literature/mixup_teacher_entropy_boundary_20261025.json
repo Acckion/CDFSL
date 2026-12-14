@@ -1,0 +1,34 @@
+{
+  "UTC": "2026-10-25T05:27:36.222071+00:00",
+  "paper": "Beyond Dark Knowledge: Mixup-Based Distillation for Reliable Predictions",
+  "primary": "https://arxiv.org/html/2606.12171v1",
+  "version": "v1,2026-06-10",
+  "status": "Preprint;accepted venue not verified",
+  "actual_scope": "Sections1-4.4, equations1-15, experimental setup5.1-5.6 and Table1/opening6.1. Remaining results,appendices and code not audited.",
+  "method_scope": "Frozen teacher queried on interpolated student inputs;CIFAR setting primarily pureKD,ImageNet adds a hardlabel term. Student input distribution changes;neither episodic support resampling nor CDFSL is tested.",
+  "printed_theory_boundary": [
+    "With a fixed teacher and a student-independent mixup input law,the expected teacher entropy is still constant with respect to studentparameters. Changing the input law can change its numerical value without changing this derivative fact.",
+    "Equation11 writes mixed-input teacher entropy as real-input entropy plus a nonlinearKLresidual. This is not a general entropy identity. Equation12measures deviation from linear interpolation of teacherpredictions,not a verified decomposition into semantic signal and confusion.",
+    "Therefore Equation13is not automatically a fraction of entropy attributable to bias. A large nonlinearresponse can also be a legitimate nonlinearclassifier response. None of these metrics is adopted as a teacher reliability gate."
+  ],
+  "own_exact_counterexample_not_dataset_result": {
+    "teacher_outputs_on_both_real_inputs": [
+      0.5,
+      0.5
+    ],
+    "teacher_output_on_their_midpoint": [
+      0.9,
+      0.1
+    ],
+    "lambda": 0.5,
+    "real_entropy": 0.6931471805599453,
+    "mixed_entropy": 0.3250829733914482,
+    "equation12_KL_residual": 0.5108256237659907,
+    "mixed_minus_real_minus_residual": -0.8788898309344878,
+    "scope": "A fixed nonlinear teacher can have these three outputs. This contradicts the displayed general equality,not the reported benchmark accuracies."
+  },
+  "evidence_chain_implication": "Use exact mean-risk and variation identities with explicit conditioning. Neither prediction entropy nor teacher nonlinearity by itself identifies harmful supportnoise. The alreadyregistered cache diagnostic remains unchanged.",
+  "new_GPU_seconds": 0,
+  "new_method_claim": false,
+  "goal_complete": false
+}

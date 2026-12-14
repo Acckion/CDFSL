@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Resolve a supervision/reference information mismatch before adding input probes to the existing support-transfer chain.",
+  "papers": [
+    {
+      "title": "Distilling Balanced Knowledge from a Biased Teacher",
+      "venue": "CVPR 2026",
+      "official_entry": "https://openaccess.thecvf.com/content/CVPR2026/html/Kim_Distilling_Balanced_Knowledge_from_a_Biased_Teacher_CVPR_2026_paper.html",
+      "primary_method": "https://arxiv.org/html/2506.18496v2",
+      "version": "v2,2026-02-27;v1 has the old Biased Teacher,Balanced Student title and is not a separate paper.",
+      "reading_scope": "Focused introduction,section3.1-3.4,equations1-14,section4.1 grouping/setup. CVF fetch403;method reading uses primary arXiv v2,not the accepted PDF. No code or full experiment reproduction.",
+      "mechanism": "KL decomposes into group-mass matching and teacher-mass-weighted within-group matching. In their long-tail setting,head-group weighting and inherited group bias motivate separate rebalancing and within-group weighting.",
+      "transfer_limit": "Our episodes are class balanced and teacher pretraining frequencies unknown. Do not import long-tail bias or group balancing as an explanation. The useful reasoning is to identify the particular information component and its failure before changing its weight. No LTKD loss is implemented."
+    },
+    {
+      "title": "Decoupled Knowledge Distillation",
+      "venue": "CVPR 2022",
+      "primary_pdf": "https://openaccess.thecvf.com/content/CVPR2022/papers/Zhao_Decoupled_Knowledge_Distillation_CVPR_2022_paper.pdf",
+      "reading_scope": "Revisited primary sections3.1-3.2 and equations1-6 in indexed PDF text;not a new2026 paper or a full reproduction.",
+      "relevance": "Target-class mass and conditional non-target distribution are distinct,with classical KL weighting the latter by teacher non-target mass. Ground truth defines the excluded coordinate,not the teacher argmax. Their supervised CIFAR analysis does not establish conditional utility in our few-shot cross-domain setting."
+    }
+  ],
+  "additional_code_reading_only": {
+    "title": "Streamlined Knowledge Distillation",
+    "venue": "CVPR 2026,official abstract previously read",
+    "candidate_repository_code": "https://raw.githubusercontent.com/HyunJunSik/StreamLined/main/Distiller/SKD.py",
+    "scope": "Read the public92line implementation,not the full paper;author linkage/version not independently pinned,so no official-code reproduction claim.",
+    "caution": "The shown code multiplies already reduced scalar losses by masks before averaging. Do not infer per-example selective gradients or implement a confidence gate from abstract descriptions. No SKD method is imported."
+  },
+  "local_scope_difference": "nonwinner_score_evidence keeps the teacher's predicted winner. conditional_transfer_execution excludes the ground-truth coordinate. They differ on teacher-wrong rows. A new cache-only privileged diagnostic will preserve the latter coordinate and per-example teacher correctness/NLL/Brier,then test allocation dependence of the actual4shot-family fixed fusion.",
+  "no_new_method_claim": true
+}

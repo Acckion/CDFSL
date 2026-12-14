@@ -1,0 +1,144 @@
+{
+  "study": "ATHA_token_specificity_independent_utility_diagnostic",
+  "date": "2026-10-18",
+  "datasets": {
+    "CropDiseases": "CropDiseases",
+    "EuroSAT RGB": "EuroSAT",
+    "ISIC 2018 Task 3": "ISIC",
+    "ChestX": "ChestX"
+  },
+  "manifest": "episodes_5shot_seed0.json",
+  "stage_A_episode_ids": [
+    0,
+    1
+  ],
+  "stage_B_episode_ids": [
+    20,
+    21
+  ],
+  "cached_baseline_run": "experiments/runs/20261016T123409_403476Z_frozen_evidence_audit",
+  "reference_directory": "/tmp/cdfsl_atha_reference_20261018",
+  "official_TIR_commit": "188ff2fcb7373fd5882319212bf712a676e90773",
+  "prior_attempts": [
+    "experiments/runs/20261018T051832_956300Z_atha_specificity",
+    "experiments/runs/20261018T052214_850503Z_atha_specificity"
+  ],
+  "implementation_correction": "Two support-only smokes failed before formal fits or query outcomes: first corrected official float32 token promotion; second corrected suffix normalization/classification to run outside autocast, matching imported CustomCLIP. Both runs and GPU time are preserved and charged to the same2700-second budget. No tolerance or experimental threshold was relaxed.",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "way": 5,
+  "original_support_shot": 5,
+  "actual_training_shot": 4,
+  "audit_shot": 1,
+  "query_per_class": 15,
+  "partition": "Original100-row order:25 support then75 query. First support/class [0,5,10,15,20] held for audit; other20 train. Audit and queries never enter adaptation or patch banks.",
+  "baseline": "Imported joint CoOp+LoRA, SDR off, LoRA both encoders; rank16 alpha8 qkv all layers, dropout0.25,100steps, original SGD/AdamW and training-only attention entropy scaling. Retain n_shot option5 only to preserve logit scale4.",
+  "steps": 100,
+  "training_seed": 0,
+  "initialization_seed": "episode_id",
+  "optimizer_seed": "100000000+episode_id",
+  "preprocessing": "Unchanged deterministic imported TransformLoader224: Resize257, CenterCrop224, CLIP normalization; no additional augmentation",
+  "TIR": {
+    "visual_block_indices_zero_based": [
+      8,
+      10
+    ],
+    "selector_text_block_index_zero_based": 10,
+    "topk_ratio": 0.3,
+    "temper_rate": 0.5,
+    "weights_for_sum0_to5": [
+      1,
+      2,
+      1.5,
+      1,
+      0.5,
+      0
+    ],
+    "operation": "Pre-block hook, CLS untouched, final visual ln_post/proj used for patch scoring; current text-block EOT features used for selection. No added parameters and no imported-source changes."
+  },
+  "replication": {
+    "features": "Float32 L2-normalized unprojected raw768D patch vectors at the frozen pre-block10 prefix",
+    "score": "Mean per-image maximum patch cosine over own-class training images minus mean over all other-class training images; owner is the unique ATHA top-k-list class. Exclude own image for fitted-support reporting.",
+    "bank": "Exactly20 training images,196patches each, never held audit/query",
+    "retained_count": "floor(Sum1_count/2)",
+    "ties": "Score then original patch index, deterministic"
+  },
+  "probes": [
+    "full",
+    "no_amplify",
+    "high_half",
+    "low_half",
+    "uniform",
+    "random_mean"
+  ],
+  "random_seeds": [
+    2091,
+    2092,
+    2093,
+    2094,
+    2095,
+    2096,
+    2097,
+    2098,
+    2099,
+    2100,
+    2101,
+    2102,
+    2103,
+    2104,
+    2105,
+    2106,
+    2107,
+    2108,
+    2109,
+    2110
+  ],
+  "controls": "At last insertion only, high/low retain half of Sum1. Random retains the same number in each owner-class/norm-tertile stratum. Uniform and random additive enhancement are rescaled to match high-half total sum-L2 token change. Original Sum0/2/3/4/5 weights and CLS stay identical. Mean of20random raw score vectors is the primary random comparator; all seeds remain visible.",
+  "numerical_precision": "Weight construction and theoretical perturbation mass use float64 CPU; token multiplication follows official float32 promotion under autocast. Record realized rounded mass, require random/uniform relative error<=0.005 where target mass>0; no outcome-dependent rescaling or threshold changes.",
+  "statistics": {
+    "bootstrap_samples": 4000,
+    "seed": 2090,
+    "unit": "Paired episode bootstrap within each domain; equal4domain macro; percentile95 intervals; round summary endpoints to12decimals before zero comparisons; only2tasks/domain/stage, conditional pilot evidence"
+  },
+  "stage_A_gate": {
+    "high_full_macro_min_pp": 1.0,
+    "high_uniform_macro_min_pp": 0.5,
+    "high_random_macro_min_pp": 0.5,
+    "all_three_paired_lower_positive": true,
+    "minimum_positive_domains_vs_full": 2,
+    "worst_domain_min_pp": -1.0,
+    "independent_audit": "Audit NLL(full)-NLL(high_half) macro>0 and matches query improvement; fitted-support loss is not a passing criterion",
+    "coverage": "Mean fraction of query images with retained_count>0 must be>=0.10; otherwise insufficient evidence"
+  },
+  "stage_B_training_conditions": [
+    "joint",
+    "full",
+    "no_amplify",
+    "half_strength"
+  ],
+  "stage_B_gate": "Repeat same StageA inference thresholds on fixed new tasks; training-harm interpretation additionally needs full-vs-no_amplify training NLL reduction lower95>0 but query accuracy difference upper95<0 and mean<=-1pp in>=2domains. Otherwise no harmful-learning claim. Fixed lower strength accounting for all gains does not support a new conditional-reliability method.",
+  "budget": {
+    "GPU_count": 1,
+    "GPU_total_wall_seconds": 2700,
+    "gpu_memory_limit_gib": 5,
+    "minimum_free_memory_gib": 5.5,
+    "cpu_threads": 2,
+    "CPU_prepare_summary_audit_seconds": 600,
+    "smoke_max_seconds": 180,
+    "smoke_steps": 3,
+    "evaluation_batch_size": 10,
+    "max_new_formal_adaptations": 40,
+    "model_data_downloads": 0
+  },
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "limitations": [
+    "A failed gate stops this fixed hypothesis/probe, not every possible token rule",
+    "StageA uses previously inspected development episodes",
+    "4shot training with1shot independent audit, not standard full5shot adaptation",
+    "Image-level split, no patient/lesion generalization claim",
+    "Current joint baseline and deterministic preprocessing differ from paper tables; this is a controlled TIR port, not an official-number reproduction",
+    "Token interventions measure computational weight effects, not physical-region causality or medical semantic validity",
+    "Same-class consistency selection overlaps CDPS and auditing overlaps HOSO; no novelty claim"
+  ]
+}

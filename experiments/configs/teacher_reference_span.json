@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-23",
+  "study": "Locate the observed teacher reference corrections relative to the original support affine span",
+  "replacement_result": "experiments/results/teacher_reference_replacement_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "Threeof4previousrawteacherstudentnativebreaks have wrongfive-reference comparisons reverse under disjointteacher supportatfixedQwenfeatures. Originalfoldconsensus didnotexpose thisreference dependence.",
+    "competing_mechanisms": "The observed repair can arise by re-estimating comparisons entirelywithin originalsupport affine span,or require coefficient components outside thatspan. Do not infer thelatter merelyfrom sample scarcity or a large coefficient norm.",
+    "targeted_diagnostic": "Reconstruct the alreadyfixed replacementheads;project theircoefficients ontooriginalS25 centeredfeature span andkeep thepredictedmean atoriginalS fixed. No newlabels,references,hyperparameters orstudenttraining. Evaluate all15eligible tasks,notonlythethreefavorablecases.",
+    "falsifiers": "If each correction's originalclasspair order remains rightafter removal,outside-span components are notnecessary for thatcomparison. If onlyteacherargmax orunit-logitfusion changes butper-headpairorders remain,theeffects mustnot be described as lostpairorder. If replayorS-preservationfails,stoptechnicalanalysis ratherthan drawing scientificnegativeclaims."
+  },
+  "space": "Let X0 contain original25 unitQwenfeatures. mu0=mean(X0);P is the orthogonalprojector onto rows(X0-mu0),using standardSVD rank tolerance max(shape)*eps*largestSingularValue. No U/E features orlabels defineP.",
+  "affine_reconstruction": "For foldmeanmu_f,scale s_f andridgeweightsW_f,beta_f=4W_f/s_f,b_f=.8-mu_f beta_f. Set c_f=b_f+mu0 beta_f. z_full=(x-mu0)beta_f+c_f,z_inside=(x-mu0)Pbeta_f+c_f,z_outside=z_full-z_inside. Inputs remainactualunitfeatures;no editedimages are generated.",
+  "controls": [
+    "Reconstruct all75old and75replacementhead outputs againstimmutableparent logits before evaluatingprojection.",
+    "Originalteacher heads must be unchanged underprojection onall100images;theiralreadyknown supportspan isapositivecontrol.",
+    "All25originalsupport logits/probabilities ofreplacementheads must be preserved. Report maximumerrors andfloat32 equality ratherthan assume exactfiniteprecision parity.",
+    "Independent QR on anchoredsupportdifferences must match theSVD projection whenaffine rank is24. A lower rank requires anexplicittechnicalreview,not silentlychangingthebasis.",
+    "Freeze full/inside predictions andpairmargincomponent arrays before truthjoin. Alltasksremainpreviouslyexposeddevelopmentdata."
+  ],
+  "primary": "For eachofthe4inheritedextra-nativebreaks,report originalnative A versusoriginalwrongteacher K:five replacementfull/inside/outside rawlogitmargincomponents,fullandinside mean-probability pairlogodds,headvotes,teacherargmax andfixednative-fusionargmax. Thethreepreviousunanimouscorrect comparisons aretheprimarynecessity witnesses;fourthcase retained.",
+  "secondary": "AllE525teacher/fused counts;alloriginalunanimous comparisons byoriginalhelpful/harmful/wrong-to-wrong groups,comparing replacementfull andinside pairorders. No protectivegate orbestprojection selected.",
+  "budget": {"CPU_wall_seconds": 90, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "new_neural_fits": 0, "new_reference_families": 0, "teacher_head_replays": 150},
+  "limits": "Two old/referenceinventories together expose50labels/task. Thisis a privilegedteacher-function diagnostic,not a support-onlymethodgain,posterior-qualityestimate or actualstudentparameter intervention. Elabels are accountingonly.",
+  "literature": "docs/literature/teacher_reference_span_scope_20261023.json",
+  "query_label_tuning": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

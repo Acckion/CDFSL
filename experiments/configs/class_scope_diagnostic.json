@@ -1,0 +1,19 @@
+{
+  "study": "class_pair_scope_and_nonparticipant_constraints",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261018T204701_690933Z_output_coupling",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "primary": "Adapted global F: ten independently fitted A/B ridge contrasts, five supports/class, lambda1, focal-pair support centering and free balanced-pair intercept; sum signed pair margins /5 into five class scores",
+  "mechanism_control": "For each pair use identical focal center and lambda1, add the15 other supports with zero A-minus-B targets; no free new intercept. Tests a precise least-squares neutrality constraint, not an asserted property of native nonlinear CLIP cross entropy.",
+  "controls": ["native joint CoOp+LoRA", "ordinary all25support multiclass ridge lambda1", "ordinary all25support ridge lambda2.5: same per-sample regularization as local10support lambda1", "all25support focal-centered neutral-pair ridge"],
+  "mechanical_identity": "Add the15 nonparticipants using local-pair predictions as their regression targets; optimum must remain local-pair solution. This is an implementation/constraint identity, not a second successful method.",
+  "secondary": "Repeat same fixed readouts on frozen global F; no promotion of frozen/control results after outcomes",
+  "pair_metrics": "Evaluate signed margins on true A/B queries only, averaged over10pairs per episode. These label-conditioned mechanism diagnostics cannot route a query at inference. Primary five-class aggregation uses all10pairs without query labels.",
+  "gates": {"primary_minus_native_and_standard_ridge_min_pp":1.0,"primary_minus_neutral_and_lambda2p5_min_pp":0.5,"paired_lower_positive_for_all":true,"conditional_pair_accuracy_primary_minus_neutral_min_pp":0.5,"conditional_pair_accuracy_paired_lower_positive":true,"minimum_positive_domains_vs_native":2,"worst_domain_vs_native_min_pp":-1.0},
+  "statistics": {"bootstrap_draws":4000,"seed":2090,"unit":"paired episode within each domain; equal-domain macro"},
+  "budget": {"CPU_total_seconds_including_prepare_smoke_full_audit":300,"CPU_threads":2,"GPU_seconds":0,"new_neural_fits":0,"downloads":"none"},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["One-vs-one classification and pair-margin aggregation are established; not a novelty claim", "The exact neutral-target mechanism concerns an auxiliary ridge readout; native joint CLIP CE does not literally assign pair-regression targets0 to other classes", "Previously examined80development tasks, not independent confirmation", "No lambda/layer/kernel/mix search or winning-control promotion", "A failed gate stops this fixed scope candidate; conditional pair improvement alone cannot establish five-way accuracy gain", "No claim that the baseline lacks support conditioning"]
+}

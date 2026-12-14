@@ -1,0 +1,30 @@
+{
+  "study": "Support-only balanced-fold sensitivity of the actual wrong-class supervision",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T042923_283970Z_kd_teacher_confidence",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "banks": ["Qwen", "CLIP"],
+  "transforms": ["RAW4", "NORM4"],
+  "data_role": "Same72development tasks,18/domain,episode2-19. Only the first25support feature rows and their existing labels enter computation; no query predictions, labels or feature values enter metrics. NPZ containers and provenance may also contain query rows. Not independent confirmation.",
+  "four_part_question": {
+    "specific_failure_condition": "A single balanced4shot cross-fit uses arbitrary within-class row positions to decide which other-class examples to omit. In5shot this may change the wrong-class relation assigned to the SAME support image. Such variation could contaminate an interpretation of the target as a stable comparison rule.",
+    "distinguishable_mechanisms": "Partition-dependent teacher estimation variation versus a stable wrong-class pattern whose transfer fails in the student. This is upstream of student optimization. Separate identity allocation from GT confidence by fixing each image's original GT probability and total wrong-class mass when comparing conditional wrong-class distributions.",
+    "targeted_diagnostic": "Reproduce the archived partition exactly, then16fixed uniformly sampled balanced partitions with first-class fold names fixed and independent permutations in the other four classes. Every image is out of its teacher fit; all fits contain4images/class. Compute finite-partition signal/variation decomposition of the full-minus-flat target vector. Keep both RAW4/NORM4 and a frozenCLIP teacher control.",
+    "targeted_modification_if_supported": "A possible later controlled intervention would average conditional wrong-class allocations over balanced partitions while reattaching the ORIGINAL per-image GT probability and wrong-class mass. This removes this source of partition variation without changing confidence. It is NOT launched, selected or claimed novel; averaging may erase useful variation and requires finite-training comparison.",
+    "falsifiers": "If the variation-energy share is precisely below.10 and wrong-class ranking is stable, this partition mechanism is unlikely to be a dominant explanation. A share above.25 establishes substantial sensitivity only, not causal query harm. If a later matched intervention reduces variation but does not improve finite query classification at adequate precision, the proposed bottleneck/remedy is weakened. Wide intervals are inconclusive, not broad rejection."
+  },
+  "teacher": "Original frozen row-unit features, training-fold-only mean and RMS, ridge.8, fixed balanced prior.2. No train-on-held-image targets, new features, teacher tuning, temperature search or new student fits.",
+  "partitions": {"random_repeats": 16, "seed": 84090, "first_partition": "original contiguous rank-aligned folds, excluded from random-partition moments", "sampling": "For each task use SeedSequence([84090,little_endian_first8bytes_SHA256(task_id)]);first class rows0..4 label the folds,independently permute0..4in each other class per repeat;reject duplicate unlabeled partitions including original."},
+  "measurement": {
+    "delta": "For each transform and image,original p0_y is fixed. On the other4coordinates d_r=(1-p0_y)*(p_r_other/sum(p_r_other)-.25),with GTcoordinate0. This is the confidence-matched full-minus-flat teacher target; the mixed.5softCE logit-gradient contrast is-.5*d_r/batchsize,not a parameter-gradient or actualAdamW step.",
+    "decomposition": "On16random partitions: total=mean_i,r||d_r||^2,stable=mean_i||mean_r d_r||^2,variation=mean_i,r||d_r-mean_r d_r||^2,total=stable+variation. Finite16partition quantities,not an unbiased population-variance/semantic-noise estimator. Report absolute energies as well as variation/total.",
+    "primary": "Qwen RAW4 finite-partition variation-energy fraction, episode-averaged and by domain;95%stratified paired-episode bootstrap. No primary query-accuracy test.",
+    "secondary": "NORM4,CLIP;nearest wrong-class pairwise disagreement over distinct repeats,all-repeat unanimity;teacher top1 disagreement;original-to-random-mean squared difference;first8/last8 moment stability. These are descriptive,not selector training or cause attribution."
+  },
+  "statistics": {"bootstrap_samples": 8000, "seed": 84092, "unit": "18episodes independently resampled per domain,equal macro. Resampled partitions/images are NOT treated as independent episodes. Development reuse is not corrected."},
+  "budget": {"GPU_seconds": 0, "new_neural_fits": 0, "encoder_forwards": 0, "raw_image_reads": 0, "downloads": 0, "CPU_threads": 2, "CPU_prepare_seconds": 60, "CPU_analysis_seconds": 240, "CPU_audit_seconds": 360, "CPU_total_seconds": 660, "ridge_fits": 12240},
+  "audit": "Synthetic identical-class-row stability,fold-balanced holdout and permutation-equivariance,confidence preservation,exact energy identity and cross-entropy linearity;all12240folds independently replayed by centered kernel eigensolve rather than feature-space dual solve;all summary metrics and bootstrap replayed. No second neural run.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false
+}

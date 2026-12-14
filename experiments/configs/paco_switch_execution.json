@@ -1,0 +1,117 @@
+{
+  "seed": 0,
+  "source": "PACO-LVIS v1",
+  "coverage_result": "experiments/results/paco_coverage_20261015.json",
+  "coverage_sha256": "a91bbf91fb424de5543418bcfef1066a5ad1d9cf5a3b3505c69b738e94afcb38",
+  "selection_audit_sha256": "581f5196ea18c6219a289574df0a3076edbd3e8b325a7df906fd3b7666d7dc0b",
+  "selected_groups": [
+    "pattern_marking",
+    "transparency"
+  ],
+  "selected_values": [
+    [
+      30,
+      40
+    ],
+    [
+      55,
+      57
+    ]
+  ],
+  "selected_names": [
+    [
+      "plain",
+      "text"
+    ],
+    [
+      "opaque",
+      "transparent"
+    ]
+  ],
+  "objects": "experiments/runs/20261015T133319_953710Z_paco_switch_panel/objects.json",
+  "objects_sha256": "539cbc375f3e6f1ad93f1fa569fac7db28a00047edb784ca70499a6892dc6112",
+  "episodes": "experiments/runs/20261015T133319_953710Z_paco_switch_panel/episodes.json",
+  "episodes_sha256": "d4f01aa4682515b7905c4ad4fc5c835a790cabd021feb0d57e030cbd980394ba",
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "clip_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "preprocessing": "RGB; object bbox floor(left,top),ceil(right,bottom),clipped to image; square bilinear Resize257, CenterCrop224; CLIP normalization; no augmentation",
+  "observer": {
+    "backbone": "official frozen CLIP ViT-B/16 standard attention bypassing adaptation",
+    "head": "Linear512to2, BCEWithLogits, full batch",
+    "optimizer": "Adam",
+    "learning_rate": 0.01,
+    "weight_decay": 0.0001,
+    "steps": 500,
+    "checkpoint": "fixed final step; validation is report-only",
+    "input": "L2-normalized CLS",
+    "shared_between_all_methods": true
+  },
+  "classifier": {
+    "ridge_lambda": 1.0,
+    "intercept": "centered support only",
+    "prototype": "squared Euclidean",
+    "rule_selection": "minimum mean support leave-one-out squared prediction error of group-specific ridge; exact ties averaged",
+    "rule_tie_tolerance": 1e-12,
+    "attribute_vector": "two [1-p,p] blocks, identical for all methods"
+  },
+  "budget": {
+    "cpu_threads": 2,
+    "max_cpu_seconds": 1800,
+    "max_gpu_seconds": 3600,
+    "feature_batch_size": 8,
+    "training_seeds": [
+      0
+    ],
+    "configurations": 1
+  },
+  "decision": {
+    "max_object_crops": 3000,
+    "max_gpu_seconds": 3600,
+    "training_seeds": [
+      0
+    ],
+    "configurations": 1,
+    "paired_test_episodes": 80,
+    "ways": 2,
+    "shots": 5,
+    "support_cell_counts": [
+      3,
+      2,
+      2,
+      3
+    ],
+    "query_cell_counts": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "global_test_support_query_image_disjoint": true,
+    "same_images_for_paired_criteria": true,
+    "ordinary_classifier_primary": "ridge on all shared measured attributes",
+    "other_methods": [
+      "prototype on all shared measured attributes",
+      "support-LOO criterion selection then same ridge"
+    ],
+    "stages": [
+      "oracle attribute diagnostic",
+      "shared frozen-CLIP attribute observer"
+    ],
+    "screen_accuracy_gain_pp_vs_primary": 3,
+    "require_paired_95_interval_above_zero": true,
+    "require_correct_switch_rate_improvement": true
+  },
+  "query_labels": "derived after predictions for reporting only; criterion IDs never passed to classifiers",
+  "split_counts": {
+    "train": 600,
+    "val": 40,
+    "test": 128
+  },
+  "test_support_pool_objects": 36,
+  "test_query_pool_objects": 92,
+  "panel_directory": "experiments/runs/20261015T133319_953710Z_paco_switch_panel",
+  "max_image_bytes": 10485760,
+  "max_total_image_bytes": 536870912,
+  "image_download_seconds_cap": 1200,
+  "source_scope": "known attribute criteria, new original images; no claim of unseen-criterion or four-target-domain transfer"
+}

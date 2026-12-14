@@ -1,0 +1,55 @@
+{
+  "study": "Balanced support-to-teacher-target attachment in actual source LoRA training",
+  "date": "2026-10-25",
+  "parent_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "context_run": "experiments/runs/20261024T232256_581463Z_source_teacher_context_control",
+  "paired_support_run": "experiments/runs/20261024T213638_436029Z_source_matched_support_transfer",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "literature": "docs/literature/source_support_target_binding_scope_20261025.json",
+  "four_part_card": {
+    "specific_failure": "Qwen27supervision improves commonCE+KD on source deployment readouts but not fixed-teacher fidelity or established new-image accuracy. Of174oldteacher-correct studentlosses,165have correct5and28reference diagnostic teachers. Teacher accuracy alone does not identify the missing useful behavior.",
+    "competing_mechanisms": [
+      "Pairing supervision with the student's particular support context helps learn transferable comparison behavior. Richer teachers can improve answer accuracy while changing this conditional teaching signal.",
+      "Support-conditioned differences are mainly incidental or already captured;preserving their attachment changes fidelity without meaningful new-image accuracy.",
+      "Teacher quality,confidence or input/target marginals explain previous differences;the exact matched/crossed control should not reproduce a useful effect if attachment is irrelevant.",
+      "Finite optimization and source/global class fitting remain competing mechanisms;this experiment identifies consequences of a controlled training assignment,not a unique internal gradient cause."
+    ],
+    "targeted_intervention": "For each original512source task retain its five classes,localorder and25queries. Use original supportA and the already frozen disjoint supportB from paired_support_run. Train on BOTHcontexts,1024updates total. Matched: AgetsqA,BgetsqB. Crossed:AgetsqB,BgetsqA. Rich27:both getthe same query-disjoint27reference teacher. Matched/crossed have exactly identical per-query full-target multisets,means,entropy,correctness andsourcepixels/labels;only support-target attachment changes.",
+    "falsifiers_and_boundaries": [
+      "Before training verify original512targets bitexact,all paired query/class identities,disjointsupports,noquery inreference,rich27targetreplay,and matched/crossed probability-vector multiset equality for every sourcequery. Any failure is technical.",
+      "Report completed new-image classification. Lower source loss or larger reference-response coupling alone is not success. Matching is a hypothesis,not a necessary property:both crossed teachers remain valid classifiers for the same class task.",
+      "Primary comparisons are matched-crossed and matched-rich27 uniformfocal accuracy using97.5percent conditional paired-image intervals. A pointgain>=0.2pp with a positive interval versuscrossed prioritizes attachment for further independent study;this is a resource reference,not a broad rejection rule.",
+      "Matched-rich27 and actual correction/retention costs determine whether attachment helps explain this particular richer-teacher failure. A matched-crossed effect alone does not prove the earlierQwen27loss was caused by missing support information.",
+      "If novel support-response correspondence changes without classification improvement,retain the acquisition result but do not propose a method around coupling alone. If matching improves accuracy without improved correspondence,the internal explanation remains uncertain.",
+      "Allthree conditions use1024updates. Old512update students and stronger oldnormalizedCE are descriptive anchors only,not budget-matched superiority controls. No novelmethod,fourtargetgain,independentconfirmation,globalunlearnability or completecausalmediation claim.",
+      "No checkpoint,teacherweight,temperature,reference inventory,source seed or horizon selection. Source test20classes untouched. No automatic extra fit or target adaptation follows."
+    ]
+  },
+  "conditions": ["raw_ce_kd_support_matched", "raw_ce_kd_support_crossed", "raw_ce_kd_support_rich27"],
+  "source_protocol": {
+    "original_tasks": 512,
+    "paired_contexts": 1024,
+    "ways": 5,
+    "support_per_class": 5,
+    "queries_per_class": 5,
+    "pair_orientation_seed": 20261120,
+    "teacher": "Same frozenQwen cached visualfeatures. Each5supporthead ridge1,prior.2,unitfeature/supportmeanRMS;original centeredunit direction archivedFP32 then softmax gain4. Rich27directions from auditedcontext_run,ridge5.4. No new teacher forward.",
+    "student": "Exactly original raw8CE+KD program,1024steps,72visualqkvLoRA tensors. Allotherhyperparameters,seeds,sourcepixels andcanonicaldeployment inherited. CoOp/text/base frozen,SDRoff.",
+    "loss": "1000*(CE(8*center(rawstudentridge),source_y)+KL(softmax(4*FP32teacher_direction)||same student p))",
+    "classification_truth": "Identical sourcequerylabels for the two views. No targetquerylabel fitting."
+  },
+  "evaluation": {
+    "primary": "Same384uniform/similar tasks and4096fixed validationimages;uniformfocal main accuracy on3584queryimages over12contexts. Compare allthree1024stepstudents on identicalAepisodes. Two97.5%conditional descriptive intervals,existing4000pairedimage draws.",
+    "novel_reference_response": "For each192uniformtask freeze oneBsupport inventory drawn from4:32excluding originalAwithseed20261121. Samefocal224queries andclasses. Compute teacher/studentAandBoutputs. Averaged cross-minus-matched KL equals0.5*mean(sum_class((qA-qB)*(logpA-logpB)));also remove query-independent reference means and report responsecosine/amplitude. Diagnostic readouts only,not deployed ensembles or newlabels.",
+    "required": "Allper-taskaccuracies,wins/losses,oldteacher correct/error groups,originalteacher-exclusivecohort andretention. Classifier probabilities and contextcoupling are separate from classification. Record source acquired joint-target loss at fixed endpoints without calling FP64deployment scoring exact FP32/dropout training loss.",
+    "source_validation_exposed": true,
+    "source_test_used": false,
+    "new_target_fits": 0
+  },
+  "budget": {"GPU_count": 1,"GPU_physical_index": 6,"GPU_total_seconds": 4500,"GPU_process_cap_GiB": 2.75,"GPU_allocator_GiB": 2.25,"minimum_free_GiB": 3.125,"host_RSS_GiB": 6,"CPU_threads": 2,"CPU_prepare_seconds": 240,"CPU_analysis_seconds": 360,"CPU_audit_seconds": 180,"source_fits": 3,"source_updates_per_fit": 1024,"source_smoke_steps_per_arm": 2,"new_target_fits": 0,"downloads": 0},
+  "status": "planned_requires_exact_contract_smoke_before_GPU",
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

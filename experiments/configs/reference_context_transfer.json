@@ -1,0 +1,68 @@
+{
+  "study": "Support-reference-conditioned comparisons in actual teacher-supervised visual states",
+  "date": "2026-10-22",
+  "previous_goal_turn": "progress:12actualstatesreplayedexactly;Uvisualexecutionverified,twofixedreadoutsrecoveredonly1of6missingErescues;no new training selected",
+  "parent": "experiments/runs/20261022T105459_413909Z_decision_branch_replay",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "visual_states": [
+    "native",
+    "teacher_reference",
+    "native_rank_teacher_confidence"
+  ],
+  "tasks": "Same four ep04 development tasks;S25/U40/E35 unchanged. No independent confirmation.",
+  "failure": "Actual full-outputKD executes20of22teacher changes onU,but10of23onE;visual/native-text15of22onU. Missingnewimagecorrectionsarenotmostlyrecoveredbythetwoalreadytestedreadouts.",
+  "hypothesis": "Matching one fixed teacher probability mean need not identify how a visual comparison changes when a support reference changes. Missing reference-conditioned structure is a candidate inductive-bias explanation,not a necessary condition for mean classification or an established cause.",
+  "alternatives": [
+    "Actual visual states already preserve reference-dependent comparisons;another conditional loss is then unsupported as the missing prerequisite.",
+    "Apparent fold correspondence is mainly a query-independent class calibration shift;remove split image means for diagnosis only.",
+    "The same-confidence native-rank control accounts for apparent improvement;no teacher-class-knowledge attribution.",
+    "Any classification change fromfiveheadaveraging can be due to the changed readout;this does not prove a training mechanism."
+  ],
+  "fixed_readout": "For each visual state,unit-normalizecapturedFP32featuresinfloat64. ForfoldfomitSrowsiwithi%5=f,leaving4/class. Use only these20rows for mean/RMS andridge0.8 ononehot-.2,uniformprior.2. Originalteacherusesexactlythisprocedure. Multiply rawscoresby4beforeeachsoftmax,thenaveragefiveprobabilities. TeacherQwenV is an exact positive control.",
+  "input_verification": "Match task IDs,assignments,image keys and per-foldteacherarrays;pinall feature/checkpoint/cache provenance. Rebuildteacherfiveheadsandrequireall500scorecoordinates/headfamilytoreproducearchivedz within3e-12 andactualmeanprobabilitieswithin2e-14. Verifyall80ridgefitsindependentlybythinSVD.",
+  "primary_unlabeled_analysis": [
+    "OnU40andE35,computeKLofteacher/studentmeanprobabilitiesandaverageper-referenceKL.",
+    "VerifyexactKLchainrule:averageper-referenceKL=meanKL+teacher-weightedKLbetweenreferenceposteriorsconditionedonclass. Thisisanelementaryidentity,notanewtheorem.",
+    "Comparecorrectreferencepairingwithallfournonzerocyclicheadshifts;theykeepeachimage'sentireteacherprobabilityfamilyandmeanunchanged.",
+    "Measureteacher/studentprobabilityresponsesafterremovingtheper-imagereferencemean,andagainafterremovingtheper-referenceimage-meanonthatdiagnosticsplit. Ecenteringneverchangesafit,predictionorselector."
+  ],
+  "secondary_classification": "Freezeallpredictionsbeforelabelaccounting.Reportstandalonefiveheadmean,expectedindividualheadaccuracy,andfixedhalf-nativeunit-logitfusion.Reportallstatesandteacher,allU/Ecasesandmissed6teacherrescues;nohead/temperature/regularizerselection.",
+  "logical_control": "Permutingteacherheadsleavesthemeanandallmean-basedclassificationsunchangedwhileitcanchangejointKL. Thisdemonstratesconditionalstructureisnotnecessaryforcurrentmeanclassification. ItisnotarealizableneuralfailurewitnessorproofthatmissingstructurecausedEerrors.",
+  "potential_intervention_not_launched": "Ifconditionalstructureisnotacquiredandhasanidentifieddecisionuse,comparematchedvisual-headmeanKD,correct-referenceKDandreference-shuffledKDwithidenticalS/Uimagesandteacherprobabilityfamily. Thisrequiresaseparatefinite-trainingregistration;no generic relational/metaKD novelty claim.",
+  "falsifiers_and_limits": [
+    "Failureoftheexactteachercontrolisa technicalfailure,notnegativeCLIPevidence.",
+    "Strong existing conditional correspondence under matched controls would limit a missing-reference-structure explanation;do not add the loss automatically.",
+    "Improvedconditionalfitwithoutnew-image netcorrectionwouldnotestablishthisasclassificationbottleneck.",
+    "Query-independentfoldbiascannotbecalledanimage-specificcomparisonrule.",
+    "Teacherfamilyvariationneednotbetransferableoruseful;mean-preservingpermutationsalreadyshowconditionallossisnotnecessaryforallmeanpredictions.",
+    "Fourdevelopmenttasks,onedomain-taskeach,cannotestablishpopulationequivalenceorrefutetheteacherroute."
+  ],
+  "budget": {
+    "CPU_seconds": 60,
+    "CPU_audit_seconds": 30,
+    "threads": 2,
+    "host_memory_GiB": 2,
+    "GPU_seconds": 0,
+    "new_neural_training": 0,
+    "new_encoder_forwards": 0,
+    "downloads": 0,
+    "ridge_fits": 80
+  },
+  "literature": "docs/literature/reference_context_transfer_20261022.json",
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false,
+  "technical_continuation": {
+    "failed_run": "experiments/runs/20261022T113351_944309Z_reference_context_transfer",
+    "reason": "Floating-point summation order under mean-preserving head permutation differs by2.22044605e-16,just above prior2e-16check. Replace with16*float64epsilon numerical bound;no scientific threshold or target changes.",
+    "CPU_seconds_already_used": 0.30048398999497294,
+    "GPU_seconds_already_used": 0,
+    "classification_opened": false
+  }
+}

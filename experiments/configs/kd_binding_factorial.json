@@ -1,0 +1,74 @@
+{
+  "study": "Complete confidence-by-nontarget binding factorial with one missing control",
+  "date": "2026-10-20",
+  "binding_run": "experiments/runs/20261020T092700_841708Z_kd_image_binding",
+  "raw_run": "experiments/runs/20261020T044707_323698Z_kd_normalization_intervention",
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "conditions": ["RAW_flat_rowshuffle"],
+  "data_role": "Same72reuseddevelopmenttasks,episode2-19/domain,25support75query. Threefactorialcells andnativeoutcomes alreadyknown. Only missingcell newlytrained;not independentconfirmation or a new unlabeled-target protocol.",
+  "four_part_question": {
+    "specific_failure_condition": "FrozenexternalQwen inferenceevidence helps the jointbaseline,yet the fixedsupportKDstudent hasnot established standalonegain. Whole-rowbinding contrast remainsuncertain and moves GTprobability plusnontargetdistribution together. Therefore its classificationeffect cannot distinguish image-specific labelsoftening from image-specific nonuniformwrongclassrelations.",
+    "competing_mechanisms": "Hconfidence: GTprobability-to-image attachment accounts for the observablebindingeffect atpracticalprecision. Hrelation: nonuniformnontargetallocation changes the effect of binding beyond matchedGTprobability attachment. Hjoint: these components interact during finite training. None implies human-readable attributes or exhaustsoptimization explanations.",
+    "targeted_intervention": "AddONLY RAW_flat_rowshuffle = archivedRAW_flat[archivedrowindex],using exactly the previouswithin-GTclass permutation. Existingcells F=RAW_full,C=RAW_flat,SF=RAW_rowshuffle;newSC=RAW_flat_rowshuffle. F/C haveidenticalper-imageGTprobabilities;SF/SC alsoidentical. Eachoriginal/shuffledpair preservestheper-class targetmultiset. Same100stepnativejointstudent,precision,seeds,optimizers,images andfixed.5/.5scorecombination.",
+    "falsifiers": "A nonzero finite-training interaction (F-SF)-(C-SC) contradicts the claim that GTconfidence-only reassignment fullyaccountsfor thebindingeffect underthis control. Aninteractionequivalenceintervalinside[-.5,.5]pp weakensapracticallysized additionalbindingeffect ofnonuniformtails here;itdoesnotprove semanticrelationsuniversallyuseless. Confidenceeffect andinteraction CIs canremainwide;inconclusiveisnot rejection. No automaticmethodpromotion,broadkeep/killgate,adaptiveweightingorvariantsearch."
+  },
+  "confidence_definition": "q_i[y_i],the probability theteacher assigns to the KNOWN supportGTclass. It controls smoothingstrength;it isnot maxsoftmaxconfidence or a deployed reliabilityestimator.",
+  "four_cell_targets": "F=q,C=flattenWrong(q),SF=q[index],SC=C[index]. Flattening andwithinclassrowpermutation commute. Usearchivedindex verbatim;no newdraw,derangementrestrictionorresampling. All120possible5-rowpermutations includedinoriginaldrawlaw;somefixedpointsremain.",
+  "objective_identity": "Atfixedstudentlogits,the.5softCE factorialcontrast equals-.5/25*sum((F-C-SF+SC)*logp);thetargetdifference haszeroGTcoordinate andzeroeachclasssum. Real-arithmeticKL/CE decomposition distinguishes binaryGT/rest fromconditionalwrongclassallocation. Thisdoesnotdetermine finiteAdamWupdates orclassificationeffects.",
+  "limits": [
+    "Difference-in-differences is a finite-training interaction. Itdoesnotpurelyseparate semanticinformation fromconfidence-by-tailcoupling oroptimizationgeometry.",
+    "Per-imageentropy isnotmatched between full anduniformtailcells. GTprobability andtotalwrongmass arematched,not everytargetstatistic.",
+    "Apositiveinteraction neednot imply improvement over nativeorplainflat,anddoesnotestablish support-identifiable semanticrules.",
+    "A singlefixedpermutation/task,oneadaptationseed andadaptive reuse ofdevelopmenttasks limitclaims. Retainhistoricalintervalsandgates;newstatisticalseeddoesnotrestoreindependence.",
+    "Thisis a necessary mechanismcontrol basedonknownKDdecomposition,not a newDKDvariant or novelmethod."
+  ],
+  "baseline": "ImportedbaselinecontainsCoOp,LoRA,SDR. Activejoint:4sharedCoOptokens,bothencoder12layerqkvLoRA,r16,alpha8/sqrt(r),dropout.25,224px,logitscale4,SDRoff;100steps. Exactexisting0.5FP16hardCE+0.5FP32softCEhelper. CoOpSGD.002/momentum.9/wd.0005;LoRAAdamW.0002/defaultbetas/wd.01. Resetall145adaptivetensors/optimizers eachfit.",
+  "infrastructure": "Reuse previousverifiedlarge-contiguous-FP32attentiontensor CPUoffload,same shape/stride/dtype,no recomputation or microbatching. Requiretwo original100stepNORMreplays bitexact before formaltraining. Importedbaseline and previousdrivers remainunchanged.",
+  "combination": "Sameclasscenter,rowL2norm,andfixed.5/.5native-plus-student scoremean. TwoadaptedCLIPmodels atquery;teacherabsent atquery. No coefficientselection.",
+  "statistics": {
+    "bootstrap_samples": 8000,
+    "seed": 84122,
+    "interval_level": 0.975,
+    "equivalence_interval_level": 0.95,
+    "equivalence_margin_pp": 0.5,
+    "primary": {
+      "student_binding_by_tail_interaction": {"RAW_full": 1, "RAW_rowshuffle": -1, "RAW_flat": -1, "RAW_flat_rowshuffle": 1},
+      "mixture_binding_by_tail_interaction": {"J_plus_RAW_full": 1, "J_plus_RAW_rowshuffle": -1, "J_plus_RAW_flat": -1, "J_plus_RAW_flat_rowshuffle": 1}
+    },
+    "secondary": {
+      "student_confidence_binding": {"RAW_flat": 1, "RAW_flat_rowshuffle": -1},
+      "mixture_confidence_binding": {"J_plus_RAW_flat": 1, "J_plus_RAW_flat_rowshuffle": -1},
+      "student_tail_original": {"RAW_full": 1, "RAW_flat": -1},
+      "student_tail_reassigned": {"RAW_rowshuffle": 1, "RAW_flat_rowshuffle": -1},
+      "mixture_tail_original": {"J_plus_RAW_full": 1, "J_plus_RAW_flat": -1},
+      "mixture_tail_reassigned": {"J_plus_RAW_rowshuffle": 1, "J_plus_RAW_flat_rowshuffle": -1}
+    },
+    "method": "Pairedepisodebootstrap:18episodes/domain,equal4domainmacro. Two97.5%primaryintervals,nominalfamily95;95%equivalenceintervals withfixed.5ppmargin. Secondary/domain/nativecomparisons descriptive95. Newmissing-cellaccuracies unopeneduntilall72fitscomplete. Oldcuratedintervalsremainunchanged;no correctionforadaptive reuse."
+  },
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_count": 1,
+    "GPU_total_seconds_including_smoke": 3900,
+    "GPU_memory_GiB": 3,
+    "minimum_free_GiB": 3.1,
+    "CUDA_allocator": "expandable_segments:True",
+    "CPU_threads": 2,
+    "CPU_prepare_max_seconds": 300,
+    "CPU_preflight_max_seconds": 180,
+    "CPU_summary_max_seconds": 120,
+    "CPU_audit_max_seconds": 300,
+    "CPU_total_seconds": 900,
+    "formal_fits": 72,
+    "smoke_fits": 2,
+    "smoke_steps": 4,
+    "replay_fits": 2,
+    "teacher_encoder_forwards": 0,
+    "new_models_downloaded": 0,
+    "scope": "Incrementalbudget forthenewmissingcell/checks. Priorcompletedcells arecachedhistoricalevidence,not newlyretrainedfreecomputations."
+  },
+  "audit": "BeforeGPUverify6400+imagehashes/PILdecoding,allparenthashes,archivedpermutation,SCflatten/shufflecommutation,per-rowGTmatching,per-classmultisets,factorialtarget/loss/gradientidentitiesandknownscoreparity. Two4stepsmokes/two100stepNORMreplays. Afterwardverify76checkpoints,allloss/permutationtraces,optimizersteps,scalarfusions,factorialcontrasts/bootstrap andbudgets. Not a secondfull72neuralreproduction.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false
+}

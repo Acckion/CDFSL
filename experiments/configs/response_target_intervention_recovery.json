@@ -1,0 +1,113 @@
+{
+  "study": "Pure versus label-mixed evidence-response target at the same coordinate",
+  "date": "2026-10-21",
+  "parent_response_run": "experiments/runs/20261020T235315_646862Z_evidence_response_replication",
+  "reference_run": "experiments/runs/20261021T045611_685058Z_response_reference_intervention",
+  "measurement_run": "experiments/runs/20261021T082613_100007Z_response_operational_readout",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episode_ids": [
+    4,
+    8,
+    12,
+    16
+  ],
+  "selection": "Same fixed16developmenttasks as the earlier coordinate intervention. Required for paired target comparison andresource scope;noindependent confirmation oroutcome-selected subgroup.",
+  "four_part_card": {
+    "specific_failure": "The mixed response candidate fits its support endpoints buthas noestablished native classification gain. Ideal mixed endpoints themselves depart from the pure teacher's operational comparison amplitude. Changing coordinate while preserving mixed endpoints didnot repair query behavior. Thisdoesnot prove the mixed target caused the classification deficit.",
+    "mechanisms": "Htarget:label-dependent mixing alters evidence changes that should transfer,whereas the original label anchor only needs to govern original-image decisions. Hstrength:benefit mayfollowchangedauxiliarygradientmagnitude/classblockweighting. Hextension:evenexact pure support constraints maynot determine new-image behavior. Hutility:pure teacher behavior maynot improve original-image classification or maydamage native decisions.",
+    "targeted_intervention": "Use the same common softmax-of-logit-difference coordinate,original point loss,views,parameters,initializations and100steps. Change mixed target topure teacher log-score response. A mixed-target control matches its auxiliary FP32output-gradient normto the counterfactual pure loss atits own current paired logits. Retain archived unscaled mixed/native/RAW/response comparisons.",
+    "falsifiers": "Failure tolearn pure support responses is a failed manipulation,not failure of the broad idea. Successful support fitwithout querylog-odds improvement weakens target-only sufficiency. Betterquerybehaviorwithout practical classification gain atadequateprecision weakens pure-response sufficiency. A gain onlyover theforced normcontrol butnot native/unscaledmixed doesnot establish useful repair. Wideintervals remaininsufficient evidence. Noautomatic extension ornewloss search."
+  },
+  "conditions": [
+    "pure_common",
+    "mixed_common_normmatched"
+  ],
+  "archived_references": [
+    "native",
+    "RAW_full",
+    "response",
+    "common_reference",
+    "probability_normmatched"
+  ],
+  "teacher_targets": {
+    "point_q": "Originalownimage-excluded4shot teacher probabilities,q0;unchanged fromarchivedRAW.",
+    "mixed": "softmax(log(.5y+.5qv)-log(.5y+.5q0))-.2",
+    "pure": "softmax(teacher_zv-teacher_z0)-.2;equal softmax(log(qv)-log(q0))-.2",
+    "denominators": "Separate meansquaredsupport response energy in eachcoordinate target,floored1e-4. Noqueryfitting.",
+    "contract": "Exactpurefitidentifies allclass-pair log-odds increments up tosoftmaxgauge. Itpreserveshigh/low ordering,butnot pure teacher pair-probability magnitude at adifferent original anchor. No changed-image hardlabels or Bayes-factor truth guarantee."
+  },
+  "training": {
+    "point_loss": ".5nativeFP16hardCE+.5FP32softCE(q0)",
+    "auxiliary_weight": 0.05,
+    "steps": 100,
+    "auxiliary_microbatch": 5,
+    "view_schedule": "Alternatefixedhigh/lowviews,canonical5imageclassblocks;preserve originalpointpermutations andRNG.",
+    "pure_common": "MSE(softmax(zv-z0)-.2,pure)/D_pure",
+    "mixed_common_normmatched": "Detachedkappa*MSE(softmax(zv-z0)-.2,mixed)/D_mixed; kappa=norm(g_pure)/norm(g_mixed) atthiscontrolstate andclassblock.",
+    "norm_scope": "FP32auxiliarylogitinterface,not exactnativeFP16gradient,parametergradient,optimizerstep ortrajectory matching.",
+    "zero_norm_policy": "Bothzero:kappa1. Mixedzero andpurenonzero:technicalfailure,nounregisteredclipping.",
+    "architecture": "PreservedjointCoOp+visual/textLoRA,SDRoff. Importedbaseline unchanged;noadditionalheadorencoder."
+  },
+  "evaluation": {
+    "primary": [
+      "pure_common-minus-native originalqueryaccuracy",
+      "pure_common-minus-mixed_common_normmatched originalqueryaccuracy"
+    ],
+    "secondary": "Pairedsame16archivedcommon_reference,RAW_full,response,normmatched andfixednativeplusstudenttwofunctionreadout. Noequalcostfusionclaim.",
+    "mechanism": "Support/query pure common response and centeredpure log-scoreincrementMSE;eachownsupport energy denominator andzeroreference. Fixedpair low-minus-high LOG-ODDS contrastMSE relative tozero andsupportmean. Samepuretargets forallmodels,noquerytruth neededforthese newmetrics. Originalmixedcoordinates retainedas legacydiagnostics.",
+    "operational_limit": "Pure teacher pair-PROBABILITY amplitude isnot a zero-lossrequirement;donot score its mismatch asfailedmanipulation. Signcontrolsinclude always-positiveandthealreadyfixed.005teacherpair-probabilitygap filter. Noimage-specificinformationclaimfromdirectionagreementalone.",
+    "decision_preservation": "Originalsupport pointfit,originalqueryaccuracy,nativebreaks/rescues,sharednative-andallteacher-original-correct group. Querytruth onlyforevaluation/strata andlegacymixedreferences;nevertraining,routing orselection."
+  },
+  "statistics": {
+    "seed": 84400,
+    "bootstrap_samples": 8000,
+    "episodes_per_dataset": 4,
+    "primary_interval": 0.975,
+    "other_interval": 0.95,
+    "practical_gain_reference_pp": 0.5,
+    "scope": "Pairedwithin-domainepisodebootstrap,equal4domainmacro. Two97.5%primaryintervals;secondary95%descriptive.16developmenttasksmeasuremanipulation andrange,cannotpreciselyadjudicatesmallpopulationeffects. Noindependentconfirmationclaim."
+  },
+  "technical_checks": [
+    "CPUtargets,log-odds contract,classbiasinvariance andanalyticalversusautograd FP32outputnorms.",
+    "Twoarms timesCropDiseasesep04/ChestXep04,two-stepGPUdata/forward/backwardsmoke;state/RNGpreservation andnonzerogradients inalladaptedmodules.",
+    "Twofull100stepzeroauxiliaryreplaysmustmatcharchivedRAW145tensors and100originaloutputrows bitexact.",
+    "Twofull100stepunscaledmixed-commonreplaysmustmatcharchivedcommon_reference bitexact,beforeformalnewtraining.",
+    "IndependentNumPyrecalculation ofallloss/normblocks,steps,metrics,strata,bootstrap andhashes."
+  ],
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_count": 1,
+    "GPU_total_seconds_including_smoke_replay_full": 7092.920594707131,
+    "GPU_memory_GiB": 3,
+    "minimum_free_GiB": 3.1,
+    "host_memory_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_prepare_seconds": 600,
+    "CPU_analysis_seconds": 240,
+    "CPU_audit_seconds": 300,
+    "formal_fits": 32,
+    "smoke_fits": 4,
+    "smoke_steps": 2,
+    "complete_replay_fits": 4,
+    "basis": "Sameviews andtrainingcore asprior32fit study,whichused6363secondsincludingchecks. Fixedtwoarmcomparison,nosweep;allstagescounttoward120minutes."
+  },
+  "literature": "docs/literature/response_target_intervention_20261021.json",
+  "query_label_tuning": false,
+  "query_images_used_for_adaptation": false,
+  "target_unlabeled_adaptation": false,
+  "new_teacher_forwards": 0,
+  "new_method_novelty_claim": false,
+  "runtime_allocator_config": "expandable_segments:True",
+  "recovery": {
+    "parent_run": "experiments/runs/20261021T085325_503627Z_response_target_intervention",
+    "parent_metadata_sha256": "e443edd71f70bffe47ec1db2a095d5967b9c44e0b2c95a74eca95de204b5ecb8",
+    "prior_GPU_seconds": 107.07940529286861,
+    "cumulative_all_attempts_cap_seconds": 7200,
+    "reason": "Default allocator OOM at3GiB cap during zero-weight replay. Retain scientific settings,3GiB cap andfull replay gates. Rerun checks with expandable segments;allpast GPUtime remains charged. Noformal query outcomes opened."
+  }
+}

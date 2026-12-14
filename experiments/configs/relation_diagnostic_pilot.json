@@ -1,0 +1,22 @@
+{
+  "method": "support_conditioned_relation_statistics_diagnostic",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "shots": [1, 5], "episode_ids": [0,1,2,3,4,5,6,7,8,9],
+  "manifest_seed": 0, "queries_per_class": 15, "way": 5,
+  "stages": ["initial", "adapted"], "support_steps": 100,
+  "SDR": false, "source_checkpoint": null, "query_adaptation": false,
+  "feature": "final visual block output patches; final ln_post; no final visual projection",
+  "PCA": "rank 32; support only; pooled support center and projected std; canonical eigenvector signs",
+  "B1": "unit concatenated image mean and unbiased variance",
+  "B2": "unit concatenated B1 and unit off-diagonal covariance",
+  "B3": "unit concatenated B1 and unit upper-triangle centered near-minus-far edge moment",
+  "near": "undirected horizontal/vertical immediate grid neighbors",
+  "far": "same count sampled without replacement, Chebyshev distance >= half grid side",
+  "B4": "independent per-image token permutation after extraction, B1 unchanged",
+  "B5": "fixed random undirected nonself graph, same edge count as near, same far graph",
+  "graph_seed": 1729, "fusion": "equal sum of per-query class-standardized B0 and descriptor scores",
+  "classification": "cosine to normalized per-class average support descriptor",
+  "query_label_tuning": false, "gpu_index": 4, "memory_cap_gib": 6,
+  "timeout_seconds": 3600, "batch_size": 8,
+  "record": "brief actual results on CrossTransformers page; no next-step plan"
+}

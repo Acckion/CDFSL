@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Qualify a competing explanation of the live neutral-mean and label controls; no new experiment or method is introduced.",
+  "prior_art": {
+    "title": "Knowledge Distillation as Semiparametric Inference",
+    "venue": "ICLR 2021; older direct precedent, not a new 2026 paper",
+    "official_primary": "https://openreview.net/pdf?id=m4UCf24r0Y",
+    "author_primary": "https://www.microsoft.com/en-us/research/publication/knowledge-distillation-as-semiparametric-inference-paper/",
+    "readable_manuscript": "https://arxiv.org/html/2104.09732v1",
+    "earlier_reading": "docs/literature/kd_partition_sensitivity_20261020.json",
+    "current_read_scope": "Reread section4.2, steps1-3, Theorem5 assumptions and discussion; adjacent Lemma4, Neyman-orthogonality variance discussion, and opening section4.3. No new proof or empirical reproduction is claimed.",
+    "construction": "The teacher and correction evaluated on fold t are estimated outside fold t. The student then uses all folds with their respective out-of-fold nuisance estimates.",
+    "limits": "Teacher estimation error remains. Convexity, strong convexity, boundedness and function-class conditions are explicit; they are not established for the finite nonlinear visual-LoRA program. Orthogonal correction can increase variance and is not automatically an improvement."
+  },
+  "comparison_to_current_control": [
+    "Both matched and crossed source conditions already exclude each query image from both ridge support heads. The intervention changes whether teacher and student use the same labeled support sample, rather than removing a query row from a teacher that previously fit it.",
+    "Disjoint support images do not establish all independence assumptions: the query, episode class set and pretrained model biases remain shared. Pretraining provenance is incomplete.",
+    "Calling a support-dependent teacher change noise is a mechanism hypothesis. Changing support can also alter useful uncertainty about the episode classes; stronger response correspondence alone does not identify either interpretation.",
+    "Crossed supervision encourages an opposite teacher-response coupling relative to matched supervision; it is not a general penalty on every form of student sensitivity. The probability mean is the fixed-objective midpoint up to a teacher-only constant, not the mean of two trained networks.",
+    "Mean-versus-matched, mean-versus-crossed and both-versus-equal-budget-label comparisons must precede any claim that shared-support estimation error explains the observed classification difference. Those comparisons alone would still not identify a causal source-training subset."
+  ],
+  "access_boundary": {
+    "TIPMI_TMLR2026": "The current OpenReview PDF remains inaccessible by direct download (HTTP403) and the browser tool returns a verification page. Newly indexed search text includes an older workshop version; it was not treated as a full reading of the 2026 revision. Previous limited-reading record remains docs/literature/teacher_readout_transport_20261023.json."
+  },
+  "new_method_claim": false,
+  "new_experiment": false,
+  "goal_complete": false
+}

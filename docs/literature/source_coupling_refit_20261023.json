@@ -1,0 +1,10 @@
+{
+  "date":"2026-10-23",
+  "parent_review":"docs/literature/source_shot_factorial_20261023.json",
+  "additional_reading":"PiCCEarXiv2602.17144v1sections4.1-4.2and5.2statement/Condition1,notappendixproofs;GRACEearlierofficialreviewretained.",
+  "primary":"https://arxiv.org/html/2602.17144",
+  "scope":"PiCCEusestraininggroundtruthtorestrictexpertselectors. Itsconditionalconsistencyanddummy-distributionanalysisdo notestablishourfrozenriskcalibrator'scause. No theorem,probabilityrescalingorjointneuralL2Dobjectiveimported.",
+  "transfer":"Separatewhichinformationissuppliedbyanexpertfromwhatthereceiveralreadyknows;usematchedmarginaltrainingdistributionswhenprobingteacher/receiverstatecoupling. Thisis acontrolleddata-prerequisite study,notanewcausalestimatororPiCCEreproduction.",
+  "novelty_boundary":"Teacher-studentcompatibility,relativevalueandcovariationcontrolsarepriorart. NeedactualCDFSLdecision/studentbenefitandindependentconfirmationbeforeamethodclaim.",
+  "new_method_claim":false,"goal_complete":false
+}

@@ -1,0 +1,36 @@
+{
+  "study": "imagewise_displacement_matched_direction_control_for_source_KD",
+  "date": "2026-10-23",
+  "parent_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "target_teacher_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "source_teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "registration_scope": "Posthoc after teacher-origin accounting;before any displacement-matched null readout. Same exposed development images,not fresh confirmation.",
+  "four_part_card": {
+    "specific_failure": "TrueKDhas better frozen classification than shuffled binding,but its advantage comes from fewer broken baseline decisions rather than more new corrections. TrueKDalso causes substantially smaller visual displacement,an uncontrolled explanation for preservation.",
+    "competing_mechanisms": [
+      "The trueKDfeature-change directions preserve decision-relevant structure beyond what is explained by each image's change magnitude.",
+      "Most measured frozen advantage is reproduced by the shuffled-model change directions once each image's displacement is matched to trueKD.",
+      "Displacement information itself may carry teacher-derived structure;keeping realKDmagnitudes makes this a conditional direction control,not an information-free null."
+    ],
+    "targeted_diagnostic": "For unit base x,real r,shuffle s,set c=x dot r and u=unit(s-(x dot s)x). Define n=c*x+sqrt(1-c*c)*u. This preserves every image's norm,angle and squared distance to its original feature while changing only its tangent direction to the shuffled one. No learned blend or target statistics. Refit the same fixed support-only ridge on n for each existing episode.",
+    "falsifiers": [
+      "If real remains better than this control at matched imagewise displacement,smaller movement alone is insufficient under the tested frozen readout.",
+      "If the control reproduces the frozen benefit,do not uniquely attribute that benefit to realKDdirections or new teacher-decision acquisition.",
+      "Neither result adjudicates a parameter-matched neural update,postcontrol joint adaptation or all teacher knowledge. Inconclusive intervals do not establish equality.",
+      "Degenerate shuffled tangent with nonzero real displacement is a recorded technical failure,never replaced with a favorable random direction."
+    ]
+  },
+  "scope": "One fixed feature-level counterfactual;uses base,real and shuffle descriptors and is not a deployable single-encoder method. Real magnitudes remain and may carry information. Only frozen readout is tested;nativejoint outputs stay archived.",
+  "data": "All source128train/96validation uniformtasks and target80tasks,identicalimages/support/query. Source train features were seen during KD;source validation classes disjoint. Reuse raw full5shotQwenteacher scores for exhaustive teacher-origin cells,not teacher-head selection.",
+  "invariants": "Each row unitnorm1,x dot n=x dot r,and ||n-x|| squared=||r-x|| squared within1e-10. c is clipped only for floatingpoint overshoot;record count. Tangent norm below1e-12 with sqrt(1-c*c)>1e-10 aborts. Zero real displacement gives identity.",
+  "statistics": "Exact correction/breakage and teacher-origin counts,per-episode source/target outputs. Target paired descriptive4000bootstrap draws,stratified20episodesperdataset,seed20261027;95percent intervals for null-minus-real/null-minus-base/null-minus-shuffle,without confirmation or equivalence claims.",
+  "CPU_seconds": 180,
+  "CPU_threads": 2,
+  "GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "new_fixed_ridge_solutions": 304,
+  "target_query_label_fitting": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

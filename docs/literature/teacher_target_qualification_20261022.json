@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-22",
+  "role": "Qualify the exact transferred response before another neural intervention;one existing evidence chain.",
+  "local_evidence": "The completed fixed200step utility study improves S/Ufit but not Eresponse prediction:3/4Eerrors increase and all4remain above zero/constant references. Real200classifies88/140,native89,anchor87,fullyshuffled92. The fixed full-teacher readout still helps,but its logit-component decomposition is not the actual mean-softmax response target.",
+  "papers": [
+    {
+      "title": "Human-Centric Multi-Exposure Fusion: Benchmark and Bi-level Cognition Distillation Framework",
+      "venue": "CVPR 2026,26572-26581",
+      "official": "https://openaccess.thecvf.com/content/CVPR2026/html/Shang_Human-Centric_Multi-Exposure_Fusion_Benchmark_and_Bi-level_Cognition_Distillation_Framework_CVPR_2026_paper.html",
+      "PDF": "https://openaccess.thecvf.com/content/CVPR2026/papers/Shang_Human-Centric_Multi-Exposure_Fusion_Benchmark_and_Bi-level_Cognition_Distillation_Framework_CVPR_2026_paper.pdf",
+      "local_PDF": "/tmp/cdfsl_hc_mef_reading_20261022/main.pdf",
+      "PDF_sha256": "11e5419661a5704e3a68691bbb73f05145b77885131e0cb8b1716b1a2e91d7d3",
+      "supplement_sha256": "f9b7987c2ff71d4bb2d763ebe505f873e3eb0556ed8e62022c7a858ede4b8942",
+      "access": "WebPDFfetch403;officialPDF,HTMLandSupplementdownloaded directly and read locally. SupplementURLwasextractedfromofficialHTML.",
+      "read_scope": "Introduction;sections4.1-4.3,selectedarchitectureand5.1;6.2.2/Table5;entireone-page supplement/Algorithm1;visuallycheckedmainPDFpage4.",
+      "actual_setting": "EEGprivileged teacher and image-onlystudent,dense reconstructiontargets,306traininggroups/44validationgroups,300Kiterations. Alternatingteacher/student optimization is comparedwithfixedteacher andjointtraining.",
+      "usable_inspiration": "Teacher usefulness and what an inference-time student can reproduce are different requirements.",
+      "implementation_scope": "MainEq1listsLLower(thetaT,thetaS),butSupplementAlgorithm1computestheteacherstepusingLrecon. The displayed reconstruction objective has no explicit student dependence;Eq3stop-gradient teacher targets only specify student supervision. The missing coupling term/update prevents importing a verified student-aware teacher-gradient mechanism. This is a reproducibility/applicability limitation,not a refutation of reported benchmark scores.",
+      "repository": {"url":"https://github.com/501586528/HC-MEF","observed_tree":"b89ebb5db7ae3ffa9568ebf0bdf51d7183282b0f","observed_paths":["README.md"],"implementation_verified":false},
+      "boundary": "Dense pairedimage/EEG/reconstruction supervision andteachertraining differfromour25labeledsupportimages. Do not implement an assumed bilevel loss,claim a learning prerequisite,oruse teacher-friendliness as our novelty."
+    },
+    {
+      "title": "From Infusion to Assimilation Distillation for Medical Image Segmentation",
+      "venue": "CVPR 2026,20985-20995",
+      "PDF": "https://openaccess.thecvf.com/content/CVPR2026/papers/Hong_From_Infusion_to_Assimilation_Distillation_for_Medical_Image_Segmentation_CVPR_2026_paper.pdf",
+      "local_PDF": "/tmp/cdfsl_iad_reading_20261022/main.pdf",
+      "PDF_sha256": "29c9020eb815d17352f4e3a7067397dd5f33f1828e8a7aff155e4bc76823a4d1",
+      "read_scope": "Introduction;sections3.1-3.3/Algorithm1/equations2-8;4.1-4.2;selected4.3-4.4/Tables5-7,9;visuallycheckedpage4. ReadselectedpublicSynapsetrainer/loss implementation without executing it.",
+      "actual_mechanism": "KISaveragespredictionvectors atground-truthpixelpositions toalignclassprototypes. KAScouplesprojectedstudentencoderfeaturesandpredictions,withfeature-complement negatives andcontinuedground-truthsupervision. Its negatives are not cross-class support images or semantic counterexamples.",
+      "source_code": {"repository":"https://github.com/hjklearn/IAD","commit":"ad6a19114329ecdb3ee2f8f5108ccd860cdeb080","local":"/tmp/cdfsl_iad_reading_20261022/code","trainer_sha256":"7a7f6e4fbc03510c5997e890d1557bbb4a4ef890ab22b097177012942179529c","loss_file_sha256":"301909ae5adb28f20cadb352106424989393d46df7e7b4fe213c9740865d6727","scope":"Selectedloss/prototypefunctionsinspected;Synapsetrainer excerptleaves KIS/KASlossconstructioncommented. No runnable phase schedule orfair-budget reproduction verified."},
+      "usable_inspiration": "Judge knowledge against the downstream class task,andcheck what supervision supplies class semantics rather than equating imitation or self-consistency with assimilation.",
+      "boundary": "Densepixel labels andcontinuingCE/Dice are stronger thanourimage-level5shotlabels. Their ISIC2018segmentation is not our ISIC2018Task3classification. SeenISIC/BUSIfinetuning precedes unseenPH2/STUtests;do not describeall oftheseasdirectSynapsezero-shottransfer. t-SNE,segmentationgains andmodule ablations do not alone certify our response acquisition/use mechanism."
+    }
+  ],
+  "prior_local_readout_check": "response_function_readout_20261021 mixes native/member original logits. response_component_utility_20261021 ablates teacherlogitcomponents. Neither is a support-fitted decoder of the exact current mean-softmax response with fixed-decoder student-response substitution.",
+  "four_part_working_card": {
+    "specific_failure": "On fourfixeddevelopmenttasks,improved response fit on previously observedS/Udoesnot produce an established Eclassification advantage or response prediction better than input-independent references.",
+    "competing_mechanisms": [
+      "The actual response maynot expose extra support-identifiable classification evidence after accounting for the supplied editing operator andnativecomparison.",
+      "Actualteacher responses support a useful rule,butstudent responses cannot execute that same rule onnewimages.",
+      "The student response contains usable class information,butits calibration/readout differsfromthe teacher response. Poor globalMSEdoesnot exclude this.",
+      "Gains attributed to teacher responses maycome from suppliedinterventions,fillcolor oradditionalviews ratherthan their measured response values."
+    ],
+    "targeted_diagnostic": "Fit one fixed small class decoder on exactteacherresponses ofsupport,thenhold its coefficients andfeaturetransformfixed while substituting true/native/studentresponses onE. Compare response-only andfixednativefusion,operator-only/native-response/permuted-response controls,andone separatelyS-fittedstudentresponsehead as a calibrationcheck. No newneuralmodel or teacherretargeting.",
+    "conditional_targeted_modification": "Only after the exact response qualifies as useful under a support-defined rule: consider matching fixed support-defined class-pair scores rather than all response coordinates, while retaining original native classification supervision. A later matched-rank semantic-null control and equal-budget/scale accounting are necessary. This is not implemented, not registered as a training experiment, and generic task-aware distillation is not novel.",
+    "measurement_confound": "S response targets use each image's own held-out teacher; U/E targets average five probability responses. The primary must preserve the actual target, with a same-head per-function E analysis to examine sensitivity to aggregation. No ensemble-induced failure is established by noticing this difference.",
+    "counterevidence": "Teacherresponsegain overthematchedcontrols wouldweaken the missing-target-value explanation. A good studentreplay despitepoorMSEwouldweaken the task-relevant acquisition-failure explanation. Anownstudentheadworkingwhenfixedteacherreplayfails wouldindicate a readout/coordinatealternative. A weakfixeddecoder cannotproveinformationabsence;fourreusedtasks cannotrejectthebroadroute."
+  },
+  "novelty_boundary": "Teacher-friendly supervision,two-stageKD,prototypealignment,contrastive/self-distillation andclassificationfromaugmentedoutputsareestablishedideas. The proposedreadout is only a diagnostic,not a paperidea.",
+  "action": "Plan the exact-response rule replay andits controls;do not copyeitherpaper'smodules orlaunchanotherGPUintervention.",
+  "new_GPU_experiments": 0,
+  "goal_complete": false
+}

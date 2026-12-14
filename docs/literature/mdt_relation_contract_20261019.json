@@ -1,0 +1,64 @@
+{
+  "kind": "analytic_library_contract_check_not_dataset_result",
+  "repository": "zhenyuZ-HUST/CVPR26-Mind-the-Discriminability-Trap",
+  "commit": "dcfeba5a849d061c87bc4feda6bf76a992927c24",
+  "source_file": "lora_mind.py",
+  "source_sha256": "5234d83efc7c6d4c910d30235ba50c5a85efd4cd20adb79d1e17822cbe9c823b",
+  "observed_source": "Rawimagecosine products andrawmixed targetcosines feed torch.nn.KLDivLoss(log_target=True), lines222-240 of pinnedfile.",
+  "torch_version": "2.5.1+cu124",
+  "dtype": "float64",
+  "input_features": [
+    [
+      1.0,
+      0.0
+    ],
+    [
+      0.2,
+      0.98
+    ],
+    [
+      -0.7,
+      0.7
+    ]
+  ],
+  "raw_target": [
+    [
+      1.0,
+      0.19996001199600144,
+      -0.7071067811865476
+    ],
+    [
+      0.19996001199600144,
+      1.0,
+      0.5514330137492123
+    ],
+    [
+      -0.7071067811865476,
+      0.5514330137492123,
+      1.0000000000000002
+    ]
+  ],
+  "raw_target_exp_row_sums": [
+    4.432704437532601,
+    5.675374319902765,
+    4.94708909361969
+  ],
+  "raw_matching_value": 0.0,
+  "raw_feature_gradient_norm": 0.5326378254527921,
+  "proper_matching_value": 0.0,
+  "proper_feature_gradient_norm": 1.564456653068541e-17,
+  "raw_after_negative_gradient_step": -0.0028366824010478695,
+  "proper_after_same_step": 1.8408488389938368e-06,
+  "finite_difference_max_error": 1.7193690915462412e-11,
+  "exact_raw_formula": "mean(exp(target)*(target-input)); gradientwrtinput=-exp(target)/numel, notzero atinput=target",
+  "limits": [
+    "Tests as-written standardPyTorch operator semantics, not thecompleteofficial trainingruntime",
+    "No teacher-paper accuracy reproduced orrefuted",
+    "Doesnotshow that normalizingtheterm improvesclassification",
+    "Our importedjointbaseline doesnotcontainthisMDTloss; notanexplanationofits errors",
+    "Potential implementation/interpretation mismatch aloneisnota novelpapercontribution"
+  ],
+  "CPU_seconds": 0.1949041560292244,
+  "GPU_seconds": 0,
+  "new_neural_fits": 0
+}

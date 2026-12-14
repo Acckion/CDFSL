@@ -1,0 +1,25 @@
+{
+  "study": "Support-only operational scope of the fixed label-mass extension",
+  "date": "2026-10-21",
+  "source_run": "experiments/runs/20261020T203300_386901Z_evidence_response_intervention",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [2,3],
+  "four_part_card": {
+    "failure": "The tested response constraint is acquired on support and improves query direction agreement, without established original-image classification or fixed-fusion benefit. Its target extension assumes a constant original-label contribution under occlusion.",
+    "competing_mechanisms": ["Hcap: the fixed .5 original-label mass is operationally preventing evidence-induced withdrawal of confidence or class changes in these probes.","Hweak: the teacher changes do not demand those departures once the original point target is retained, so the algebraic floor is mostly inactive at this intervention.","Htruth: teacher score changes need not correspond to lost task-relevant evidence, even if a different extension changes the preferred class."],
+    "targeted_diagnostic": "Use only the 200 support assignments and two cached changed views. Compare the original probability increment extension with an analytic teacher log-score increment extension at exactly the same original mixed target. No network is trained and no changed-view class is treated as ground truth. Keep original-teacher-correct and all rows separate.",
+    "falsifiers_and_limits": "If the alternative retains the original class on virtually all originally teacher-correct probes and rarely crosses the .5 commitment floor, the simple active-boundary-suppression story has little direct opportunity at this dose and does not justify immediate new training. Strong disagreements locate constraints to inspect, not proof of true evidence removal or a cause of original-query errors. No chosen confidence threshold, query policy or classification gain is reported. The whole response route remains open."
+  },
+  "extensions": {
+    "original": "m0=.5*onehot(y)+.5*q0",
+    "probability": "m_probability(v)=m0+.5*(qv-q0)=.5*onehot(y)+.5*qv",
+    "log_score": "m_log(v)=softmax(log(m0)+log(qv)-log(q0)); this is just an analytic endpoint comparison equivalent to teacher logit-increment transport, not a Bayes correctness claim."
+  },
+  "readouts": ["Original teacher correctness and teacher post-change class flips", "Original-label argmax and .5 mass floor in both analytic extensions", "Total variation between extensions", "Teacher gold-versus-hardest-negative log-margin drop", "Actual support-view original-label retention and confidence for archived native, RAW and three response-trained arms"],
+  "statistics": "Counts and equal-domain descriptive means only. Split high/low and original-teacher-correct/all. No query-label stratum, threshold search, significance gate or new model selection.",
+  "budget": {"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_seconds":30,"CPU_analysis_seconds":30,"CPU_audit_seconds":60,"host_memory_GiB":1,"new_training":0,"downloads":0},
+  "data_role": "Same 8 reused development tasks. Prior classification results motivated this scope check. Mathematics and support-score diagnostics do not identify a clinical counterfactual or a causal query-error mechanism.",
+  "query_labels_used": false,
+  "query_images_used_for_adaptation": false,
+  "new_method_claim": false
+}

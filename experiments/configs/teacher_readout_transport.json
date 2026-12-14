@@ -1,0 +1,24 @@
+{
+  "study": "fixed_teacher_readout_transport_without_refitting",
+  "date": "2026-10-23",
+  "score_run": "experiments/runs/20261022T195436_687513Z_support_value_observability",
+  "target_cache_run": "experiments/runs/20261022T203124_912218Z_source_context_value",
+  "source_risk_run": "experiments/runs/20261022T211344_795960Z_source_population_coupling",
+  "target_transfer_run": "experiments/runs/20261022T211907_145961Z_source_population_target_transfer",
+  "receiver_context_run": "experiments/runs/20261022T214002_167869Z_native_receiver_context",
+  "literature": "docs/literature/teacher_readout_transport_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "programs": ["single_head_expectation", "probability_mean", "logit_mean"],
+  "four_part_card": {
+    "failure": "Honest native support risk and deployed query utility can reverse. Source risk heads see individual teacher functions, whereas deployed target decisions use a five-head probability mean. The support/query discrepancy may partly be a change in the teacher program rather than failure to estimate one fixed function.",
+    "mechanisms": "Averaging teacher functions can alter candidate classes and conditional risk scores. Alternatively new-image sampling or four-/five-shot receiver adaptation differences dominate. A deterministic counterfactual on the same query images can isolate only the teacher-readout program, not all support-to-query changes.",
+    "targeted_diagnostic": "Freeze all archived teacher and receiver logits, source X13 risk parameters, actual receiver X14 parameters, support profiles and zero threshold. Compare a uniform expectation over all five individual heads against probability-mean and logit-mean teachers. Keep every individual-head result. X13 uses all 80 old target tasks and both receivers; X14 uses only the eight tasks with honest native profiles. Never average teacher outputs on held support using heads trained on that image.",
+    "falsifiers": "If individual-head query fusion already has the opposite sign to the honest support comparison in the prespecified ISIC episode1, teacher averaging alone cannot explain that finite reversal. If the fixed risk model remains worse than fusion under individual heads, removing this program mismatch is insufficient for target selection. A change in candidate sets must not be described as calibration improvement on the same events. No broad method rejection from these reused tasks."
+  },
+  "features": "Exactly archived role11 plus honest teacher OOF global accuracy and class-skill logodds. For each readout recompute roles and candidate-dependent class-skill lookup, keeping the same support profile. X14 additionally reads the already frozen actual receiver OOF profile for eight tasks. No fit, normalization change, calibration, threshold search or new reference.",
+  "cohorts": "All 80 old ep0-19 tasks: 6000 query assignments per receiver. Single-head paths contain 30000 head/image assignments on those same images and are a uniform-head expectation, not independent data or a deterministic ensemble. Eight-task native subset contains 600 query assignments. Imported baseline includes CoOp/LoRA/SDR; joint comparator uses both-encoder LoRA and CoOp, SDR off.",
+  "statistics": "Paired differences of per-task accuracy for single minus probability-mean and logit-mean minus probability-mean. Report point-fusion accuracy, X13 accuracy and (X13 minus point-fusion) differences, with 4000 task bootstrap draws stratified by four datasets, seed20261023. Core80 draws20/domain, native8 draws2/domain. Decompose ensemble-minus-individual decision accuracy into unchanged-candidate and changed-candidate contributions. Readout-specific Brier uses different changed-event populations and is not a fixed-population calibration contrast.",
+  "case": "Prespecified illustrative ISIC 2018 Task 3 episode1: retain all five individual-head query gains and fixed X14 decisions, plus previously audited honest four-shot support outcomes. This case was exposed before this registration and is not confirmation.",
+  "budget": {"CPU_wall_seconds":120,"CPU_audit_seconds":120,"CPU_threads":2,"host_memory_MiB":512,"GPU_seconds":0,"new_risk_fits":0,"new_neural_fits":0,"new_visual_forwards":0},
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,"confirmation":false,"new_method_claim":false,"goal_complete":false
+}

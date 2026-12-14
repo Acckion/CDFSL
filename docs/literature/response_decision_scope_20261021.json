@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-21",
+  "question": "Distinguish a failure to reproduce all response coordinates from failure to execute the probe's actual class-pair comparison. No new neural intervention.",
+  "papers": [
+    {
+      "title": "Is Spurious Correlation Removal Always Learnable?",
+      "venue": "ICML2026, official PMLR306 entry verified",
+      "primary": "https://proceedings.mlr.press/v306/zhou26v.html",
+      "pdf": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/zhou26v/zhou26v.pdf",
+      "local_manifest": "experiments/runtime/literature_response_identification_20261021/manifest.json",
+      "read_scope": "Introduction,2,3.1 hypotheses and3.8-3.10 scope,4.1-4.2,6.4 and appendix practical limitations. Not all proofs or experiments.",
+      "reading": "Conditional hardness uses a supervised sparse-recovery primitive, not a direct planted-clique reduction for arbitrary learners. The separate linear-Gaussian analysis requires directional diversity and local regularity. Coordinate separation alone does not identify an entire invariant subspace. The empirical diversity proxy is not the population separation parameter. These results motivate distinguishing inadequate constraints from optimization, but do not prove either mechanism in CLIP or identify our occlusions as valid environments. No computational impossibility or required sample count is inferred for our benchmark."
+    },
+    {
+      "title": "GRIT: Out-of-Distribution Robustness from Finite and Noisy Invariant Pairs",
+      "venue": "arXiv preprint, v3 dated2026-10-15; acceptance not established",
+      "primary": "https://arxiv.org/html/2505.24843v3",
+      "author_listing": "https://www.davidinouye.com/publication/",
+      "version_guard": "The author's old NCM link redirects to renamed v3 with changed authors and method. Do not count NCM andGRIT as two independent papers or rely on third-party ICLR2026 acceptance labels. The2026workshopPDF is a distinct earlier version and not the source of v3 theorems.",
+      "read_scope": "v3 sections2-4.4,Eq1-8 and propositions1-4. Not full supplement, experimental protocol or code reproduction.",
+      "reading": "Pair-difference covariance estimates directions removed before fitting fixed-feature predictors. Unlike a quadratic consistency penalty, rank selection separates retained directions from magnitudes. Guarantees require predictive stability, spanning clean differences and independent isotropic noise; population label-risk minimizers are analyzed. Weakest clean signal, noise, selected rank and bridge shift remain distinct. More pairs need not expose more directions; removing extra directions can discard useful information. Our positive evidence-removal contrasts are not invariant pairs. Neither their semantic validity nor noise model is established. Do not import a projection, causal guarantee or rank selector."
+    }
+  ],
+  "own_scope_inference": "The cache audit follows the operational definition of our already measured probe, not either paper's algorithm. Full5class response MSE is not logically equivalent to the selected two-class low-versus-high comparison. Conversely, positive sign agreement may merely reflect the selector's directional prior. A support-only constant predictor is required before interpreting image-specific comparison transfer.",
+  "prior_art_preserved": "ECDD and existing Jacobian/counterfactual distillation cover generic response or margin constraints. Neither a new scalar metric nor a one-sided loss is promoted to novelty.",
+  "new_model_or_loss": false
+}

@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-19",
+  "paper": {
+    "title": "TabPFN beyond Tabular Data: Calibration and Accuracy on Multimodal Embeddings",
+    "status": "July2026 arXiv preprint; no peer-reviewed venue verified",
+    "url": "https://arxiv.org/html/2607.11007v1",
+    "authors": [
+      "Jingxiang Zhang",
+      "Lujia Zhong",
+      "Zijie Zhu",
+      "Shuo Huang",
+      "Yuang Xu"
+    ],
+    "focused_read": "HTML methods classification/preprocessing/fine-tuning protocols;Experiment2;selectedExperiment3 andAblation1. Not a full proof or complete supplementary reading claim.",
+    "methods": "Standardize columns and fit PCA on labeled support only, compare TabPFNv2.5 with8classicalheads. Fine-tuning uses a learned linearhead,80/20supportearlystopping, then substitutes PCA+TabPFN; unlike our fixed100step CoOp+LoRA protocol.",
+    "relevant_boundary": "Reports weak5shot accuracy versus logisticregression and stronger regimes at>=50shots andlow/moderatedimension. Conditional empirical results, not a guarantee for our4domains. Its conformal analysis reserves labeled test examples for calibration; that calibration protocol is excluded here.",
+    "known_overlap": "Direct TabPFN classification of frozen CLIP features and substituting a head after adaptation already studied; these broad ideas are not novel.",
+    "decision": "Do not automatically download a tabular model or launch a generic head swap. No new experiment registered from this reading. Need a distinct failure mechanism and access-matched control before a run.",
+    "access": "Primary HTML methods read successfully via browser. Both attempted direct PDF downloads failed URLError; no PDF hash or full-PDF reading claim."
+  },
+  "prior_context": "TabPFN/TabICL/TabICLv2 focused readings already exist in docs/literature/pairwise_rule_induction_20261010.json. This is an updated overlap check, not a new invention."
+}

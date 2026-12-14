@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-25",
+  "paper": {
+    "title": "Privileged Information Distillation for Language Models",
+    "venue": "ICML2026, official PMLR306 record verified;an earlier workshop version also exists",
+    "official": "https://proceedings.mlr.press/v306/penaloza26a.html",
+    "method_read": "https://arxiv.org/html/2602.04942v3",
+    "scope": "Complete3.1-3.2,opening4/4.1,7.1-7.2,andD.2reference-policy ablation. Full proofs,code and all experiments not audited;arXiv/proceedings text equivalence not asserted.",
+    "method": "A shared-parameter agent acts as a privileged-context teacher and unconditioned student. Reward and KL objectives train both roles;OPSD instead samples the student. Analysis separates privileged-information utility from teacher/student distribution shift. Reference-policy choice can change stability.",
+    "transfer": "Treat conditioning context,reference choice,acquisition and utility as distinct variables before choosing another loss.",
+    "boundary": "Teacher updates,rewards,shared parameters and trajectory distributions differ from our frozen visual teacher/ridge heads. Neither joint updating nor context privilege is new. Its empirical KL/utility relations are not guarantees or a support-only reliability estimator for CDFSL. No PI/RL implementation follows."
+  },
+  "closest_older_prior": {
+    "title": "Few-Shot Learning of Compact Models via Task-Specific Meta Distillation",
+    "venue": "WACV2023",
+    "primary": "https://openaccess.thecvf.com/content/WACV2023/papers/Wu_Few-Shot_Learning_of_Compact_Models_via_Task-Specific_Meta_Distillation_WACV_2023_paper.pdf",
+    "scope": "Primary indexed method excerpt includingEq4-7 only;not full paper. Teacher adapts on support before student CE+KD;the authors explicitly distinguish an adapted teacher from assuming a pretrained teacher is already effective. Task-conditioned teachers are established."
+  },
+  "discovery_only_not_method_read": [
+    {"title":"DistillFSS: Synthesizing Few-Shot Knowledge into a Lightweight Segmentation Model","primary":"https://arxiv.org/html/2512.05613v1","status":"December2025preprint;2026main-conference acceptance not verified;abstract/contents only"},
+    {"title":"State-Anchored Complete-View Distillation for Robust Conversational Multimodal Emotion Recognition","primary":"https://arxiv.org/html/2605.29590v1","status":"May2026preprint;acceptance unverified;abstract/contents only"}
+  ],
+  "local_result_is_not_from_papers": "Crossing valid teacher references and student predictions on the same source query/class identities decomposes a measured conditional-fidelity contrast. This arithmetic diagnosis does not establish teacher noise,a new causal theorem or novelCDFSLmethod.",
+  "new_method_claim": false
+}

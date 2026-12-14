@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-10-21",
+  "question": "Can the earlier reference-instability interpretation survive a check in the exact same4shot states with fixed encoder/reference marginal weights?",
+  "papers": [
+    {
+      "title": "A Unified Theory of Diversity in Ensemble Learning",
+      "venue": "JMLR2023",
+      "primary": "https://jmlr.org/papers/volume24/23-0041/23-0041.pdf",
+      "reading": "Retain the previous goalturn's focused Sections2-4.2 reading, including squared-loss ambiguity, dependent ensemble members and the distinction between diversity measurement and its classification effect. No claim of new full-paper reading.",
+      "transfer": "Treat each fixed cyclic coupling as a prediction from the same model/reference inventory. The finite squared-probability-loss identity measures actual coupling dispersion without treating shared-support foldmodels as independent draws.",
+      "limits": "Averaging morelinearheads neednot improve0/1accuracy. Empirical coupling dispersion isnot population estimatorvariance, semantic correctness or evidence of Bayesbias."
+    },
+    {
+      "title": "Directional Neural Collapse Explains Few-Shot Transfer in Self-Supervised Learning",
+      "venue": "ICML2026",
+      "primary": "https://proceedings.mlr.press/v306/luthra26a.html",
+      "reading": "Retain the lastturn's focused AppendixC.1 expansion plus prior Sections3-4.2 reading.",
+      "transfer": "Keep reference estimation separate from the learned class-separating geometry. Changing shot regime isnot a valid explanation of an earlier fixed-state failure.",
+      "limits": "Fixed-map iidNCC theory doesnot certify our label-adaptedridge. No bound is used to conclude a mechanism."
+    },
+    {
+      "title": "Cross-validation: what does it estimate and how well does it do it?",
+      "venue": "Historical JASA article, DOI10.1080/01621459.2023.2197686; not presented as2026work",
+      "primary_abstract": "https://pubmed.ncbi.nlm.nih.gov/39308484/",
+      "reading": "Primary PubMed abstract only. Attempted PMC fulltext returned a browser challenge; no fulltext or proof-reading claim.",
+      "relevance": "Fold predictions share fitted examples and cannot be treated as independent risk observations. Conditional risk ofthe actual fittedmodel differs from an algorithm's average risk in their analyzedsetting.",
+      "limits": "Their ordinary-least-squares result isnot transferred as a CLIP theorem. We use fixed finite predictions and do not construct fold-independent confidence intervals."
+    }
+  ],
+  "novelty_boundary": "This checks whether an interpretation ofa deliberately restricted diagnosticreadout isvalid. Even a successful explanation ofthatreadout's failure isnot an explanation ofallnativebaselineerrors or a novel paper method."
+}

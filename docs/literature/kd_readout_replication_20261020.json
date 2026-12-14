@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-20",
+  "scope": "One diagnostic of the completed fixed KD replication, not a new readout method or an additional training route.",
+  "papers": [
+    {
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "venue": "CVPR2026, official CVF record verified",
+      "official_url": "https://openaccess.thecvf.com/content/CVPR2026/html/Zhang_Mind_the_Discriminability_Trap_in_Source-Free_Cross-domain_Few-shot_Learning_CVPR_2026_paper.html",
+      "reading_url": "https://arxiv.org/html/2603.13341v1",
+      "read_scope": "Focused primary re-read of4.3.1-4.4, gap-shift experiment Eq6-7 and opening5.1. Official publication metadata checked; not a fresh full accepted-PDF/proof audit.",
+      "actual_method": "Studies visual learning and image-text classification separation, uses gap shifting as an alignment diagnostic, and proposes visual-learning suppression plus relationship alignment.",
+      "relevance": "A common visual classifier can differ from the VLM's native text-based classifier. This is an established phenomenon, not a new contribution if found here.",
+      "limits": "Our teacher-logit KD is not the paper's visual contrastive training. A ridge/native discrepancy does not by itself establish its shortcut mechanism. No gap-shift search, SVL or relationship loss is introduced."
+    },
+    {
+      "title": "BIRD: Behavior Induction via Representation-structure Distillation",
+      "venue": "ICLR2026 verified on official indexed PDF and author lab publication record",
+      "official_url": "https://openreview.net/forum?id=jbJGhHpwmJ",
+      "reading_url": "https://arxiv.org/html/2505.23933v1",
+      "read_scope": "Focused re-read of5, task relevance/complementary knowledge and linear probes;4evaluation context. Accepted PDF direct fetch still hit browser challenge; no claim to have inspected the accepted PDF methods.",
+      "actual_method": "Representation-structure distillation, with held-out linear probes to characterize task relevance and complementary knowledge across432teacher-student pairs in the primary version.",
+      "transfer": "Evaluate behavior and a common readout separately from representation agreement. A teacher's available evidence and actual student behavior are different measurements.",
+      "limits": "Their full training/held-out probe regime does not certify a25support CDFSL readout. Teacher-property regressions are not causal identification. No CKA loss, teacher selector or borrowed threshold is used."
+    }
+  ],
+  "previous_same_chain": "Old8-task support_kd_branch_diagnostic used this same common ridge and had an imprecise teacher-specificity result. Preserve it. Current72 native outcomes are negative; this is a separately registered localization on existing development caches, not a classifier rescue or fresh confirmation."
+}

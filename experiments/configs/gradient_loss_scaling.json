@@ -1,0 +1,15 @@
+{
+  "study":"same_forward_FP16_backward_loss_scale_sanity",
+  "date":"2026-10-19",
+  "parent":"experiments/runs/20261019T040319_648800Z_train_eval_gradient",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "fixed_scale":1024,
+  "protocol":"Same theta99, same25A images, unmerged native FP16 deployment graph, no dropout/legacy branch. Compare original gradient to autograd(loss.float()*1024)/1024, unscale AFTER FP32 conversion. Forward/logits/loss identical. All145 adaptation tensors, zero parameter updates. FullFP32 A/B/C gradients from audited parent. No original queries or new method fits.",
+  "primary":"Recovery of fullFP32 gradient direction at identical native FP16 forward, not heldout accuracy. Success requires cosine>=0.99 in at least7/8tasks, macro improvement>=0.2, macro relativeL2error<=0.1. If failed do not sweep scale or promote control.",
+  "technical":"CropDiseases/ChestX5-image smoke; same-native-forward exact logits across scale1/1024; fullFP32 manual loss scale1/1024 gradients relativeL2<=1e-6; all parameters unchanged. Full native scale1 must reproduce parent eval_half gradients bitexactly. All scaled gradients finite. Save all vectors and zero fractions; CPU independent audit.",
+  "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":180,"GPU_memory_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":60,"CPU_audit_max_seconds":60,"new_fits":0,"model_downloads":0},
+  "source":"Mixed Precision Training, direct Section3.2 https://arxiv.org/html/1710.03740. Fixed loss scaling and FP32-before-unscale are standard numerical techniques, not a proposed research contribution.",
+  "limits":["Does not test100step optimization, CoOp FP16 update rounding, final accuracy or all training states.","FP32 reference changes forward precision as well as backward arithmetic; successful recovery would implicate backward dynamic range, not prove every difference underflow.","Parameter-gradient geometry is not prediction accuracy. No automatic baseline change, optimizer switch or target-query selection."],
+  "original_query_observations_used":false,"target_unlabeled_adaptation":false
+}

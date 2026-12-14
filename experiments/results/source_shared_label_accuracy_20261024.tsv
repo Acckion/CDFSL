@@ -1,0 +1,97 @@
+dataset	method	head	correct	nquery	accuracy_percent
+CropDiseases	baseline	initial_text	570	1500	38.0
+CropDiseases	baseline	frozen_ridge	1368	1500	91.2
+CropDiseases	baseline	joint_ridge	1426	1500	95.06666666666666
+CropDiseases	baseline	joint_text	1425	1500	95.0
+CropDiseases	labels	initial_text	619	1500	41.266666666666666
+CropDiseases	labels	frozen_ridge	1338	1500	89.2
+CropDiseases	labels	joint_ridge	1422	1500	94.8
+CropDiseases	labels	joint_text	1423	1500	94.86666666666666
+CropDiseases	teacher	initial_text	617	1500	41.13333333333333
+CropDiseases	teacher	frozen_ridge	1381	1500	92.06666666666666
+CropDiseases	teacher	joint_ridge	1430	1500	95.33333333333333
+CropDiseases	teacher	joint_text	1428	1500	95.2
+CropDiseases	within_class_shuffle	initial_text	619	1500	41.266666666666666
+CropDiseases	within_class_shuffle	frozen_ridge	1366	1500	91.06666666666666
+CropDiseases	within_class_shuffle	joint_ridge	1409	1500	93.93333333333334
+CropDiseases	within_class_shuffle	joint_text	1408	1500	93.86666666666666
+CropDiseases	shared_label_teacher	initial_text	631	1500	42.06666666666667
+CropDiseases	shared_label_teacher	frozen_ridge	1371	1500	91.4
+CropDiseases	shared_label_teacher	joint_ridge	1426	1500	95.06666666666666
+CropDiseases	shared_label_teacher	joint_text	1424	1500	94.93333333333334
+CropDiseases	shared_label_shuffle	initial_text	610	1500	40.666666666666664
+CropDiseases	shared_label_shuffle	frozen_ridge	1361	1500	90.73333333333333
+CropDiseases	shared_label_shuffle	joint_ridge	1412	1500	94.13333333333334
+CropDiseases	shared_label_shuffle	joint_text	1410	1500	94.0
+EuroSAT RGB	baseline	initial_text	730	1500	48.666666666666664
+EuroSAT RGB	baseline	frozen_ridge	1257	1500	83.8
+EuroSAT RGB	baseline	joint_ridge	1405	1500	93.66666666666667
+EuroSAT RGB	baseline	joint_text	1404	1500	93.6
+EuroSAT RGB	labels	initial_text	605	1500	40.333333333333336
+EuroSAT RGB	labels	frozen_ridge	1223	1500	81.53333333333333
+EuroSAT RGB	labels	joint_ridge	1412	1500	94.13333333333334
+EuroSAT RGB	labels	joint_text	1412	1500	94.13333333333334
+EuroSAT RGB	teacher	initial_text	709	1500	47.266666666666666
+EuroSAT RGB	teacher	frozen_ridge	1236	1500	82.4
+EuroSAT RGB	teacher	joint_ridge	1382	1500	92.13333333333334
+EuroSAT RGB	teacher	joint_text	1382	1500	92.13333333333334
+EuroSAT RGB	within_class_shuffle	initial_text	601	1500	40.06666666666667
+EuroSAT RGB	within_class_shuffle	frozen_ridge	1273	1500	84.86666666666666
+EuroSAT RGB	within_class_shuffle	joint_ridge	1399	1500	93.26666666666667
+EuroSAT RGB	within_class_shuffle	joint_text	1400	1500	93.33333333333333
+EuroSAT RGB	shared_label_teacher	initial_text	642	1500	42.8
+EuroSAT RGB	shared_label_teacher	frozen_ridge	1246	1500	83.06666666666666
+EuroSAT RGB	shared_label_teacher	joint_ridge	1399	1500	93.26666666666667
+EuroSAT RGB	shared_label_teacher	joint_text	1398	1500	93.2
+EuroSAT RGB	shared_label_shuffle	initial_text	598	1500	39.86666666666667
+EuroSAT RGB	shared_label_shuffle	frozen_ridge	1247	1500	83.13333333333334
+EuroSAT RGB	shared_label_shuffle	joint_ridge	1403	1500	93.53333333333333
+EuroSAT RGB	shared_label_shuffle	joint_text	1402	1500	93.46666666666667
+ISIC 2018 Task 3	baseline	initial_text	389	1500	25.933333333333334
+ISIC 2018 Task 3	baseline	frozen_ridge	695	1500	46.333333333333336
+ISIC 2018 Task 3	baseline	joint_ridge	768	1500	51.2
+ISIC 2018 Task 3	baseline	joint_text	770	1500	51.333333333333336
+ISIC 2018 Task 3	labels	initial_text	386	1500	25.733333333333334
+ISIC 2018 Task 3	labels	frozen_ridge	676	1500	45.06666666666667
+ISIC 2018 Task 3	labels	joint_ridge	720	1500	48.0
+ISIC 2018 Task 3	labels	joint_text	725	1500	48.333333333333336
+ISIC 2018 Task 3	teacher	initial_text	376	1500	25.066666666666666
+ISIC 2018 Task 3	teacher	frozen_ridge	717	1500	47.8
+ISIC 2018 Task 3	teacher	joint_ridge	737	1500	49.13333333333333
+ISIC 2018 Task 3	teacher	joint_text	726	1500	48.4
+ISIC 2018 Task 3	within_class_shuffle	initial_text	374	1500	24.933333333333334
+ISIC 2018 Task 3	within_class_shuffle	frozen_ridge	646	1500	43.06666666666667
+ISIC 2018 Task 3	within_class_shuffle	joint_ridge	713	1500	47.53333333333333
+ISIC 2018 Task 3	within_class_shuffle	joint_text	714	1500	47.6
+ISIC 2018 Task 3	shared_label_teacher	initial_text	391	1500	26.066666666666666
+ISIC 2018 Task 3	shared_label_teacher	frozen_ridge	708	1500	47.2
+ISIC 2018 Task 3	shared_label_teacher	joint_ridge	757	1500	50.46666666666667
+ISIC 2018 Task 3	shared_label_teacher	joint_text	750	1500	50.0
+ISIC 2018 Task 3	shared_label_shuffle	initial_text	362	1500	24.133333333333333
+ISIC 2018 Task 3	shared_label_shuffle	frozen_ridge	642	1500	42.8
+ISIC 2018 Task 3	shared_label_shuffle	joint_ridge	717	1500	47.8
+ISIC 2018 Task 3	shared_label_shuffle	joint_text	714	1500	47.6
+ChestX	baseline	initial_text	322	1500	21.466666666666665
+ChestX	baseline	frozen_ridge	339	1500	22.6
+ChestX	baseline	joint_ridge	363	1500	24.2
+ChestX	baseline	joint_text	365	1500	24.333333333333332
+ChestX	labels	initial_text	340	1500	22.666666666666668
+ChestX	labels	frozen_ridge	373	1500	24.866666666666667
+ChestX	labels	joint_ridge	368	1500	24.533333333333335
+ChestX	labels	joint_text	371	1500	24.733333333333334
+ChestX	teacher	initial_text	307	1500	20.466666666666665
+ChestX	teacher	frozen_ridge	346	1500	23.066666666666666
+ChestX	teacher	joint_ridge	347	1500	23.133333333333333
+ChestX	teacher	joint_text	345	1500	23.0
+ChestX	within_class_shuffle	initial_text	302	1500	20.133333333333333
+ChestX	within_class_shuffle	frozen_ridge	371	1500	24.733333333333334
+ChestX	within_class_shuffle	joint_ridge	381	1500	25.4
+ChestX	within_class_shuffle	joint_text	373	1500	24.866666666666667
+ChestX	shared_label_teacher	initial_text	319	1500	21.266666666666666
+ChestX	shared_label_teacher	frozen_ridge	364	1500	24.266666666666666
+ChestX	shared_label_teacher	joint_ridge	369	1500	24.6
+ChestX	shared_label_teacher	joint_text	376	1500	25.066666666666666
+ChestX	shared_label_shuffle	initial_text	309	1500	20.6
+ChestX	shared_label_shuffle	frozen_ridge	383	1500	25.533333333333335
+ChestX	shared_label_shuffle	joint_ridge	343	1500	22.866666666666667
+ChestX	shared_label_shuffle	joint_text	343	1500	22.866666666666667

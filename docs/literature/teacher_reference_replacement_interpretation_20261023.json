@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-23",
+  "result": "experiments/results/teacher_reference_replacement_20261023.json",
+  "read_only_followup": true,
+  "four_part_card": {
+    "specific_failure": "Fivecorrelated4shotheadscan unanimously endorse a harmfulnewimagecomparison;three actual examples reverse under disjointsupport at the same frozenencoder.",
+    "distinguishable_mechanisms": [
+      "Replacing references changes class weights and mean/RMS within directions already covered by originalsupport.",
+      "Replacement estimates involve new discriminant directions not explored by the originalminimumnormheadfamily.",
+      "Both mechanisms coexist;teacherextension changes still need a finite student intervention before causalKD claims."
+    ],
+    "conditional_targeted_modification": "If originalreferencehead uncertainty omits consequential directions,teaching should account for that uncertainty under the original25labels;the prior and practical estimator remain unspecified. Bayesianreadouts,ensembles anduncertaintyweightedKD are established,no new method selected.",
+    "falsifiers": [
+      "If replacement corrections persist after removing all coefficient components outside the originalsupport span,an omitted-direction explanation is insufficient for thosecases.",
+      "If alleged uncertainty also suppresses usefulcomplementary comparisons,stability alone does not establish safe teaching.",
+      "If changing teacher targets does not change the relevant learnedstudentdecisions,the upstream reference effect is not a sufficient student-error mechanism."
+    ]
+  },
+  "mathematical_scope": "A centeredridgehead has coefficients in the span of its observedsupport features. Across originalsubsets allcoefficients remain in thatcommonspan. An alternativehead can have an orthogonalcomponent that leaves oldsupport logits unchanged but changes unseen inputs. This is standardlinearalgebra,not yet the explanation of the measured reference changes or a noveltyclaim.",
+  "novelty_boundary": "The ICLR2026cross-modelUQpaper already warns against homogeneousconsensus;ProLAD andBayesianadaptation cover adaptive trust/uncertainty. A CDFSL contribution still requires a specific reproducible failure and an effective label-budget-matched remedy.",
+  "original_goal_intact": true,
+  "new_method_claim": false,
+  "goal_complete": false,
+  "prior_projection_scope": "decision_function_accessibility_20261022 already constructed equal-observed-target functions with differentEpredictions,and its actualstudentloss overlap was limited. Do not repeat finite-point nonidentifiability as a newdiscovery. A followup would need show whether the specific replacement-reference corrections rely on directions beyondoriginalS,not merely construct arbitrary differing extensions."
+}

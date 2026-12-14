@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "progress: primary-source teacher-method review added TOGA CVPR2026, ruling out generic training-only relational-teacher novelty; it did not select or run a new method.",
+  "question": "Which estimated statistics account for the observed reference-dependent class comparisons at a fixed teacher encoder?",
+  "papers": [
+    {
+      "title": "Training-Only Heterogeneous Image-Patch-Text Graph Supervision for Advancing Few-Shot Learning Adapters",
+      "method": "TOGA",
+      "venue": "CVPR2026",
+      "primary": "https://arxiv.org/html/2603.18101",
+      "publication_verification": "https://openaccess.thecvf.com/content/CVPR2026/papers/Mohammad_Training-Only_Heterogeneous_Image-Patch-Text_Graph_Supervision_for_Advancing_Few-Shot_Learning_Adapters_CVPR_2026_paper.pdf",
+      "read_scope": "Complete Sections3.1-3.4, main experimental protocol and OOD discussion, supplementary S6.1-S6.3; author README. Other supplement sections and implementation source not read.",
+      "mechanism": "Frozen CLIP encodes global and multi-scale cropped images. A modality-aware image-patch-text graph and discriminative pooling form the auxiliary teacher. Joint classification on zero-shot/cache/graph logits plus graph-only focal loss co-trains the cache and teacher; test removes graph teacher. Do not describe Eq4 as explicit teacher-student KL.",
+      "protocol_boundary": "Standard11dataset all-way1/2/4/8/16-shot classification with validation-based domain-specific hyperparameters, not our fixed five-way5-shot joint CoOp+LoRA protocol. No failure of TOGA has been shown here.",
+      "coverage": "Training-only local relational teacher and lightweight inference student already have direct CLIP few-shot precedent."
+    },
+    {
+      "title": "Raptor: Ridge-Adaptive Logistic Probes",
+      "status": "2026arXivpreprint, v3September25;acceptedvenueunverified",
+      "primary": "https://arxiv.org/html/2602.00158",
+      "read_scope": "Introduction, complete Section2.2 including training-only standardization and validation-based ridge selection, Section2.3 steering setup. Theory proofs and complete experiments not read.",
+      "coverage": "Limited-label high-dimensional probe accuracy, direction stability and use for intervention are already separated; regularization and feature standardization affect the estimated direction. Do not claim reliable comparison estimation or adding ridge is novel.",
+      "boundary": "LLM concept probing with separate validation labels and logistic training; not a theorem for twenty-reference multiclass squared-loss heads or a label-budget-matched remedy."
+    },
+    {
+      "title": "Classification of high-dimensional data with spiked covariance matrix structure",
+      "status": "TMLRJanuary2026 verified by indexed acceptedPDF; first arXiv2021",
+      "primary": "https://openreview.net/pdf/d523aa21958a3be4857b00bf55f2bce4ef6b423a.pdf",
+      "author_page": "https://minh-tang.github.io/publication/pcalda/",
+      "read_scope": "Author abstract and indexed acceptedPDF opening only. Full acceptedPDF returned browser verification challenge; no method/proof claims from unread sections.",
+      "coverage": "Mean-vector and covariance estimation in high-dimensional classification is established. Accepted publication in2026 does not make the original2021 preprint a newly introduced idea."
+    },
+    {
+      "title": "Regularized Discriminant Analysis",
+      "venue": "JASA1989",
+      "primary": "https://www.tandfonline.com/doi/abs/10.1080/01621459.1989.10478752",
+      "read_scope": "Publisher abstract and indexed original opening; not whole paper.",
+      "coverage": "Small-sample mean/covariance estimation and shrinkage classification are longstanding problems, not a new CDFSL mechanism merely because the teacher encoder is a foundation model."
+    }
+  ],
+  "prior_local_work": [
+    "experiments/results/class_scope_diagnostic_20261019.md",
+    "experiments/results/conditional_covariance_scope_20261019.md",
+    "experiments/results/teacher_reference_replacement_20261023.md",
+    "experiments/results/teacher_reference_span_20261023.md"
+  ],
+  "distinction_from_prior_local_work": "Earlier interventions removed other-class constraints/covariance in CLIP readouts and did not improve the adapted representation. Here both fixed reference inventories and the frozen Qwen teacher are inherited; all classes remain, and no covariance source is selected for better outcomes. Factorial substitution locates the already observed reference effect.",
+  "inference_limit": "Functional substitution of estimated statistics does not isolate semantic properties, establish actual student training causes, calibrate uncertainty or identify a25label deployable estimator.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

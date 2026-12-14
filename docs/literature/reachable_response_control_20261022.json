@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Construct a known function-class witness before interpreting failure to jointly fit response andretention constraints.",
+  "primary_context": {
+    "paper": "A Functional Perspective on Knowledge Distillation in Neural Networks",
+    "url": "https://arxiv.org/html/2510.12615v2",
+    "status": "March2026primaryrevision previously read;acceptance not verified",
+    "reading_record": "docs/literature/functional_transfer_interpretation_20261022.json",
+    "scope": "Its same-architecture/same-initialization setup motivates checking representability separately from finite acquisition. No new full-paper reading claimed inthispreparation. Architecture capacity byitself doesnot certify optimization or beneficial transfer."
+  },
+  "related_reading": "docs/literature/native_anchor_objective_accounting_20261022.json",
+  "own_control_construction": "Use the archived RAW_full student function as bothresponse andretention reference while keeping theactual original pointKDtargets. Evaluate that very parameter state onS/U as a witness. Unlike an arbitrary synthetictarget,this reference has an existing same-family checkpoint andcached outputs.",
+  "important_boundaries": [
+    "This is an endpoint-reference feasibility witness,not an exactzero of the stochastic nativeFP16trainingobjective. The point-target KL may remainnonzero;it mustactually be checked against the fixed0.05reference.",
+    "A RAW_full-reference witness doesnot prove feasibility of the original native-reference plus external-response constraints.",
+    "Successful training on this control can reflect an easier target,differentconfidence or differentgeometry. Keep old normalization/weights andreport initial distances;do not claim difficulty equivalence.",
+    "Failure despite a validated witness excludes intrinsic infeasibility for this control,not every alternative optimizer failure mechanism.",
+    "Initial distances come from the archived step0auxiliarybatch before the firstoptimizer update,not all65images orbothviews.",
+    "Generic realizability positivecontrols,self-distillation andcapacity/optimization separation are not a newCDFSLpaperidea. This remains a mechanismdiagnostic onthe same single evidencechain."
+  ],
+  "GPU_status": "NoGPUallocation ortraining launchedbytheCPUpreparation. A separatelyfrozen driver andactualwitnessforwardchecks remainrequired."
+}

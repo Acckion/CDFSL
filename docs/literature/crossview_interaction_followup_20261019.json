@@ -1,0 +1,11 @@
+{
+  "date":"2026-10-19",
+  "status":"Unresolved mechanism question after the fixed interaction failed; no new experiment registered here.",
+  "authoritative_result":"experiments/results/crossview_interaction_20261019.json",
+  "known":"Positive normalized native-plus-Qwen ridge score fusion68.02; additive joint-feature ridge66.80; fixed cross-view interaction66.87 without significant interaction-specific advantage.",
+  "critical_confound":"Late fusion uses the native trained text head while joint-feature fitting uses a ridge image head. Per-query score normalization also differs. The observed gap is not proof of modality competition or suppression during joint fitting.",
+  "potential_question":"Does target-support adaptation make one feature bank look artificially easier on training support and thereby bias a subsequent joint readout against a useful frozen bank? This is a hypothesis, not a finding or a cleared novelty claim.",
+  "necessary_matched_control":"Before any dominance claim, hold both feature banks and image heads fixed; compare separate versus joint ridge fits crossed with raw versus per-view normalized score combination. Match per-block ridge penalties analytically. Contrast initial versus adaptedCLIP endpoints; do not choose penalties or mixtures on query labels.",
+  "validation_boundary":"Joint features adapted on all25support labels cannot support held-out support evaluation. Any honest diagnosis must reuse audited fold-specific native models or refit within each fold; frozen-only validation remains separate.",
+  "decision":"No kernel-degree, polynomial-weight or new-encoder sweep. Do not train a comparison network solely from the previous ensemble gain. Cross-field modality-competition literature needs focused primary reading before advancing this hypothesis."
+}

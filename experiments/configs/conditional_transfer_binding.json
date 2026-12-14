@@ -1,0 +1,60 @@
+{
+  "study": "Input binding of acquired conditional teacher relations",
+  "date": "2026-10-21",
+  "parent_run": "experiments/runs/20261020T173417_406922Z_conditional_transfer_execution",
+  "binding_run": "experiments/runs/20261020T092700_841708Z_kd_image_binding",
+  "teacher_family_run": "experiments/runs/20261020T120915_327273Z_teacher_function_consistency",
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episode_ids": [
+    2,
+    3
+  ],
+  "conditions": [
+    "unprojected_conditional"
+  ],
+  "condition_meaning": "The verified helper uses unprojected_conditional; here its teacher rows use the exact archived within-GTclass permutation. Reports call it unprojected_sameclass_shuffle. Compare the cached original unprojected learner,not the projectedTPKD learner.",
+  "data_role": "Same eight development tasks and600queryassignments as the parent. Original, native and confidence-compensation outcomes already inspected. Only the shuffled conditional learner is newly trained. Not independent confirmation.",
+  "four_part_card": {
+    "specific_failure": "Original conditional transfer fits support relationships onall8tasks but has no consistent query gain. Low support KL alone does not establish that the learner acquired image-specific teacher evidence rather than a class-conditional output pattern or memorized point constraints.",
+    "competing_mechanisms": "Hinput: original image-to-conditional-target attachment contributes to new-image teacher matching beyond the same class-conditioned target multiset. Hclass: class-conditioned target distribution/regularization accounts for observed effects at measured precision. Hfit: reassignment mainly changes finite optimization difficulty, so a query contrast cannot isolate extension from acquisition. None of these exhausts causes of classification errors.",
+    "targeted_control": "Keep native hardCE and the existing UNPROJECTED conditional direction u with weight0.5,100steps,seed,optimizer,images and assignments identical. Replace only t_i with t_pi(i),using the archived within-class permutation. The objective discards teacherGTconfidence and contains no projection/confidence-compensation direction. Conditional q rows,entropy and per-class means/multisets are preserved. At fixedstudentlogits,class-summed unprojected conditional output gradients are preserved; image-Jacobian-weighted parameter gradients neednot be. No teacher-free or puresemantic mechanism claim.",
+    "falsifiers": "A clear original-versus-shuffled query conditional-KL advantage contradicts a pure class-multiset account for this finite comparison, but does not prove semantics or classification utility. Similar query effects with a narrow interval within +/-0.02nats would weaken an advantage of that size here; wide intervals are inconclusive. If own-target support fit differs substantially, retain acquisition difficulty as an explanation instead of attributing everything to query generalization. A functional alignment effect without classification improvement is not a successful method. No broad-route rejection from eight tasks or an automatic temperature/seed/module search."
+  },
+  "baseline": "Unchanged imported CoOp+both-encoder all12-layer qkv LoRA,r16,alpha8/sqrt(r),dropout.25,4sharedcontexttokens,224px,scale4,SDRoff,100steps. Imported baseline contains CoOp,LoRA,SDR. Same original FP16 hardCE plus0.5detached FP32 UNPROJECTED conditional direction, native CoOpSGD/LoRAAdamW optimizers. All models independently start from the same initial state.",
+  "permutation": "Use parent binding_run/row_indexes.json verbatim. This original uniform within-class permutation may contain fixed points; no resampling or new draw. q(pi(t))=pi(q(t)) exactly under the current normalized conditional-target computation.",
+  "primary": "Original minus shuffled query conditional KL, equally averaged over all five actual4shot teachers and75queries/task, paired eight-task difference. Negative favors original binding. Both95% descriptive interval and fixed+/-0.02nat practical reference reported, without population-equivalence claims.",
+  "secondary": "Original-minus-shuffled query accuracy/rescue/break; all individual tasks/domain means; support conditional KL against own target AND original target for each learner, supportCE and25labelaccuracy. Originalnative/projected/compensation metrics preserved; no checkpoint/teacher/fold selection.",
+  "statistics": {
+    "seed": 84244,
+    "bootstrap_samples": 8000,
+    "interval_level": 0.95,
+    "KL_practical_reference_nats": 0.02,
+    "method": "Same paired two-episode/domain bootstrap,equal domain macro,for descriptive precision only; no fresh independent-confirmation or broad equivalence claim."
+  },
+  "budget": {
+    "physical_GPU": 5,
+    "GPU_count": 1,
+    "GPU_total_seconds_including_smoke": 900,
+    "GPU_memory_GiB": 3,
+    "minimum_free_GiB": 3.1,
+    "CPU_threads": 2,
+    "CPU_total_seconds": 600,
+    "formal_fits": 8,
+    "replay_fits": 2,
+    "smoke_fits": 2,
+    "smoke_steps": 2,
+    "CUDA_allocator": "expandable_segments:True"
+  },
+  "execution": "Reuse the parent's unchanged training helper and run_conditional_transfer_execution.execute. Two short smokes and two nativeNORM100step bitexact replays precede8formal fits. Same validated attention saved-tensor CPU offload. No new teacher forwards/downloads/source training/query adaptation.",
+  "audit": "Hash/decode selectedimages,assert same tasks and original initial states,archive row-index hash,per-class full/conditional target multiset and fixed-state classsum-gradient identity. Validate checkpoints, every saved training direction through independent KKT checks, permutations,losses,optimizersteps, scalar queryKL/argmax and resourcecaps. Teacher family held-support responses must reproduce ORIGINAL targets, not the shuffled rows.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false,
+  "design_refinement_before_registration": "Use the already-trained unprojected conditional learner to avoid the additional nonlinear projection and teacher-dependent confidence compensation as explanations of a binding contrast. This refinement was made before prepare,hash-pinning or new model fits; no new query outcomes existed."
+}

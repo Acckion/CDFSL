@@ -1,0 +1,42 @@
+{
+  "study": "Conditional diagnostic card for image versus probe-template extension",
+  "status": "proposed_not_registered_for_execution",
+  "date": "2026-10-22",
+  "source_split_result": "experiments/results/response_split_acquisition_20261022.json",
+  "literature": "docs/literature/response_extension_shortcut_scope_20261022.json",
+  "failure_condition": "Existingresponse-traininggainisstrongonobservedU40butweakonE35underthesameaveragedteacherfunction. ChestXhasapreregisteredanalyticdecoderpositivecase,yetitsstudentconditionalextensionisweak.",
+  "competing_mechanisms": {
+    "image_extension": "Mappingextendsacrosstemplatesonseenimagesbutnotacrossnewimages.",
+    "template_extension": "Mappingdependsonseenimage-templatepairs,anddegradeswhenmaskpositionschangeevenonthesameimage.",
+    "severity": "Aresponsechangeiscausedbyalteredperturbationenergyorstrengthratherthanpositions.",
+    "operator_shortcut": "Anoperator-dominatedmain effectfails tocapturecontent-by-templateinteraction. Templatefailurealoneisnot sufficientproofofthisstrongerclaim."
+  },
+  "proposed_design": {
+    "tasks": "Same16oldtasks,4percanonicaldataset,notconfirmation. Preserveall4domains;ChestXisapositiveworkingcase,notaredefinedfinalgoal.",
+    "models": ["point_only", "real_response", "anchor_only", "real_response_anchor"],
+    "sample": "Up to8disjointU/Eimagepairspertask,hashorderedwithseed20261022withoutlabels ormodeloutputs. Etemplateindividual4-blocksetsmustnotappearamongS/Utrainingtemplates. Actualeligibilityandcoverage frozenbeforeGPUoutcomes;noaccuracy-basedreplacement.",
+    "conditions": ["Exactownregisteredprobe,replayedagainstcache", "Ownpositionsatlowercommonenergy", "Pairedotherimagepositionsatthesamelowercommonenergy"],
+    "severity_control": "For eachrecipient,useitsownRGBmean;choosecommonnonzeroperturbationenergyfeasibleforbothown/donormaskpairs. Recomputealpha,verifyRGBandprocessedCLIP/QwenBF16energies,keep4096maskedpixelsandunmaskedpixelsexact. Sourcealreadypermits2percentBF16energydifference;crossconditiontoleranceandeligibilitymustbefrozeninCPUpreflight. Ifown-reducedalreadyfails,donotattributedropto positions.",
+    "factorial": "EachU/Epairprovides2imagesx2templatesunderenergy-matchedconditions;decomposefixedresponseintograndmean,imageeffect,templateeffectandinteraction. Thisisanoperationaldecomposition,notadisease-semanticproof.",
+    "metrics": "Samefixedanalyticdecoderandactualteacherprobabilitymean. Withinconditionmodel-versus-teacherraw/directioncorrelation;within-imagenewpositionpenaltyandbetween-imageextension. Oldownprobesarepositivecontrol;label-freeprimarymetrics. Classificationonlysecondary,withallpredictionsfrozenbeforelabels.",
+    "access": "No newtraining,labelsorcheckpointselection;teacherandmultipleviewsusedindiagnosis. Masksarenotpathologyannotations. Notaninductive,equal-costclassificationmethod."
+  },
+  "falsifiers": [
+    "PreservedUalignmentundernewpositionswithweakEalignmentweakensmask-template-extensionaccount.",
+    "Failurealreadyunderownpositionswithmatchedlowerseveritydoesnottestposition-specificfailurecleanly.",
+    "Collapsedteacherresponsevariationorfailedcachedreplayisafailedmanipulation,notscientificrejection.",
+    "Atemplatepenaltyalonecannotestablishanartifactshortcut;image/templateinteractionandcontrolsarestillrequired.",
+    "Anyfuturetrainingrepairmustbeatmatchedview-count/computecontrolsanddemonstratenew-imagecorrection;moreaugmentationorCAMdistillationisnotnewbyitself."
+  ],
+  "preflight_required_before_execution": [
+    "Verifyactual145tensorstatesandmodel/teacherheadpathsforallselectedconditions,notjustcachedlogits.",
+    "Reconstructexactoriginal/ownviewsandprocessedhashesfromimmutabledata;verifytemplate-exposureidentitiesandinputenergyeligibility.",
+    "Pinallcode/data/modelhashesandregistration;sourceQwen3-VL4bitmodelwithunquantizedvisualbranchandCLIPevalpathsneedunchangedprecision.",
+    "SmallCPUdata/preprocessingcheckandGPUoriginal/own-probeforwardreplaymustpassbeforeformalintervention."
+  ],
+  "resource_proposal_not_a_launched_job": {"single_GPU_phase_wall_seconds_including_load_smoke": 1800, "allocator_GiB": 3, "physical_GPU_process_GiB_ceiling": 5, "CPU_preparation_seconds": 600, "CPU_threads": 2, "host_memory_GiB": 8, "new_training": 0, "automatic_extension": false},
+  "GPU_launched": false,
+  "implementation_ready": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

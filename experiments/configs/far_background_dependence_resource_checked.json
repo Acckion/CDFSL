@@ -1,0 +1,68 @@
+{
+  "study": "Fixed-model far-background dependence with pre-outcome region vetoes",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "input_audit_run": "experiments/runs/20261020T131959_464790Z_class_evidence_inputs",
+  "dataset": "CropDiseases",
+  "episode_ids": [
+    0,
+    1
+  ],
+  "scope": "Two fixed development tasks, same25support/75query assignments, cached initial and100step joint functions. No training, query adaptation, new classifier or independent confirmation. Full objective remains useful verified improvements on CropDiseases,EuroSAT RGB,ISIC 2018 Task 3,ChestX.",
+  "four_part_question": {
+    "specific_failure_to_test": "With leaf content and sample identity fixed, a joint classifier could change its class comparison in the direction of colors associated with particular support classes. The native baseline has not yet been shown to exhibit this failure.",
+    "competing_mechanisms": "Hsupport: target adaptation amplifies support-class background-color associations. Hprior: the initial CLIP+initializedprompt function already has the effect. Hartifact: replacement causes generic score/contrast changes without support-class alignment. Hcontent: the operational intervention modifies leaf pixels and is not a valid test.",
+    "targeted_intervention": "Hold everymodel parameter fixed. Obtain224pxoriginal RGBusingthearchivedResize257/CenterCrop224pipeline. The matchedsegmentedRGBsupplies onlyanoperationalforegroundmask(anychannel>8). Retainthatmask dilatedby16model-inputpixels(33x33maxfilter),withoriginalRGBunchanged. Replace onlyitscomplement withfivecolors,eachroundedper-channelmedianofeligiblebackgroundpixelsfromthatclass'sfiveSUPPORTimages. Queryself-medianfillcontrolsgenericreconstruction. NosegmentedRGBvaluesarecopied.",
+    "falsifiers": "No increase in support-aligned dependence after adaptation weakens Hsupport for this color intervention; two tasks cannot refute all shortcut mechanisms. If dependence is already present initially, it is not uniquely adaptation-induced. A shape-normalized contrast tests score-scale explanations. Invalid leaf preservation invalidates the intervention rather than disproving the hypothesis. No modifier, training objective or new threshold is launched from a positive result alone."
+  },
+  "input_eligibility": "All200originalmodel-view images inspected on eight source panels before new predictions. For the four predeclared ambiguous images, retain the whole original image; record explicit no-op reasons,keep them in all-query statistics,and recompute supportcolorsfrom the remaining eligible backgroundpixels. Other geometry,dilation,tasks and metrics are unchanged. No further mask or threshold changes after predictions.",
+  "query_eligibility": "Fixed operational exposure: outside rectangle is at least1percent of224x224pixels. Analyze all75queries as the main finite panel and expose eligible-count/subgroup diagnostics separately, including no-op images. No query labels or model outcomes select the intervention.",
+  "measurements": "For each query form a5background-by5class logit matrixL. Alignment=mean_c[L(c,c)-mean_{j!=c}L(j,c)]. It is zero for purely additive background and class effects. Report raw logits and independently row-centered/row-L2normalized scores, and joint-minus-initial differences, per task and pooled. Report class-color separation, changed area, original/self-fill/allfive-fill accuracy and prediction changes descriptively. Do not treat150queries as independent tasks or invent a reliable populationCI from two episodes.",
+  "extra_information": "Dataset-author segmented images supply diagnostic region geometry for query images. This extra information is not an allowed-input deployment method. Support labels define donor class colors; query labels only evaluate fixed predictions after all forwards complete. No query-batch learning or selection.",
+  "budget": {
+    "GPU_count": 1,
+    "GPU_total_wall_seconds_including_smoke": 298.89567168895155,
+    "GPU_memory_GiB": 2.0,
+    "minimum_free_GiB": 3.0,
+    "CPU_threads": 2,
+    "prepare_wall_seconds": 120,
+    "analysis_audit_wall_seconds": 120,
+    "batch_size": 15,
+    "new_training_steps": 0,
+    "downloads": 0
+  },
+  "audit": "Hash-pinned original inputs/checkpoints/source and new model-view pixels; standard-preprocessing pixel parity; all-support/query identity and class-order parity; original-image checkpoint replay within1e-3absolute and exact class predictions; initial/trained/initial state restoration; imported frozen tensors unchanged; numerical additive/positive/negative alignment fixtures before predictions; independent scalar metric replay, image-pixel invariance and raw source-mask rectangle checks. No new neural training reproduction.",
+  "region_type": "foreground_dilated_16",
+  "preceding_input_ineligible_run": "experiments/runs/20261020T133740_434163Z_far_background_dependence",
+  "revision_before_model_outcomes": "The rectangle preserved allpixels for oneclass. Replace it with a fixed33x33max-filter dilation of the matched segmented foreground(anychannel>8), keeping original RGBpixels in the dilated region. No models or query outcomes were evaluated;unchanged tasks,colors,alignment metrics,budgets andfalsifiers. This is input-feasibility repair,not outcome-driven optimization. All200imageswerevisuallyreviewedbeforepredictions. Fourambiguousregionsarepredeclaredno-opsinthewholestudypanel,notremovedorsubstituted. Allremainingregionsareunchanged.",
+  "manual_whole_image_vetoes": [
+    {
+      "task_id": "CropDiseases_ep00",
+      "image_key": "CropDiseases:35256",
+      "position": 5,
+      "reason": "possible secondary plant material outside retained boundary"
+    },
+    {
+      "task_id": "CropDiseases_ep00",
+      "image_key": "CropDiseases:35469",
+      "position": 9,
+      "reason": "possible secondary plant material outside retained boundary"
+    },
+    {
+      "task_id": "CropDiseases_ep00",
+      "image_key": "CropDiseases:43757",
+      "position": 95,
+      "reason": "possible secondary plant material outside retained boundary"
+    },
+    {
+      "task_id": "CropDiseases_ep01",
+      "image_key": "CropDiseases:6606",
+      "position": 35,
+      "reason": "possible internal leaf region outside retained boundary"
+    }
+  ],
+  "region_review_parent": "experiments/runs/20261020T134319_738653Z_far_background_dependence",
+  "original_total_GPU_budget_seconds": 300,
+  "preceding_GPU_resource_checks_seconds": 1.104328311048448,
+  "resource_revision_before_model_forward": "Original3.5GiBguardwasappliedafterCUDAcontextinitializationandblockedbeforemodel loading. Directpreflightmeasured3.179321GiBfreeaftercontextonGPU6. Reduce allocatorcap2.5to2.0GiBandrequire3.0GiBfreeaftercontext,retainingmorethan1GiBheadroom. No model,image,color,task,metricorhypothesischanges. No predictions yet."
+}

@@ -1,0 +1,40 @@
+{
+  "study": "Observed-output equivalence versus unseen teacher decision directions",
+  "date": "2026-10-22",
+  "accessibility_run": "experiments/runs/20261022T062032_359661Z_decision_function_accessibility",
+  "teacher_cache": "experiments/runs/20261020T224908_285055Z_teacher_contrast_replication",
+  "actual_training_parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "status": "post_accessibility_outcome_development_diagnostic_registered_before_projection",
+  "premise_tested": "Observed teacher outputs on the available S/U inputs uniquely constrain the class comparisons needed on E.",
+  "mechanism": "An affine teacher-head component orthogonal to observed centered teacher features is invisible on those inputs but can affect unseen class margins. This is a target-constraint witness, not proof of the actual student's inductive bias.",
+  "conditions": ["U40_only", "actual_fold_S5_plus_U40", "all_S25_plus_U40"],
+  "construction": {
+    "teacher_model": "Unchanged cached Qwen unit features and all five actual affine four-shot readouts, factor4; center class logits to remove common-logit gauge.",
+    "observations_per_teacher": "U40 only; U40 plus the five S rows actually supervised by that fold (i%5==f); all25S plus U40 as positive support-span control.",
+    "projection": "Center teacher features at observed-row mean; SVD row-space projector with NumPy float64 rank tolerance max(matrix.shape)*eps*smax. Project class-centered affine weights into this row space and preserve observed mean logits. No E rows or labels in projector, means or tolerance.",
+    "targets": "Average per-function softmax on U; own excluded-fold probability on each S. Preserve actual arithmetic probability targets rather than average logits.",
+    "equivalence": "actual_fold_S5_plus_U40 must reproduce all observed S point probabilities and U probability means to1e-12; separately check actual float32 target equality. It also matches the stronger individual U function observations.",
+    "positive_control": "all_S25_plus_U40 should reproduce the actual teacher on all100images because its affine weights are generated from support-feature differences; fail if max probability error exceeds1e-11."
+  },
+  "metrics": [
+    "Ranks and fraction of teacher weight norm outside each observed span, per fold/domain",
+    "Observed S/U probability differences and float32 target equality, including native-rank U control",
+    "E teacher probability KL and top1 disagreement, observed equivalence before classification labels",
+    "E classification/correction counts only after all projections and predicted outputs are frozen",
+    "Actual teacher-reference student KL to full versus projected teacher, descriptive only; no assertion that student realizes the projected heads"
+  ],
+  "falsifiers": [
+    "If projection does not preserve all actual S/U targets, it is not a valid witness for the actual point-KD supervision.",
+    "If all-support projection does not reproduce teacher outputs, resolve implementation/teacher-span assumptions before scientific interpretation.",
+    "If unseen predictions barely change, this null-space component is not practically decision-relevant here.",
+    "Observed equivalence does not imply fundamental impossibility with known teacher weights, encoder, ridge-generation algorithm or other structural priors. Projected heads need not obey the original ridge-fitting procedure.",
+    "Even a decision-relevant invisible component does not establish that actual CLIP errors are caused by omitting it; requires a targeted intervention and matched controls."
+  ],
+  "conditional_modification_not_selected": "If the constraint gap is decision-relevant, investigate support-defined comparison geometry or teacher functional structure as additional constraints, instead of assuming more matches to already observed outputs resolve it. Projection itself is standard algebra and not a novel method.",
+  "budget": {"CPU_seconds": 60, "threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0},
+  "new_fits_or_model_forwards": 0,
+  "privileged_teacher_geometry_for_diagnosis": true,
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

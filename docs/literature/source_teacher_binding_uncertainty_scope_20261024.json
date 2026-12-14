@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-24",
+  "purpose": "Scope the current finite source binding controls while training runs;no additional method selected.",
+  "revisited_not_new_papers": [
+    {
+      "title": "How Is Uncertainty Propagated in Knowledge Distillation?",
+      "primary": "https://arxiv.org/html/2601.18909v1",
+      "status": "January2026preprint;accepted venue not independently verified",
+      "previous_scope": "docs/literature/teacher_mean_predictive_scope_20261023.json",
+      "additional_read": "Sections6.1,7.1-7.3,AppendixA.7-A.10;not fullpaper/code audit.",
+      "method_scope": "Independent multiple teacher responses reduce additive output-noise variance in the linear model. The paper also proposes inverse-variance teacher/student combinations.",
+      "limits_for_this_study": "Our q_y is a fixed episodic teacher's probability on a known source class. It is not variance across sampled outputs,source fits,or future supports. AppendixA.9 drops a teacher/student covariance term;that independence/zero-covariance condition is not established for teacher-related CLIP students. Minimum variance does not by itself guarantee accuracy or lower bias. No averaging/variance-weighting arm added."
+    },
+    {
+      "title": "Toward Understanding Adversarial Distillation: Why Robust Teachers Fail",
+      "primary": "https://proceedings.mlr.press/v306/lee26g.html",
+      "venue": "ICML2026",
+      "previous_scope": "docs/literature/teacher_relative_learnability_scope_20261023.json",
+      "scope_this_turn": "Official metadata/abstract reverified and existing detailed reading reused. No new full reading count.",
+      "limits_for_this_study": "Student-relative unlearnability and confident noise memorization remain unverified competing explanations. Current source binding control does not identify a robustly-unlearnable set or reproduce the paper's model assumptions."
+    }
+  ],
+  "finite_control_identification": {
+    "config": "experiments/configs/source_teacher_binding_control.json",
+    "run": "experiments/runs/20261024T134922_680027Z_source_teacher_binding_recovery",
+    "main_question_unchanged": true,
+    "factor_intervention": "2x2binding of teacher true-class probability and conditional non-target distribution using fixed same-class donors.",
+    "what_is_identified_if_nonzero": "Finite classification effects of this specific probability-factor intervention,conditional on one source schedule/optimization seed/model/readout.",
+    "what_is_not_identified": "An entropy-invariant semantic mediator,a teacher-error training mechanism,a deployable reliability gate,or four-domain final jointCoOp+LoRA improvement.",
+    "numerical_fix": "FP32conditional denominator uses direct non-target sum rather than1-q_y. Original1e-6simplex tolerance retained. All12800allocations differ from registered FP64factor targets by at most2.06e-7. Original failed62.295s charged to1800s cumulative cap;no formal checkpoint existed before recovery.",
+    "source_and_target_scope": "Source labels determine same-class donors and probability masks;all legitimate source supervision. No target images/querylabels or unlabeled target adaptation."
+  },
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

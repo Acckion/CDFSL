@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-21",
+  "status": "focused_primary_reading_during_fixed_replication__no_new_method",
+  "paper": {
+    "title": "CoFiDA-M: Concept-Aware Feature Modulation for Cross-Domain Adaptation with Image-Only Inference",
+    "venue": "CVPR 2026, verified in primary arXiv metadata and proceedings reference",
+    "url": "https://arxiv.org/html/2605.31591v1",
+    "version": "29 May 2026, v1",
+    "read_scope": "Primary methods3.1-3.6, evaluation protocol and selected Table4 ablations; not the full supplement or a reproduction.",
+    "method": "A concept-conditioned EfficientNet teacher learns FiLM edits from source labels and unlabeled target images. Its image-only student matches edited features and outputs. The reported fixed-teacher ablation favors edited-feature alignment over logit-only or pre-edit alignment.",
+    "scope": "Shared binary melanoma task, specialized MONET probabilities, many source/target images and development selection; not25targetsupport images or novel5way classes.",
+    "interpretation": "Feature editing and feature-versus-output distillation are direct prior art. Their reported gains do not establish our probe's class relevance or guarantee clinical truth of model-generated concepts. Qualitative steering and random-teacher checks do not isolate every competing explanation."
+  },
+  "official_code_read": {
+    "repository": "https://github.com/mmu-dermatology-research/CoFiDA",
+    "commit": "62e81f9532c1097272b168fd691e9c5adb5a7277",
+    "local_manifest": "experiments/runtime/literature_cofida_20261021/manifest.json",
+    "scope": "models.py and student.py; selected teacher.py penalty/training lines. Read only; never imported or executed.",
+    "observations": [
+      "Current student initialization uses ImageNet EfficientNet weights; no teacher-backbone checkpoint copy appears in train_student.",
+      "The public KD computes KL(teacher||student), while paper Eq16 writes the reverse direction.",
+      "Current student selection minimizes held-out teacher-KD; the paper's general reproducibility text describes validation AUROC.",
+      "The penalty uses the first hidden-layer weight, not the final2class weight. Do not treat its projection as a general decision-preservation guarantee."
+    ],
+    "boundary": "These are version-specific code observations; equivalence to the reported experiments is unverified. No settings or clinical performance claims are transferred."
+  },
+  "access_limited_reading": {
+    "title": "DiT-Distill: Open-Set Fine-Grained Retrieval via Generative Curriculum Knowledge",
+    "venue": "CVPR 2026",
+    "primary_url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Jiang_DiT-Distill_Open-Set_Fine-Grained_Retrieval_via_Generative_Curriculum_Knowledge_CVPR_2026_paper.pdf",
+    "scope": "Primary indexed section3.2 and partial3.1/3.3, with full-PDF/HTML fetch403. No full-paper or complete-method read claim.",
+    "not_adopted": "No diffusion model, reconstruction objective, detector or caption procedure added."
+  },
+  "own_research_constraint": "Even if changed-input original-class prediction recovers, that does not isolate retained semantic content from selector metadata or establish incremental value beyond native. A matched readout must remain distinct from a claim about the source of its information. The fixed64task protocol remains unchanged."
+}

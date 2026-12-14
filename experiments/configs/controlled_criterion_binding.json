@@ -1,0 +1,42 @@
+{
+  "study": "controlled_perception_criterion_inference_and_binding_diagnostic",
+  "date": "2026-10-19",
+  "scope": "Synthetic capability diagnosis of an existing observer; no target-domain performance claim, CLIP modification, new model training or new weights. Does not reopen the stopped natural-image ICL candidate.",
+  "previous_model_run": "experiments/runs/20261018T232013_985933Z_multiimage_support",
+  "model_folder": "experiments/weights/Qwen3-VL-2B-Instruct_89644892e4d8",
+  "model_revision": "89644892e4d85e24eaac8bacfd4f463576704203",
+  "stimuli": {
+    "colors": ["red", "blue", "green", "yellow", "purple"],
+    "rgb": [[220,35,35], [35,75,220], [35,165,65], [235,200,30], [155,45,200]],
+    "shapes": ["circle", "square", "triangle", "star", "cross"],
+    "background": [245,245,245],
+    "render_size": 256,
+    "seed": 83401,
+    "split": "All25color-shape combinations. Five queries satisfy shape=(color+1)%5; remaining20support have4examples per class under both color and shape. Same pixels/order under both labelings. Heldout compositions, no support/query image overlap.",
+    "geometry": "Resize257 bilinear then center crop224, identical existing Qwen image processing:14x14 vision grid and49merged tokens/image. Center jitter at most8px and size jitter independent of labels; no text or rotation."
+  },
+  "reference_order_seed": 2121,
+  "model_seed": 2122,
+  "label_maps": [[0,1,2,3,4], [2,3,4,0,1]],
+  "conditions": {
+    "single_fact": "25images x2named attributes x2code maps=100forwards. Explicit fixed color/shape ontology; no class labels or support context.",
+    "context_fact": "Same20labelled reference images plus one query as full visualICL; ask the named query attribute with explicit answer options.2criteria x5queries x2maps=20forwards. This is a privileged criterion/mapping hint, not an otherwise identical perception intervention.",
+    "oracle_table": "Replace all images by exact renderer-derived color/shape facts. Same20support class codes, infer query category without naming its criterion.20forwards. Privileged pipeline sanity, never a deployable measurement.",
+    "visual_icl": "Original anonymous-category prompt verbatim,20support plus query, no named attribute or criterion hint.20forwards.",
+    "measured_fact_ridge": "Concatenate the two actual single-image5-way attribute probability vectors after canonical remapping and equal averaging across2maps;10D facts, no true attributes. Center using20support, free-intercept ridge lambda1 from support labels only; score same5queries for both criteria. No feature/hyperparameter selection."
+  },
+  "scores": "One native assistant-prefill forward,5distinct single-token letter logits. Normalize overABCDE, save native probability mass/global top token/full logits. No generation, CoT, parser, prompt/order/model/precision/resolution search.",
+  "fixed_gates": {
+    "single_fact_min_accuracy_each_attribute": 0.9,
+    "single_fact_min_renaming_consistency_each_attribute": 0.9,
+    "context_fact_min_accuracy": 0.9,
+    "oracle_table_min_accuracy": 0.9,
+    "visual_icl_max_accuracy_for_failure_screen": 0.6,
+    "measured_fact_ridge_min_accuracy": 0.9,
+    "measured_fact_minus_visual_min_pp": 20.0,
+    "measured_fact_min_queries_correct_under_both_criteria": 4
+  },
+  "decision": "All gates required to justify a follow-up of this observer's combined visual criterion-inference/binding deficit on these controlled stimuli. Failure of component gates means do not attribute failure to integration alone. If full visualICL succeeds, this controlled task does not support the proposed deficit. No outcome is a novel general mechanism or target-data gain by itself.",
+  "budget": {"GPU_count":1,"GPU_total_seconds_including_model_load_smoke_and_parameter_hashes":600,"GPU_memory_limit_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_prepare_max_seconds":120,"CPU_audit_max_seconds":120,"extra_downloads":0,"new_neural_fits":0},
+  "limits": ["Only one fixed25-image synthetic grid, two labeling criteria and five paired queries; no population confidence interval or four-domain generalization.","Explicit attribute vocabulary is additional ontology information relative to the anonymous full visualICL condition.","Decomposition changes question/information format, so a gap alone does not identify a unique attention, memory or binding mechanism.","A successful factual interface would still require validated target-image measurements and same-episode CoOp+LoRA comparisons.","The stopped natural-image model/prompt/context remains stopped regardless of this diagnostic."]
+}

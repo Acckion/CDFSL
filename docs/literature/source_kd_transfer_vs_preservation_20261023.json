@@ -1,0 +1,67 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Distinguish teacher-relation acquisition,new class-decision correction,preservation of existing decisions,and imagewise displacement magnitude in the actual source-KD chain.",
+  "primary_readings": [
+    {
+      "title": "Rethinking Dataset Distillation: Hard Truths About Soft Labels",
+      "venue": "CVPR 2026",
+      "primary": "https://arxiv.org/html/2604.18811",
+      "official": "https://openaccess.thecvf.com/content/CVPR2026/papers/Dey_Rethinking_Dataset_Distillation_Hard_Truths_about_Soft_Labels_CVPR_2026_paper.pdf",
+      "read_scope": "Abstract,introduction,setup and sections3.1-3.2 opening,label-regime comparisons,opening DCS description and conclusion/limitations. Full CAD-Prune derivation and appendix not newly audited.",
+      "inspiration": "Separate which part of a protocol supplies the measured benefit. Strong teacher soft-label supervision can obscure the independent contribution of synthesized datasets;match supervision and compute before attributing improvements.",
+      "boundary": "Dataset synthesis/coreset quality under many labeled categories andlargepairedtraining is not our source-only visual-LoRA KD. Their performance saturation does not establish that task-data coverage or teacher knowledge is irrelevant in CDFSL. DCS is already a distillation-objective evaluation concept,not our novelty."
+    },
+    {
+      "title": "Revisiting Knowledge Distillation via Label Smoothing Regularization",
+      "venue": "CVPR 2020",
+      "primary": "https://arxiv.org/html/1909.11723",
+      "official": "https://openaccess.thecvf.com/content_CVPR_2020/html/Yuan_Revisiting_Knowledge_Distillation_via_Label_Smoothing_Regularization_CVPR_2020_paper.html",
+      "read_scope": "Abstract/introduction,section3 equations1-6 and section4 teacher-free constructions.",
+      "inspiration": "Student accuracy gains need not uniquely demonstrate transmission of category-similarity knowledge;regularization is an established alternative explanation.",
+      "boundary": "Their logit CE/KL algebra at matched temperature is not an equivalence theorem for our source visual descriptor relation objective. Our imagewise magnitude control is neither their method nor a teacher-free counterfactual."
+    },
+    {
+      "title": "Deep Probabilistic Supervision for Image Classification",
+      "status": "Primary arXiv2512.24162v2,5February2026;v1/search metadata uses Bayesian Self-Distillation title. Official accepted venue not verified in this reading.",
+      "primary": "https://arxiv.org/html/2512.24162",
+      "read_scope": "Sections3.1-3.3 update rules,algorithm and section4.2 class-mean/sample-deviation analysis.",
+      "inspiration": "Class-average predicted relations and sample-specific deviations are distinct objects to measure.",
+      "boundary": "We decompose a source-image Gram matrix,not output distributions. Neither component is automatically nuisance. Temporal probabilistic target averaging is prior art and does not solve shared-support error or establish independent evidence in our setting."
+    },
+    {
+      "title": "Beyond the Class Subspace: Teacher-Guided Training for Reliable Out-of-Distribution Detection in Single-Domain Models",
+      "status": "arXiv2603.11269v1,2026;accepted venue not verified",
+      "primary": "https://arxiv.org/html/2603.11269v1",
+      "read_scope": "Reused previous complete sections4.1-4.2 reading;new recheck of section3 domain/class argument and actual residual targets/objective.",
+      "inspiration": "Teacher information outside the source-class subspace can serve a different task;do not equate remaining geometry with useless noise.",
+      "boundary": "OOD detection seeks domain-sensitive features. This is not proof that the same residual improves our novel-class classification or justification for dropping the class-block or residual component."
+    }
+  ],
+  "new_evidence": {
+    "teacher_origin": "experiments/results/source_kd_teacher_origin_20261023.json",
+    "teacher_origin_audit": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd/teacher_origin_audit.json",
+    "displacement_control": "experiments/results/source_kd_displacement_null_20261023.json",
+    "displacement_control_audit": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd/displacement_null_audit.json",
+    "class_structure": "Heldout source centered-Gram class-block error improves41.65percent and remainder39.65percent under realKD. The claim that realKDlearned only a nonclass nuisance is unsupported.",
+    "teacher_correct_opportunities": "Of50heldoutsource teacher-correct/frozenCLIP-wrong query assignments,realKDcorrects25,shuffle36,magnitudematchedcontrol35. Of369target teacher-correct/nativejoint-and-frozen-wrong assignments,realfrozen67,shuffle88,control54;realjoint86,shufflejoint102. Descriptive,not evidence of equivalence or causal acquisition absence.",
+    "preservation": "Relative to original frozen CLIP,realKDcorrects390andbreaks302;shufflecorrects497andbreaks527;matchedcontrolcorrects327andbreaks264. Real-minus-shuffle frozen benefit118comes from225fewerbreaks offset by107fewercorrections.",
+    "magnitude_control": "Exactly match each image's unitfeature displacement magnitude to realKD but use shuffled-model tangent direction. Target frozen accuracy62.03percent versus baseline60.98,real62.45,shuffle60.48. Null-minus-real-.4167pp,descriptive95CI[-1.30,+.4333];not equivalence. Keeps real magnitudes,so not teacher-free and not a causal mediation estimate.",
+    "relative_native_receiver": "Real frozen correct-count advantage versus originalfrozen,shuffle andmatchedcontrol decomposes into native-joint-already-correct versus native-joint-wrong as87plus1,134minus16,and37minus12 respectively. Aggregate frozen improvements do not by themselves show complementary gain beyond joint adaptation.",
+    "scope": "All old development tasks;full5shot rawteacher heads,not the later five4shot-head probability mean. No new neural training or GPU use. No postcontrol joint adaptation."
+  },
+  "single_chain_position": {
+    "specific_failure": "Teacher geometry becomes closer,including known class-level structure,but frozen improvements primarily duplicate or preserve decisions already solved by jointCoOp+LoRA. Simple shuffled binding also changes feature-update magnitude,confounding directional attribution.",
+    "mechanisms_still_distinct": [
+      "Magnitude/stability effects and information in the direction of the learned change.",
+      "Preservation of old correct decisions and acquisition of genuinely complementary correct decisions.",
+      "Task-readout-relevant relation acquisition and closeness under a global geometry metric.",
+      "Source conditional-case coverage and actual target execution/retention."
+    ],
+    "completed_targeted_control": "Imagewise angle/displacement-matched direction replacement,with allclassifiers andepisodesfixed. Independent alternative plane construction,primalSVDandbootstrap audit passed.",
+    "not_a_new_method": "The counterfactual uses three frozen encoders and realKD-derived magnitudes. It is a diagnostic,not a deployable solution or a teacher-free baseline.",
+    "remaining": "Determine which task-specific teacher effects add value beyond the already adapted receiver,with direction/magnitude and initial/final classifier controls,before proposing a new training objective. No generic label-smoothing,warmup,interpolation or confidence-gate novelty claim."
+  },
+  "new_GPU_seconds": 0,
+  "qualified_new_method": false,
+  "goal_complete": false
+}

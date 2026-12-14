@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-20",
+  "previous_goal_turn": "Progress: fixed functional-complementarity diagnostic completed and audited, curated results saved, Page120 verified. Standalone student degradation does not imply no usable complementary function; teacher-specific attribution remains uncertain against matched controls.",
+  "single_question": "Are the actual support-only wrong-class targets stable to the arbitrary balanced-fold assignment, before interpreting them as transferable comparison rules?",
+  "papers": [
+    {
+      "title": "Dataset Distillation for Memorized Data: Soft Labels can Leak Held-Out Teacher Knowledge",
+      "venue": "ICLR2026, official proceedings verified",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ff16a9219e0e6bc5f30c1ed58262addd-Abstract-Conference.html",
+      "pdf": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ff16a9219e0e6bc5f30c1ed58262addd-Paper-Conference.pdf",
+      "pdf_sha256": "c5ce989de9afa4b7a1651356174e52cace8b9b8eaaeb97eb650539aa14094cac",
+      "read_scope": "Primary introduction and setup, section5.1 logistic-regression identification thresholds, temperature discussion and within-class soft-label shuffling. Not complete proofs, MLP experiments, code or appendix audit.",
+      "finding": "In matched linear teacher/student problems, fitting observed soft labels and recovering the teacher function have different sample requirements. The within-class shuffle preserves class identity while destroying the input-specific soft-label pairing.",
+      "transfer_boundary": "Our Qwen and CLIP input representations differ, and the student learns nonlinear adapters. Their rank threshold is not a numerical sample-complexity bound for our25support; no memorization/privacy claim or broad impossibility follows. The study motivates distinguishing the stability/content of the observed targets from function recovery."
+    },
+    {
+      "title": "Knowledge Distillation for Large Language Models through Residual Learning",
+      "venue": "ICLR2026, official proceedings verified; reread, not a newly discovered paper",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/608fe7e32f7b773545cc1d656a0fdc98-Abstract-Conference.html",
+      "pdf_sha256": "79e700b6cee61ebe5f5cf901cc8d3ce3871a6c4fd5d729a34e2123ca7ef5b5d8",
+      "previous_read": "docs/literature/relation_teacher_signal_utility_20261020.json",
+      "additional_read_scope": "Sections3.1-3.2 Eq3-6 reread; Eq11 and4.1settings; selected appendix gradient expansion and convergence assumptionsA1-A5. No official-code or full proof audit.",
+      "method": "Ground-truth teacher-error indicator, learned reconstruction/compression and student projectors, norm/dimension scaling, CE on student-minus-projected-teacher states plus ordinary SFT. Uses approximately11000training and1000validation examples, not25support.",
+      "boundary": "The projected teacher under the student head need not share the original teacher's class ordering. Subtracting an erroneous binary teacher margin can make residual CE easier and reduce its corrective force. This is a conditional algebraic observation, not a refutation of their learned-projector method. Do not implement blind subtraction or assume its convergence theorem covers nonlinear CoOp/LoRA; its displayed assumptions include strong convexity in student parameters."
+    },
+    {
+      "title": "Knowledge Distillation as Semiparametric Inference",
+      "status": "2021 primary arXiv manuscript; older direct precedent, not a2026novelty claim",
+      "primary": "https://arxiv.org/abs/2104.09732",
+      "pdf_sha256": "3e5f8755aad54f98bef4a6e513c3e97da16ebcc1d173bd08ceec6436cf430e6e",
+      "read_scope": "Abstract/introduction, section3Theorem1 statement, section4.2 cross-fitting construction, Theorem5 statement/assumptions and discussion. Not proofs or empirical reproduction.",
+      "finding": "Cross-fitting avoids evaluating a nuisance teacher on its own training rows and changes the statistical complexity term, while teacher estimation error remains. The bounds do not certify our nonlinear finite student or guarantee that one small balanced partition yields stable comparison targets.",
+      "boundary": "Cross-fitting and correction of estimated teacher supervision are established. Partition averaging, uncertainty weighting or making a teacher student-compatible are not new ideas by themselves. Sensitivity is not proof of bias, classification harm or a remedy."
+    }
+  ],
+  "prior_workspace_overlap": "Earlier support_relation_interface used within-class permutation of raw teacher kernel axes in a dense relational-KD intervention. It changed image/teacher pairing while preserving the teacher feature multiset. This diagnosis instead keeps every feature/label pair fixed and changes only which other-class images are held out together by the existing balanced soft-target generator. Earlier normalization/proper-score results remain unchanged.",
+  "research_limit": "One support-supervision evidence chain, no new model family. The diagnosis can establish a conditional sensitivity of this added KD interface, not a failure intrinsic to the imported baseline, a teacher-specific classification benefit or a new method."
+}

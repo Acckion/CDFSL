@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-22",
+  "previous_goal_turn": "Progress:actual-targetandall7matchedstudent analyticreplay completed,includinglabel-freepost-outcomecovarianceaccounting. ActualtargethelpsChestXunderfixedrule;conditionalscaleandtraining/extensionalternativesremainopen.",
+  "prior_primary_reading": [
+    {"record": "docs/literature/response_common_component_20261022.json", "paper": "ICLR2026rCM", "boundary": "Its local-feedback generativefailureisnotourclassificationmechanism;no newpaperreadingorborrowedlossclaimedhere."},
+    {"record": "docs/literature/response_readout_competence_20261022.json", "paper": "CVPR2026HowMuch3DDoVideoFoundationModelsEncode?", "boundary": "Preservepositivecontrolsandreadout-specificscope.No3Dmodel orprobingguaranteeimported."}
+  ],
+  "own_accounting": "Covariancedepends onvariationamplitude. A decreaseofcovariancewithlowerstudentvariationdoesnotnecessarilymeanlowercorrelation. Normalizebybothwithin-splitvariances,andcomparematchedtraining-U andheldout-E increments beforeattributinglackofnewimagecorrespondence. Thisisstandardlinearalgebra/statisticalaccounting,notanoveltheorem.",
+  "remaining_mechanism_boundary": "Afitted-versus-heldoutgapalone doesnotselectamonglimitedcoverage,optimization,modelprior orinformationaccess. Anytargetedmethodrequiresadditionaldistinguishingevidence andprimary-literatureoverlapreview.",
+  "plan": "experiments/configs/response_split_acquisition.json",
+  "new_paper_count": 0,
+  "new_method_claim": false
+}

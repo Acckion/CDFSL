@@ -1,0 +1,28 @@
+{
+  "study": "raw_frequency_information_prerequisite",
+  "source_run": "experiments/runs/20261019T213141_056123Z_relation_teacher_signal_utility_native",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "purpose": "Test fixed raw-pixel higher-order texture evidence beyond joint CoOp+LoRA. A diagnostic, not a new wavelet method or proof of CLIP low-pass causality.",
+  "input": "Strict PIL RGB, square resize257 bilinear, center crop224 at16; byte-identical to cached crop hashes. Float64 /255; same field of view as native baseline.",
+  "descriptor": "Undecimated separable Haar-like average/difference filters, periodic boundaries, strides1,2,4,8. At each stride: nextlow=(a+b+c+d)/4; bands=(a+b-c-d,a-b+c-d,a-b-c+d)/4, b=roll_y(a,s), c=roll_x(a,s), d=roll_xy(a,s). Per band and each2x2tile: channelwise log(1e-6+meanabs), log(1e-6+RMS), ordered scale/band/tile/stat/channel.288 entries plus6 global RGB means/stds=294. Not an orthonormal decimated DWT or claimed anatomical attributes.",
+  "phase_seeds": [83870, 83871, 83872],
+  "phase_control": "SHA256(seed:imagekey) first8little-endian PCG64 standard-normal224square field; multiply all3RGB FFTs by its common unit Fourier phase; DC phase1; inverse FFT real, no clipping. Preserves channel means, variances, exact per-channel power spectra and cross-spectra. Statistical ablation, not realistic or clinically label-preserving counterfactual. Evaluate each seed separately and average its accuracy; no seed/ensemble promotion.",
+  "power_control": "24 log(1e-6+sqrt(shellpower)) entries:3channels x8 equal-width radial FFT shells from0 tosqrt(.5), DC included, last upper edge inclusive; shellpower=sum(abs(FFT)^2)/pixel_count^2. Plus same6RGB means/stds.",
+  "readout": "Unit-normalize native cached globalF rows. Each branch centered on25support rows and divided by one RMS=sqrt(mean support squared L2norm). Equal.5/.5 linear kernels, centered ridge lambda1, balanced uniform5class prior. No per-coordinate variance normalization, no query-dependent fit. F lambda2 controls implicit shrinkage. Phase comparator is mean of3 accuracies, not accuracy of averaged predictions.",
+  "primary": "joint_F_plus_Haar",
+  "controls": ["native_joint", "joint_F_ridge1", "joint_F_ridge2", "joint_F_plus_RGB", "joint_F_plus_power", "joint_F_plus_phase_mean"],
+  "secondary": ["Haar_only", "frozen_F_ridge1", "frozen_F_plus_Haar", "frozen_F_plus_phase_mean"],
+  "gates": {
+    "minimum_pp_vs_native_F1_F2_phase": 1.0,
+    "minimum_pp_vs_RGB_power": 0.5,
+    "all_paired_CI95_lower_positive": true,
+    "minimum_positive_domains_vs_native": 3,
+    "worst_domain_vs_native_min_pp": -1.0
+  },
+  "statistics": "Exact paired stratified episode bootstrap: enumerate all256 ordered resamples of2 episodes per each of4domains, macro average, numpy linear quantiles .025/.975. Eight reused development tasks; conditional pilot, not fresh confirmation or patient-level inference.",
+  "budget": {"CPU_total_wall_seconds": 300, "CPU_threads": 2, "GPU_seconds": 0, "new_neural_fits": 0, "new_model_downloads": 0},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "stop": "If any scientific gate fails, close this fixed descriptor candidate; no filter/scale/grid/normalizer/lambda/seed search or winning-control promotion. Positive prerequisite requires separately registered fresh tasks before method claims."
+}

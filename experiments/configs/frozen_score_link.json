@@ -1,0 +1,28 @@
+{
+  "study": "fixed_classifier_score_link_and_zero_padding_diagnostic",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "analysis_episode_ids": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "descriptive_episode_ids": [0,1],
+  "scope": "Exploratory mechanism/control check on already observed tasks, not a new independent confirmation, a calibrated probability model, a new GDA formulation or a novel logit-pooling method. The prior positive ridge result remains its own registered outcome regardless of this diagnostic.",
+  "fixed": "Same cachedV2048/frozenCLIP512,25support,75queries,native100stepCoOp+LoRA/SDRoff, uniform benchmark priors, covariance, shrinkage, temperature10 and equal class-centeredL2normalized score fusion as the audited source. No new neural fits or GPU inference.",
+  "GDA": "Existing HECSV formula P=D*(RTR+trace(RTR/24)*I)^-1. Read raw discriminant g=xPmu-.5muPmu+logprior. Reconstruct old softmax(g/10) exactly before testing any intervention.",
+  "variants": {
+    "probability": "Existing softmax(g/10), unchanged source control.",
+    "logit": "Use g directly in the same normalized equal fusion. Positive global scales and class-common shifts cancel. Equivalent to normalized stable centered log-probabilities; no clipping or temperature optimization.",
+    "hard": "One-hot argmax(g), diagnostic hard-prediction limit; not a deployable candidate selected by accuracy.",
+    "padded_probability": "Append exactlyDzero coordinates to every feature. The same formula scales the class-dependent discriminant by2, leaving individual argmax unchanged while softmax sharpness can change. No added information or covariance directions.",
+    "padded_logit": "Same zero-padded fit followed by logit fusion; mathematical invariance control."
+  },
+  "mechanical_checks": ["Reproduce all80 archived ordinaryGDA probabilities and original fused/ridge/native scores within1e-9relative error.", "All standalone class decisions must be identical for probability,logit,hard,padded variants.", "Normalized logits and normalized stable logprobabilities agree within1e-10; paddedlogit scores agree within1e-8.", "Synthetic2class link invariance and5class counterexample before real diagnosis.", "Independent SVD precision and actual zero-padded feature refits, rather than only multiplying stored scores."],
+  "primary": "J_V_logit",
+  "mechanism_gates": {"V_logit_minus_probability_min_pp":0.5,"paired_CI95_lower_positive":true,"positive_domains_min":3,"V_probability_at_least_099_fraction_min":0.5,"V_probability_hard_fusion_agreement_min":0.95},
+  "utility_gates": {"gain_over_native_min_pp":1.0,"gain_over_J_V_ridge_min_pp":0.5,"gain_over_J_F0_logit_min_pp":0.5,"all_paired_CI95_lowers_positive":true,"positive_domains_vs_native_min":3,"worst_domain_vs_native_min_pp":-1.0},
+  "geometry": "Per-query posterior max, zeroentryfraction, cosinebetween normalizedprobability/logit/hard, originalprobability-versus-hard fused prediction agreement, padding-induced flips. Labels used only for outcome evaluation; geometry does not prove correctness or uncertainty calibration.",
+  "statistics": {"bootstrap_samples":4000,"seed":83496,"unit":"Paired episodes stratified by4domains,18episodes/domain; original8tasks descriptive only. Single primary mechanism and utility intersection tests. No bestvariant selection."},
+  "budget": {"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_max_seconds":90,"CPU_diagnosis_max_seconds":90,"CPU_audit_max_seconds":120,"CPU_total_seconds":300,"new_neural_fits":0,"model_downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits": ["Probability/logit pooling and calibration are established; zero-padding is a representation-invariance control for this exact precision formula, not a refutation of all GDA.","This tests our added ensemble interface, not a failure of the unchanged imported baseline or a reproduction/refutation of the original HEC ensemble.","Softmax is invertible modulo class-common shifts when probabilities are positive. Distinguish nonlinear geometry, absolute energy and floating-point underflow.","No conformal guarantees, energy-based expert gate, calibration-label fitting or target-query temperature search."]
+}

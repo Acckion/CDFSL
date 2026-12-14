@@ -1,0 +1,47 @@
+{
+  "study": "One matched-objective source non-target class-assignment control",
+  "parent_run": "experiments/runs/20261025T040249_017306Z_source_independent_support_control",
+  "accounting_run": "experiments/runs/20261025T052350_796799Z_support_variation_risk_accounting",
+  "conditions": ["raw_ce_kd_independent_crossed_permuted_non_target"],
+  "reference": "raw_ce_kd_independent_crossed",
+  "permutation_seed": 20261211,
+  "source_protocol": "Reuse all1024student input rows,query assignments,class order,independent A/C supports,paired update order,model/dropout seeds,raw8 CE+KL and final checkpoint. Draw one uniform permutation among all24permutations of four non-target coordinates for every sourcequery/step. Identity draws remain;no derangement restriction or resampling. Keep each true-class coordinate fixed. Permute existing FP32 teacher direction coordinates and use the unchanged fitter/softmax;no row renormalization.",
+  "four_part_card": {
+    "specific_failure": "Independent crossedKD improves the fixed new-image source readout beyond matchedKD and the equalbudget normalizedlabel program,but this doesnot identify whether non-target class identities contribute beyond teacher-derived true-class confidence and supervision shape. Output accounting shows the two-support mean also changes;fidelity or stability alone is insufficient.",
+    "competing_mechanisms": [
+      "The teacher's assignment of non-target mass to particular classes adds useful inductive structure for unseen classes.",
+      "Teacher confidence and the sorted target distribution provide most of the finite-program benefit;correct non-target identity assignment adds little at this precision.",
+      "Some teacher non-target assignments transmit errors or bias;randomization can improve the finite source program.",
+      "Finite optimization,gradient geometry and one realization of source/permutation randomness explain part of the difference;class identity utility is not automatically semantic reasoning."
+    ],
+    "targeted_control": "Only one missing1024update control. Keep teacher target values,true-class confidence and entropy in exact arithmetic,changing non-target assignment. Reuse allcompleted matched/crossed/label models;no loss redesign or targetadaptation.",
+    "falsifiers_and_boundaries": [
+      "Positive real-minus-permuted accuracy with a conditional interval abovezero supports non-target assignment utility in this finite recipe;it doesnot prove novel semantic rules or population teacher-knowledge causality.",
+      "An interval fully inside plus/minus0.2pp supports only conditional practical similarity for these fixed models. A wide interval crossingzero remains insufficient;no broad route rejection or automatic seed expansion.",
+      "If permuted is better,retain the realteacher's error-transfer cost as a candidate explanation. Do not automatically promote this diagnostic control into a new method.",
+      "Permutation is anchored to known SOURCEquery labels. The teacher remains external and its instance-specific true-class probability remains present;this is not a teacher-free control.",
+      "Coordinate permutation changes class-dependent gradients and their coupling to CE;target norm/entropy preservation is not gradient/trajectory matching or a causal semantic mediator.",
+      "Float32softmax reduction can change probabilities by rounding despite exact direction-value permutation. All25600rows must preserve probabilities up to3e-7,entropy up to1e-6,and teacher correctness exactly before any formalfit. Sorted direction rows and true-class direction coordinates must be bitexact.",
+      "Same exposed source-validation images,training seed and fixed permutation realization. No source-test exposure or jointtargetCoOp+LoRA gain on CropDiseases,EuroSAT RGB,ISIC 2018 Task 3 or ChestX is established.",
+      "No automatic follow-up fit,weight,temperature,filter,seed,horizon,targetadaptation or checkpoint selection."
+    ]
+  },
+  "analysis": {
+    "primary": "real_independent_crossed_minus_permuted_non_target",
+    "validation": "Same384source-validation contexts,192uniform and192similar,3584unique focalimages reused12times per mode. Original A-only readout stays primary;no ensemble inference.",
+    "interval": "One primary uniformfocal95%conditional paired unique-image bootstrap interval using the alreadyfrozen4000class-stratified draws. Similar-mode and permuted-minus-normalizedlabel contrasts are secondary. No fresh confirmation claim.",
+    "practical_reference_pp": 0.2,
+    "secondary": "Keep25oldbanks descriptive;sourceAfit and original/permuted teacher alignment,teacher-exclusive262allocation cohort,teacherwrong/correct partitions and per-context correction/damage. No query-selected cases or subgroup gate.",
+    "audit": "384newvalidation and512source heads independentlySVD reconstructed;430080newvalidation scalar decisions and fixed bootstrap replay. Allnewfeatures/scores frozen before new correctness joins. Sourceoriginalcrossed firsttwo updates must reproduce losses/label/KD/gradientnorms/deltas bitexact. Newtwo-step smoke checks all72trainablevisualLoRA tensors,frozenparameters and canonicalmerge."
+  },
+  "budget": {
+    "GPU_physical_index": 6, "GPU_total_seconds": 1800, "GPU_memory_GiB": 2.25,
+    "GPU_process_cap_GiB": 2.75, "minimum_free_GiB": 3.125, "host_RSS_GiB": 6,
+    "CPU_threads": 2, "CPU_prepare_seconds": 240, "CPU_analysis_seconds": 240,
+    "CPU_audit_seconds": 180, "source_fits": 1, "source_smoke_steps_per_arm": 2,
+    "target_fits": 0,
+    "scope": "New one-fit unit within the continuing researchgoal,not reuse of an old80task resource extension. All GPU smokes,1024updates,source extraction and4096validationimage extraction share30minutes. Hard stop,no automatic extension/retry."
+  },
+  "literature": "docs/literature/source_non_target_identity_control_scope_20261025.json",
+  "new_method_claim": false
+}

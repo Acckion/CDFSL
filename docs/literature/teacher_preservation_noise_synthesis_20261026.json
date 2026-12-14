@@ -1,0 +1,77 @@
+{
+  "UTC": "2026-10-26T04:48:27.212203+00:00",
+  "purpose": "Deepen the existing teacher-utility evidence chain using current fixed-corner outcomes and direct2026method readings;no new neural experiment.",
+  "papers": [
+    {
+      "title": "On-Policy Distillation for Vision-Language Model Adaptation, an Effective Paradigm on Low-Quality Multimodal Data",
+      "record": {
+        "name": "onpokd_2609.10321",
+        "url": "https://arxiv.org/pdf/2609.10321",
+        "path": "experiments/runtime/literature_20261026/onpokd_2609.10321.pdf",
+        "bytes": 1291164,
+        "sha256": "a3af4fdfdda79d64d7e67e7a84169f8b88e60c88db3e2293955fb86eb990a604",
+        "status": "downloaded_and_text_extracted"
+      },
+      "version_scope": "arXiv2609.10321v1,9September2026 read. Publisher page found,but accepted-version equivalence not audited.",
+      "read_scope": "Complete3.1-3.5includingAlgorithm1/Eqs1-16,and4.1protocol;not all experiments,implementation code or supplement.",
+      "method": "Teacher/student/prior confidence,entropy,margin and disagreement feed bounded target-mixing actions. Heldout SOURCE correctness defines deterministic target actions;MLP learns action matching. It doesnot differentiate through a student update. Prior and controller are removed at inference.",
+      "research_boundary": "Adaptive teacher/prior/label mixing is already covered. Source correctness is not the same quantity as the resulting new-image gain of a100step novel-class CoOp+LoRA learner. This protocol difference is an untested question,not proof of paper failure or novelty."
+    },
+    {
+      "title": "SFT Doesn’t Always Hurt General Capabilities: Revisiting Domain-Specific Fine-Tuning in LLMs",
+      "record": {
+        "name": "talr_iclr2026",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4e447acb68f57e29234bc0eb19896f11-Paper-Conference.pdf",
+        "path": "experiments/runtime/literature_20261026/talr_iclr2026.pdf",
+        "bytes": 3207396,
+        "sha256": "b475f5387088db5c2d8e31ec33772f67e6b0766dae934790d99094429b6e9e15",
+        "status": "downloaded_and_text_extracted"
+      },
+      "venue": "ICLR2026officialproceedings",
+      "read_scope": "Main3.1-3.4and4.1-4.2;Algorithm1;AppendixB.3-B.4assumptions andformalboundstatements;D.2/D.3selected implementation discussion. Not all39pages or full proof verification.",
+      "method": "TALR uses stop-gradient token weights proportional to current true-token probability raised to1/tau;the implementation uses the unnormalized form and dynamic tau. Theory studies small distribution-space steps,sparse hard-token shifts and controlled leakage.",
+      "research_boundary": "Compare preservation at a matched task gain before attributing benefit to new knowledge. This is not teacher-guided weighting or a guarantee for25supportimages. Suppressing difficult medical examples may suppress needed learning;no such weighting is selected."
+    },
+    {
+      "title": "Knowledge Distillation for Large Language Models through Residual Learning",
+      "record": {
+        "name": "residual_kd_iclr2026",
+        "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/608fe7e32f7b773545cc1d656a0fdc98-Paper-Conference.pdf",
+        "path": "experiments/runtime/literature_20261026/residual_kd_iclr2026.pdf",
+        "bytes": 692214,
+        "sha256": "79e700b6cee61ebe5f5cf901cc8d3ce3871a6c4fd5d729a34e2123ca7ef5b5d8",
+        "status": "downloaded_and_text_extracted"
+      },
+      "venue": "ICLR2026officialproceedings",
+      "read_scope": "Main3overview,3.1-3.2and3.4-3.5,4.1;selected AppendixB gradient derivation. Not complete MoE3.3,theorems,all experiments or code.",
+      "method": "Projectors compress teacher hidden states using next-token supervision through a teacher-head reconstruction. On training positions with a wrong teacher token,subtract a scaled projected teacher state,then supervise the residual through the student head and mix withordinarySFT.",
+      "research_boundary": "Teacher-error-dependent residual learning is prior art. Its indicator uses training ground truth;it cannot be computed from target query labels. The local gradient expansion doesnot certify that full parameter updates move away from every teacher-error direction or improve downstream classification. No bias subtraction is adopted."
+    },
+    {
+      "title": "Brewing Stronger Features: Dual-Teacher Distillation for Multispectral Earth Observation",
+      "record": {
+        "name": "deo_cvpr2026_2602.19863",
+        "url": "https://arxiv.org/pdf/2602.19863",
+        "path": "experiments/runtime/literature_20261026/deo_cvpr2026_2602.19863.pdf",
+        "bytes": 7952894,
+        "sha256": "b3ac5462c4fc03f2959fb82c4753507c31ee4795aa59a92b95dde4577545355a",
+        "status": "downloaded_and_text_extracted"
+      },
+      "venue_scope": "CVPR2026officialindexedrecord;methods read in arXiv2602.19863 ratherthan a separately compared acceptedPDF.",
+      "read_scope": "Methods3.1-3.6,selected4ablation discussion andlimitations. Not full supplement,code,or all benchmark reproduction.",
+      "method": "An EMA multispectral teacher and frozen opticalVFM guide one student,using separate input embeddings and projection heads. Optical supervision includes CLS and final/intermediate patch tokens;multispectral self-distillation includes coding-rate regularization. Pretraining uses500000images,100epochs,16A100s.",
+      "research_boundary": "Compatibility between learning objectives matters and has prior art. This uses additional multispectral/RGB data and paired spatial roles;it is not a drop-in method for EuroSAT RGB or our medical data. Crossed-weight compatibility doesnot establish the same objective-conflict mechanism."
+    }
+  ],
+  "historical_overlap": {
+    "title": "Born-Again Neural Networks",
+    "venue": "ICML2018",
+    "primary": "https://proceedings.mlr.press/v80/furlanello18a/furlanello18a.pdf",
+    "scope": "Reuse previous3.2/4reading and recheck primary record. DKPP preserves teachermaximum,whereas our P fixes true-source-class probability. Confidence-versus-class-relations is not a newconcept."
+  },
+  "inference": "Teacher correctness,anonymous target regularization,and final learner improvement are distinct. Current evidence doesnot yet identify an actionable teacher-specific failure mechanism.",
+  "new_neural_fits": 0,
+  "new_GPU_seconds": 0,
+  "new_method_selected": false,
+  "goal_complete": false
+}

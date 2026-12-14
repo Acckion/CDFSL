@@ -1,0 +1,34 @@
+{
+  "date": "2026-10-20",
+  "question": "Does a native-versus-frozen disagreement arise from a tested head replacement, support coefficient changes, or changes in out-of-sample support relations?",
+  "papers": [
+    {
+      "title": "Directional Neural Collapse Explains Few-Shot Transfer in Self-Supervised Learning",
+      "venue": "ICML2026 officialPMLR306:83324-83347",
+      "primary": "https://proceedings.mlr.press/v306/luthra26a.html",
+      "PDF_sha256": "0a2647acad016cca4278d40f60dd2a8f25a6c989618176dcbb2200f38c46b8e3",
+      "reading": "Re-read Section3,4.2 and exactTheorem4.1 assumption lines in officialPDF; prior selectedreading in cross_prediction_collapse_20261020.json retained. No new proof reproduction.",
+      "point": "Decision-axis population variability and finite-shot centroid estimation are distinct; low total training within-class variance is not by itself a generalization certificate.",
+      "boundary": "Fixed feature map and independent downstream draws; displayed theoremm>=10. Our5shot label-adapted map violates this setup. Do not infer harmful collapse or a population guarantee from support geometry."
+    },
+    {
+      "title": "Differentiable Kernel Ridge Regression for Deep Learning Pipelines",
+      "venue": "May2026 arXivv1 preprint; reviewed venue not verified",
+      "primary": "https://arxiv.org/html/2605.02313v1",
+      "reading": "Abstract,Sections2.1-2.2.1 and selected4.2-4.3 HTML. Fullsparsekerneltheory,code,benchmarksnotreproduced.",
+      "point": "Kernel prediction separates representation, reference/evaluation points and targets; nonlinear readouts can reveal information missed by linear heads in their experiments.",
+      "boundary": "Our negative fixed-ridge rescue does not prove all heads fail. No nonlinear head or kernel layer is proposed from this reading; finite mixed-kernel substitutions need not define coherent image kernels."
+    },
+    {
+      "title": "Mind the Discriminability Trap in Source-Free Cross-domain Few-shot Learning",
+      "venue": "CVPR2026 per officialproceedings; authorarXivv1 methods re-read thisturn",
+      "primary": "https://arxiv.org/html/2603.13341v1",
+      "reading": "Sections4.1-4.3and5.1-5.2 focusedrefresh, includingEq8-9; not a new fullproof/code reproduction.",
+      "point": "Prior work explicitly treats visual learning versus visual-text alignment and guides image-image similarities with visual/text-fused relations. Generic similarity regularization or suppressing visual learning is covered.",
+      "boundary": "Our ridge kernel decomposition is not their cross-modal optimization mechanism, and neither the14 selectedcases nor an algebraic hybrid establishes it. Do not claim general conflict, a primitive relation loss or broad frozen preservation as new."
+    }
+  ],
+  "new_reading_vs_prior": "One newly screened/preprint method read and focused re-reading of two directly relevant2026 papers. No claim of three newly read fullpapers or a novelty gap verified.",
+  "empirical_record": "experiments/results/native_error_operator_20261020.json",
+  "no_method_promotion": true
+}

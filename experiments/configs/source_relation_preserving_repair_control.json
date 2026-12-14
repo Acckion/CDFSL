@@ -1,0 +1,101 @@
+{
+  "study": "Matched repaired confidence with original versus Probability-Shift conditional non-target relations",
+  "date": "2026-10-25",
+  "status": "scientific_plan_fixed_no_neural_run_launched",
+  "project_target_identifiers": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "scope": "Source-only mechanism control on already exposed miniImageNet development classes/images; not independent confirmation or a final four-target joint CoOp+LoRA experiment.",
+  "evidence": "experiments/results/source_probability_shift_mechanism_note_20261025.json",
+  "literature": "docs/literature/source_relation_preserving_repair_scope_20261025.json",
+  "mathematical_audit": "experiments/results/source_relation_preserving_repair_audit_20261025.json",
+  "parent_run": "experiments/runs/20261024T161128_765446Z_source_probability_shift_control",
+  "four_part_card": {
+    "failure": "Repair improves source error inheritance but loses useful corrections on new episodic classes. Of the original 52 uniform teacher-exclusive corrections, 24 are retained, 28 lost, and 10 new ones gained.",
+    "mechanisms": [
+      "The repair changes useful conditional non-target comparison magnitudes, beyond its changed true-class confidence.",
+      "Greater source-label confidence explains the tradeoff even if conditional relations are retained.",
+      "Finite shared optimization, normalized score geometry, readout adaptation or one-seed variation accounts for some observed changes."
+    ],
+    "intervention": "For original q, true class y, a=q_y and A=max(q), set q_keep_y=A and q_keep_i=(1-A)q_i/(1-a) for i!=y. Copy teacher-correct rows unchanged. Compare with existing PS targets that swap q_y and q_argmax. Reuse the exact same-class donor permutations in a second arm.",
+    "falsifiers": [
+      "If conditional acquisition is verified but a sufficiently precise interval excludes a material recovery of novel-class corrections, conditional-relation alteration is insufficient to explain that recovery in this pipeline.",
+      "Recovering corrections only by restoring substantial old error inheritance leaves the central tradeoff unresolved.",
+      "A gain in both real and shuffled arms does not by itself establish image-linked teacher knowledge.",
+      "Wide intervals or failed conditional acquisition do not reject the broad hypothesis or KD."
+    ]
+  },
+  "arms": {
+    "reused": ["ce_kd_probability_shift", "ce_kd_probability_shift_shuffle"],
+    "new_if_implemented": ["ce_kd_relation_preserving_repair", "ce_kd_relation_preserving_repair_shuffle"],
+    "historical_references_only": ["ce_kd_real", "ce_kd_shuffle", "ce_labels"]
+  },
+  "invariants": [
+    "Exactly the same per-image corrected true-class probability A and natural conditional KL weight 1-A as PS.",
+    "All 12418 teacher-correct target rows unchanged; the same 382 of 12800 source allocations changed.",
+    "Original conditional non-target probabilities preserved, including the erroneous top1 class's relation to other non-target classes.",
+    "Same-class donor reassignment commutes with repair; real and shuffled arms have identical per-step/class target-row multisets.",
+    "No target probability/logit renormalization after editing. This would break the treatment match.",
+    "Keep the common 1000*(CE+KL), score scale 4, final-checkpoint policy, 512 updates, data, optimizer and seeds unchanged. No new coefficient or temperature."
+  ],
+  "geometry_boundary": "The edited teacher target generally leaves the centered-log-probability norm-4 family. Equal CE+KL has effective probability target (onehot_y+q)/2; both PS and keep-relations effective targets can lie outside the student score family. Therefore exact per-row fit is not guaranteed for either joint objective. A result identifies a conditional-guidance intervention in this student, not semantic information value independently of fit geometry. Do not add a changed student normalization in this same experiment.",
+  "source": {
+    "images": 2048,
+    "classes": 64,
+    "steps": 512,
+    "trainable": "Same 72 visual qkv LoRA tensors only; base CLIP, text and CoOp frozen; SDR off",
+    "optimizer": "AdamW",
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "model_seed": 20261023,
+    "dropout_seed": 20261024,
+    "schedule_seed": 20261029,
+    "donor_seed": 20261030,
+    "source_schedule_sha256": "b5b27ded878412cd7a6c737a8ddf4fea192818ae21685677b6dc0dde2d564c45",
+    "precision": "Original FP32 source forward and canonical mixed-precision deployed features; no alternate checkpoint selection."
+  },
+  "evaluation": {
+    "pool": "Reuse exactly the parent 4096 exposed validation images, 3584 unique queries, and 192 fixed contexts for each of uniform/similar modes.",
+    "readout": "Same support-only mean/RMS ridge, lambda 1 and balanced prior 0.2; no new classifier or support validation selector.",
+    "primary_uniform_contrasts": [
+      "relation_preserving_real minus PS_real focal accuracy",
+      "relation_preserving_real minus PS_real conditional accuracy in the fixed B0_L0_T1 cohort (210 allocations, 117 unique images)"
+    ],
+    "statistics": "Reuse 4000 paired stratified unique-image block bootstrap draws and report two 97.5% conditional descriptive intervals, independently replayed with integer scalar counts. Not training-seed uncertainty or a fresh confirmation.",
+    "mechanistic_accounting": [
+      "All 12800 seen source comparisons, including 382 erroneous teacher targets: compare KL(r_original||s_student_non_y) across both students using the same original reference and the same PS weights 1-A; also report KL(r_PS||s_student_non_y) and binary KL((A,1-A)||(p_y,1-p_y)) separately. Teacher-side matching does not guarantee equal learned p_y. Do not compare raw losses with different target entropies as if they measured the same acquisition task.",
+      "Exact teacher-error inheritance, paired wins/losses and third-class errors on the same seen source comparisons.",
+      "Uniform fixed original 52 teacher-exclusive corrections: retained/lost/new, and recovery among the fixed 28 lost by PS (20 unique images). These historical student-selected subsets are secondary development endpoints.",
+      "Real-versus-shuffled interaction with the corresponding PS pair, all eight B/L/T cells, teacher-wrong costs, CE-label repair retention and net accuracy.",
+      "Similar contexts and full episode accuracy are secondary; the shared query images do not make them independent replication."
+    ]
+  },
+  "decision_contract": {
+    "mechanism_support": "A positive teacher-exclusive primary contrast, targeted conditional acquisition, and retention of source error reduction support a conditional-guidance contribution. Paired shuffle accounting is needed for image-binding attribution. Overall accuracy remains a separate endpoint.",
+    "accuracy_support": "A positive overall primary interval supports net utility on this development pool and training seed only; it does not establish four-target or independent improvement.",
+    "material_recovery_reference": "A net gain of 14/210=6.6667pp in the fixed teacher-exclusive cohort corresponds to half the 28 lost original corrections, although new gains and retention are separately counted. This is a prospective practical reference for the next control, chosen on development history.",
+    "limited_falsification": "With verified conditional acquisition, an upper interval below +6.6667pp rules out that material net recovery under this control at the stated conditional precision. It does not prove zero effect or exclude all ways to preserve relations.",
+    "source_error_retention_reference": "Preserving at least 90% of the 55 removed same-wrong-teacher source outputs means no more than 11 such outputs, versus PS=6 and original=61. This is a transparent development reference, not a tuned significance test.",
+    "inconclusive": "Intervals spanning meaningful benefit or failure of acquisition remain unresolved. Preserve results, investigate the fixed comparison's limits, and do not automatically abandon the idea or expand a sweep."
+  },
+  "budget_if_launched": {
+    "single_GPU_physical_index": 6,
+    "total_GPU_process_seconds": 1800,
+    "GPU_process_GiB": 2.75,
+    "GPU_allocator_GiB": 2.25,
+    "host_RSS_GiB": 6,
+    "CPU_threads": 2,
+    "CPU_analysis_seconds": 300,
+    "new_neural_fits": 2,
+    "new_target_fits": 0,
+    "automatic_extension": false
+  },
+  "launch_prerequisites": [
+    "Pin implementation, actual command, dirty diff, environment, data/weight/manifests, seeds and per-episode outputs; do not alter imported baseline.",
+    "FP64 mathematical audit is complete, but independently verify implementation FP32 target invariants and numerical tolerances before training.",
+    "Bitexact two-update original PS real/shuffle replay, finite two-update new-arm smoke, frozen-weight check, and canonical deployed-feature check.",
+    "Check same GPU availability and enforce cumulative budget including replays, smoke, both fits and feature extraction. No new neural run has been launched in the reading/math unit."
+  ],
+  "not_selected_as_novel_method": true,
+  "independent_confirmation": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

@@ -1,0 +1,19 @@
+{
+  "study":"fixed_complete_source_population_controls_to_original_target_functions",
+  "date":"2026-10-23",
+  "source_run":"experiments/runs/20261022T211344_795960Z_source_population_coupling",
+  "target_cache_run":"experiments/runs/20261022T203124_912218Z_source_context_value",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "arms":["C_class","X_class","C_prior","X_prior"],
+  "primary_contrasts":["X_class minus C_class","X_class minus X_prior"],
+  "four_part_card":{
+    "failure":"Coupledsource cases andstrictcommon-change cohorts failtoexposeharmfulteacheractions. Complete-querycrossingimprovedheldsourceT1R4selectionbeyondcoupledtraining;targetdomainandreceivertransferremainunproven.",
+    "mechanisms":"Crossedsourceconditionalriskmaytransferorremainlimitedtosourceaccuracyandconfidencepatterns. Targetmedicalteacherprofilesaresmallerandtargetjointreceiverdiffersfromfrozen-sourceheads. Queryprobabilityaveragingalsochangesindividual-headreadout.",
+    "targeted_intervention":"FreezeallfourpreviouslyfittedsourceC/Xclass/priorriskmodels. Applyunchanged13features,normalizationandgain>0decisiontotheoriginalfive-headQwenteacherfusioncandidatesandfrozen/jointCoOp+LoRAreceivers. No fits,newimages,newreferencesornewthresholds.",
+    "falsifiers":"Ifjointtargetclassificationandmatched-countselectiondonotimprovebeyondpointfusion/prioronly,do notpromotethisfixedcontrolasCDFSLmethod. Preservepositivesourcefindingswithoutclaimingtheyexplainalltargeterrors. Smallreusedtargetprecisiondoesnotrejectallsourcecounterfactuallearning."
+  },
+  "scope":"All80olddevelopmenttasks,75query/classificationassignmentspertask,6000foreachreceiver. Cacheincludescurrentrole11andhonestteacherOOFglobal/classskills;first13featuresused. JointbaselineCoOp+visual/textLoRA,SDRoff. Qwenteacherretainedatinference;notstudentdistillationorindependentconfirmation.",
+  "statistics":"TwofixedC/Xcontrasts,paired4000taskbootstrapstratified20perdomain,seed20261023;accuracy,Brier,selectionexcess. Samepriorhelperaspreviousauditedcontrol. Allarms/bydataset/per-episoderesultsretained. No targetoutcomeselection.",
+  "budget":{"CPU_wall_seconds":120,"CPU_audit_seconds":120,"CPU_threads":2,"host_memory_MiB":512,"GPU_seconds":0,"new_fits":0,"new_visual_forwards":0},
+  "query_label_tuning":false,"target_unlabeled_adaptation":false,"confirmation":false,"new_method_claim":false,"goal_complete":false
+}

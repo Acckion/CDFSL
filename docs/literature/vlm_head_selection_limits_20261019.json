@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-19",
+  "paper": "Unlocking Few-Shot Capabilities in LVLMs via Prompt Conditioning and Head Selection",
+  "url": "https://arxiv.org/html/2603.24181v1",
+  "additional_focused_sections": [
+    "Appendix 0.A.4",
+    "Appendix 0.B.1-0.B.4"
+  ],
+  "findings": [
+    {
+      "section": "0.B.2",
+      "observation": "Authors explicitly discuss overfitting/saturation of support accuracy and recommend higher temperatures for smaller support sets; tau10 selected in their10-way4-shot experiments. This issue is acknowledged, not an unexamined premise."
+    },
+    {
+      "section": "0.B.3/Table6",
+      "observation": "Published vision-head accuracy93.79 for task-level ImageNet query-oracle heads,94.18 for target-domain query-oracle heads,94.14 for support-only test-time ranking in their10-way4-shot protocol. Query-oracle controls quantify ranking headroom but are not deployable target selection."
+    },
+    {
+      "section": "0.B.3",
+      "observation": "Authors state adding lower-ranked vision heads can continue improving ensembles. A headcount-specific failure in our setup would need all-head/random controls; it would not be a wholly new observation."
+    },
+    {
+      "section": "0.B.4",
+      "observation": "Class-name conditioning degrades with many candidate names; domain conditioning becomes preferable at100ways. Our5wayTC/DCprompt experiment does not test that high-way mechanism."
+    },
+    {
+      "section": "0.A.4",
+      "observation": "Their speed comparison uses a primal full-hidden-dimension ridge inverse. Our ordinary ridge uses a24/25sample dual solution. Do not claim the published factor28speed advantage against our implementation."
+    }
+  ],
+  "interpretation": "Current bounded run tests available evidence and support-selection utility in a fixed smaller NF4observer. A positive head-readout or temperature effect alone is an existing method, not paper novelty. No scientific setting of the already registered run is changed by this reading."
+}

@@ -1,0 +1,22 @@
+{
+  "study": "observation_counterevidence_existing_evidence_audit",
+  "client_date": "2026-10-15",
+  "seed": 0,
+  "source_run": "experiments/runs/20261014T032705_738693Z_carrier_role",
+  "observation_run": "experiments/runs/20261014T025432_364402Z_observer_reference",
+  "primary_datasets": ["CropDiseases", "ISIC 2018 Task 3"],
+  "context_datasets": ["EuroSAT RGB", "ChestX"],
+  "analysis_only": true,
+  "new_model_forward": false,
+  "new_image_annotation": false,
+  "classifier_training": false,
+  "intervention_requires": [
+    "independent reference measurements and fixed support-derived rules",
+    "paired independent-image classification using reference and automatic measurements",
+    "at least five percentage points reference-measurement advantage and a positive task-paired interval",
+    "natural observation errors linked to wrong class evidence rather than only manufactured errors"
+  ],
+  "statistical_policy": "No accuracy is inferred from flip consistency, attribute sign changes, historical visual notes or zero coverage. Missing classifications remain null. No target query-label selection.",
+  "budget": {"cpu_threads": 2, "smoke_seconds": 60, "analysis_seconds": 180, "legacy_audit_seconds": 120, "gpu_seconds": 0, "download_bytes": 0},
+  "output_schema": 1
+}

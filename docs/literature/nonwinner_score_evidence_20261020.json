@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-20",
+  "prior_goal_turn": "Progress: source-only linear CLIP-to-DINO map completed/audited, failed gates, stopped and Page89 saved. Posthoc close standalone accuracies with different fusion gains motivate score-level controls, not a causal claim.",
+  "papers": [
+    {
+      "title": "Heterogeneous Complementary Distillation",
+      "venue": "AAAI 2026, first arXiv preprint November2025",
+      "url": "https://ojs.aaai.org/index.php/AAAI/article/view/38112",
+      "method_url": "https://arxiv.org/html/2511.10942v1",
+      "focused_read": "Introduction/related work, motivation, Complementary Feature Mapper, Sub-logit Decoupled Distillation, ground-truth masking and beginning of Orthogonal Loss; selected classification tables. Official PDF download failed SSL; methods read in primary arXiv HTML, not claiming accepted-PDF/full-paper review.",
+      "method": "Project intermediate student features, concatenate with teacher penultimate features, learn shared multi-head logits, add teacher logits to sub-logits, distill and supervise them. Mask ground-truth coordinate for a non-target sub-logit orthogonality objective.",
+      "overlap": "Preserving student-specific strengths, complementary feature distillation, non-target-logit diversity and orthogonality are already proposed.",
+      "limits": "Supervised shared-label-space heterogeneous architecture distillation; not five-shot novel-class CDFSL. Orthogonality is not a guarantee of useful independent evidence. Our nonwinner is predicted argmax exclusion, not its ground-truth target exclusion."
+    },
+    {
+      "title": "DEED: Dual-Channel Enhanced Ensemble Distillation for Uncertainty-Aware Recognition",
+      "venue": "CVPR Findings2026, NOT main CVPR",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026F/papers/Yang_DEED_Dual-Channel_Enhanced_Ensemble_Distillation_for_Uncertainty-Aware_Recognition_CVPRF_2026_paper.pdf",
+      "pdf_sha256": "69b9a5cef85644399ccf754f953a6c50e65c458c00fb61bce8bfcc5be2b70866",
+      "focused_read": "Abstract, methods3.1, selected3.2 and beginning3.3 through low-uncertainty consistency. Not proofs/full supplementary or complete experimental review.",
+      "method": "Transfers uncertainty as well as ensemble mean predictions, using negative-sample energy/entropy regularization and teacher-uncertainty-dependent consistency or uniform-target regularization.",
+      "overlap": "Mean prediction matching is not the only relevant distillation property; uncertainty/disagreement preservation already studied.",
+      "limits": "Shared supervised label space, additional negative-sample construction and uncertainty gates; no evidence that unknown-domain support can reliably identify a useful gate. Here preserve sorted score values, entropy and top margin to isolate coordinate assignments from scalar uncertainty."
+    },
+    {
+      "title": "Diversity Matters When Learning From Ensembles",
+      "venue": "NeurIPS2021; historical direct overlap, not a new2026paper",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2021/file/466473650870501e3600d9a1b4ee5d44-Paper.pdf",
+      "pdf_sha256": "65851aab8d5904f5796f44e1f0cc6a88b7d25be11aec09d37491706e14cd14f7",
+      "focused_read": "Sections2.1-2.4,3.1 through one-to-one perturbed distillation objective and3.2 approximate Jacobian discussion; no proof reproduction.",
+      "method": "BatchEnsemble students distilled one-to-one from deep-ensemble teachers. Output-diversified input perturbations expose teacher disagreement absent on near-perfect training points; perturbed KD interpretable as approximate Jacobian matching under local assumptions.",
+      "overlap": "Near-zero training error hides diversity; preserving ensemble function diversity in distillation is established.",
+      "limits": "ODS transferability and image-manifold arguments are hypotheses/approximations, not guarantees for medical class-preserving edits. No ODS or augmentation training launched here."
+    }
+  ],
+  "related_existing_reading": "observer_identity_20261019.json: CVPR2026 Your Dissimilarities Define You explicitly shapes non-target activations. Broad dark-knowledge/non-target relationships are not a novelty claim.",
+  "new_diagnostic": "Fix existing positive Qwen/DINO readouts. Permute only nonwinner candidate coordinates per query, retaining argmax, all sorted score values, margins, norms and entropy. Enumerate24 permutations exactly; use mean individual accuracy, not prediction averaging. Also reassign the original nonwinner score multiset according to frozenCLIP candidate ranking. Neither intervention consults query labels.",
+  "distinction_from_existing": "Prior crossview_interaction permuted support FEATURE pairings and refit joint kernels. This diagnostic changes only query SCORE coordinate assignment after unchanged support fitting; individual query predictions and their full confusion matrix are preserved exactly. Does not expand the stopped source_teacher_mapping candidate to72 tasks.",
+  "novelty_boundary": "A score-coordinate intervention may localize a prerequisite in this fixed fusion system. It is not a new classifier, generic complementarity theorem or proof that a particular distillation process caused a loss. A target accuracy improvement still requires a separately justified method and fresh evaluation."
+}

@@ -1,0 +1,25 @@
+{
+  "study": "Support-composition check of baseline-changing class-pair evidence",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T120915_327273Z_teacher_function_consistency",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "Same72 repeatedly inspected development tasks. Cache-only fixed functional intervention and mechanism diagnosis; no independent confirmation or target-label tuning.",
+  "four_part_question": {
+    "specific_failure_condition": "Fixed native+teacher fusion can override a correct native prediction with an incorrect candidate. A single5shot score treats its candidate-versus-native comparison as decisive despite possible sensitivity to which support examples were supplied.",
+    "competing_mechanisms": "Hcomposition: variation at the SAME candidate/reference pair carries useful information beyond the full-model margin. Hmargin: sensitivity only identifies small margins, so a coverage-matched margin rule suffices. Hmean: apparent sensitivity is just the systematic5shot-to4shot shift. Hsystematic: incorrect overrides can remain stable and valid corrections can be fragile.",
+    "targeted_modification": "Freeze nativeb and full-fusionc for each query. Letm5=G5[c]-G5[b],andmk=G4k[c]-G4k[b]. Center the five mk around their own mean,then anchorthem at m5. Ifc differsfromb and min_k(m5+mk-mean(mk))<=0,revertto b;otherwise keep fullfusion. No thresholds learned,folds chosen or new networks fitted.",
+    "falsifiers": "A gain over fullfusion alone is insufficient. The fixed rule must also beat a coverage-matched pair-margin control to support additional predictive information from composition. Practical references are.5pp versus fullfusion and.3pp versus the margin control. Wide intervals remain inconclusive; intervals ruling out these effects constrain this implementation. Stable wrong evidence or rejected valid corrections can contradict the proposed mechanism. No automatic broad-route rejection or new threshold/variant search."
+  },
+  "scores": "G5=.5norm(native)+.5norm(teacher5),G4k=.5norm(native)+.5norm(teacher4k),where norm is existingclass-center/row-L2. Use the exact original five balanced4shot/ridge.8 fits. Each removes one support perclass simultaneously; this is composition sensitivity,not influence ofone identified image.",
+  "mean_shift_control": "Centering mk removes any common shift of allfive pairmargins beforeanchoring at m5. This is a finite score identity,not a calibrated confidence interval or a Bayesian posterior claim. One fixed partition is used.",
+  "policies": ["native", "full_fusion", "composition_checked_fusion", "coverage_matched_pair_margin_batch", "coverage_matched_random_expectation_batch"],
+  "coverage_controls": "Within each episode's changed queries,letk be the number the composition rule rejects. Pair-margin control rejects the k smallest m5 withquery index tie-break. Random control is the exact expectation over uniformly rejectingk changes. Both are explicitly query-batch-dependent diagnostic controls and are kept separate from the per-image inductive candidate. Neitherusesquerylabels forselection;labels only evaluate fixed predictions.",
+  "statistics": {"seed": 84141, "bootstrap_samples": 8000, "primary_interval": 0.975, "primary": {"composition_minus_full_fusion": ["composition_checked_fusion", "full_fusion"], "composition_minus_matched_margin": ["composition_checked_fusion", "coverage_matched_pair_margin_batch"]}, "practical_references_pp": {"composition_minus_full_fusion": 0.5, "composition_minus_matched_margin": 0.3}, "equivalence_interval": 0.95, "equivalence_margin_pp": 0.3, "method": "Paired18episodes/domain bootstrap,equal4-domainmacro;two nominalfamily95 primaryintervals. Allper-domain/othercontrolcomparisons descriptive95. Development reuse not corrected. No new significance threshold chosen afterward."},
+  "measurements": "Record every fixed prediction,changed pair,anchored margins and rejections. Count full-fusion rescues/breaks/both-wrong changes and rejected versions separately. Verify accuracy=fullaccuracy+avoidedbreaks-lostrescues; compare exact same per-episode rejection budgets. Rates descriptive,no query-label gate or diagnostic predictor fitted.",
+  "budget": {"GPU_seconds": 0, "CPU_threads": 2, "prepare_wall_seconds": 30, "analysis_wall_seconds": 60, "audit_wall_seconds": 60, "CPU_total_wall_seconds": 150, "memory_GiB": 0.5, "new_encoder_forwards": 0, "new_neural_fits": 0},
+  "audit": "Hash-pinned audited source scores/tasks;synthetic common-shift and zero-variation checks before data;original fullfusion parity;independent scalar reconstruction of all5400queries,classpairs,anchored margins,policies and exactrandom expectation;bootstrap and resource checks. No second neural reproduction.",
+  "query_label_tuning": false,
+  "candidate_query_batch_adaptation": false,
+  "diagnostic_controls_unlabeled_query_batch_use": true,
+  "new_method_claim": false
+}

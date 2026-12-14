@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-20",
+  "purpose": "Keep useful external predictions, observed-point matching and preservation of a teacher's input-output behavior separate within the existing transfer evidence chain.",
+  "papers": [
+    {
+      "title": "Revisiting Model Stitching In the Foundation Model Era",
+      "venue": "CVPR 2026, official CVF entry verified",
+      "official": "https://openaccess.thecvf.com/content/CVPR2026/html/Mai_Revisiting_Model_Stitching_In_the_Foundation_Model_Era_CVPR_2026_paper.html",
+      "read_version": "Author arXiv v1, March 2026. CVF PDF fetch failed; final accepted PDF was not compared byte-for-byte.",
+      "primary": "https://arxiv.org/html/2603.12433v1",
+      "PDF_sha256": "c4a7cfc9d91f767c1518c6cbf1ff7f59d14a3dcc1c885f2335cd1299a75c3113",
+      "read_scope": "Sections 3.1-3.2 including LFM/FFM and two-stage training, 4.1-4.2 self-stitch controls, 5.1-5.2 and appendix A.1-A.2.2. Not complete results, VST experiments or code audit.",
+      "relevance": "Layer matching can leave larger final-feature errors; use function-relevant supervision and capacity-matched self-stitch controls. The authors report a limitation when CLIP is the source and distinguish this observation from a hypothesis about discarded information.",
+      "limits": "The stitched model keeps the other model's frozen suffix at inference; this is not proof that a CLIP-only student acquired its knowledge. Experiments use thousands of training images and selected optimization settings, not25-image episode adaptation. We do not import FFM, VST or a new projector."
+    },
+    {
+      "title": "Grounding Functional Similarity by Invariance-Aware Model Stitching",
+      "venue": "ICML 2026, PMLR306:4283-4304",
+      "official": "https://proceedings.mlr.press/v306/athanasiadis26a.html",
+      "read_version": "Official PMLR PDF; arXivv2 used for navigation. The2025v1 title differs; these are versions of one paper, not two references.",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/athanasiadis26a/athanasiadis26a.pdf",
+      "PDF_sha256": "3b9862c628eefafe38b019278491a26889e44096359ac3b29e0a2dc2697745f0",
+      "read_scope": "Primary introduction, definitions/requirements in2.1-2.3.1, FuLA and IRIs objectives,3.1-3.3 controlled cue experiments, appendix A generation and F.1 sanity checks. Not full proofs, all high-resolution results or code audit.",
+      "relevance": "Good task-level stitching can occur when networks rely on different cues. The paper tests invariance classes using approximately identically represented inputs rather than assuming that agreement establishes a shared decision process.",
+      "limits": "The IRIs start from random inputs and use200 optimization steps; matching a network representation is not independent proof of a skin-lesion, leaf or chest-image label. The operational argument assumes a uniquely optimal forward alignment; approximate collisions and empirical sanity checks are not a general impossibility theorem. We do not generate synthetic medical inputs, assign their labels or add an invariance loss."
+    }
+  ],
+  "implication_for_current_question": "Before trying a richer transport module, check whether the teacher family that supplies the25support targets still supplies the query evidence motivating transfer. The original inference observer uses a full5shot/ridge1 classifier; actual KD uses five4shot/ridge.8 classifiers. This difference was already disclosed in kd_error_overlap; its decision-utility cost has not been quantified. The papers motivate functional accounting, not a claim that this difference is the cause.",
+  "own_analytical_boundary": "For fixed linear transport B(X_query,X_support), transporting teacher features Z and then applying a fixed linear teacher readout W produces BZW, identical to transporting its linear outputs ZW. More feature target coordinates do not by themselves guarantee additional task information under this special fixed linear composition. Our nonlinear CoOp+LoRA pipeline does not satisfy this identity in general; it is not evidence that feature distillation universally fails.",
+  "novelty": "Model stitching, function matching and invariance-aware evaluation are prior art. The proposed cached teacher-family check is an evidence-chain diagnostic, not a paper idea or a new learning algorithm.",
+  "new_GPU_training": 0
+}

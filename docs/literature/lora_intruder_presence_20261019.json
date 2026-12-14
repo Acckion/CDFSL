@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-19",
+  "question": "Is a known low-rank-adaptation failure phenomenon actually present before proposing a spectral repair for our joint CoOp+LoRA baseline?",
+  "papers": [
+    {
+      "title": "Understanding Catastrophic Forgetting In LoRA via Mean-Field Attention Dynamics",
+      "status": "ICML2026, official PMLR306:60523-60567; first preprint2024, substantially updated2026; not portrayed as first posted2026",
+      "url": "https://proceedings.mlr.press/v306/koubbi26a.html",
+      "pdf_url": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/koubbi26a/koubbi26a.pdf",
+      "pdf_sha256": "5c62203b7d3462cc3417bae2be4e54679df389d959b7d282b05d9fefff9fa97d",
+      "read": "AcceptedPDF3.1-3.2 includingPropositions3.1/3.3,Assumption3.2,Remark3.4; selected4.1 theorem conditions and empirical discussion. Not all45pages/proofs.",
+      "transfer": "Small low-rank updates can have effects depending on spectral geometry and depth, rather than factor or Frobenius norm alone.",
+      "boundary": "Continuous-depth interacting-token toy dynamics, Post-LayerNorm, PSDV withK^TQ=V, symmetry and additional assumptions. Native CLIP matrices do not satisfy these by default; no stability formula or forgetting phase transition transferred as a theorem."
+    },
+    {
+      "title": "Revisiting Weight Regularization for Low-Rank Continual Learning",
+      "status": "ICLR2026, verified official proceedings",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/47197750b407ef48daa1438e0c0af242-Abstract-Conference.html",
+      "methods_url": "https://arxiv.org/html/2602.17559v1",
+      "read": "Sections3.1-3.3,includingEq2-4,and4.1settings; not all appendix proofs.",
+      "transfer": "Measure composite effective update BA, rather than assuming factorwise regularization controls its functional effect. Full-update versus factor Fisher penalties are already studied.",
+      "boundary": "Uses sequential tasks and historical Fisher information. Our independent episodes do not supply those historical constraints; no EWC penalty added merely by analogy."
+    },
+    {
+      "title": "LoRA vs Full Fine-tuning: An Illusion of Equivalence",
+      "status": "NeurIPS2025, official proceedings verified; historical closest measurement/control, not a new2026idea",
+      "url": "https://papers.nips.cc/paper_files/paper/2025/hash/ff541950d1e885af90f523571564a401-Abstract-Conference.html",
+      "methods_url": "https://arxiv.org/html/2410.21228v3",
+      "authors_verified": ["Reece Shuttleworth", "Jacob Andreas", "Antonio Torralba", "Pratyusha Sharma"],
+      "read": "Definition3.1/Algorithm1 and Sections3-5 including fixed-top-vector interventions and neighboring-vector controls; selected AppendixGclarifications. Not full appendices.",
+      "method": "SVD left-vector max-absolute-overlap against all pretrained directions; top10intruder counting and post-hoc singular-value scaling already exist. Causal evidence concerns old-language-distribution retention, not automatically target-query classification.",
+      "overlap": "Both intruder detection and trimming are covered. Our initial run only checks a premise in existing CLIP weights; no method novelty claimed."
+    },
+    {
+      "title": "The Intruder Threshold: A Spectral Law for LoRA Fine-Tuning",
+      "status": "July2026 arXiv preprint, venue unverified",
+      "url": "https://arxiv.org/html/2607.23711v1",
+      "read": "Sections2.1-2.4,3protocol/edgevariants,4normmatchedinterventions,7limits; not independently verified proofs or released experiments.",
+      "method": "Distinguishes exact core-matrix algebra from generic-position spiked-spectrum approximation. Empirical edge requires epsilon choice and sensitivity; deployed intruder uses tau0.5/top10.",
+      "caution": "Generic-position and edge sensitivity conditions prevent using its threshold as a CLIP guarantee. Its reference entry for Shuttleworth differs from the verified original proceedings authors; cite original source for definition/authorship. Neither the reported external validation nor spike-budget repair is independently reproduced here.",
+      "decision": "Do not apply its scalar spectral law. Use only the empirical criterion, attributed to the verified original paper."
+    },
+    {
+      "title": "ORION: ORthonormal Text Encoding for Universal VLM AdaptatION",
+      "status": "CVPR2026, official CVF accepted metadata verified",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/html/Chakraborty_ORION_ORthonormal_Text_Encoding_for_Universal_VLM_AdaptatION_CVPR_2026_paper.html",
+      "methods_url": "https://arxiv.org/html/2602.19530v1",
+      "read": "Sections3.2-3.4,Eq2-4; not full results or appendix.",
+      "overlap": "Text-LoRA geometric orthogonalization with semantic anchors, and its closed-form Procrustes alternative, already studied. Paper explicitly notes hard orthogonalization can erase fine-grained relationships.",
+      "decision": "No anonymous-label or text-whitening intervention launched. A geometry change is not automatically useful class evidence."
+    }
+  ],
+  "decision": "Fixed CPU-only8-task72-matrix presence census, not a new neural module or target accuracy experiment. Conditional causal study only if the declared phenomenon appears robustly."
+}

@@ -1,0 +1,25 @@
+{
+  "study":"finite_support_score_matched_cross_image_transport",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261019T063004_561313Z_semantic_context_portability",
+  "orientation_run":"experiments/runs/20261020T012131_197387Z_support_orientation_finite",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "data_role":"Same80known DEVELOPMENT tasks,20/domain,5way5shot75queries/task. No independent confirmation.",
+  "hypothesis_four_parts":{
+    "specific_failure_condition":"Candidate: trained and frozen visual support-to-query interpolation operators give opposite top-two class comparisons for the same attained support responses; native trained-operator dominance may select the wrong class. Frequency and harm are not assumed.",
+    "distinguishable_mechanisms":"Wrong finite cross-image propagation versus insufficient support fitting, different text class geometry, generic score movement, or legitimate learned feature geometry/bad frozen prior. Hold support features, full support scores, text vectors and native off-support score component fixed; swap only supported-score transport. This is a functional hypothesis, not established optimizer causality.",
+    "targeted_modification":"z_cf(q)=H0(q) ZS + r_t(q), where z_native(q)=Ht(q) ZS+r_t(q). Ht uses adapted visual q/S andH0 frozen visual q0/S0. Both use exact finite row-span interpolation, no ridge/strength/rank/reference search. All80coefficient heads locked from support/text only before query outcomes.",
+    "falsifiers":"If operators rarely disagree or swapping cannot affect errors, it has little explanatory reach. If the frozen reference consistently harms or precision excludes a1pp benefit, constrain this frozen-neighborhood repair hypothesis. If it does not outperform a nondegenerate equal-displacement inverse, do not identify a privileged frozen relation. Broad intervals are inconclusive. Numerical rank/invariant failure is technical. No broad idea abandonment gate."
+  },
+  "readout":"FP64 normalize archived raw F0,Ft,Tt_base; scale4. Use ZS=4StTt^T, W0=S0^+ ZS, Wt=St^+ ZS; native z=4FtTt^T, supported=Ft Wt, frozen_supported=F0 W0, cf=z+frozen_supported-supported, anti=z-frozen_supported+supported. Trained text never changes. Counterfactual virtual image norm may differ; renormalization leaves argmax unchanged, but no native FP16 score equality claim.",
+  "conditions":["smooth_native","transport_swap","inverse_swap","native_supported","frozen_supported","original_native"],
+  "controls":"Inverse swap has exactly opposite/equal raw-logit displacement for every query; same support responses and same fixed text. Native-supported and frozen-supported arms are descriptive only, not promoted as winners. Original native checks arithmetic. The functional modification requires both initial and trained visual feature forwards if deployed; no cost-free inference claim.",
+  "numerical":"SVD rcond=max(S.shape)*eps64; require full support row rank25 inboth states and condition<1e8. No regularization tuning or silent fallback. Preserve source precision discrepancy accounting. Allfinite scores checked independently via virtual feature reconstruction and QR-based dual solves.",
+  "synthetic":"32randomcases: allsupportvector/score invariants, text Gram fixed, raw-logit inverse displacement match, class/support permutation equivariance, identity if query/support maps coincide, raw versus normalized virtual image argmax agreement, exact finite decomposition. Include beneficial and harmful frozen-reference toy examples; not real efficacy evidence.",
+  "conditional_analysis":"Fix native top-two a,b before intervention. Group by signs of native-supported versus frozen-supported margin at tolerance1e-10: trained_positive_frozen_negative, trained_negative_frozen_positive, agree, numerical_tie. Report all groups, rescue/harm counts and baseline error. Additionally report repair coverage of the1614previously certified text-orientation-unrepairable errors from prior reachability arrays; this label-defined stratum is diagnostic ONLY and never selects a predictor. No transductive adaptation.",
+  "statistics":{"bootstrap_seed":83940,"bootstrap_resamples":8000,"paired_CI_level_each":0.975,"primary_contrasts":["transport_swap-smooth_native","transport_swap-inverse_swap"],"method":"Paired episode resampling within each of4domains, equal macro. Two primary nominal97.5% intervals; adaptive development reuse uncorrected. Per-domain means andnormal95% episode intervals descriptive.","practical_reference_pp":1.0,"decision":"Report effect sizes, uncertainty, domain heterogeneity and correction coverage. No automatic keep/kill gate; no promotion of descriptive arms or hyperparameter search."},
+  "budget":{"CPU_threads":2,"CPU_total_wall_seconds":180,"prepare_seconds":60,"evaluate_seconds":60,"audit_seconds":60,"GPU_seconds":0,"new_fits":0,"new_models_or_data":0},
+  "query_labels_for_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "novel_method_claim":false
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-21",
+  "input_audit": "experiments/runs/20261021T080736_952095Z_response_order_compatibility",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "data_role": "Exploratory reuse of64developmenttasks and overlapping16subset. All original and changed outputs already archived. No confirmation claim.",
+  "four_part_card": {
+    "specific_failure": "Full5class query responseMSE exceeds its zero reference despite support fitting. It is unresolved whether the teacher-selected operational class-pair low-minus-high contrast also fails;the fullMSE cannot logically adjudicate this alone.",
+    "competing_predictions": [
+      "If failure is largely in other coordinates or response amplitude,students may execute the operational comparison better than constant references despite poor fullMSE.",
+      "If image-specific comparison fails,student operational query error may remain worse than an episode-constant support mean even though support operational error is low.",
+      "Because the teacher selects high/low regions by oriented contributions,an always-positive sign can agree frequently without extracting image-specific information. Sign rates need an explicit directional-prior control."
+    ],
+    "targeted_action": "Measure the exact operational pair probability contrast on existing teacher andstudent views. Compare zero,episode support mean andcanonical-pair support mean. No new training,temperature,loss or classifier registered.",
+    "falsifiers": "Better scalar query execution would falsify an inference of operational failure from fullMSE alone. Worse error than the support mean would weaken adequate image-specific execution for this probe. Intervals crossing zero remain insufficient evidence,not equivalence or a broad-route rejection. No automatic GPU continuation."
+  },
+  "definitions": {
+    "contrast": "Probability of the fixed teacher-preferred class conditional on its fixed opponent,on low view minus on high view. Support target uses own image-excluded4shot fold;query error averages errors to all5actual functions.",
+    "constant_references": "Zero;mean of25own-fold support contrasts;mean within exact ordered(preferred,opponent) support classpair,falling back toepisode mean if unseen. Means use noquery responses or labels. Query pair andviews remain teacher-selected diagnostic inputs;this isnot an inference-cost-free deployable predictor.",
+    "primary": "Onall4800queries,episode-mean reference MSE minus oldresponse model MSE;95%paired episode bootstrap. Positive means better squared prediction of operational teacher behavior,not better classification.",
+    "secondary": "Report the same quantities for native,RAW_full;allfiveconditions onfinite16;zero andpairmean references;raw and irreduciblefoldvariance-corrected error;operational support training fit. Frozen threshold abs(mean teacher contrast)>=.005 for sign analysis,with always-positive andsupportmeans asdirectional-prior controls.",
+    "correct_case_group": "Previously defined native-and-all5teacher-original-correct query group,usingquery labels only foroffline stratification. Shared by allconditions;noadaptation,routing or selection. Bothallqueries andthisgroup reported.",
+    "teacher_variance": "Expected squared error tofivefunctions equals squared error totheirmean plusfoldvariance. This exactidentity checks reference noise;itdoesnot prove an attainable neural errorfloor.",
+    "statistics": "Within-domain pool per-image sums/counts overepisodes,then equal4domain macro.8000paired episode bootstrap,seed84398. Anyemptydomain denominator causes intervalundefined;do not discarddraws.64and16are notpooled."
+  },
+  "literature": "docs/literature/response_decision_scope_20261021.json",
+  "budget": {"CPU_seconds": 90, "CPU_threads": 2, "host_GiB": 2, "GPU_seconds": 0, "new_neural_fits": 0, "new_neural_forwards": 0},
+  "query_labels_primary": false,
+  "query_label_tuning": false,
+  "new_method_claim": false
+}

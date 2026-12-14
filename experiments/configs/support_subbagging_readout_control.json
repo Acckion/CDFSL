@@ -1,0 +1,16 @@
+{
+  "study": "descriptive_localization_of_support_subbagging",
+  "date": "2026-10-19",
+  "source_run": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "development_result": "experiments/results/support_subbagging_20261019.json",
+  "episode_ids": [0, 1],
+  "folds": [0, 1, 2],
+  "representations": ["adapted_F", "frozen_F", "frozen_B"],
+  "frozen_B": "Unchanged concatenation of unit F,H,I,P8,P12 branches /sqrt5",
+  "head": "Centered multiclass ridge lambda1,25full support or20fold support. Equal mean softmax(score) probabilities at fixed temperature1, same3folds as pilot.",
+  "purpose": "Compare full-head vs subset-head averaging within each fixed representation. No representation retraining. Descriptive control, not a new accuracy candidate or a native-classifier factorial intervention.",
+  "limits": ["Adapted_F was fitted using all25labels, including points excluded from each ridge head; NOT independent model holdout", "Ridge head differs from native CLIP text classifier, so failure cannot uniquely prove encoder causality", "Previously viewed development episodes; does not change independent confirmation settings", "No lambda, temperature, fold or representation selection"],
+  "budget": {"GPU_seconds": 0, "new_network_fits": 0, "CPU_total_seconds": 60, "CPU_threads": 2},
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false
+}

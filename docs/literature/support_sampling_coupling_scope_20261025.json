@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-25",
+  "single_chain_question": "Does the disjoint-support construction introduce antithetic dependence that must be separated from useful teacher-response learning?",
+  "primary_reading": {
+    "title": "Antithetic Noise in Diffusion Models",
+    "venue": "ICLR2026; official published-paper PDF verified; January2026 arXivv2 read",
+    "official": "https://openreview.net/pdf?id=9yFORC1tu3",
+    "primary": "https://arxiv.org/html/2506.06185v2",
+    "read_scope": "Sections2.1,3.1-3.2 and4, including Lemma1, the affine-antisymmetry conjecture, pair-based MonteCarlo intervals and the variance ratio; opening5.1 sampling protocol. Not the full appendix proofs or code.",
+    "transfer": "Identical marginal distributions can have different joint dependence. Variance reduction concerns the actual measured statistic, not merely the signs of the inputs. Treat an independent pair as a separate control and center within a fixed conditioning context.",
+    "boundary": "Gaussian sign reversal and a diffusion symmetry conjecture do not prove negative covariance of a ridge/softmax support classifier, improved teacher truthfulness, student learning, or CDFSL accuracy. Antithetic sampling is established, not a novelty claim."
+  },
+  "additional_reading_boundaries": [
+    {"title":"On the optimality of antithetic randomization for cross-validation","primary":"https://arxiv.org/html/2608.08089v1","status":"August2026preprint;acceptance unverified","read_scope":"Abstract/introduction only. A batched methods retrieval was cancelled while pending; no method or theorem application claimed.","boundary":"Normal-means risk estimation is not our finite nonlinear distillation training."},
+    {"title":"Dual Distillation for Few-Shot Anomaly Detection","official":"https://proceedings.iclr.cc/paper_files/paper/2026/hash/dad2fff121451d119240e53ada475ba6-Abstract-Conference.html","primary":"https://arxiv.org/html/2603.01713v1","status":"ICLR2026verified","read_scope":"Complete2.1-2.4 Eqs1-6 and4.1 training/evaluation protocol; not full appendix or code.","boundary":"Normal-only support and source training, multiscale feature reconstruction and image-level support weighting. Our ChestX protocol has no NoFinding class; no universal normal reference or reliable spatial correspondence follows. No anomaly module adopted."},
+    {"title":"Logit-Based Losses Limit the Effectiveness of Feature Knowledge Distillation","official":"https://proceedings.mlr.press/v282/cooper26a.html","primary":"https://arxiv.org/html/2511.14981v1","status":"NeurIPS2024/2025workshop proceedings published2026, not a2026mainconference paper","read_scope":"Sections3.1-3.2 Eqs1-7,4trainingprotocol and opening4.2. Not full proofs, allresults or code.","boundary":"Stops hardCE gradients at the selected backbone boundary and selects teacher feature layers from labeled source data. Does not establish that removing CE solves our logit-only few-shot program or transfers to four target domains. No loss change adopted."},
+    {"title":"Learn to Learn Consistently via Meta Self-distillation for Few-shot Classification","primary":"https://openreview.net/pdf?id=H6taGjlrew","status":"Indexed under-review2026submission;acceptance unverified","read_scope":"Indexedabstract only; primary page returned browser verification. Third-party accepted-venue labels were not treated as authoritative."}
+  ],
+  "four_part_card": {
+    "specific_failure_condition": "The completed source study has only32images/class; excluding5queries leaves27support candidates. A5andB5 are forced disjoint, so B is sampled from22, not independently from27.",
+    "competing_explanations": ["Matched teacher response includes harmful shared-support fluctuations.","The crossed condition additionally exploits negative dependence caused by finite-pool exclusion.","Ordinary finite optimization/regularization explains the classification ordering without that dependence being a useful mediator."],
+    "targeted_diagnostic": "Keep cached encoders, class sets and query images fixed. Compare disjoint pairs with independently drawn support sets that may overlap each other but never query. Verify exact finite-population centroid identities, then measure actual probability/output covariance. No training or accuracy-based selection.",
+    "falsifier_and_limit": "If actual teacher cross-covariance does not become more negative under exclusion at the diagnostic's precision, the centroid identity alone cannot support the proposed KD-target mechanism. A negative covariance supports a competing explanation, not its causal share of the accuracy gain; a later finite training contrast would still be required."
+  },
+  "new_method_claim": false,
+  "goal_complete": false
+}

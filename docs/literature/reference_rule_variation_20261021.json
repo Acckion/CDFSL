@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-10-21",
+  "question": "How can we distinguish finite reference-rule fluctuations from error that remains after averaging those rules, without calling either a new method?",
+  "papers": [
+    {
+      "title": "Directional Neural Collapse Explains Few-Shot Transfer in Self-Supervised Learning",
+      "venue": "ICML2026, official PMLR record verified",
+      "primary": "https://proceedings.mlr.press/v306/luthra26a.html",
+      "PDF_sha256": "0a2647acad016cca4278d40f60dd2a8f25a6c989618176dcbb2200f38c46b8e3",
+      "reading": "Rechecked official record; focused new reading of AppendixC setup andPropositionC.1 expansion/orthogonality, with prior Sections3-4.2 reading retained. No full-proof or full-paper claim.",
+      "transfer": "Separates decision-axis variation from finite-reference centroid-estimation terms. AppendixC.1's exact NCC margin expansion also contains a class-variance-dependent mean shift, so reference noise neednot be an innocuous zero-mean perturbation of a decision.",
+      "limits": "Fixed feature map, iid class samples, NCC. The main displayedTheorem4.1 usesm>=10; AppendixC.1 allowsm>=1 underitsown assumptions. Ourlabel-adapted ridge isdifferent and support depends onfitting. No theorem or NCC causal explanation is transferred."
+    },
+    {
+      "title": "A Unified Theory of Diversity in Ensemble Learning",
+      "venue": "JMLR2023, historical analytical tool outside CDFSL/CLIP",
+      "primary": "https://jmlr.org/papers/volume24/23-0041/23-0041.pdf",
+      "reading": "Focused Sections2-4.2, including the squared-loss ambiguity identity, Proposition3 combiner dependence and the0/1measurement-versus-effect distinction. Not full49page paper or appendices.",
+      "transfer": "Use an exact squared-probability-loss identity on the actuallycomputed finite headfamily, while separately measuring actual classification. Distinguish prediction dispersion from its effect on errors.",
+      "limits": "A finite family of fixed referencegroups isnot an iidpopulation learning distribution. Its meanprediction loss isnot Bayesbias or irreducible noise. Arithmetic mean isappropriate for squared probabilityloss; do not substitute crossentropy or claim automatic accuracy improvement."
+    },
+    {
+      "title": "Bias-variance decompositions: the exclusive privilege of Bregman divergences",
+      "venue": "JMLR2025, primary abstract only",
+      "primary": "https://jmlr.org/papers/volume26/25-0211/25-0211.pdf",
+      "reading": "Primary abstract and introductory limitations only; not fullproofs.",
+      "relevance": "Further guard against claiming a clean0/1bias-variance sum from a Brier decomposition. Included as a boundary, not evidence for our specific mechanism."
+    }
+  ],
+  "novelty_boundary": "The decomposition, ridge, reference averaging and independent classifier fitting are established. Only a specific verified failure mechanism plus a targeted, fairlyvalidated remedy could become a paper contribution."
+}

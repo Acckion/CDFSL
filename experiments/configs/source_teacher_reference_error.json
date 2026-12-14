@@ -1,0 +1,56 @@
+{
+  "study": "Fixed-encoder reference correction on actual KD error-transfer populations",
+  "date": "2026-10-25",
+  "parent_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "fidelity_run": "experiments/runs/20261024T224151_635824Z_source_novel_decision_fidelity",
+  "source_CLIP_features": "experiments/runs/20261019T172632_492944Z_source_teacher_mapping/source_features.npz",
+  "source_Qwen_features": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison/source_qwen_features.npz",
+  "feature_sha256": {
+    "source_CLIP": "4f83f9962cfc2dcd92c92e73c99602480e7667446e1c697bb777cfbd6b7511bb",
+    "source_Qwen": "fb2a8ca64f45fd0671c27c2728507681e038690d498e139faa3531848e763b9c",
+    "validation_CLIP": "599c67fba8f32dcd390ab4c093cbf846ad4716075337c6113c7508611fcff665",
+    "validation_Qwen": "c27134af0a3ec471b6b0fb49880d9b890b1b0ca45a0e860a39c93ca206b67d25"
+  },
+  "literature": "docs/literature/source_teacher_reference_error_scope_20261025.json",
+  "four_part_card": {
+    "specific_failure": "Actual original KD transfers common-reference class relations to other images,but its real-vs-shuffle teacher-correct benefits72are offset by68teacher-wrong losses. Source point-output repairs reduce source teacher-error copying without materially restoring extra novel-image corrections. This does not establish whether remaining erroneous supervision originates from the representation or the reference-estimated classifier.",
+    "competing_mechanisms": [
+      "A substantial part of the original teacher errors is correctable by a classifier with more source references at the same frozen teacher representation.",
+      "Many original teacher errors persist with the larger fixed reference pool; reference count alone is not a sufficient remedy for these finite cases.",
+      "Observed correction depends on changed effective regularization or is shared with CLIP under identical extra labels. It cannot be called a teacher-specific representation advantage.",
+      "Teacher errors can be corrected without changing student error-transfer costs; subgroup overlap is descriptive and is not proof that training on the stronger teacher will improve students."
+    ],
+    "targeted_diagnostic": "Freeze all encoders,query images,classes and existing students. Compare original5references with the complete predeclared query-disjoint reference pool:27/class for each source-training task and28/class for each source-validation task. Use Qwen and original CLIP with identical references. Evaluate both fixed sum-loss ridge penalty1 and fixed mean-loss penalty shot/5. No coefficient,reference selection or student update.",
+    "falsifiers_and_decisions": [
+      "Source/validation original5reference scores and classifications must reproduce archived arrays before interpreting larger-reference outputs. Failure is technical,not scientific rejection.",
+      "Report original teacher errors corrected,new errors introduced,net accuracy,all fixed-student transitions,and the exact real-vs-shuffle cost on old-teacher-error cases that are corrected or remain wrong. Greater standalone accuracy is not incremental student utility.",
+      "If both regularization policies yield original-error correction fractions with conditional CI lower bound above0.25,prioritize reference-estimation error as a non-negligible finite mechanism. The0.25reference is a resource-priority threshold,not a novelty criterion or universal scientific rejection boundary.",
+      "If upper bounds are below0.25,do not prioritize this particular full-pool construction as an explanation of most error costs. Persistent errors do not prove feature absence,irreducibility or failure of all teacher modeling.",
+      "If policy results differ,report the dependence;never choose the better policy from query outcomes. If additional CLIP references explain the same benefit,do not claim teacher-only information.",
+      "All extra labels are a diagnostic resource on exposed source development data. They are not legal extra target5shot labels,a deployable query-label gate,an oracle-selected teacher,a new LastShot method or student improvement. No GPU follow-up is automatically authorized by a positive diagnostic."
+    ]
+  },
+  "protocol": {
+    "source": "Same512tasks,5classes,32cached images/class;retain all25source queries and original25supports. Larger references are all32images of each task class except its5queries;27/class,including its5originalsupports. Exclude every task query from all teacher/CLIP fits.",
+    "validation": "Same192uniform focal tasks and224focal queries each;all16source-validation classes already development. Original support from4:32perclass. Larger references use exactly4:32perclass,28/class; exclude the4class-selection anchors and allquery images32:256.",
+    "encoders": ["CLIP", "Qwen"],
+    "reference_programs": {"original5": "shot5,ridge1", "rich_fixed_sum": "shot27or28,ridge1", "rich_fixed_mean": "shot27or28,ridge=shot/5"},
+    "readout": "FP64,row-unit imagefeatures,support-only mean/RMS,centeredonehotY-.2,balancedprior.2,rawridgeclassificationargmax. No temperature,scorefusion or normalization selection.",
+    "students": "All8actual raw-score/original visual banks remain frozen at their original5reference predictions;include originalKD/shuffle,PS/shuffle,Keep/shuffle,andmatchedrawCE. No teacher-at-query fusion or student distillation.",
+    "new_scientific_readout_solutions": 2816,
+    "original5_replay_solutions": 1408,
+    "statistics": "Within each split,allqueries and same originalQwen-error subset.4000paired within-class query-image bootstrap draws;source64classesx32images seed20261117,validation reuse immutable image_bootstrap_draws.npz16x4000x224 retaining12contexts. Conditional95%descriptive intervals for eachencoder/program accuracy gain,accuracy on old-Qwen-error cases,and error rate on old-Qwen-success cases. For Qwen these are exactly original-error correction and new-error fractions;for CLIP they are common-cohort accuracies,not changes from its own original classifier. Separately record each encoder's own correction/damage counts. Also paired Qwen-minus-CLIP net-gain contrast. No multiplicity-adjusted confirmation claim.",
+    "verification": "SyntheticGram/directSVD and query-batch independence;all1408original5score arrays replay;sourcequerydisjointness and immutable role manifests;independent direct-featureSVD on64preselected richheads,all4224normal-equation residuals and scalar classifications;all bootstrap intervals independently frequency-replayed;hashes/code/env/per-task results recorded.",
+    "target_inputs_opened": false,
+    "source_test_used": false,
+    "new_neural_fits": 0,
+    "new_visual_forwards": 0
+  },
+  "budget": {"CPU_main_seconds": 240, "CPU_audit_seconds": 180, "CPU_threads": 2, "host_RSS_GiB": 3, "GPU_seconds": 0, "new_neural_fits": 0, "scope": "Bounded source-cache readout diagnostic;no GPU or student training,no new images,new reference random draws,coefficientsearch or automatic retry/extension."},
+  "posthoc_development_analysis": true,
+  "new_method_claim": false,
+  "independent_confirmation": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

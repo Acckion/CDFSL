@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-25",
+  "active_question": "Separate reference-classifier errors, acquisition of a fixed teacher function, and useful new-image decisions in the completed source-context intervention.",
+  "new_primary_reading": {
+    "title": "Not All Disagreement Is Learnable: Token Teachability in On-Policy Distillation",
+    "primary": "https://arxiv.org/html/2605.26844v1",
+    "status": "May2026preprint; peer-reviewed acceptance unverified",
+    "read_scope": "Full Sections1-4.3 including Equations1-17 and Proposition1 statement; remaining experiments, appendix proof and author code not audited.",
+    "method": "Freezes student-generated language prefixes and measures teacher-student forward-KL reduction. Scores token positions by robust-normalized disagreement times teacher mass on the student's topK candidates, then selects a token budget for reverse-KL training.",
+    "limits": "The teachability score is a proxy, not an exact probabilistic decomposition or a theorem of unlearnability. The smooth-loss proposition describes a local gradient step. Fixed-context KL improvement is distinct from answer success. A top16 vocabulary support has no direct identification with our5classes or our labeled support images."
+  },
+  "transfer_without_a_new_gate": "Use a fixed teacher reference when assessing acquisition, then count actual new-image decisions. Do not infer inability from disagreement, or useful acquisition from lowerKL. No topK selector, gradient intervention or teacher variant is selected.",
+  "reused_prior_art": [
+    "docs/literature/source_teacher_reference_error_scope_20261025.json: LastShot already covers stronger source reference teachers.",
+    "docs/literature/functional_kd_control_recheck_20261025.json: teacher-correct/error transfer and functional controls already studied.",
+    "docs/literature/criticopd_reliable_supervision_scope_20261025.json: teacher correctness depends on supervision context; language critique ability is not established for cached visual features."
+  ],
+  "current_limitation": "Validation28reference Qwen heads are diagnostic functions. They are not the source27reference targets evaluated on the same training examples, nor an actual teacher consulted by the deployed student. Their errors cannot alone identify the cause of student losses.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

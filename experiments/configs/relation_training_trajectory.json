@@ -1,0 +1,21 @@
+{
+  "study":"does_instance_relation_gradient_filtering_occur_in_archived_stochastic_training",
+  "date":"2026-10-20",
+  "source_run":"experiments/runs/20261019T194945_104362Z_support_relation_interface",
+  "target_run":"experiments/runs/20261019T204020_636967Z_relation_interaction_sensitivity",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "conditions":["Qwen_raw","Qwen_scores","Qwen_within_class_shuffle","CLIP_raw"],
+  "primary_condition":"Qwen_raw",
+  "steps":[0,9,49,90,91,92,93,94,95,96,97,98,99],
+  "late_steps":[90,91,92,93,94,95,96,97,98,99],
+  "scope":"Already computed original train-mode FP16 features from 100-step stochastic LoRA-dropout=.25 controlled teacher-gradient fits. Reorder support to canonical order using each saved training permutation. Same teacherKplus/minus as previous audited diagnostic for all arms. No query inputs/labels/features, no new neural forward or optimization. Imported baseline containsCoOp,LoRA,SDR;SDRoff.",
+  "metrics":"Unit-feature gradient relative contrast for Kplus versus Kminus; within/between unit-feature energy ratio descriptive, not NCKD NC1. Reproduce saved production FP32 relation losses for each arm/step before interpreting. Late contrast = arithmetic mean of fixed steps90-99; initial = step0.",
+  "gate":{"primary_late_over_initial_maximum":0.5,"minimum_attenuated_episodes":6,"minimum_positive_domains_initial_minus_late":3,"paired_initial_minus_late_CI95_lower_positive":true,"maximum_FP32_loss_replay_error":0.00001},
+  "decision":"OnlyprimarygatepasssupportsfilteringpremisealongthisarchivedKDtrainingpath,notnativeCE-onlytrajectoryorclassificationcausality. FailurestopsusingdeterministicgradientfindingasexplanationofthisKDtrainingfailure. Secondaryconditionscannotrescuefailedprimary. NoautomaticnewKDtrainingorreactivationoffailedfixedreferencecandidate.",
+  "statistics":{"bootstrap_samples":4000,"seed":83780,"unit":"paired2oldtasks/domain,equal4domainmacro;late10stepsaveragedwithin task,not10independentepisodes"},
+  "budget":{"CPU_threads":2,"CPU_total_stage_wall_seconds":180,"CPU_prepare_max_seconds":45,"CPU_compute_max_seconds":75,"CPU_audit_max_seconds":60,"GPU_seconds":0,"new_training":0,"new_model_or_data_downloads":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["No native hard-CE-only per-step features were saved; do not substitute KD trajectories for native baseline training.","One archived dropout realization per step, not expected stochastic gradients. Feature derivatives only; parameter/optimizer functional responses not measured.","Teacher residual interactions can be nuisance; sensitivity does not prove semantic usefulness or accuracy gain. All prior candidate stop decisions remain."]
+}

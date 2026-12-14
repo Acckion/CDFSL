@@ -1,0 +1,1489 @@
+task_id	dataset	episode_id	cohort	program	n	base_correct	changes	draws	native8	method	correct	rescues	breaks	accepted	selection_excess	Brier_sum	NLL_sum	predicted_gain_sum
+ChestX_ep00	ChestX	0	target_frozen	single_head_expectation	375	100	136	5	True	native	100	0	0	0	0.0			
+ChestX_ep00	ChestX	0	target_frozen	single_head_expectation	375	100	136	5	True	point_fusion	98	30	32	136	0.0			
+ChestX_ep00	ChestX	0	target_frozen	single_head_expectation	375	100	136	5	True	X13	97	20	23	113	-1.338235294117647	134.52551632222958	248.1755008596721	52.29403413912963
+ChestX_ep00	ChestX	0	target_frozen	single_head_expectation	375	100	136	5	True	X14	98	30	32	135	-0.014705882352941124	139.4187443847605	250.0440858036462	70.89425873034429
+ChestX_ep00	ChestX	0	target_frozen	probability_mean	75	20	26	1	True	native	20	0	0	0	0.0			
+ChestX_ep00	ChestX	0	target_frozen	probability_mean	75	20	26	1	True	point_fusion	20	6	6	26	0.0			
+ChestX_ep00	ChestX	0	target_frozen	probability_mean	75	20	26	1	True	X13	20	4	4	20	0.0	23.755453281595805	42.80514299030132	8.374024726494724
+ChestX_ep00	ChestX	0	target_frozen	probability_mean	75	20	26	1	True	X14	20	6	6	26	0.0	24.08898946562075	42.36740510159166	12.66182240562433
+ChestX_ep00	ChestX	0	target_frozen	logit_mean	75	20	25	1	True	native	20	0	0	0	0.0			
+ChestX_ep00	ChestX	0	target_frozen	logit_mean	75	20	25	1	True	point_fusion	20	6	6	25	0.0			
+ChestX_ep00	ChestX	0	target_frozen	logit_mean	75	20	25	1	True	X13	20	4	4	20	0.0	22.65880752183075	40.87117540885815	8.7540875539751
+ChestX_ep00	ChestX	0	target_frozen	logit_mean	75	20	25	1	True	X14	20	6	6	25	0.0	23.205508525411457	41.10537877812765	12.609214341366739
+ChestX_ep00	ChestX	0	target_joint	single_head_expectation	375	60	97	5	True	native	60	0	0	0	0.0			
+ChestX_ep00	ChestX	0	target_joint	single_head_expectation	375	60	97	5	True	point_fusion	74	31	17	97	0.0			
+ChestX_ep00	ChestX	0	target_joint	single_head_expectation	375	60	97	5	True	X13	76	30	14	85	3.731958762886599	89.95557519442082	164.27610890885293	39.21710408609714
+ChestX_ep00	ChestX	0	target_joint	single_head_expectation	375	60	97	5	True	X14	75	31	16	96	1.144329896907216	90.8474018907147	161.77642419579297	57.79081247564808
+ChestX_ep00	ChestX	0	target_joint	probability_mean	75	12	18	1	True	native	12	0	0	0	0.0			
+ChestX_ep00	ChestX	0	target_joint	probability_mean	75	12	18	1	True	point_fusion	15	6	3	18	0.0			
+ChestX_ep00	ChestX	0	target_joint	probability_mean	75	12	18	1	True	X13	14	5	3	15	-0.5	15.633893735837397	27.507266888415693	6.755896535293964
+ChestX_ep00	ChestX	0	target_joint	probability_mean	75	12	18	1	True	X14	15	6	3	18	0.0	15.533017607056898	26.677859057504822	10.430452218216013
+ChestX_ep00	ChestX	0	target_joint	logit_mean	75	12	18	1	True	native	12	0	0	0	0.0			
+ChestX_ep00	ChestX	0	target_joint	logit_mean	75	12	18	1	True	point_fusion	15	6	3	18	0.0			
+ChestX_ep00	ChestX	0	target_joint	logit_mean	75	12	18	1	True	X13	14	5	3	15	-0.5	15.728185342780243	28.078588719717736	6.920636866846445
+ChestX_ep00	ChestX	0	target_joint	logit_mean	75	12	18	1	True	X14	15	6	3	18	0.0	15.627662885081817	27.27549882040869	10.519991183439963
+ChestX_ep01	ChestX	1	target_frozen	single_head_expectation	375	120	163	5	True	native	120	0	0	0	0.0			
+ChestX_ep01	ChestX	1	target_frozen	single_head_expectation	375	120	163	5	True	point_fusion	107	32	45	163	0.0			
+ChestX_ep01	ChestX	1	target_frozen	single_head_expectation	375	120	163	5	True	X13	116	17	21	84	2.699386503067485	126.46234097792777	212.86730208639722	15.769215637334726
+ChestX_ep01	ChestX	1	target_frozen	single_head_expectation	375	120	163	5	True	X14	115	27	32	131	5.447852760736197	127.18540696350094	214.59676796839585	44.97707746260433
+ChestX_ep01	ChestX	1	target_frozen	probability_mean	75	24	31	1	True	native	24	0	0	0	0.0			
+ChestX_ep01	ChestX	1	target_frozen	probability_mean	75	24	31	1	True	point_fusion	23	6	7	31	0.0			
+ChestX_ep01	ChestX	1	target_frozen	probability_mean	75	24	31	1	True	X13	24	3	3	16	0.5161290322580645	21.800861650469347	36.147690274848	0.8228678221601518
+ChestX_ep01	ChestX	1	target_frozen	probability_mean	75	24	31	1	True	X14	26	6	4	24	2.774193548387097	20.97735763822381	34.59489159543184	6.749731831524067
+ChestX_ep01	ChestX	1	target_frozen	logit_mean	75	24	33	1	True	native	24	0	0	0	0.0			
+ChestX_ep01	ChestX	1	target_frozen	logit_mean	75	24	33	1	True	point_fusion	24	7	7	33	0.0			
+ChestX_ep01	ChestX	1	target_frozen	logit_mean	75	24	33	1	True	X13	24	3	3	17	0.0	23.8460747148676	40.04653053365641	0.8878095240276535
+ChestX_ep01	ChestX	1	target_frozen	logit_mean	75	24	33	1	True	X14	26	6	4	24	2.0	23.200713513900656	38.18485160220564	7.168388591619803
+ChestX_ep01	ChestX	1	target_joint	single_head_expectation	375	90	101	5	True	native	90	0	0	0	0.0			
+ChestX_ep01	ChestX	1	target_joint	single_head_expectation	375	90	101	5	True	point_fusion	107	30	13	101	0.0			
+ChestX_ep01	ChestX	1	target_joint	single_head_expectation	375	90	101	5	True	X13	103	17	4	45	5.425742574257425	76.06903345347746	125.5099065646175	0.74814815584122
+ChestX_ep01	ChestX	1	target_joint	single_head_expectation	375	90	101	5	True	X14	106	27	11	81	2.3663366336633658	65.53191893844398	106.96866031741844	26.332545461157192
+ChestX_ep01	ChestX	1	target_joint	probability_mean	75	18	19	1	True	native	18	0	0	0	0.0			
+ChestX_ep01	ChestX	1	target_joint	probability_mean	75	18	19	1	True	point_fusion	23	7	2	19	0.0			
+ChestX_ep01	ChestX	1	target_joint	probability_mean	75	18	19	1	True	X13	21	3	0	7	1.1578947368421053	15.322900066574364	24.61277577130535	-1.4876591055400377
+ChestX_ep01	ChestX	1	target_joint	probability_mean	75	18	19	1	True	X14	24	7	1	17	1.526315789473684	12.785019615079847	19.941428351533045	4.149550760042545
+ChestX_ep01	ChestX	1	target_joint	logit_mean	75	18	19	1	True	native	18	0	0	0	0.0			
+ChestX_ep01	ChestX	1	target_joint	logit_mean	75	18	19	1	True	point_fusion	23	7	2	19	0.0			
+ChestX_ep01	ChestX	1	target_joint	logit_mean	75	18	19	1	True	X13	22	4	0	8	1.8947368421052633	15.017140935108573	24.149754151537792	-1.102209161855956
+ChestX_ep01	ChestX	1	target_joint	logit_mean	75	18	19	1	True	X14	24	7	1	17	1.526315789473684	12.64131010447441	19.663215207438462	4.347424046775621
+ChestX_ep02	ChestX	2	target_frozen	single_head_expectation	375	100	159	5	False	native	100	0	0	0	0.0			
+ChestX_ep02	ChestX	2	target_frozen	single_head_expectation	375	100	159	5	False	point_fusion	75	23	48	159	0.0			
+ChestX_ep02	ChestX	2	target_frozen	single_head_expectation	375	100	159	5	False	X13	78	13	35	97	-6.748427672955975	129.64269340961107	214.8958637318876	23.369984335055477
+ChestX_ep02	ChestX	2	target_frozen	probability_mean	75	20	31	1	False	native	20	0	0	0	0.0			
+ChestX_ep02	ChestX	2	target_frozen	probability_mean	75	20	31	1	False	point_fusion	16	5	9	31	0.0			
+ChestX_ep02	ChestX	2	target_frozen	probability_mean	75	20	31	1	False	X13	16	2	6	17	-1.806451612903226	24.785590791046523	40.478083530539614	2.7162388134236775
+ChestX_ep02	ChestX	2	target_frozen	logit_mean	75	20	31	1	False	native	20	0	0	0	0.0			
+ChestX_ep02	ChestX	2	target_frozen	logit_mean	75	20	31	1	False	point_fusion	16	5	9	31	0.0			
+ChestX_ep02	ChestX	2	target_frozen	logit_mean	75	20	31	1	False	X13	15	2	7	19	-2.5483870967741935	24.95106061441336	40.633090121154204	3.351872849948016
+ChestX_ep02	ChestX	2	target_joint	single_head_expectation	375	100	147	5	False	native	100	0	0	0	0.0			
+ChestX_ep02	ChestX	2	target_joint	single_head_expectation	375	100	147	5	False	point_fusion	87	19	32	147	0.0			
+ChestX_ep02	ChestX	2	target_joint	single_head_expectation	375	100	147	5	False	X13	91	11	20	90	-1.0408163265306118	117.07302011077252	195.1548762071752	25.850666378996706
+ChestX_ep02	ChestX	2	target_joint	probability_mean	75	20	29	1	False	native	20	0	0	0	0.0			
+ChestX_ep02	ChestX	2	target_joint	probability_mean	75	20	29	1	False	point_fusion	14	2	8	29	0.0			
+ChestX_ep02	ChestX	2	target_joint	probability_mean	75	20	29	1	False	X13	19	2	3	16	2.310344827586207	19.966016445586167	33.050544466751056	3.7881734231804125
+ChestX_ep02	ChestX	2	target_joint	logit_mean	75	20	30	1	False	native	20	0	0	0	0.0			
+ChestX_ep02	ChestX	2	target_joint	logit_mean	75	20	30	1	False	point_fusion	16	4	8	30	0.0			
+ChestX_ep02	ChestX	2	target_joint	logit_mean	75	20	30	1	False	X13	19	2	3	16	1.1333333333333333	21.88569238858152	36.240722061115704	3.553758975644177
+ChestX_ep03	ChestX	3	target_frozen	single_head_expectation	375	65	155	5	False	native	65	0	0	0	0.0			
+ChestX_ep03	ChestX	3	target_frozen	single_head_expectation	375	65	155	5	False	point_fusion	95	53	23	155	0.0			
+ChestX_ep03	ChestX	3	target_frozen	single_head_expectation	375	65	155	5	False	X13	93	47	19	122	4.387096774193548	110.61957553341975	208.58481332993424	50.01780950932461
+ChestX_ep03	ChestX	3	target_frozen	probability_mean	75	13	29	1	False	native	13	0	0	0	0.0			
+ChestX_ep03	ChestX	3	target_frozen	probability_mean	75	13	29	1	False	point_fusion	20	10	3	29	0.0			
+ChestX_ep03	ChestX	3	target_frozen	probability_mean	75	13	29	1	False	X13	19	9	3	23	0.4482758620689653	19.074312123972884	37.49113864383938	9.180372293370901
+ChestX_ep03	ChestX	3	target_frozen	logit_mean	75	13	29	1	False	native	13	0	0	0	0.0			
+ChestX_ep03	ChestX	3	target_frozen	logit_mean	75	13	29	1	False	point_fusion	20	10	3	29	0.0			
+ChestX_ep03	ChestX	3	target_frozen	logit_mean	75	13	29	1	False	X13	19	9	3	23	0.4482758620689653	19.216598616378125	37.869002293098674	9.429899836555348
+ChestX_ep03	ChestX	3	target_joint	single_head_expectation	375	90	112	5	False	native	90	0	0	0	0.0			
+ChestX_ep03	ChestX	3	target_joint	single_head_expectation	375	90	112	5	False	point_fusion	111	34	13	112	0.0			
+ChestX_ep03	ChestX	3	target_joint	single_head_expectation	375	90	112	5	False	X13	110	29	9	83	4.4375	95.09127471776284	177.45451559003732	32.9710991251623
+ChestX_ep03	ChestX	3	target_joint	probability_mean	75	18	21	1	False	native	18	0	0	0	0.0			
+ChestX_ep03	ChestX	3	target_joint	probability_mean	75	18	21	1	False	point_fusion	23	7	2	21	0.0			
+ChestX_ep03	ChestX	3	target_joint	probability_mean	75	18	21	1	False	X13	22	5	1	15	0.4285714285714284	18.342174169512695	34.02631138031635	5.9189692919964445
+ChestX_ep03	ChestX	3	target_joint	logit_mean	75	18	22	1	False	native	18	0	0	0	0.0			
+ChestX_ep03	ChestX	3	target_joint	logit_mean	75	18	22	1	False	point_fusion	23	7	2	22	0.0			
+ChestX_ep03	ChestX	3	target_joint	logit_mean	75	18	22	1	False	X13	21	5	2	17	-0.8636363636363633	19.549174205903416	36.16687919282296	6.454756082787708
+ChestX_ep04	ChestX	4	target_frozen	single_head_expectation	375	90	125	5	False	native	90	0	0	0	0.0			
+ChestX_ep04	ChestX	4	target_frozen	single_head_expectation	375	90	125	5	False	point_fusion	89	34	35	125	0.0			
+ChestX_ep04	ChestX	4	target_frozen	single_head_expectation	375	90	125	5	False	X13	86	26	30	92	-3.2640000000000002	101.81627040129078	173.27057927998604	36.78120727366636
+ChestX_ep04	ChestX	4	target_frozen	probability_mean	75	18	26	1	False	native	18	0	0	0	0.0			
+ChestX_ep04	ChestX	4	target_frozen	probability_mean	75	18	26	1	False	point_fusion	19	8	7	26	0.0			
+ChestX_ep04	ChestX	4	target_frozen	probability_mean	75	18	26	1	False	X13	18	6	6	21	-0.8076923076923077	21.113338777665486	34.95354701705433	7.073575664036859
+ChestX_ep04	ChestX	4	target_frozen	logit_mean	75	18	26	1	False	native	18	0	0	0	0.0			
+ChestX_ep04	ChestX	4	target_frozen	logit_mean	75	18	26	1	False	point_fusion	19	8	7	26	0.0			
+ChestX_ep04	ChestX	4	target_frozen	logit_mean	75	18	26	1	False	X13	18	6	6	21	-0.8076923076923077	21.383489582925538	35.34935057934563	7.464264432008443
+ChestX_ep04	ChestX	4	target_joint	single_head_expectation	375	90	120	5	False	native	90	0	0	0	0.0			
+ChestX_ep04	ChestX	4	target_joint	single_head_expectation	375	90	120	5	False	point_fusion	106	41	25	120	0.0			
+ChestX_ep04	ChestX	4	target_joint	single_head_expectation	375	90	120	5	False	X13	90	25	25	93	-12.4	103.22269985301759	172.96526943102953	34.091007045710796
+ChestX_ep04	ChestX	4	target_joint	probability_mean	75	18	24	1	False	native	18	0	0	0	0.0			
+ChestX_ep04	ChestX	4	target_joint	probability_mean	75	18	24	1	False	point_fusion	22	8	4	24	0.0			
+ChestX_ep04	ChestX	4	target_joint	probability_mean	75	18	24	1	False	X13	19	5	4	18	-2.0	20.94470951864446	33.816282769594565	6.141097173915558
+ChestX_ep04	ChestX	4	target_joint	logit_mean	75	18	24	1	False	native	18	0	0	0	0.0			
+ChestX_ep04	ChestX	4	target_joint	logit_mean	75	18	24	1	False	point_fusion	22	8	4	24	0.0			
+ChestX_ep04	ChestX	4	target_joint	logit_mean	75	18	24	1	False	X13	19	5	4	18	-2.0	21.129999953780043	34.208277656811454	6.219586091759455
+ChestX_ep05	ChestX	5	target_frozen	single_head_expectation	375	75	118	5	False	native	75	0	0	0	0.0			
+ChestX_ep05	ChestX	5	target_frozen	single_head_expectation	375	75	118	5	False	point_fusion	99	43	19	118	0.0			
+ChestX_ep05	ChestX	5	target_frozen	single_head_expectation	375	75	118	5	False	X13	97	39	17	93	3.084745762711865	74.2674672833171	127.67152614016352	34.038961850376346
+ChestX_ep05	ChestX	5	target_frozen	probability_mean	75	15	25	1	False	native	15	0	0	0	0.0			
+ChestX_ep05	ChestX	5	target_frozen	probability_mean	75	15	25	1	False	point_fusion	20	9	4	25	0.0			
+ChestX_ep05	ChestX	5	target_frozen	probability_mean	75	15	25	1	False	X13	21	9	3	20	2.0	13.37810312078639	23.236937124486104	6.466184971342908
+ChestX_ep05	ChestX	5	target_frozen	logit_mean	75	15	23	1	False	native	15	0	0	0	0.0			
+ChestX_ep05	ChestX	5	target_frozen	logit_mean	75	15	23	1	False	point_fusion	21	9	3	23	0.0			
+ChestX_ep05	ChestX	5	target_frozen	logit_mean	75	15	23	1	False	X13	21	9	3	20	0.7826086956521738	12.955154949866424	22.32340226994576	6.882677999829322
+ChestX_ep05	ChestX	5	target_joint	single_head_expectation	375	90	109	5	False	native	90	0	0	0	0.0			
+ChestX_ep05	ChestX	5	target_joint	single_head_expectation	375	90	109	5	False	point_fusion	104	34	20	109	0.0			
+ChestX_ep05	ChestX	5	target_joint	single_head_expectation	375	90	109	5	False	X13	103	28	15	76	3.238532110091743	84.63588558731489	142.41968722002008	26.2477157291508
+ChestX_ep05	ChestX	5	target_joint	probability_mean	75	18	21	1	False	native	18	0	0	0	0.0			
+ChestX_ep05	ChestX	5	target_joint	probability_mean	75	18	21	1	False	point_fusion	22	8	4	21	0.0			
+ChestX_ep05	ChestX	5	target_joint	probability_mean	75	18	21	1	False	X13	21	7	4	17	-0.23809523809523814	16.471033416183154	27.477825332143084	4.6137723878335635
+ChestX_ep05	ChestX	5	target_joint	logit_mean	75	18	21	1	False	native	18	0	0	0	0.0			
+ChestX_ep05	ChestX	5	target_joint	logit_mean	75	18	21	1	False	point_fusion	22	8	4	21	0.0			
+ChestX_ep05	ChestX	5	target_joint	logit_mean	75	18	21	1	False	X13	20	6	4	16	-1.0476190476190474	16.675011428242225	27.61788159754359	4.851900171157332
+ChestX_ep06	ChestX	6	target_frozen	single_head_expectation	375	55	165	5	False	native	55	0	0	0	0.0			
+ChestX_ep06	ChestX	6	target_frozen	single_head_expectation	375	55	165	5	False	point_fusion	99	60	16	165	0.0			
+ChestX_ep06	ChestX	6	target_frozen	single_head_expectation	375	55	165	5	False	X13	94	47	8	108	10.2	114.28398673015529	193.6192557093719	32.45111816184787
+ChestX_ep06	ChestX	6	target_frozen	probability_mean	75	11	29	1	False	native	11	0	0	0	0.0			
+ChestX_ep06	ChestX	6	target_frozen	probability_mean	75	11	29	1	False	point_fusion	19	11	3	29	0.0			
+ChestX_ep06	ChestX	6	target_frozen	probability_mean	75	11	29	1	False	X13	17	8	2	19	0.7586206896551726	17.77863811679368	29.8529083941569	3.6454899404332646
+ChestX_ep06	ChestX	6	target_frozen	logit_mean	75	11	29	1	False	native	11	0	0	0	0.0			
+ChestX_ep06	ChestX	6	target_frozen	logit_mean	75	11	29	1	False	point_fusion	19	11	3	29	0.0			
+ChestX_ep06	ChestX	6	target_frozen	logit_mean	75	11	29	1	False	X13	17	8	2	18	1.0344827586206895	17.70464771414039	29.743669125426553	3.8918189557129654
+ChestX_ep06	ChestX	6	target_joint	single_head_expectation	375	75	116	5	False	native	75	0	0	0	0.0			
+ChestX_ep06	ChestX	6	target_joint	single_head_expectation	375	75	116	5	False	point_fusion	100	39	14	116	0.0			
+ChestX_ep06	ChestX	6	target_joint	single_head_expectation	375	75	116	5	False	X13	84	18	9	55	-2.8534482758620694	95.1095836514641	164.0093235202728	15.013969805816597
+ChestX_ep06	ChestX	6	target_joint	probability_mean	75	15	22	1	False	native	15	0	0	0	0.0			
+ChestX_ep06	ChestX	6	target_joint	probability_mean	75	15	22	1	False	point_fusion	18	6	3	22	0.0			
+ChestX_ep06	ChestX	6	target_joint	probability_mean	75	15	22	1	False	X13	16	3	2	10	-0.36363636363636354	18.154892832060426	29.814745735732917	1.6102857592366715
+ChestX_ep06	ChestX	6	target_joint	logit_mean	75	15	21	1	False	native	15	0	0	0	0.0			
+ChestX_ep06	ChestX	6	target_joint	logit_mean	75	15	21	1	False	point_fusion	17	5	3	21	0.0			
+ChestX_ep06	ChestX	6	target_joint	logit_mean	75	15	21	1	False	X13	15	2	2	9	-0.8571428571428571	17.195616643288663	28.82323264158857	1.5955241794550616
+ChestX_ep07	ChestX	7	target_frozen	single_head_expectation	375	120	127	5	False	native	120	0	0	0	0.0			
+ChestX_ep07	ChestX	7	target_frozen	single_head_expectation	375	120	127	5	False	point_fusion	128	39	31	127	0.0			
+ChestX_ep07	ChestX	7	target_frozen	single_head_expectation	375	120	127	5	False	X13	120	22	22	80	-5.039370078740157	98.39046873150002	161.8261615884245	20.471062428840597
+ChestX_ep07	ChestX	7	target_frozen	probability_mean	75	24	25	1	False	native	24	0	0	0	0.0			
+ChestX_ep07	ChestX	7	target_frozen	probability_mean	75	24	25	1	False	point_fusion	26	8	6	25	0.0			
+ChestX_ep07	ChestX	7	target_frozen	probability_mean	75	24	25	1	False	X13	25	5	4	14	-0.1200000000000001	18.341292178654147	29.452583337765795	2.7068392672893786
+ChestX_ep07	ChestX	7	target_frozen	logit_mean	75	24	26	1	False	native	24	0	0	0	0.0			
+ChestX_ep07	ChestX	7	target_frozen	logit_mean	75	24	26	1	False	point_fusion	26	9	7	26	0.0			
+ChestX_ep07	ChestX	7	target_frozen	logit_mean	75	24	26	1	False	X13	25	5	4	14	-0.07692307692307687	19.943283097880993	32.25460521476195	2.765331609306722
+ChestX_ep07	ChestX	7	target_joint	single_head_expectation	375	140	99	5	False	native	140	0	0	0	0.0			
+ChestX_ep07	ChestX	7	target_joint	single_head_expectation	375	140	99	5	False	point_fusion	136	32	36	99	0.0			
+ChestX_ep07	ChestX	7	target_joint	single_head_expectation	375	140	99	5	False	X13	135	16	21	62	-2.494949494949495	93.09108583262503	179.61266074758697	28.161909723125454
+ChestX_ep07	ChestX	7	target_joint	probability_mean	75	28	18	1	False	native	28	0	0	0	0.0			
+ChestX_ep07	ChestX	7	target_joint	probability_mean	75	28	18	1	False	point_fusion	28	7	7	18	0.0			
+ChestX_ep07	ChestX	7	target_joint	probability_mean	75	28	18	1	False	X13	28	3	3	9	0.0	16.360056297317186	31.63667668023501	4.436796558547341
+ChestX_ep07	ChestX	7	target_joint	logit_mean	75	28	20	1	False	native	28	0	0	0	0.0			
+ChestX_ep07	ChestX	7	target_joint	logit_mean	75	28	20	1	False	point_fusion	27	7	8	20	0.0			
+ChestX_ep07	ChestX	7	target_joint	logit_mean	75	28	20	1	False	X13	27	3	4	11	-0.44999999999999996	17.41437472863749	34.172042890975156	4.305080786979541
+ChestX_ep08	ChestX	8	target_frozen	single_head_expectation	375	85	133	5	False	native	85	0	0	0	0.0			
+ChestX_ep08	ChestX	8	target_frozen	single_head_expectation	375	85	133	5	False	point_fusion	82	30	33	133	0.0			
+ChestX_ep08	ChestX	8	target_frozen	single_head_expectation	375	85	133	5	False	X13	83	16	18	71	-0.3984962406015038	99.49953805291042	169.66592574683497	10.915553226538215
+ChestX_ep08	ChestX	8	target_frozen	probability_mean	75	17	26	1	False	native	17	0	0	0	0.0			
+ChestX_ep08	ChestX	8	target_frozen	probability_mean	75	17	26	1	False	point_fusion	18	7	6	26	0.0			
+ChestX_ep08	ChestX	8	target_frozen	probability_mean	75	17	26	1	False	X13	16	3	4	13	-1.5	18.594429428396463	30.77617732315974	0.305006343922144
+ChestX_ep08	ChestX	8	target_frozen	logit_mean	75	17	26	1	False	native	17	0	0	0	0.0			
+ChestX_ep08	ChestX	8	target_frozen	logit_mean	75	17	26	1	False	point_fusion	17	6	6	26	0.0			
+ChestX_ep08	ChestX	8	target_frozen	logit_mean	75	17	26	1	False	X13	15	2	4	15	-2.0	18.681691275192755	31.26514072839696	0.5797114143487972
+ChestX_ep08	ChestX	8	target_joint	single_head_expectation	375	95	118	5	False	native	95	0	0	0	0.0			
+ChestX_ep08	ChestX	8	target_joint	single_head_expectation	375	95	118	5	False	point_fusion	89	22	28	118	0.0			
+ChestX_ep08	ChestX	8	target_joint	single_head_expectation	375	95	118	5	False	X13	87	8	16	58	-5.0508474576271185	107.80233014797423	182.10798320604457	4.558287971347286
+ChestX_ep08	ChestX	8	target_joint	probability_mean	75	19	22	1	False	native	19	0	0	0	0.0			
+ChestX_ep08	ChestX	8	target_joint	probability_mean	75	19	22	1	False	point_fusion	20	6	5	22	0.0			
+ChestX_ep08	ChestX	8	target_joint	probability_mean	75	19	22	1	False	X13	15	0	4	9	-4.409090909090909	21.167947407573077	35.12445150519938	-1.385775304620307
+ChestX_ep08	ChestX	8	target_joint	logit_mean	75	19	22	1	False	native	19	0	0	0	0.0			
+ChestX_ep08	ChestX	8	target_joint	logit_mean	75	19	22	1	False	point_fusion	20	6	5	22	0.0			
+ChestX_ep08	ChestX	8	target_joint	logit_mean	75	19	22	1	False	X13	15	0	4	8	-4.363636363636363	21.083691368632152	35.27104246972733	-1.356323300916397
+ChestX_ep09	ChestX	9	target_frozen	single_head_expectation	375	90	128	5	False	native	90	0	0	0	0.0			
+ChestX_ep09	ChestX	9	target_frozen	single_head_expectation	375	90	128	5	False	point_fusion	114	44	20	128	0.0			
+ChestX_ep09	ChestX	9	target_frozen	single_head_expectation	375	90	128	5	False	X13	101	22	11	61	-0.4375	106.01649427988508	182.0409907187479	6.689642916177002
+ChestX_ep09	ChestX	9	target_frozen	probability_mean	75	18	22	1	False	native	18	0	0	0	0.0			
+ChestX_ep09	ChestX	9	target_frozen	probability_mean	75	18	22	1	False	point_fusion	25	10	3	22	0.0			
+ChestX_ep09	ChestX	9	target_frozen	probability_mean	75	18	22	1	False	X13	21	5	2	11	-0.5	18.51224735509578	30.354272955399928	-0.2255833892977342
+ChestX_ep09	ChestX	9	target_frozen	logit_mean	75	18	21	1	False	native	18	0	0	0	0.0			
+ChestX_ep09	ChestX	9	target_frozen	logit_mean	75	18	21	1	False	point_fusion	24	9	3	21	0.0			
+ChestX_ep09	ChestX	9	target_frozen	logit_mean	75	18	21	1	False	X13	20	4	2	10	-0.8571428571428568	18.258024380140398	29.993404396647033	-0.042771222903278894
+ChestX_ep09	ChestX	9	target_joint	single_head_expectation	375	80	136	5	False	native	80	0	0	0	0.0			
+ChestX_ep09	ChestX	9	target_joint	single_head_expectation	375	80	136	5	False	point_fusion	110	47	17	136	0.0			
+ChestX_ep09	ChestX	9	target_joint	single_head_expectation	375	80	136	5	False	X13	105	30	5	70	9.558823529411766	105.62777117436367	179.73128809610202	14.019534350091659
+ChestX_ep09	ChestX	9	target_joint	probability_mean	75	16	27	1	False	native	16	0	0	0	0.0			
+ChestX_ep09	ChestX	9	target_joint	probability_mean	75	16	27	1	False	point_fusion	25	11	2	27	0.0			
+ChestX_ep09	ChestX	9	target_joint	probability_mean	75	16	27	1	False	X13	20	5	1	13	-0.33333333333333304	20.16729825094321	33.515932576890634	-0.38367092239555267
+ChestX_ep09	ChestX	9	target_joint	logit_mean	75	16	25	1	False	native	16	0	0	0	0.0			
+ChestX_ep09	ChestX	9	target_joint	logit_mean	75	16	25	1	False	point_fusion	25	11	2	25	0.0			
+ChestX_ep09	ChestX	9	target_joint	logit_mean	75	16	25	1	False	X13	20	5	1	10	0.3999999999999999	18.91844011965653	31.718135967006855	-0.5460917407193714
+ChestX_ep10	ChestX	10	target_frozen	single_head_expectation	375	75	154	5	False	native	75	0	0	0	0.0			
+ChestX_ep10	ChestX	10	target_frozen	single_head_expectation	375	75	154	5	False	point_fusion	102	55	28	154	0.0			
+ChestX_ep10	ChestX	10	target_frozen	single_head_expectation	375	75	154	5	False	X13	95	38	18	108	1.0649350649350637	122.74877895612315	208.25657917345362	35.09669137551017
+ChestX_ep10	ChestX	10	target_frozen	probability_mean	75	15	30	1	False	native	15	0	0	0	0.0			
+ChestX_ep10	ChestX	10	target_frozen	probability_mean	75	15	30	1	False	point_fusion	18	9	6	30	0.0			
+ChestX_ep10	ChestX	10	target_frozen	probability_mean	75	15	30	1	False	X13	20	7	2	17	3.3	22.910161340538895	37.51791351622003	4.696818915495652
+ChestX_ep10	ChestX	10	target_frozen	logit_mean	75	15	31	1	False	native	15	0	0	0	0.0			
+ChestX_ep10	ChestX	10	target_frozen	logit_mean	75	15	31	1	False	point_fusion	17	9	7	31	0.0			
+ChestX_ep10	ChestX	10	target_frozen	logit_mean	75	15	31	1	False	X13	17	6	4	18	0.8387096774193548	24.088125011961836	39.6578155896076	5.126842528167127
+ChestX_ep10	ChestX	10	target_joint	single_head_expectation	375	85	122	5	False	native	85	0	0	0	0.0			
+ChestX_ep10	ChestX	10	target_joint	single_head_expectation	375	85	122	5	False	point_fusion	90	34	29	122	0.0			
+ChestX_ep10	ChestX	10	target_joint	single_head_expectation	375	85	122	5	False	X13	84	17	18	71	-3.9098360655737703	108.870784567746	196.08997084187715	18.18807915717091
+ChestX_ep10	ChestX	10	target_joint	probability_mean	75	17	21	1	False	native	17	0	0	0	0.0			
+ChestX_ep10	ChestX	10	target_joint	probability_mean	75	17	21	1	False	point_fusion	19	7	5	21	0.0			
+ChestX_ep10	ChestX	10	target_joint	probability_mean	75	17	21	1	False	X13	18	3	2	10	0.04761904761904767	18.59121312308279	33.78704735035632	1.4953153947693938
+ChestX_ep10	ChestX	10	target_joint	logit_mean	75	17	22	1	False	native	17	0	0	0	0.0			
+ChestX_ep10	ChestX	10	target_joint	logit_mean	75	17	22	1	False	point_fusion	19	7	5	22	0.0			
+ChestX_ep10	ChestX	10	target_joint	logit_mean	75	17	22	1	False	X13	17	2	2	10	-0.9090909090909091	19.511577782071	35.49450043064822	1.5546544008037881
+ChestX_ep11	ChestX	11	target_frozen	single_head_expectation	375	100	121	5	False	native	100	0	0	0	0.0			
+ChestX_ep11	ChestX	11	target_frozen	single_head_expectation	375	100	121	5	False	point_fusion	73	15	42	121	0.0			
+ChestX_ep11	ChestX	11	target_frozen	single_head_expectation	375	100	121	5	False	X13	83	4	21	49	-6.066115702479339	94.02990005430715	155.14649425903863	-3.0757876881844455
+ChestX_ep11	ChestX	11	target_frozen	probability_mean	75	20	18	1	False	native	20	0	0	0	0.0			
+ChestX_ep11	ChestX	11	target_frozen	probability_mean	75	20	18	1	False	point_fusion	15	1	6	18	0.0			
+ChestX_ep11	ChestX	11	target_frozen	probability_mean	75	20	18	1	False	X13	19	1	2	6	0.6666666666666665	12.89553700162968	21.215605149857197	-1.9929018647676997
+ChestX_ep11	ChestX	11	target_frozen	logit_mean	75	20	21	1	False	native	20	0	0	0	0.0			
+ChestX_ep11	ChestX	11	target_frozen	logit_mean	75	20	21	1	False	point_fusion	13	1	8	21	0.0			
+ChestX_ep11	ChestX	11	target_frozen	logit_mean	75	20	21	1	False	X13	18	1	3	7	0.33333333333333304	14.002358978529545	23.196419352366185	-2.6677515003928667
+ChestX_ep11	ChestX	11	target_joint	single_head_expectation	375	115	80	5	False	native	115	0	0	0	0.0			
+ChestX_ep11	ChestX	11	target_joint	single_head_expectation	375	115	80	5	False	point_fusion	105	14	24	80	0.0			
+ChestX_ep11	ChestX	11	target_joint	single_head_expectation	375	115	80	5	False	X13	110	7	12	39	-0.125	65.92560696884561	107.56047988757476	1.9693881961138577
+ChestX_ep11	ChestX	11	target_joint	probability_mean	75	23	16	1	False	native	23	0	0	0	0.0			
+ChestX_ep11	ChestX	11	target_joint	probability_mean	75	23	16	1	False	point_fusion	22	3	4	16	0.0			
+ChestX_ep11	ChestX	11	target_joint	probability_mean	75	23	16	1	False	X13	24	2	1	7	1.4375	11.901887986068077	19.10411418732912	-1.1357502615924244
+ChestX_ep11	ChestX	11	target_joint	logit_mean	75	23	17	1	False	native	23	0	0	0	0.0			
+ChestX_ep11	ChestX	11	target_joint	logit_mean	75	23	17	1	False	point_fusion	21	3	5	17	0.0			
+ChestX_ep11	ChestX	11	target_joint	logit_mean	75	23	17	1	False	X13	24	2	1	7	1.8235294117647058	12.295217507599462	19.80834774433207	-1.3553970014786854
+ChestX_ep12	ChestX	12	target_frozen	single_head_expectation	375	90	159	5	False	native	90	0	0	0	0.0			
+ChestX_ep12	ChestX	12	target_frozen	single_head_expectation	375	90	159	5	False	point_fusion	104	46	32	159	0.0			
+ChestX_ep12	ChestX	12	target_frozen	single_head_expectation	375	90	159	5	False	X13	108	33	15	96	9.547169811320755	116.35590078278197	192.5476835232597	22.0704208311374
+ChestX_ep12	ChestX	12	target_frozen	probability_mean	75	18	31	1	False	native	18	0	0	0	0.0			
+ChestX_ep12	ChestX	12	target_frozen	probability_mean	75	18	31	1	False	point_fusion	25	12	5	31	0.0			
+ChestX_ep12	ChestX	12	target_frozen	probability_mean	75	18	31	1	False	X13	24	9	3	19	1.709677419354839	20.671975941922756	33.59284239092791	1.121297065632799
+ChestX_ep12	ChestX	12	target_frozen	logit_mean	75	18	30	1	False	native	18	0	0	0	0.0			
+ChestX_ep12	ChestX	12	target_frozen	logit_mean	75	18	30	1	False	point_fusion	25	12	5	30	0.0			
+ChestX_ep12	ChestX	12	target_frozen	logit_mean	75	18	30	1	False	X13	23	8	3	18	0.7999999999999998	19.703551609552957	31.99638179932956	1.2652375648172254
+ChestX_ep12	ChestX	12	target_joint	single_head_expectation	375	80	120	5	False	native	80	0	0	0	0.0			
+ChestX_ep12	ChestX	12	target_joint	single_head_expectation	375	80	120	5	False	point_fusion	77	32	35	120	0.0			
+ChestX_ep12	ChestX	12	target_joint	single_head_expectation	375	80	120	5	False	X13	80	20	20	66	1.6500000000000001	93.38780704228284	157.51194051994315	12.692175470949003
+ChestX_ep12	ChestX	12	target_joint	probability_mean	75	16	24	1	False	native	16	0	0	0	0.0			
+ChestX_ep12	ChestX	12	target_joint	probability_mean	75	16	24	1	False	point_fusion	17	7	6	24	0.0			
+ChestX_ep12	ChestX	12	target_joint	probability_mean	75	16	24	1	False	X13	17	4	3	10	0.5833333333333333	16.419903279402362	27.660941467205163	0.6153561174529496
+ChestX_ep12	ChestX	12	target_joint	logit_mean	75	16	24	1	False	native	16	0	0	0	0.0			
+ChestX_ep12	ChestX	12	target_joint	logit_mean	75	16	24	1	False	point_fusion	16	6	6	24	0.0			
+ChestX_ep12	ChestX	12	target_joint	logit_mean	75	16	24	1	False	X13	16	4	4	11	0.0	16.646719495426048	28.182191975883654	0.8172336614580182
+ChestX_ep13	ChestX	13	target_frozen	single_head_expectation	375	75	133	5	False	native	75	0	0	0	0.0			
+ChestX_ep13	ChestX	13	target_frozen	single_head_expectation	375	75	133	5	False	point_fusion	91	39	23	133	0.0			
+ChestX_ep13	ChestX	13	target_frozen	single_head_expectation	375	75	133	5	False	X13	80	12	7	40	0.18796992481203034	95.23427411475012	156.9918778044094	-13.121706718644614
+ChestX_ep13	ChestX	13	target_frozen	probability_mean	75	15	26	1	False	native	15	0	0	0	0.0			
+ChestX_ep13	ChestX	13	target_frozen	probability_mean	75	15	26	1	False	point_fusion	19	8	4	26	0.0			
+ChestX_ep13	ChestX	13	target_frozen	probability_mean	75	15	26	1	False	X13	17	2	0	3	1.5384615384615383	18.7277147312581	30.509022683474974	-5.392247841789224
+ChestX_ep13	ChestX	13	target_frozen	logit_mean	75	15	26	1	False	native	15	0	0	0	0.0			
+ChestX_ep13	ChestX	13	target_frozen	logit_mean	75	15	26	1	False	point_fusion	19	8	4	26	0.0			
+ChestX_ep13	ChestX	13	target_frozen	logit_mean	75	15	26	1	False	X13	17	2	0	3	1.5384615384615383	18.729181359403473	30.478228905350836	-5.213564956910412
+ChestX_ep13	ChestX	13	target_joint	single_head_expectation	375	90	143	5	False	native	90	0	0	0	0.0			
+ChestX_ep13	ChestX	13	target_joint	single_head_expectation	375	90	143	5	False	point_fusion	97	37	30	143	0.0			
+ChestX_ep13	ChestX	13	target_joint	single_head_expectation	375	90	143	5	False	X13	90	8	8	31	-1.5174825174825175	111.8680602038933	194.95948926340503	-18.026563867762885
+ChestX_ep13	ChestX	13	target_joint	probability_mean	75	18	26	1	False	native	18	0	0	0	0.0			
+ChestX_ep13	ChestX	13	target_joint	probability_mean	75	18	26	1	False	point_fusion	18	6	6	26	0.0			
+ChestX_ep13	ChestX	13	target_joint	probability_mean	75	18	26	1	False	X13	17	1	2	4	-1.0	20.15085274132445	34.976061171835475	-3.731185678515298
+ChestX_ep13	ChestX	13	target_joint	logit_mean	75	18	26	1	False	native	18	0	0	0	0.0			
+ChestX_ep13	ChestX	13	target_joint	logit_mean	75	18	26	1	False	point_fusion	19	7	6	26	0.0			
+ChestX_ep13	ChestX	13	target_joint	logit_mean	75	18	26	1	False	X13	17	1	2	5	-1.1923076923076923	21.04742249607385	37.03757354392581	-3.5218082848027823
+ChestX_ep14	ChestX	14	target_frozen	single_head_expectation	375	90	150	5	False	native	90	0	0	0	0.0			
+ChestX_ep14	ChestX	14	target_frozen	single_head_expectation	375	90	150	5	False	point_fusion	77	34	47	150	0.0			
+ChestX_ep14	ChestX	14	target_frozen	single_head_expectation	375	90	150	5	False	X13	81	17	26	77	-2.326666666666667	120.6266163498986	201.76077406444557	13.830016653459325
+ChestX_ep14	ChestX	14	target_frozen	probability_mean	75	18	33	1	False	native	18	0	0	0	0.0			
+ChestX_ep14	ChestX	14	target_frozen	probability_mean	75	18	33	1	False	point_fusion	16	9	11	33	0.0			
+ChestX_ep14	ChestX	14	target_frozen	probability_mean	75	18	33	1	False	X13	15	2	5	14	-2.1515151515151514	26.038501303433517	43.079573431200316	-0.6386950010391483
+ChestX_ep14	ChestX	14	target_frozen	logit_mean	75	18	33	1	False	native	18	0	0	0	0.0			
+ChestX_ep14	ChestX	14	target_frozen	logit_mean	75	18	33	1	False	point_fusion	16	9	11	33	0.0			
+ChestX_ep14	ChestX	14	target_frozen	logit_mean	75	18	33	1	False	X13	15	2	5	14	-2.1515151515151514	26.011434351679963	43.119413784596055	-0.5043574112282017
+ChestX_ep14	ChestX	14	target_joint	single_head_expectation	375	80	133	5	False	native	80	0	0	0	0.0			
+ChestX_ep14	ChestX	14	target_joint	single_head_expectation	375	80	133	5	False	point_fusion	94	33	19	133	0.0			
+ChestX_ep14	ChestX	14	target_joint	single_head_expectation	375	80	133	5	False	X13	94	21	7	59	7.7894736842105265	106.07469924330489	177.21362261438765	4.419557916575744
+ChestX_ep14	ChestX	14	target_joint	probability_mean	75	16	29	1	False	native	16	0	0	0	0.0			
+ChestX_ep14	ChestX	14	target_joint	probability_mean	75	16	29	1	False	point_fusion	19	7	4	29	0.0			
+ChestX_ep14	ChestX	14	target_joint	probability_mean	75	16	29	1	False	X13	17	3	2	8	0.1724137931034483	23.934681235018356	39.3496372859759	-2.366358508616483
+ChestX_ep14	ChestX	14	target_joint	logit_mean	75	16	29	1	False	native	16	0	0	0	0.0			
+ChestX_ep14	ChestX	14	target_joint	logit_mean	75	16	29	1	False	point_fusion	19	7	4	29	0.0			
+ChestX_ep14	ChestX	14	target_joint	logit_mean	75	16	29	1	False	X13	17	3	2	8	0.1724137931034483	24.04304832254965	39.52731044454415	-2.194979068032967
+ChestX_ep15	ChestX	15	target_frozen	single_head_expectation	375	70	137	5	False	native	70	0	0	0	0.0			
+ChestX_ep15	ChestX	15	target_frozen	single_head_expectation	375	70	137	5	False	point_fusion	77	33	26	137	0.0			
+ChestX_ep15	ChestX	15	target_frozen	single_head_expectation	375	70	137	5	False	X13	73	17	14	74	-0.781021897810219	126.31511198749652	223.31574827454804	14.557911124348802
+ChestX_ep15	ChestX	15	target_frozen	probability_mean	75	14	24	1	False	native	14	0	0	0	0.0			
+ChestX_ep15	ChestX	15	target_frozen	probability_mean	75	14	24	1	False	point_fusion	14	6	6	24	0.0			
+ChestX_ep15	ChestX	15	target_frozen	probability_mean	75	14	24	1	False	X13	15	2	1	6	1.0	18.060791013748762	29.90048704769888	-2.114650586858246
+ChestX_ep15	ChestX	15	target_frozen	logit_mean	75	14	26	1	False	native	14	0	0	0	0.0			
+ChestX_ep15	ChestX	15	target_frozen	logit_mean	75	14	26	1	False	point_fusion	13	6	7	26	0.0			
+ChestX_ep15	ChestX	15	target_frozen	logit_mean	75	14	26	1	False	X13	14	2	2	8	0.3076923076923077	21.246236911278963	35.963677393161454	-1.027005378585461
+ChestX_ep15	ChestX	15	target_joint	single_head_expectation	375	75	97	5	False	native	75	0	0	0	0.0			
+ChestX_ep15	ChestX	15	target_joint	single_head_expectation	375	75	97	5	False	point_fusion	83	23	15	97	0.0			
+ChestX_ep15	ChestX	15	target_joint	single_head_expectation	375	75	97	5	False	X13	75	8	8	45	-3.711340206185567	89.23005975881796	156.53568720170443	3.6915609175616604
+ChestX_ep15	ChestX	15	target_joint	probability_mean	75	15	16	1	False	native	15	0	0	0	0.0			
+ChestX_ep15	ChestX	15	target_joint	probability_mean	75	15	16	1	False	point_fusion	17	4	2	16	0.0			
+ChestX_ep15	ChestX	15	target_joint	probability_mean	75	15	16	1	False	X13	14	0	1	5	-1.625	12.958379604555052	21.75497103593233	-2.8429239294140713
+ChestX_ep15	ChestX	15	target_joint	logit_mean	75	15	17	1	False	native	15	0	0	0	0.0			
+ChestX_ep15	ChestX	15	target_joint	logit_mean	75	15	17	1	False	point_fusion	17	4	2	17	0.0			
+ChestX_ep15	ChestX	15	target_joint	logit_mean	75	15	17	1	False	X13	14	0	1	6	-1.7058823529411766	14.638941854089598	24.46704526235069	-2.2743674569801073
+ChestX_ep16	ChestX	16	target_frozen	single_head_expectation	375	100	108	5	False	native	100	0	0	0	0.0			
+ChestX_ep16	ChestX	16	target_frozen	single_head_expectation	375	100	108	5	False	point_fusion	97	28	31	108	0.0			
+ChestX_ep16	ChestX	16	target_frozen	single_head_expectation	375	100	108	5	False	X13	101	25	24	76	3.111111111111111	100.15437224684823	186.5891732247086	31.476655541938815
+ChestX_ep16	ChestX	16	target_frozen	probability_mean	75	20	19	1	False	native	20	0	0	0	0.0			
+ChestX_ep16	ChestX	16	target_frozen	probability_mean	75	20	19	1	False	point_fusion	21	6	5	19	0.0			
+ChestX_ep16	ChestX	16	target_frozen	probability_mean	75	20	19	1	False	X13	21	5	4	14	0.26315789473684215	16.10162313236142	29.983401367224996	5.546786679961928
+ChestX_ep16	ChestX	16	target_frozen	logit_mean	75	20	21	1	False	native	20	0	0	0	0.0			
+ChestX_ep16	ChestX	16	target_frozen	logit_mean	75	20	21	1	False	point_fusion	20	6	6	21	0.0			
+ChestX_ep16	ChestX	16	target_frozen	logit_mean	75	20	21	1	False	X13	20	5	5	15	0.0	19.00588550853742	35.113487055311026	6.114688814947038
+ChestX_ep16	ChestX	16	target_joint	single_head_expectation	375	90	143	5	False	native	90	0	0	0	0.0			
+ChestX_ep16	ChestX	16	target_joint	single_head_expectation	375	90	143	5	False	point_fusion	103	35	22	143	0.0			
+ChestX_ep16	ChestX	16	target_joint	single_head_expectation	375	90	143	5	False	X13	108	34	16	98	9.090909090909092	120.65713196447592	207.11436727213845	47.00531369634755
+ChestX_ep16	ChestX	16	target_joint	probability_mean	75	18	27	1	False	native	18	0	0	0	0.0			
+ChestX_ep16	ChestX	16	target_joint	probability_mean	75	18	27	1	False	point_fusion	21	7	4	27	0.0			
+ChestX_ep16	ChestX	16	target_joint	probability_mean	75	18	27	1	False	X13	21	6	3	17	1.1111111111111112	22.26735412543769	36.37907563817985	8.523364166455234
+ChestX_ep16	ChestX	16	target_joint	logit_mean	75	18	27	1	False	native	18	0	0	0	0.0			
+ChestX_ep16	ChestX	16	target_joint	logit_mean	75	18	27	1	False	point_fusion	21	7	4	27	0.0			
+ChestX_ep16	ChestX	16	target_joint	logit_mean	75	18	27	1	False	X13	21	6	3	17	1.1111111111111112	22.320515752646205	36.819573375309844	8.613927101015781
+ChestX_ep17	ChestX	17	target_frozen	single_head_expectation	375	45	127	5	False	native	45	0	0	0	0.0			
+ChestX_ep17	ChestX	17	target_frozen	single_head_expectation	375	45	127	5	False	point_fusion	69	42	18	127	0.0			
+ChestX_ep17	ChestX	17	target_frozen	single_head_expectation	375	45	127	5	False	X13	65	30	10	74	6.015748031496063	89.39570205432032	153.83482963542525	16.47134138771904
+ChestX_ep17	ChestX	17	target_frozen	probability_mean	75	9	22	1	False	native	9	0	0	0	0.0			
+ChestX_ep17	ChestX	17	target_frozen	probability_mean	75	9	22	1	False	point_fusion	14	9	4	22	0.0			
+ChestX_ep17	ChestX	17	target_frozen	probability_mean	75	9	22	1	False	X13	12	5	2	12	0.27272727272727293	13.082649900834	22.88941046765652	0.849365325550588
+ChestX_ep17	ChestX	17	target_frozen	logit_mean	75	9	21	1	False	native	9	0	0	0	0.0			
+ChestX_ep17	ChestX	17	target_frozen	logit_mean	75	9	21	1	False	point_fusion	14	8	3	21	0.0			
+ChestX_ep17	ChestX	17	target_frozen	logit_mean	75	9	21	1	False	X13	12	5	2	13	-0.09523809523809534	11.993909405507827	20.166345433705967	1.4781089705422368
+ChestX_ep17	ChestX	17	target_joint	single_head_expectation	375	65	144	5	False	native	65	0	0	0	0.0			
+ChestX_ep17	ChestX	17	target_joint	single_head_expectation	375	65	144	5	False	point_fusion	79	41	27	144	0.0			
+ChestX_ep17	ChestX	17	target_joint	single_head_expectation	375	65	144	5	False	X13	67	21	19	87	-6.458333333333332	117.43044911793785	205.26806981811848	25.635707316498873
+ChestX_ep17	ChestX	17	target_joint	probability_mean	75	13	29	1	False	native	13	0	0	0	0.0			
+ChestX_ep17	ChestX	17	target_joint	probability_mean	75	13	29	1	False	point_fusion	17	9	5	29	0.0			
+ChestX_ep17	ChestX	17	target_joint	probability_mean	75	13	29	1	False	X13	14	4	3	16	-1.206896551724138	20.738697291400754	36.0468213855499	1.6838299006185062
+ChestX_ep17	ChestX	17	target_joint	logit_mean	75	13	29	1	False	native	13	0	0	0	0.0			
+ChestX_ep17	ChestX	17	target_joint	logit_mean	75	13	29	1	False	point_fusion	17	9	5	29	0.0			
+ChestX_ep17	ChestX	17	target_joint	logit_mean	75	13	29	1	False	X13	14	4	3	16	-1.206896551724138	21.12852901710563	36.30165345361543	2.3716485841488932
+ChestX_ep18	ChestX	18	target_frozen	single_head_expectation	375	90	131	5	False	native	90	0	0	0	0.0			
+ChestX_ep18	ChestX	18	target_frozen	single_head_expectation	375	90	131	5	False	point_fusion	88	29	31	131	0.0			
+ChestX_ep18	ChestX	18	target_frozen	single_head_expectation	375	90	131	5	False	X13	92	11	9	51	2.778625954198473	106.27014775482687	175.4572333057374	4.818284459867799
+ChestX_ep18	ChestX	18	target_frozen	probability_mean	75	18	26	1	False	native	18	0	0	0	0.0			
+ChestX_ep18	ChestX	18	target_frozen	probability_mean	75	18	26	1	False	point_fusion	18	6	6	26	0.0			
+ChestX_ep18	ChestX	18	target_frozen	probability_mean	75	18	26	1	False	X13	19	3	2	10	1.0	21.107200765281448	33.569103832542645	-1.488115155997453
+ChestX_ep18	ChestX	18	target_frozen	logit_mean	75	18	26	1	False	native	18	0	0	0	0.0			
+ChestX_ep18	ChestX	18	target_frozen	logit_mean	75	18	26	1	False	point_fusion	18	6	6	26	0.0			
+ChestX_ep18	ChestX	18	target_frozen	logit_mean	75	18	26	1	False	X13	19	3	2	10	1.0	21.17212139262735	33.69520381222734	-1.3415461121184642
+ChestX_ep18	ChestX	18	target_joint	single_head_expectation	375	130	94	5	False	native	130	0	0	0	0.0			
+ChestX_ep18	ChestX	18	target_joint	single_head_expectation	375	130	94	5	False	point_fusion	106	13	37	94	0.0			
+ChestX_ep18	ChestX	18	target_joint	single_head_expectation	375	130	94	5	False	X13	114	4	20	42	-5.276595744680851	79.92481476965129	136.22268318780885	2.33016853612241
+ChestX_ep18	ChestX	18	target_joint	probability_mean	75	26	17	1	False	native	26	0	0	0	0.0			
+ChestX_ep18	ChestX	18	target_joint	probability_mean	75	26	17	1	False	point_fusion	22	2	6	17	0.0			
+ChestX_ep18	ChestX	18	target_joint	probability_mean	75	26	17	1	False	X13	23	1	4	6	-1.588235294117647	14.737022391722313	24.795252299377495	-0.34386511529206853
+ChestX_ep18	ChestX	18	target_joint	logit_mean	75	26	17	1	False	native	26	0	0	0	0.0			
+ChestX_ep18	ChestX	18	target_joint	logit_mean	75	26	17	1	False	point_fusion	22	2	6	17	0.0			
+ChestX_ep18	ChestX	18	target_joint	logit_mean	75	26	17	1	False	X13	23	1	4	6	-1.588235294117647	14.901349836319314	25.126400643848413	-0.22435810479767737
+ChestX_ep19	ChestX	19	target_frozen	single_head_expectation	375	75	144	5	False	native	75	0	0	0	0.0			
+ChestX_ep19	ChestX	19	target_frozen	single_head_expectation	375	75	144	5	False	point_fusion	97	48	26	144	0.0			
+ChestX_ep19	ChestX	19	target_frozen	single_head_expectation	375	75	144	5	False	X13	82	23	16	79	-5.069444444444446	109.21556726820333	184.7792034362442	9.776041174439811
+ChestX_ep19	ChestX	19	target_frozen	probability_mean	75	15	28	1	False	native	15	0	0	0	0.0			
+ChestX_ep19	ChestX	19	target_frozen	probability_mean	75	15	28	1	False	point_fusion	19	9	5	28	0.0			
+ChestX_ep19	ChestX	19	target_frozen	probability_mean	75	15	28	1	False	X13	16	4	3	15	-1.1428571428571428	20.859777140056867	34.73267585072037	-0.03412736882509099
+ChestX_ep19	ChestX	19	target_frozen	logit_mean	75	15	28	1	False	native	15	0	0	0	0.0			
+ChestX_ep19	ChestX	19	target_frozen	logit_mean	75	15	28	1	False	point_fusion	19	9	5	28	0.0			
+ChestX_ep19	ChestX	19	target_frozen	logit_mean	75	15	28	1	False	X13	15	4	4	16	-2.2857142857142856	21.056929014061904	35.005029189982125	0.2659634274991552
+ChestX_ep19	ChestX	19	target_joint	single_head_expectation	375	105	123	5	False	native	105	0	0	0	0.0			
+ChestX_ep19	ChestX	19	target_joint	single_head_expectation	375	105	123	5	False	point_fusion	106	32	31	123	0.0			
+ChestX_ep19	ChestX	19	target_joint	single_head_expectation	375	105	123	5	False	X13	100	8	13	44	-5.357723577235772	96.20124930191017	164.73888542415233	-6.25007122337764
+ChestX_ep19	ChestX	19	target_joint	probability_mean	75	21	26	1	False	native	21	0	0	0	0.0			
+ChestX_ep19	ChestX	19	target_joint	probability_mean	75	21	26	1	False	point_fusion	21	8	8	26	0.0			
+ChestX_ep19	ChestX	19	target_joint	probability_mean	75	21	26	1	False	X13	19	1	3	8	-2.0	18.832666092679556	32.70039193836259	-4.066186251846828
+ChestX_ep19	ChestX	19	target_joint	logit_mean	75	21	25	1	False	native	21	0	0	0	0.0			
+ChestX_ep19	ChestX	19	target_joint	logit_mean	75	21	25	1	False	point_fusion	22	8	7	25	0.0			
+ChestX_ep19	ChestX	19	target_joint	logit_mean	75	21	25	1	False	X13	19	1	3	8	-2.32	18.701563560507186	32.32660698186225	-3.0215429861115988
+CropDiseases_ep00	CropDiseases	0	target_frozen	single_head_expectation	375	360	18	5	True	native	360	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_frozen	single_head_expectation	375	360	18	5	True	point_fusion	368	13	5	18	0.0			
+CropDiseases_ep00	CropDiseases	0	target_frozen	single_head_expectation	375	360	18	5	True	X13	368	13	5	18	0.0	7.027576620762121	10.821032208163249	12.831742954474718
+CropDiseases_ep00	CropDiseases	0	target_frozen	single_head_expectation	375	360	18	5	True	X14	368	13	5	18	0.0	6.9683882527069425	10.535295437936423	12.18267509781409
+CropDiseases_ep00	CropDiseases	0	target_frozen	probability_mean	75	72	4	1	True	native	72	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_frozen	probability_mean	75	72	4	1	True	point_fusion	74	3	1	4	0.0			
+CropDiseases_ep00	CropDiseases	0	target_frozen	probability_mean	75	72	4	1	True	X13	74	3	1	4	0.0	1.582997846372395	2.377937309665808	2.6602759562517857
+CropDiseases_ep00	CropDiseases	0	target_frozen	probability_mean	75	72	4	1	True	X14	74	3	1	4	0.0	1.5960207354012057	2.3508221427410243	2.4995904096380324
+CropDiseases_ep00	CropDiseases	0	target_frozen	logit_mean	75	72	4	1	True	native	72	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_frozen	logit_mean	75	72	4	1	True	point_fusion	74	3	1	4	0.0			
+CropDiseases_ep00	CropDiseases	0	target_frozen	logit_mean	75	72	4	1	True	X13	74	3	1	4	0.0	1.5957942409213506	2.393129582365962	2.6560193335730817
+CropDiseases_ep00	CropDiseases	0	target_frozen	logit_mean	75	72	4	1	True	X14	74	3	1	4	0.0	1.6100771948344585	2.366014588777377	2.4961490678579894
+CropDiseases_ep00	CropDiseases	0	target_joint	single_head_expectation	375	375	0	5	True	native	375	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_joint	single_head_expectation	375	375	0	5	True	point_fusion	375	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_joint	single_head_expectation	375	375	0	5	True	X13	375	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	single_head_expectation	375	375	0	5	True	X14	375	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	probability_mean	75	75	0	1	True	native	75	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_joint	probability_mean	75	75	0	1	True	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_joint	probability_mean	75	75	0	1	True	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	probability_mean	75	75	0	1	True	X14	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	logit_mean	75	75	0	1	True	native	75	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_joint	logit_mean	75	75	0	1	True	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep00	CropDiseases	0	target_joint	logit_mean	75	75	0	1	True	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep00	CropDiseases	0	target_joint	logit_mean	75	75	0	1	True	X14	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep01	CropDiseases	1	target_frozen	single_head_expectation	375	360	15	5	True	native	360	0	0	0	0.0			
+CropDiseases_ep01	CropDiseases	1	target_frozen	single_head_expectation	375	360	15	5	True	point_fusion	360	5	5	15	0.0			
+CropDiseases_ep01	CropDiseases	1	target_frozen	single_head_expectation	375	360	15	5	True	X13	360	5	5	15	0.0	19.00610415012098	39.20741192786614	14.138537935945283
+CropDiseases_ep01	CropDiseases	1	target_frozen	single_head_expectation	375	360	15	5	True	X14	360	5	5	15	0.0	18.638084543954797	37.79390369741157	13.711271088581952
+CropDiseases_ep01	CropDiseases	1	target_frozen	probability_mean	75	72	3	1	True	native	72	0	0	0	0.0			
+CropDiseases_ep01	CropDiseases	1	target_frozen	probability_mean	75	72	3	1	True	point_fusion	72	1	1	3	0.0			
+CropDiseases_ep01	CropDiseases	1	target_frozen	probability_mean	75	72	3	1	True	X13	72	1	1	3	0.0	3.807575888572572	7.839358006873594	2.8334686625177
+CropDiseases_ep01	CropDiseases	1	target_frozen	probability_mean	75	72	3	1	True	X14	72	1	1	3	0.0	3.7348947406758004	7.556292852196117	2.74968215425613
+CropDiseases_ep01	CropDiseases	1	target_frozen	logit_mean	75	72	3	1	True	native	72	0	0	0	0.0			
+CropDiseases_ep01	CropDiseases	1	target_frozen	logit_mean	75	72	3	1	True	point_fusion	72	1	1	3	0.0			
+CropDiseases_ep01	CropDiseases	1	target_frozen	logit_mean	75	72	3	1	True	X13	72	1	1	3	0.0	3.8095938535674856	7.861415672265917	2.8345702472646845
+CropDiseases_ep01	CropDiseases	1	target_frozen	logit_mean	75	72	3	1	True	X14	72	1	1	3	0.0	3.7372474304402488	7.577721657326395	2.7511624103617045
+CropDiseases_ep01	CropDiseases	1	target_joint	single_head_expectation	375	360	5	5	True	native	360	0	0	0	0.0			
+CropDiseases_ep01	CropDiseases	1	target_joint	single_head_expectation	375	360	5	5	True	point_fusion	365	5	0	5	0.0			
+CropDiseases_ep01	CropDiseases	1	target_joint	single_head_expectation	375	360	5	5	True	X13	365	5	0	5	0.0	0.04638909134296479	0.3846351666518403	4.360379537800711
+CropDiseases_ep01	CropDiseases	1	target_joint	single_head_expectation	375	360	5	5	True	X14	365	5	0	5	0.0	0.09531225400099275	0.5404121457913734	4.05707195405143
+CropDiseases_ep01	CropDiseases	1	target_joint	probability_mean	75	72	1	1	True	native	72	0	0	0	0.0			
+CropDiseases_ep01	CropDiseases	1	target_joint	probability_mean	75	72	1	1	True	point_fusion	73	1	0	1	0.0			
+CropDiseases_ep01	CropDiseases	1	target_joint	probability_mean	75	72	1	1	True	X13	73	1	0	1	0.0	0.008311877828817253	0.07468343438632231	0.8755646839247619
+CropDiseases_ep01	CropDiseases	1	target_joint	probability_mean	75	72	1	1	True	X14	73	1	0	1	0.0	0.01737173056713839	0.10532101722026808	0.8155396059445036
+CropDiseases_ep01	CropDiseases	1	target_joint	logit_mean	75	72	1	1	True	native	72	0	0	0	0.0			
+CropDiseases_ep01	CropDiseases	1	target_joint	logit_mean	75	72	1	1	True	point_fusion	73	1	0	1	0.0			
+CropDiseases_ep01	CropDiseases	1	target_joint	logit_mean	75	72	1	1	True	X13	73	1	0	1	0.0	0.008276217016975795	0.07451489272089049	0.875828560778999
+CropDiseases_ep01	CropDiseases	1	target_joint	logit_mean	75	72	1	1	True	X14	73	1	0	1	0.0	0.017309069651163814	0.10511565534435295	0.8158696300193913
+CropDiseases_ep02	CropDiseases	2	target_frozen	single_head_expectation	375	300	43	5	False	native	300	0	0	0	0.0			
+CropDiseases_ep02	CropDiseases	2	target_frozen	single_head_expectation	375	300	43	5	False	point_fusion	330	31	1	43	0.0			
+CropDiseases_ep02	CropDiseases	2	target_frozen	single_head_expectation	375	300	43	5	False	X13	330	31	1	43	0.0	12.573585611810753	21.115451528001223	30.554771298589408
+CropDiseases_ep02	CropDiseases	2	target_frozen	probability_mean	75	60	9	1	False	native	60	0	0	0	0.0			
+CropDiseases_ep02	CropDiseases	2	target_frozen	probability_mean	75	60	9	1	False	point_fusion	67	7	0	9	0.0			
+CropDiseases_ep02	CropDiseases	2	target_frozen	probability_mean	75	60	9	1	False	X13	67	7	0	9	0.0	1.9828186606360103	3.6038884952918133	6.3174657087932005
+CropDiseases_ep02	CropDiseases	2	target_frozen	logit_mean	75	60	9	1	False	native	60	0	0	0	0.0			
+CropDiseases_ep02	CropDiseases	2	target_frozen	logit_mean	75	60	9	1	False	point_fusion	67	7	0	9	0.0			
+CropDiseases_ep02	CropDiseases	2	target_frozen	logit_mean	75	60	9	1	False	X13	67	7	0	9	0.0	1.9810271122926804	3.599021679349111	6.325559384310743
+CropDiseases_ep02	CropDiseases	2	target_joint	single_head_expectation	375	360	25	5	False	native	360	0	0	0	0.0			
+CropDiseases_ep02	CropDiseases	2	target_joint	single_head_expectation	375	360	25	5	False	point_fusion	355	10	15	25	0.0			
+CropDiseases_ep02	CropDiseases	2	target_joint	single_head_expectation	375	360	25	5	False	X13	355	10	15	25	0.0	23.2812972572631	39.85935524301823	18.35872581830192
+CropDiseases_ep02	CropDiseases	2	target_joint	probability_mean	75	72	5	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep02	CropDiseases	2	target_joint	probability_mean	75	72	5	1	False	point_fusion	71	2	3	5	0.0			
+CropDiseases_ep02	CropDiseases	2	target_joint	probability_mean	75	72	5	1	False	X13	71	2	3	5	0.0	4.631043651682768	7.753031138646543	3.735187555478153
+CropDiseases_ep02	CropDiseases	2	target_joint	logit_mean	75	72	5	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep02	CropDiseases	2	target_joint	logit_mean	75	72	5	1	False	point_fusion	71	2	3	5	0.0			
+CropDiseases_ep02	CropDiseases	2	target_joint	logit_mean	75	72	5	1	False	X13	71	2	3	5	0.0	4.641288908421592	7.756793759566858	3.750127405230202
+CropDiseases_ep03	CropDiseases	3	target_frozen	single_head_expectation	375	295	23	5	False	native	295	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_frozen	single_head_expectation	375	295	23	5	False	point_fusion	312	20	3	23	0.0			
+CropDiseases_ep03	CropDiseases	3	target_frozen	single_head_expectation	375	295	23	5	False	X13	310	17	2	19	0.9565217391304355	7.018036274477465	11.482327908318876	11.557261344420938
+CropDiseases_ep03	CropDiseases	3	target_frozen	probability_mean	75	59	4	1	False	native	59	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_frozen	probability_mean	75	59	4	1	False	point_fusion	63	4	0	4	0.0			
+CropDiseases_ep03	CropDiseases	3	target_frozen	probability_mean	75	59	4	1	False	X13	63	4	0	4	0.0	0.4590360912958429	1.1117825232887162	2.1441336724514675
+CropDiseases_ep03	CropDiseases	3	target_frozen	logit_mean	75	59	4	1	False	native	59	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_frozen	logit_mean	75	59	4	1	False	point_fusion	63	4	0	4	0.0			
+CropDiseases_ep03	CropDiseases	3	target_frozen	logit_mean	75	59	4	1	False	X13	63	4	0	4	0.0	0.43606245671725663	1.0764708169208188	2.2007602841392933
+CropDiseases_ep03	CropDiseases	3	target_joint	single_head_expectation	375	340	9	5	False	native	340	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_joint	single_head_expectation	375	340	9	5	False	point_fusion	339	4	5	9	0.0			
+CropDiseases_ep03	CropDiseases	3	target_joint	single_head_expectation	375	340	9	5	False	X13	339	4	5	9	0.0	6.660515628509523	9.62257590323454	5.637395071001566
+CropDiseases_ep03	CropDiseases	3	target_joint	probability_mean	75	68	0	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_joint	probability_mean	75	68	0	1	False	point_fusion	68	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_joint	probability_mean	75	68	0	1	False	X13	68	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep03	CropDiseases	3	target_joint	logit_mean	75	68	0	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_joint	logit_mean	75	68	0	1	False	point_fusion	68	0	0	0	0.0			
+CropDiseases_ep03	CropDiseases	3	target_joint	logit_mean	75	68	0	1	False	X13	68	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep04	CropDiseases	4	target_frozen	single_head_expectation	375	375	0	5	False	native	375	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_frozen	single_head_expectation	375	375	0	5	False	point_fusion	375	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_frozen	single_head_expectation	375	375	0	5	False	X13	375	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep04	CropDiseases	4	target_frozen	probability_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_frozen	probability_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_frozen	probability_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep04	CropDiseases	4	target_frozen	logit_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_frozen	logit_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_frozen	logit_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep04	CropDiseases	4	target_joint	single_head_expectation	375	375	0	5	False	native	375	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_joint	single_head_expectation	375	375	0	5	False	point_fusion	375	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_joint	single_head_expectation	375	375	0	5	False	X13	375	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep04	CropDiseases	4	target_joint	probability_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_joint	probability_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_joint	probability_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep04	CropDiseases	4	target_joint	logit_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_joint	logit_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep04	CropDiseases	4	target_joint	logit_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep05	CropDiseases	5	target_frozen	single_head_expectation	375	365	10	5	False	native	365	0	0	0	0.0			
+CropDiseases_ep05	CropDiseases	5	target_frozen	single_head_expectation	375	365	10	5	False	point_fusion	375	10	0	10	0.0			
+CropDiseases_ep05	CropDiseases	5	target_frozen	single_head_expectation	375	365	10	5	False	X13	375	10	0	10	0.0	0.004346159075256252	0.15877462705816098	9.775489372455377
+CropDiseases_ep05	CropDiseases	5	target_frozen	probability_mean	75	73	2	1	False	native	73	0	0	0	0.0			
+CropDiseases_ep05	CropDiseases	5	target_frozen	probability_mean	75	73	2	1	False	point_fusion	75	2	0	2	0.0			
+CropDiseases_ep05	CropDiseases	5	target_frozen	probability_mean	75	73	2	1	False	X13	75	2	0	2	0.0	0.0007480375398551637	0.030421814330997846	1.9573876001048167
+CropDiseases_ep05	CropDiseases	5	target_frozen	logit_mean	75	73	2	1	False	native	73	0	0	0	0.0			
+CropDiseases_ep05	CropDiseases	5	target_frozen	logit_mean	75	73	2	1	False	point_fusion	75	2	0	2	0.0			
+CropDiseases_ep05	CropDiseases	5	target_frozen	logit_mean	75	73	2	1	False	X13	75	2	0	2	0.0	0.0007366825807743649	0.030158679238757494	1.9578121042042655
+CropDiseases_ep05	CropDiseases	5	target_joint	single_head_expectation	375	370	5	5	False	native	370	0	0	0	0.0			
+CropDiseases_ep05	CropDiseases	5	target_joint	single_head_expectation	375	370	5	5	False	point_fusion	375	5	0	5	0.0			
+CropDiseases_ep05	CropDiseases	5	target_joint	single_head_expectation	375	370	5	5	False	X13	375	5	0	5	0.0	0.012463401866638345	0.19548277224439609	4.68569401175359
+CropDiseases_ep05	CropDiseases	5	target_joint	probability_mean	75	74	1	1	False	native	74	0	0	0	0.0			
+CropDiseases_ep05	CropDiseases	5	target_joint	probability_mean	75	74	1	1	False	point_fusion	75	1	0	1	0.0			
+CropDiseases_ep05	CropDiseases	5	target_joint	probability_mean	75	74	1	1	False	X13	75	1	0	1	0.0	0.0020010005963788397	0.03677349705856556	0.9410676131065906
+CropDiseases_ep05	CropDiseases	5	target_joint	logit_mean	75	74	1	1	False	native	74	0	0	0	0.0			
+CropDiseases_ep05	CropDiseases	5	target_joint	logit_mean	75	74	1	1	False	point_fusion	75	1	0	1	0.0			
+CropDiseases_ep05	CropDiseases	5	target_joint	logit_mean	75	74	1	1	False	X13	75	1	0	1	0.0	0.0019335560448906428	0.03615420179106889	0.9421394199355928
+CropDiseases_ep06	CropDiseases	6	target_frozen	single_head_expectation	375	365	7	5	False	native	365	0	0	0	0.0			
+CropDiseases_ep06	CropDiseases	6	target_frozen	single_head_expectation	375	365	7	5	False	point_fusion	363	0	2	7	0.0			
+CropDiseases_ep06	CropDiseases	6	target_frozen	single_head_expectation	375	365	7	5	False	X13	363	0	2	7	0.0	10.662386559379991	17.392568800311743	5.015597720847796
+CropDiseases_ep06	CropDiseases	6	target_frozen	probability_mean	75	73	1	1	False	native	73	0	0	0	0.0			
+CropDiseases_ep06	CropDiseases	6	target_frozen	probability_mean	75	73	1	1	False	point_fusion	73	0	0	1	0.0			
+CropDiseases_ep06	CropDiseases	6	target_frozen	probability_mean	75	73	1	1	False	X13	73	0	0	1	0.0	1.5370843279249309	2.574056038799131	0.7170021074718438
+CropDiseases_ep06	CropDiseases	6	target_frozen	logit_mean	75	73	1	1	False	native	73	0	0	0	0.0			
+CropDiseases_ep06	CropDiseases	6	target_frozen	logit_mean	75	73	1	1	False	point_fusion	73	0	0	1	0.0			
+CropDiseases_ep06	CropDiseases	6	target_frozen	logit_mean	75	73	1	1	False	X13	73	0	0	1	0.0	1.5414649386527515	2.5836406024548784	0.7202927165289589
+CropDiseases_ep06	CropDiseases	6	target_joint	single_head_expectation	375	360	12	5	False	native	360	0	0	0	0.0			
+CropDiseases_ep06	CropDiseases	6	target_joint	single_head_expectation	375	360	12	5	False	point_fusion	364	8	4	12	0.0			
+CropDiseases_ep06	CropDiseases	6	target_joint	single_head_expectation	375	360	12	5	False	X13	364	8	4	12	0.0	7.029099309602163	10.5612770019102	8.005296197559925
+CropDiseases_ep06	CropDiseases	6	target_joint	probability_mean	75	72	3	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep06	CropDiseases	6	target_joint	probability_mean	75	72	3	1	False	point_fusion	73	2	1	3	0.0			
+CropDiseases_ep06	CropDiseases	6	target_joint	probability_mean	75	72	3	1	False	X13	73	2	1	3	0.0	1.8515895929598352	2.650518041546023	1.7856978607781118
+CropDiseases_ep06	CropDiseases	6	target_joint	logit_mean	75	72	3	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep06	CropDiseases	6	target_joint	logit_mean	75	72	3	1	False	point_fusion	73	2	1	3	0.0			
+CropDiseases_ep06	CropDiseases	6	target_joint	logit_mean	75	72	3	1	False	X13	73	2	1	3	0.0	1.8424598564283101	2.6350525824422464	1.7825108143432054
+CropDiseases_ep07	CropDiseases	7	target_frozen	single_head_expectation	375	295	54	5	False	native	295	0	0	0	0.0			
+CropDiseases_ep07	CropDiseases	7	target_frozen	single_head_expectation	375	295	54	5	False	point_fusion	300	25	20	54	0.0			
+CropDiseases_ep07	CropDiseases	7	target_frozen	single_head_expectation	375	295	54	5	False	X13	299	24	20	53	-0.9074074074074074	48.85715575242861	83.2853254250846	30.633087829474817
+CropDiseases_ep07	CropDiseases	7	target_frozen	probability_mean	75	59	11	1	False	native	59	0	0	0	0.0			
+CropDiseases_ep07	CropDiseases	7	target_frozen	probability_mean	75	59	11	1	False	point_fusion	60	5	4	11	0.0			
+CropDiseases_ep07	CropDiseases	7	target_frozen	probability_mean	75	59	11	1	False	X13	60	5	4	11	0.0	10.272560025490803	16.975344541305642	5.966480607322337
+CropDiseases_ep07	CropDiseases	7	target_frozen	logit_mean	75	59	11	1	False	native	59	0	0	0	0.0			
+CropDiseases_ep07	CropDiseases	7	target_frozen	logit_mean	75	59	11	1	False	point_fusion	60	5	4	11	0.0			
+CropDiseases_ep07	CropDiseases	7	target_frozen	logit_mean	75	59	11	1	False	X13	60	5	4	11	0.0	10.317517830202622	17.120150689574277	5.987882727486702
+CropDiseases_ep07	CropDiseases	7	target_joint	single_head_expectation	375	320	28	5	False	native	320	0	0	0	0.0			
+CropDiseases_ep07	CropDiseases	7	target_joint	single_head_expectation	375	320	28	5	False	point_fusion	319	10	11	28	0.0			
+CropDiseases_ep07	CropDiseases	7	target_joint	single_head_expectation	375	320	28	5	False	X13	319	10	11	28	0.0	29.125971963482918	55.41864232840972	19.406891904560137
+CropDiseases_ep07	CropDiseases	7	target_joint	probability_mean	75	64	5	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep07	CropDiseases	7	target_joint	probability_mean	75	64	5	1	False	point_fusion	64	2	2	5	0.0			
+CropDiseases_ep07	CropDiseases	7	target_joint	probability_mean	75	64	5	1	False	X13	64	2	2	5	0.0	5.038134072189459	9.748585170325178	3.527355546049141
+CropDiseases_ep07	CropDiseases	7	target_joint	logit_mean	75	64	5	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep07	CropDiseases	7	target_joint	logit_mean	75	64	5	1	False	point_fusion	64	2	2	5	0.0			
+CropDiseases_ep07	CropDiseases	7	target_joint	logit_mean	75	64	5	1	False	X13	64	2	2	5	0.0	5.046974873054773	9.829951622259067	3.5469756507238017
+CropDiseases_ep08	CropDiseases	8	target_frozen	single_head_expectation	375	350	16	5	False	native	350	0	0	0	0.0			
+CropDiseases_ep08	CropDiseases	8	target_frozen	single_head_expectation	375	350	16	5	False	point_fusion	364	15	1	16	0.0			
+CropDiseases_ep08	CropDiseases	8	target_frozen	single_head_expectation	375	350	16	5	False	X13	364	15	1	16	0.0	1.3616413933572296	2.140778490815606	15.034613783857578
+CropDiseases_ep08	CropDiseases	8	target_frozen	probability_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+CropDiseases_ep08	CropDiseases	8	target_frozen	probability_mean	75	70	3	1	False	point_fusion	73	3	0	3	0.0			
+CropDiseases_ep08	CropDiseases	8	target_frozen	probability_mean	75	70	3	1	False	X13	73	3	0	3	0.0	0.00310303115042784	0.07037389435660338	2.8890155901928063
+CropDiseases_ep08	CropDiseases	8	target_frozen	logit_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+CropDiseases_ep08	CropDiseases	8	target_frozen	logit_mean	75	70	3	1	False	point_fusion	73	3	0	3	0.0			
+CropDiseases_ep08	CropDiseases	8	target_frozen	logit_mean	75	70	3	1	False	X13	73	3	0	3	0.0	0.002995711072802979	0.06919061929069614	2.8909415717130607
+CropDiseases_ep08	CropDiseases	8	target_joint	single_head_expectation	375	355	9	5	False	native	355	0	0	0	0.0			
+CropDiseases_ep08	CropDiseases	8	target_joint	single_head_expectation	375	355	9	5	False	point_fusion	354	4	5	9	0.0			
+CropDiseases_ep08	CropDiseases	8	target_joint	single_head_expectation	375	355	9	5	False	X13	354	4	5	9	0.0	7.787515591129689	13.320605797836203	7.446834845515772
+CropDiseases_ep08	CropDiseases	8	target_joint	probability_mean	75	71	2	1	False	native	71	0	0	0	0.0			
+CropDiseases_ep08	CropDiseases	8	target_joint	probability_mean	75	71	2	1	False	point_fusion	71	1	1	2	0.0			
+CropDiseases_ep08	CropDiseases	8	target_joint	probability_mean	75	71	2	1	False	X13	71	1	1	2	0.0	1.562792763372506	2.675234880605469	1.664727899175
+CropDiseases_ep08	CropDiseases	8	target_joint	logit_mean	75	71	2	1	False	native	71	0	0	0	0.0			
+CropDiseases_ep08	CropDiseases	8	target_joint	logit_mean	75	71	2	1	False	point_fusion	71	1	1	2	0.0			
+CropDiseases_ep08	CropDiseases	8	target_joint	logit_mean	75	71	2	1	False	X13	71	1	1	2	0.0	1.5631728635705109	2.676625188988482	1.666768620014018
+CropDiseases_ep09	CropDiseases	9	target_frozen	single_head_expectation	375	345	17	5	False	native	345	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_frozen	single_head_expectation	375	345	17	5	False	point_fusion	362	17	0	17	0.0			
+CropDiseases_ep09	CropDiseases	9	target_frozen	single_head_expectation	375	345	17	5	False	X13	362	17	0	17	0.0	0.9701325353601629	3.1047526499864597	12.08545717363796
+CropDiseases_ep09	CropDiseases	9	target_frozen	probability_mean	75	69	4	1	False	native	69	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_frozen	probability_mean	75	69	4	1	False	point_fusion	73	4	0	4	0.0			
+CropDiseases_ep09	CropDiseases	9	target_frozen	probability_mean	75	69	4	1	False	X13	73	4	0	4	0.0	0.2438811798330673	0.783655596818142	2.7347310921278103
+CropDiseases_ep09	CropDiseases	9	target_frozen	logit_mean	75	69	4	1	False	native	69	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_frozen	logit_mean	75	69	4	1	False	point_fusion	73	4	0	4	0.0			
+CropDiseases_ep09	CropDiseases	9	target_frozen	logit_mean	75	69	4	1	False	X13	73	4	0	4	0.0	0.24312336615096547	0.7815510305847204	2.7382506125386
+CropDiseases_ep09	CropDiseases	9	target_joint	single_head_expectation	375	375	2	5	False	native	375	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_joint	single_head_expectation	375	375	2	5	False	point_fusion	373	0	2	2	0.0			
+CropDiseases_ep09	CropDiseases	9	target_joint	single_head_expectation	375	375	2	5	False	X13	373	0	2	2	0.0	3.8673794507268453	9.134010921682261	1.9328562539754768
+CropDiseases_ep09	CropDiseases	9	target_joint	probability_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_joint	probability_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_joint	probability_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep09	CropDiseases	9	target_joint	logit_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_joint	logit_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep09	CropDiseases	9	target_joint	logit_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep10	CropDiseases	10	target_frozen	single_head_expectation	375	355	20	5	False	native	355	0	0	0	0.0			
+CropDiseases_ep10	CropDiseases	10	target_frozen	single_head_expectation	375	355	20	5	False	point_fusion	375	20	0	20	0.0			
+CropDiseases_ep10	CropDiseases	10	target_frozen	single_head_expectation	375	355	20	5	False	X13	375	20	0	20	0.0	0.15999205058504093	1.0170433470782119	18.514367726164615
+CropDiseases_ep10	CropDiseases	10	target_frozen	probability_mean	75	71	4	1	False	native	71	0	0	0	0.0			
+CropDiseases_ep10	CropDiseases	10	target_frozen	probability_mean	75	71	4	1	False	point_fusion	75	4	0	4	0.0			
+CropDiseases_ep10	CropDiseases	10	target_frozen	probability_mean	75	71	4	1	False	X13	75	4	0	4	0.0	0.021135854217609076	0.1811265421815384	3.72666407758311
+CropDiseases_ep10	CropDiseases	10	target_frozen	logit_mean	75	71	4	1	False	native	71	0	0	0	0.0			
+CropDiseases_ep10	CropDiseases	10	target_frozen	logit_mean	75	71	4	1	False	point_fusion	75	4	0	4	0.0			
+CropDiseases_ep10	CropDiseases	10	target_frozen	logit_mean	75	71	4	1	False	X13	75	4	0	4	0.0	0.02076415308335694	0.1792807734373046	3.729185364304638
+CropDiseases_ep10	CropDiseases	10	target_joint	single_head_expectation	375	360	15	5	False	native	360	0	0	0	0.0			
+CropDiseases_ep10	CropDiseases	10	target_joint	single_head_expectation	375	360	15	5	False	point_fusion	375	15	0	15	0.0			
+CropDiseases_ep10	CropDiseases	10	target_joint	single_head_expectation	375	360	15	5	False	X13	375	15	0	15	0.0	0.1504122261562063	0.8560789779700704	13.957998844338677
+CropDiseases_ep10	CropDiseases	10	target_joint	probability_mean	75	72	3	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep10	CropDiseases	10	target_joint	probability_mean	75	72	3	1	False	point_fusion	75	3	0	3	0.0			
+CropDiseases_ep10	CropDiseases	10	target_joint	probability_mean	75	72	3	1	False	X13	75	3	0	3	0.0	0.014422047129742203	0.1452084671497044	2.8151416520782613
+CropDiseases_ep10	CropDiseases	10	target_joint	logit_mean	75	72	3	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep10	CropDiseases	10	target_joint	logit_mean	75	72	3	1	False	point_fusion	75	3	0	3	0.0			
+CropDiseases_ep10	CropDiseases	10	target_joint	logit_mean	75	72	3	1	False	X13	75	3	0	3	0.0	0.014048314064795306	0.14343957413157188	2.8171675751564678
+CropDiseases_ep11	CropDiseases	11	target_frozen	single_head_expectation	375	335	32	5	False	native	335	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_frozen	single_head_expectation	375	335	32	5	False	point_fusion	362	27	0	32	0.0			
+CropDiseases_ep11	CropDiseases	11	target_frozen	single_head_expectation	375	335	32	5	False	X13	362	27	0	32	0.0	6.237536314282067	12.442504228124182	20.212141045698594
+CropDiseases_ep11	CropDiseases	11	target_frozen	probability_mean	75	67	7	1	False	native	67	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_frozen	probability_mean	75	67	7	1	False	point_fusion	73	6	0	7	0.0			
+CropDiseases_ep11	CropDiseases	11	target_frozen	probability_mean	75	67	7	1	False	X13	73	6	0	7	0.0	1.1296422953908618	2.3814847733116604	4.348675331828835
+CropDiseases_ep11	CropDiseases	11	target_frozen	logit_mean	75	67	7	1	False	native	67	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_frozen	logit_mean	75	67	7	1	False	point_fusion	73	6	0	7	0.0			
+CropDiseases_ep11	CropDiseases	11	target_frozen	logit_mean	75	67	7	1	False	X13	73	6	0	7	0.0	1.131868080923492	2.381607684878425	4.35994826003894
+CropDiseases_ep11	CropDiseases	11	target_joint	single_head_expectation	375	375	1	5	False	native	375	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_joint	single_head_expectation	375	375	1	5	False	point_fusion	374	0	1	1	0.0			
+CropDiseases_ep11	CropDiseases	11	target_joint	single_head_expectation	375	375	1	5	False	X13	375	0	0	0	0.0	0.6191132234481938	1.02844276602661	-0.03274468934338942
+CropDiseases_ep11	CropDiseases	11	target_joint	probability_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_joint	probability_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_joint	probability_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep11	CropDiseases	11	target_joint	logit_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_joint	logit_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep11	CropDiseases	11	target_joint	logit_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep12	CropDiseases	12	target_frozen	single_head_expectation	375	355	14	5	False	native	355	0	0	0	0.0			
+CropDiseases_ep12	CropDiseases	12	target_frozen	single_head_expectation	375	355	14	5	False	point_fusion	369	14	0	14	0.0			
+CropDiseases_ep12	CropDiseases	12	target_frozen	single_head_expectation	375	355	14	5	False	X13	369	14	0	14	0.0	1.2266180097261719	3.3773006759729483	9.563951238433635
+CropDiseases_ep12	CropDiseases	12	target_frozen	probability_mean	75	71	3	1	False	native	71	0	0	0	0.0			
+CropDiseases_ep12	CropDiseases	12	target_frozen	probability_mean	75	71	3	1	False	point_fusion	74	3	0	3	0.0			
+CropDiseases_ep12	CropDiseases	12	target_frozen	probability_mean	75	71	3	1	False	X13	74	3	0	3	0.0	0.3721089732308674	0.8940710298544847	1.779122132923068
+CropDiseases_ep12	CropDiseases	12	target_frozen	logit_mean	75	71	3	1	False	native	71	0	0	0	0.0			
+CropDiseases_ep12	CropDiseases	12	target_frozen	logit_mean	75	71	3	1	False	point_fusion	74	3	0	3	0.0			
+CropDiseases_ep12	CropDiseases	12	target_frozen	logit_mean	75	71	3	1	False	X13	74	3	0	3	0.0	0.37639769724498084	0.8992924271107481	1.773568170133467
+CropDiseases_ep12	CropDiseases	12	target_joint	single_head_expectation	375	340	29	5	False	native	340	0	0	0	0.0			
+CropDiseases_ep12	CropDiseases	12	target_joint	single_head_expectation	375	340	29	5	False	point_fusion	367	27	0	29	0.0			
+CropDiseases_ep12	CropDiseases	12	target_joint	single_head_expectation	375	340	29	5	False	X13	367	27	0	29	0.0	2.597217128417763	6.057314670644688	22.011053382496165
+CropDiseases_ep12	CropDiseases	12	target_joint	probability_mean	75	68	6	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep12	CropDiseases	12	target_joint	probability_mean	75	68	6	1	False	point_fusion	74	6	0	6	0.0			
+CropDiseases_ep12	CropDiseases	12	target_joint	probability_mean	75	68	6	1	False	X13	74	6	0	6	0.0	0.5465006276696368	1.2147245642703848	4.229966260491575
+CropDiseases_ep12	CropDiseases	12	target_joint	logit_mean	75	68	6	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep12	CropDiseases	12	target_joint	logit_mean	75	68	6	1	False	point_fusion	74	6	0	6	0.0			
+CropDiseases_ep12	CropDiseases	12	target_joint	logit_mean	75	68	6	1	False	X13	74	6	0	6	0.0	0.551252144125449	1.2155497829223882	4.233522343191343
+CropDiseases_ep13	CropDiseases	13	target_frozen	single_head_expectation	375	320	29	5	False	native	320	0	0	0	0.0			
+CropDiseases_ep13	CropDiseases	13	target_frozen	single_head_expectation	375	320	29	5	False	point_fusion	332	19	7	29	0.0			
+CropDiseases_ep13	CropDiseases	13	target_frozen	single_head_expectation	375	320	29	5	False	X13	332	19	7	29	0.0	12.34590948434832	18.525885071151357	20.57999373240947
+CropDiseases_ep13	CropDiseases	13	target_frozen	probability_mean	75	64	4	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep13	CropDiseases	13	target_frozen	probability_mean	75	64	4	1	False	point_fusion	68	4	0	4	0.0			
+CropDiseases_ep13	CropDiseases	13	target_frozen	probability_mean	75	64	4	1	False	X13	68	4	0	4	0.0	0.15906402849752502	0.4663316801324983	3.231520249344869
+CropDiseases_ep13	CropDiseases	13	target_frozen	logit_mean	75	64	5	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep13	CropDiseases	13	target_frozen	logit_mean	75	64	5	1	False	point_fusion	67	4	1	5	0.0			
+CropDiseases_ep13	CropDiseases	13	target_frozen	logit_mean	75	64	5	1	False	X13	67	4	1	5	0.0	0.9662094265060935	1.4967054830339162	3.5278854001346356
+CropDiseases_ep13	CropDiseases	13	target_joint	single_head_expectation	375	335	23	5	False	native	335	0	0	0	0.0			
+CropDiseases_ep13	CropDiseases	13	target_joint	single_head_expectation	375	335	23	5	False	point_fusion	350	19	4	23	0.0			
+CropDiseases_ep13	CropDiseases	13	target_joint	single_head_expectation	375	335	23	5	False	X13	350	19	4	23	0.0	7.400373304041062	11.465208627310245	15.642078999153389
+CropDiseases_ep13	CropDiseases	13	target_joint	probability_mean	75	67	4	1	False	native	67	0	0	0	0.0			
+CropDiseases_ep13	CropDiseases	13	target_joint	probability_mean	75	67	4	1	False	point_fusion	69	3	1	4	0.0			
+CropDiseases_ep13	CropDiseases	13	target_joint	probability_mean	75	67	4	1	False	X13	69	3	1	4	0.0	0.9190866637288057	1.4390173341147774	2.4511662540534993
+CropDiseases_ep13	CropDiseases	13	target_joint	logit_mean	75	67	4	1	False	native	67	0	0	0	0.0			
+CropDiseases_ep13	CropDiseases	13	target_joint	logit_mean	75	67	4	1	False	point_fusion	69	3	1	4	0.0			
+CropDiseases_ep13	CropDiseases	13	target_joint	logit_mean	75	67	4	1	False	X13	69	3	1	4	0.0	0.9241187939030273	1.441889413234007	2.476676965788812
+CropDiseases_ep14	CropDiseases	14	target_frozen	single_head_expectation	375	345	23	5	False	native	345	0	0	0	0.0			
+CropDiseases_ep14	CropDiseases	14	target_frozen	single_head_expectation	375	345	23	5	False	point_fusion	352	13	6	23	0.0			
+CropDiseases_ep14	CropDiseases	14	target_frozen	single_head_expectation	375	345	23	5	False	X13	353	13	5	22	1.304347826086956	12.912315013087726	22.52781253162243	14.13791360178648
+CropDiseases_ep14	CropDiseases	14	target_frozen	probability_mean	75	69	5	1	False	native	69	0	0	0	0.0			
+CropDiseases_ep14	CropDiseases	14	target_frozen	probability_mean	75	69	5	1	False	point_fusion	71	3	1	5	0.0			
+CropDiseases_ep14	CropDiseases	14	target_frozen	probability_mean	75	69	5	1	False	X13	71	3	1	5	0.0	2.4471082416738694	4.5413206311740275	2.933436729629204
+CropDiseases_ep14	CropDiseases	14	target_frozen	logit_mean	75	69	5	1	False	native	69	0	0	0	0.0			
+CropDiseases_ep14	CropDiseases	14	target_frozen	logit_mean	75	69	5	1	False	point_fusion	71	3	1	5	0.0			
+CropDiseases_ep14	CropDiseases	14	target_frozen	logit_mean	75	69	5	1	False	X13	71	3	1	5	0.0	2.431308043307227	4.517911155614071	2.950071368667698
+CropDiseases_ep14	CropDiseases	14	target_joint	single_head_expectation	375	360	6	5	False	native	360	0	0	0	0.0			
+CropDiseases_ep14	CropDiseases	14	target_joint	single_head_expectation	375	360	6	5	False	point_fusion	354	0	6	6	0.0			
+CropDiseases_ep14	CropDiseases	14	target_joint	single_head_expectation	375	360	6	5	False	X13	355	0	5	5	0.0	5.984236774388867	7.965475703769752	2.304925166420339
+CropDiseases_ep14	CropDiseases	14	target_joint	probability_mean	75	72	1	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep14	CropDiseases	14	target_joint	probability_mean	75	72	1	1	False	point_fusion	71	0	1	1	0.0			
+CropDiseases_ep14	CropDiseases	14	target_joint	probability_mean	75	72	1	1	False	X13	71	0	1	1	0.0	0.8378670391132886	1.0695494665300531	0.29405542126161666
+CropDiseases_ep14	CropDiseases	14	target_joint	logit_mean	75	72	1	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep14	CropDiseases	14	target_joint	logit_mean	75	72	1	1	False	point_fusion	71	0	1	1	0.0			
+CropDiseases_ep14	CropDiseases	14	target_joint	logit_mean	75	72	1	1	False	X13	71	0	1	1	0.0	0.8312889738962835	1.0622356430134867	0.28895945547316637
+CropDiseases_ep15	CropDiseases	15	target_frozen	single_head_expectation	375	345	20	5	False	native	345	0	0	0	0.0			
+CropDiseases_ep15	CropDiseases	15	target_frozen	single_head_expectation	375	345	20	5	False	point_fusion	365	20	0	20	0.0			
+CropDiseases_ep15	CropDiseases	15	target_frozen	single_head_expectation	375	345	20	5	False	X13	365	20	0	20	0.0	0.2569451608184202	1.5044795968387301	17.836056399453312
+CropDiseases_ep15	CropDiseases	15	target_frozen	probability_mean	75	69	4	1	False	native	69	0	0	0	0.0			
+CropDiseases_ep15	CropDiseases	15	target_frozen	probability_mean	75	69	4	1	False	point_fusion	73	4	0	4	0.0			
+CropDiseases_ep15	CropDiseases	15	target_frozen	probability_mean	75	69	4	1	False	X13	73	4	0	4	0.0	0.028780076111210386	0.25333619845036165	3.6369473660451512
+CropDiseases_ep15	CropDiseases	15	target_frozen	logit_mean	75	69	4	1	False	native	69	0	0	0	0.0			
+CropDiseases_ep15	CropDiseases	15	target_frozen	logit_mean	75	69	4	1	False	point_fusion	73	4	0	4	0.0			
+CropDiseases_ep15	CropDiseases	15	target_frozen	logit_mean	75	69	4	1	False	X13	73	4	0	4	0.0	0.028305310145031855	0.25051460873497944	3.6417203604187414
+CropDiseases_ep15	CropDiseases	15	target_joint	single_head_expectation	375	340	23	5	False	native	340	0	0	0	0.0			
+CropDiseases_ep15	CropDiseases	15	target_joint	single_head_expectation	375	340	23	5	False	point_fusion	361	22	1	23	0.0			
+CropDiseases_ep15	CropDiseases	15	target_joint	single_head_expectation	375	340	23	5	False	X13	361	22	1	23	0.0	1.5514493249090218	3.9225953053296037	18.01633391259067
+CropDiseases_ep15	CropDiseases	15	target_joint	probability_mean	75	68	5	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep15	CropDiseases	15	target_joint	probability_mean	75	68	5	1	False	point_fusion	73	5	0	5	0.0			
+CropDiseases_ep15	CropDiseases	15	target_joint	probability_mean	75	68	5	1	False	X13	73	5	0	5	0.0	0.22678266952323614	0.7860410543181132	3.907506786378316
+CropDiseases_ep15	CropDiseases	15	target_joint	logit_mean	75	68	5	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep15	CropDiseases	15	target_joint	logit_mean	75	68	5	1	False	point_fusion	73	5	0	5	0.0			
+CropDiseases_ep15	CropDiseases	15	target_joint	logit_mean	75	68	5	1	False	X13	73	5	0	5	0.0	0.232530628973581	0.7913519598484261	3.906551747700086
+CropDiseases_ep16	CropDiseases	16	target_frozen	single_head_expectation	375	340	31	5	False	native	340	0	0	0	0.0			
+CropDiseases_ep16	CropDiseases	16	target_frozen	single_head_expectation	375	340	31	5	False	point_fusion	370	30	0	31	0.0			
+CropDiseases_ep16	CropDiseases	16	target_frozen	single_head_expectation	375	340	31	5	False	X13	370	30	0	31	0.0	2.8001866754234093	6.759745376019816	21.7363534452696
+CropDiseases_ep16	CropDiseases	16	target_frozen	probability_mean	75	68	7	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep16	CropDiseases	16	target_frozen	probability_mean	75	68	7	1	False	point_fusion	75	7	0	7	0.0			
+CropDiseases_ep16	CropDiseases	16	target_frozen	probability_mean	75	68	7	1	False	X13	75	7	0	7	0.0	0.6351162417570416	1.5810284721600532	4.89126383862928
+CropDiseases_ep16	CropDiseases	16	target_frozen	logit_mean	75	68	7	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep16	CropDiseases	16	target_frozen	logit_mean	75	68	7	1	False	point_fusion	75	7	0	7	0.0			
+CropDiseases_ep16	CropDiseases	16	target_frozen	logit_mean	75	68	7	1	False	X13	75	7	0	7	0.0	0.6321249599532224	1.5714399608276715	4.913084203272504
+CropDiseases_ep16	CropDiseases	16	target_joint	single_head_expectation	375	360	5	5	False	native	360	0	0	0	0.0			
+CropDiseases_ep16	CropDiseases	16	target_joint	single_head_expectation	375	360	5	5	False	point_fusion	365	5	0	5	0.0			
+CropDiseases_ep16	CropDiseases	16	target_joint	single_head_expectation	375	360	5	5	False	X13	365	5	0	5	0.0	0.05115037131529803	0.3312642198828597	4.51051504643938
+CropDiseases_ep16	CropDiseases	16	target_joint	probability_mean	75	72	1	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep16	CropDiseases	16	target_joint	probability_mean	75	72	1	1	False	point_fusion	73	1	0	1	0.0			
+CropDiseases_ep16	CropDiseases	16	target_joint	probability_mean	75	72	1	1	False	X13	73	1	0	1	0.0	0.0033623334168598152	0.04817464932810945	0.9247485389691597
+CropDiseases_ep16	CropDiseases	16	target_joint	logit_mean	75	72	1	1	False	native	72	0	0	0	0.0			
+CropDiseases_ep16	CropDiseases	16	target_joint	logit_mean	75	72	1	1	False	point_fusion	73	1	0	1	0.0			
+CropDiseases_ep16	CropDiseases	16	target_joint	logit_mean	75	72	1	1	False	X13	73	1	0	1	0.0	0.0033108924344417553	0.04775499710682282	0.9251020429329326
+CropDiseases_ep17	CropDiseases	17	target_frozen	single_head_expectation	375	375	0	5	False	native	375	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_frozen	single_head_expectation	375	375	0	5	False	point_fusion	375	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_frozen	single_head_expectation	375	375	0	5	False	X13	375	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep17	CropDiseases	17	target_frozen	probability_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_frozen	probability_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_frozen	probability_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep17	CropDiseases	17	target_frozen	logit_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_frozen	logit_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_frozen	logit_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep17	CropDiseases	17	target_joint	single_head_expectation	375	370	4	5	False	native	370	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_joint	single_head_expectation	375	370	4	5	False	point_fusion	374	4	0	4	0.0			
+CropDiseases_ep17	CropDiseases	17	target_joint	single_head_expectation	375	370	4	5	False	X13	374	4	0	4	0.0	1.1522284412306274	2.071452832860714	0.9958577238817966
+CropDiseases_ep17	CropDiseases	17	target_joint	probability_mean	75	74	1	1	False	native	74	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_joint	probability_mean	75	74	1	1	False	point_fusion	75	1	0	1	0.0			
+CropDiseases_ep17	CropDiseases	17	target_joint	probability_mean	75	74	1	1	False	X13	75	1	0	1	0.0	0.33284372205864343	0.5641512973467849	0.18894910503215334
+CropDiseases_ep17	CropDiseases	17	target_joint	logit_mean	75	74	1	1	False	native	74	0	0	0	0.0			
+CropDiseases_ep17	CropDiseases	17	target_joint	logit_mean	75	74	1	1	False	point_fusion	75	1	0	1	0.0			
+CropDiseases_ep17	CropDiseases	17	target_joint	logit_mean	75	74	1	1	False	X13	75	1	0	1	0.0	0.3302691474090278	0.561130729104862	0.19206857245022158
+CropDiseases_ep18	CropDiseases	18	target_frozen	single_head_expectation	375	320	19	5	False	native	320	0	0	0	0.0			
+CropDiseases_ep18	CropDiseases	18	target_frozen	single_head_expectation	375	320	19	5	False	point_fusion	334	16	2	19	0.0			
+CropDiseases_ep18	CropDiseases	18	target_frozen	single_head_expectation	375	320	19	5	False	X13	334	16	2	19	0.0	4.2711362709707705	8.391764457574022	13.67233794141705
+CropDiseases_ep18	CropDiseases	18	target_frozen	probability_mean	75	64	2	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep18	CropDiseases	18	target_frozen	probability_mean	75	64	2	1	False	point_fusion	66	2	0	2	0.0			
+CropDiseases_ep18	CropDiseases	18	target_frozen	probability_mean	75	64	2	1	False	X13	66	2	0	2	0.0	0.004026949026597535	0.062266292130032784	1.9257708407079264
+CropDiseases_ep18	CropDiseases	18	target_frozen	logit_mean	75	64	2	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep18	CropDiseases	18	target_frozen	logit_mean	75	64	2	1	False	point_fusion	66	2	0	2	0.0			
+CropDiseases_ep18	CropDiseases	18	target_frozen	logit_mean	75	64	2	1	False	X13	66	2	0	2	0.0	0.0038446412727643495	0.06011536992452189	1.928428203710948
+CropDiseases_ep18	CropDiseases	18	target_joint	single_head_expectation	375	320	12	5	False	native	320	0	0	0	0.0			
+CropDiseases_ep18	CropDiseases	18	target_joint	single_head_expectation	375	320	12	5	False	point_fusion	330	11	1	12	0.0			
+CropDiseases_ep18	CropDiseases	18	target_joint	single_head_expectation	375	320	12	5	False	X13	330	11	1	12	0.0	2.8494940490259792	5.9771797846880945	6.924402342821682
+CropDiseases_ep18	CropDiseases	18	target_joint	probability_mean	75	64	2	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep18	CropDiseases	18	target_joint	probability_mean	75	64	2	1	False	point_fusion	66	2	0	2	0.0			
+CropDiseases_ep18	CropDiseases	18	target_joint	probability_mean	75	64	2	1	False	X13	66	2	0	2	0.0	0.23779756353295567	0.4836418428859275	1.2162132666748127
+CropDiseases_ep18	CropDiseases	18	target_joint	logit_mean	75	64	2	1	False	native	64	0	0	0	0.0			
+CropDiseases_ep18	CropDiseases	18	target_joint	logit_mean	75	64	2	1	False	point_fusion	66	2	0	2	0.0			
+CropDiseases_ep18	CropDiseases	18	target_joint	logit_mean	75	64	2	1	False	X13	66	2	0	2	0.0	0.2259258332626265	0.46729346746928224	1.2389467906716014
+CropDiseases_ep19	CropDiseases	19	target_frozen	single_head_expectation	375	340	30	5	False	native	340	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_frozen	single_head_expectation	375	340	30	5	False	point_fusion	356	20	4	30	0.0			
+CropDiseases_ep19	CropDiseases	19	target_frozen	single_head_expectation	375	340	30	5	False	X13	356	20	4	30	0.0	10.66801180233734	17.576003076506375	17.467491613350663
+CropDiseases_ep19	CropDiseases	19	target_frozen	probability_mean	75	68	5	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_frozen	probability_mean	75	68	5	1	False	point_fusion	72	4	0	5	0.0			
+CropDiseases_ep19	CropDiseases	19	target_frozen	probability_mean	75	68	5	1	False	X13	72	4	0	5	0.0	1.09533621043258	2.1064946751234297	2.9778468401165044
+CropDiseases_ep19	CropDiseases	19	target_frozen	logit_mean	75	68	5	1	False	native	68	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_frozen	logit_mean	75	68	5	1	False	point_fusion	72	4	0	5	0.0			
+CropDiseases_ep19	CropDiseases	19	target_frozen	logit_mean	75	68	5	1	False	X13	72	4	0	5	0.0	1.1017004714861447	2.115158483996381	2.9691986561363026
+CropDiseases_ep19	CropDiseases	19	target_joint	single_head_expectation	375	375	3	5	False	native	375	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_joint	single_head_expectation	375	375	3	5	False	point_fusion	372	0	3	3	0.0			
+CropDiseases_ep19	CropDiseases	19	target_joint	single_head_expectation	375	375	3	5	False	X13	372	0	3	3	0.0	2.5163300400284268	3.699513522208525	0.7949000865735792
+CropDiseases_ep19	CropDiseases	19	target_joint	probability_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_joint	probability_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_joint	probability_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+CropDiseases_ep19	CropDiseases	19	target_joint	logit_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_joint	logit_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+CropDiseases_ep19	CropDiseases	19	target_joint	logit_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	single_head_expectation	375	320	23	5	True	native	320	0	0	0	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	single_head_expectation	375	320	23	5	True	point_fusion	339	21	2	23	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	single_head_expectation	375	320	23	5	True	X13	339	21	2	23	0.0	5.319111126495529	10.043190093223105	11.81209898282101
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	single_head_expectation	375	320	23	5	True	X14	339	21	2	23	0.0	4.642650904603353	9.243008732043668	13.838471667447935
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	probability_mean	75	64	3	1	True	native	64	0	0	0	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	probability_mean	75	64	3	1	True	point_fusion	67	3	0	3	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	probability_mean	75	64	3	1	True	X13	67	3	0	3	0.0	0.3057303716418047	0.7795911106192094	1.7700726677727079
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	probability_mean	75	64	3	1	True	X14	67	3	0	3	0.0	0.20091297724095517	0.6280012390470895	2.0105824237622425
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	logit_mean	75	64	3	1	True	native	64	0	0	0	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	logit_mean	75	64	3	1	True	point_fusion	67	3	0	3	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	logit_mean	75	64	3	1	True	X13	67	3	0	3	0.0	0.30485071560029303	0.7782597785208031	1.7702021409828
+EuroSAT_ep00	EuroSAT RGB	0	target_frozen	logit_mean	75	64	3	1	True	X14	67	3	0	3	0.0	0.1999884381233085	0.6264275907859065	2.0112290883079766
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	single_head_expectation	375	345	10	5	True	native	345	0	0	0	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	single_head_expectation	375	345	10	5	True	point_fusion	355	10	0	10	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	single_head_expectation	375	345	10	5	True	X13	355	10	0	10	0.0	0.13936540411384749	0.8261742684229832	8.8256286545215
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	single_head_expectation	375	345	10	5	True	X14	355	10	0	10	0.0	0.22943144887655093	1.0858432316027908	8.281136304328115
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	probability_mean	75	69	2	1	True	native	69	0	0	0	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	probability_mean	75	69	2	1	True	point_fusion	71	2	0	2	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	probability_mean	75	69	2	1	True	X13	71	2	0	2	0.0	0.01360464471657947	0.13083948799542708	1.8102022155107256
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	probability_mean	75	69	2	1	True	X14	71	2	0	2	0.0	0.023650943731245364	0.17567269236682664	1.7127345390629238
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	logit_mean	75	69	2	1	True	native	69	0	0	0	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	logit_mean	75	69	2	1	True	point_fusion	71	2	0	2	0.0			
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	logit_mean	75	69	2	1	True	X13	71	2	0	2	0.0	0.01241830434052628	0.124918118717027	1.818415263275838
+EuroSAT_ep00	EuroSAT RGB	0	target_joint	logit_mean	75	69	2	1	True	X14	71	2	0	2	0.0	0.021741908435314802	0.16825544386175725	1.7240925423169617
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	single_head_expectation	375	300	47	5	True	native	300	0	0	0	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	single_head_expectation	375	300	47	5	True	point_fusion	338	42	4	47	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	single_head_expectation	375	300	47	5	True	X13	338	42	4	47	0.0	8.105340751901563	14.848322372130102	38.769746542831726
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	single_head_expectation	375	300	47	5	True	X14	338	42	4	47	0.0	8.516441978035777	16.94225460526149	42.05899253355528
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	probability_mean	75	60	11	1	True	native	60	0	0	0	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	probability_mean	75	60	11	1	True	point_fusion	69	10	1	11	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	probability_mean	75	60	11	1	True	X13	69	10	1	11	0.0	1.6741141820385932	3.1558460725340547	8.575696923124267
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	probability_mean	75	60	11	1	True	X14	69	10	1	11	0.0	1.7916656693947757	3.603195932706353	9.633713929193608
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	logit_mean	75	60	11	1	True	native	60	0	0	0	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	logit_mean	75	60	11	1	True	point_fusion	69	10	1	11	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	logit_mean	75	60	11	1	True	X13	69	10	1	11	0.0	1.6858977812006248	3.17468142098329	8.60877277023703
+EuroSAT_ep01	EuroSAT RGB	1	target_frozen	logit_mean	75	60	11	1	True	X14	69	10	1	11	0.0	1.7991104734205374	3.6302480450384245	9.651229277937315
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	single_head_expectation	375	350	10	5	True	native	350	0	0	0	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	single_head_expectation	375	350	10	5	True	point_fusion	360	10	0	10	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	single_head_expectation	375	350	10	5	True	X13	360	10	0	10	0.0	0.19155008901223705	0.9184989842564989	8.510979338054023
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	single_head_expectation	375	350	10	5	True	X14	360	10	0	10	0.0	0.3265547953833013	1.202551351029049	7.986848912889357
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	probability_mean	75	70	2	1	True	native	70	0	0	0	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	probability_mean	75	70	2	1	True	point_fusion	72	2	0	2	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	probability_mean	75	70	2	1	True	X13	72	2	0	2	0.0	0.0194221164158207	0.15129596749966073	1.7492338583739333
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	probability_mean	75	70	2	1	True	X14	72	2	0	2	0.0	0.03632184695581267	0.20207105907706271	1.6499829852127474
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	logit_mean	75	70	2	1	True	native	70	0	0	0	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	logit_mean	75	70	2	1	True	point_fusion	72	2	0	2	0.0			
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	logit_mean	75	70	2	1	True	X13	72	2	0	2	0.0	0.018997289495482062	0.14906459580244458	1.7522235614995005
+EuroSAT_ep01	EuroSAT RGB	1	target_joint	logit_mean	75	70	2	1	True	X14	72	2	0	2	0.0	0.03577572646415448	0.1997568697246873	1.6532507408208588
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	single_head_expectation	375	290	31	5	False	native	290	0	0	0	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	single_head_expectation	375	290	31	5	False	point_fusion	311	21	0	31	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	single_head_expectation	375	290	31	5	False	X13	311	21	0	31	0.0	17.593440559827084	33.53833101769823	26.26131707331654
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	probability_mean	75	58	6	1	False	native	58	0	0	0	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	probability_mean	75	58	6	1	False	point_fusion	62	4	0	6	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	probability_mean	75	58	6	1	False	X13	62	4	0	6	0.0	3.5206797542648243	6.6711348192714786	5.114577756060466
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	logit_mean	75	58	6	1	False	native	58	0	0	0	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	logit_mean	75	58	6	1	False	point_fusion	62	4	0	6	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_frozen	logit_mean	75	58	6	1	False	X13	62	4	0	6	0.0	3.5263631111421616	6.691793634257298	5.121036605000192
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	single_head_expectation	375	350	18	5	False	native	350	0	0	0	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	single_head_expectation	375	350	18	5	False	point_fusion	348	8	10	18	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	single_head_expectation	375	350	18	5	False	X13	348	8	10	18	0.0	13.240783119479724	20.900504453024208	12.004044997561566
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	probability_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	probability_mean	75	70	3	1	False	point_fusion	69	1	2	3	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	probability_mean	75	70	3	1	False	X13	69	1	2	3	0.0	2.6705582229753992	4.160417436708934	2.1931914761738938
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	logit_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	logit_mean	75	70	3	1	False	point_fusion	69	1	2	3	0.0			
+EuroSAT_ep02	EuroSAT RGB	2	target_joint	logit_mean	75	70	3	1	False	X13	69	1	2	3	0.0	2.6724538806576077	4.17445700750311	2.194382347442517
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	single_head_expectation	375	345	19	5	False	native	345	0	0	0	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	single_head_expectation	375	345	19	5	False	point_fusion	352	13	6	19	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	single_head_expectation	375	345	19	5	False	X13	352	13	6	19	0.0	11.088510516707679	27.244129754901667	16.285326019478227
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	probability_mean	75	69	4	1	False	native	69	0	0	0	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	probability_mean	75	69	4	1	False	point_fusion	71	3	1	4	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	probability_mean	75	69	4	1	False	X13	71	3	1	4	0.0	2.036225272610137	5.256344780581385	3.406522042437273
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	logit_mean	75	69	4	1	False	native	69	0	0	0	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	logit_mean	75	69	4	1	False	point_fusion	71	3	1	4	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_frozen	logit_mean	75	69	4	1	False	X13	71	3	1	4	0.0	2.038452424785305	5.352776276367006	3.4111742670475103
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	single_head_expectation	375	350	6	5	False	native	350	0	0	0	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	single_head_expectation	375	350	6	5	False	point_fusion	351	1	0	6	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	single_head_expectation	375	350	6	5	False	X13	351	1	0	6	0.0	9.96357863328971	27.244701347542968	5.333936977927144
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	probability_mean	75	70	1	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	probability_mean	75	70	1	1	False	point_fusion	70	0	0	1	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	probability_mean	75	70	1	1	False	X13	70	0	0	1	0.0	1.9687316178587437	5.415195460122096	0.9818832305760579
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	logit_mean	75	70	1	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	logit_mean	75	70	1	1	False	point_fusion	70	0	0	1	0.0			
+EuroSAT_ep03	EuroSAT RGB	3	target_joint	logit_mean	75	70	1	1	False	X13	70	0	0	1	0.0	1.9704191032096214	5.469113151060736	0.9828910009699955
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	single_head_expectation	375	255	61	5	False	native	255	0	0	0	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	single_head_expectation	375	255	61	5	False	point_fusion	280	37	12	61	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	single_head_expectation	375	255	61	5	False	X13	279	36	12	60	-0.5901639344262293	42.558773674209085	94.23666683462973	47.91480101133116
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	probability_mean	75	51	12	1	False	native	51	0	0	0	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	probability_mean	75	51	12	1	False	point_fusion	57	8	2	12	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	probability_mean	75	51	12	1	False	X13	57	8	2	12	0.0	7.66068217124579	16.930278979460617	8.795451742625009
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	logit_mean	75	51	12	1	False	native	51	0	0	0	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	logit_mean	75	51	12	1	False	point_fusion	57	8	2	12	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_frozen	logit_mean	75	51	12	1	False	X13	57	8	2	12	0.0	7.670993575860789	17.040750349833047	8.824948178949358
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	single_head_expectation	375	350	31	5	False	native	350	0	0	0	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	single_head_expectation	375	350	31	5	False	point_fusion	339	10	21	31	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	single_head_expectation	375	350	31	5	False	X13	339	10	21	31	0.0	32.526728120519635	52.2042699620037	22.163625047058254
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	probability_mean	75	70	6	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	probability_mean	75	70	6	1	False	point_fusion	68	2	4	6	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	probability_mean	75	70	6	1	False	X13	68	2	4	6	0.0	6.536645499831195	10.507136342664644	4.24653864723564
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	logit_mean	75	70	6	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	logit_mean	75	70	6	1	False	point_fusion	68	2	4	6	0.0			
+EuroSAT_ep04	EuroSAT RGB	4	target_joint	logit_mean	75	70	6	1	False	X13	68	2	4	6	0.0	6.600044655391618	10.67544557975778	4.275326256978735
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	single_head_expectation	375	335	19	5	False	native	335	0	0	0	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	single_head_expectation	375	335	19	5	False	point_fusion	328	4	11	19	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	single_head_expectation	375	335	19	5	False	X13	329	4	10	18	0.6315789473684204	16.721027254790606	24.647516779133902	10.483793445850896
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	probability_mean	75	67	4	1	False	native	67	0	0	0	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	probability_mean	75	67	4	1	False	point_fusion	66	1	2	4	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	probability_mean	75	67	4	1	False	X13	66	1	2	4	0.0	2.6847764334966526	3.8597745044350695	1.9462768983851464
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	logit_mean	75	67	4	1	False	native	67	0	0	0	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	logit_mean	75	67	4	1	False	point_fusion	66	1	2	4	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_frozen	logit_mean	75	67	4	1	False	X13	66	1	2	4	0.0	2.626760196041289	3.7831816517165837	1.9118018509671892
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	single_head_expectation	375	360	7	5	False	native	360	0	0	0	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	single_head_expectation	375	360	7	5	False	point_fusion	363	5	2	7	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	single_head_expectation	375	360	7	5	False	X13	364	5	1	6	1.4285714285714288	1.871763155536841	3.1091980574513767	4.001821987387142
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	probability_mean	75	72	1	1	False	native	72	0	0	0	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	probability_mean	75	72	1	1	False	point_fusion	73	1	0	1	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	probability_mean	75	72	1	1	False	X13	73	1	0	1	0.0	0.04577581930222422	0.18833954084418636	0.7144671800004608
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	logit_mean	75	72	1	1	False	native	72	0	0	0	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	logit_mean	75	72	1	1	False	point_fusion	73	1	0	1	0.0			
+EuroSAT_ep05	EuroSAT RGB	5	target_joint	logit_mean	75	72	1	1	False	X13	73	1	0	1	0.0	0.05340025763643388	0.20483934467716974	0.6910257967534615
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	single_head_expectation	375	350	15	5	False	native	350	0	0	0	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	single_head_expectation	375	350	15	5	False	point_fusion	353	9	6	15	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	single_head_expectation	375	350	15	5	False	X13	353	9	6	15	0.0	8.513527706397019	13.540007317755137	8.377427319356705
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	probability_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	probability_mean	75	70	3	1	False	point_fusion	71	2	1	3	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	probability_mean	75	70	3	1	False	X13	71	2	1	3	0.0	0.9173403372379814	1.5669724788046984	1.3119490986506837
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	logit_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	logit_mean	75	70	3	1	False	point_fusion	71	2	1	3	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_frozen	logit_mean	75	70	3	1	False	X13	71	2	1	3	0.0	0.9303596991003055	1.580869879653505	1.322645346960448
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	single_head_expectation	375	350	18	5	False	native	350	0	0	0	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	single_head_expectation	375	350	18	5	False	point_fusion	358	13	5	18	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	single_head_expectation	375	350	18	5	False	X13	358	13	5	18	0.0	7.499901331030343	12.091592291314448	8.691039069894458
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	probability_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	probability_mean	75	70	3	1	False	point_fusion	71	2	1	3	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	probability_mean	75	70	3	1	False	X13	71	2	1	3	0.0	1.2909880202435358	1.9877453901159146	1.3686355970457524
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	logit_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	logit_mean	75	70	3	1	False	point_fusion	71	2	1	3	0.0			
+EuroSAT_ep06	EuroSAT RGB	6	target_joint	logit_mean	75	70	3	1	False	X13	71	2	1	3	0.0	1.2992779778511148	1.998607247008942	1.374155526874464
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	single_head_expectation	375	340	37	5	False	native	340	0	0	0	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	single_head_expectation	375	340	37	5	False	point_fusion	337	14	17	37	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	single_head_expectation	375	340	37	5	False	X13	339	14	15	35	1.8378378378378377	26.919854664556322	41.72734486290972	21.816094591130614
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	probability_mean	75	68	6	1	False	native	68	0	0	0	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	probability_mean	75	68	6	1	False	point_fusion	69	3	2	6	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	probability_mean	75	68	6	1	False	X13	70	3	1	5	1.1666666666666665	3.0757804863281533	4.7670248735410246	3.439072066694886
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	logit_mean	75	68	6	1	False	native	68	0	0	0	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	logit_mean	75	68	6	1	False	point_fusion	69	3	2	6	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_frozen	logit_mean	75	68	6	1	False	X13	70	3	1	5	1.1666666666666665	3.1503114511487187	4.869424303985999	3.5115506786627995
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	single_head_expectation	375	355	16	5	False	native	355	0	0	0	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	single_head_expectation	375	355	16	5	False	point_fusion	359	10	6	16	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	single_head_expectation	375	355	16	5	False	X13	359	10	6	16	0.0	9.711999437418298	16.20222554487201	13.317023491095055
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	probability_mean	75	71	2	1	False	native	71	0	0	0	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	probability_mean	75	71	2	1	False	point_fusion	73	2	0	2	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	probability_mean	75	71	2	1	False	X13	73	2	0	2	0.0	0.00857870792442288	0.09284195096357296	1.885518770266426
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	logit_mean	75	71	2	1	False	native	71	0	0	0	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	logit_mean	75	71	2	1	False	point_fusion	73	2	0	2	0.0			
+EuroSAT_ep07	EuroSAT RGB	7	target_joint	logit_mean	75	71	2	1	False	X13	73	2	0	2	0.0	0.008005066686772548	0.08952687709224538	1.8889850052632777
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	single_head_expectation	375	310	31	5	False	native	310	0	0	0	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	single_head_expectation	375	310	31	5	False	point_fusion	336	28	2	31	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	single_head_expectation	375	310	31	5	False	X13	336	28	2	31	0.0	8.074794557242363	13.61454993545256	21.90498410913121
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	probability_mean	75	62	5	1	False	native	62	0	0	0	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	probability_mean	75	62	5	1	False	point_fusion	67	5	0	5	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	probability_mean	75	62	5	1	False	X13	67	5	0	5	0.0	1.0728538950667297	1.8187135841106967	3.3073926322063105
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	logit_mean	75	62	5	1	False	native	62	0	0	0	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	logit_mean	75	62	5	1	False	point_fusion	67	5	0	5	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_frozen	logit_mean	75	62	5	1	False	X13	67	5	0	5	0.0	1.0656118155837981	1.8075681927832372	3.316323213232766
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	single_head_expectation	375	350	9	5	False	native	350	0	0	0	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	single_head_expectation	375	350	9	5	False	point_fusion	359	9	0	9	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	single_head_expectation	375	350	9	5	False	X13	359	9	0	9	0.0	0.35250050661477905	1.180795624572905	7.186378188905747
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	probability_mean	75	70	2	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	probability_mean	75	70	2	1	False	point_fusion	72	2	0	2	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	probability_mean	75	70	2	1	False	X13	72	2	0	2	0.0	0.16322681270249356	0.3980133908314097	1.3945030732046084
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	logit_mean	75	70	2	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	logit_mean	75	70	2	1	False	point_fusion	72	2	0	2	0.0			
+EuroSAT_ep08	EuroSAT RGB	8	target_joint	logit_mean	75	70	2	1	False	X13	72	2	0	2	0.0	0.15478930451985373	0.38708116088821826	1.4105509639313636
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	single_head_expectation	375	315	25	5	False	native	315	0	0	0	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	single_head_expectation	375	315	25	5	False	point_fusion	323	13	5	25	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	single_head_expectation	375	315	25	5	False	X13	321	11	5	23	-1.3600000000000003	21.640493476177998	41.88575340157619	12.971452476511768
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	probability_mean	75	63	6	1	False	native	63	0	0	0	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	probability_mean	75	63	6	1	False	point_fusion	66	4	1	6	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	probability_mean	75	63	6	1	False	X13	66	4	1	6	0.0	4.018325954488474	7.84178214842159	2.818691180572438
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	logit_mean	75	63	6	1	False	native	63	0	0	0	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	logit_mean	75	63	6	1	False	point_fusion	66	4	1	6	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_frozen	logit_mean	75	63	6	1	False	X13	66	4	1	6	0.0	3.9978792852588168	7.8560558435105845	2.883908501110511
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	single_head_expectation	375	340	13	5	False	native	340	0	0	0	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	single_head_expectation	375	340	13	5	False	point_fusion	333	3	10	13	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	single_head_expectation	375	340	13	5	False	X13	333	3	10	13	0.0	16.668283161341687	30.568237794422526	9.572764395687269
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	probability_mean	75	68	3	1	False	native	68	0	0	0	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	probability_mean	75	68	3	1	False	point_fusion	67	1	2	3	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	probability_mean	75	68	3	1	False	X13	67	1	2	3	0.0	3.363801320122843	6.158558715649719	2.184938182966613
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	logit_mean	75	68	3	1	False	native	68	0	0	0	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	logit_mean	75	68	3	1	False	point_fusion	67	1	2	3	0.0			
+EuroSAT_ep09	EuroSAT RGB	9	target_joint	logit_mean	75	68	3	1	False	X13	67	1	2	3	0.0	3.3656140820810796	6.206239134475585	2.2081134089533023
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	single_head_expectation	375	325	25	5	False	native	325	0	0	0	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	single_head_expectation	375	325	25	5	False	point_fusion	338	19	6	25	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	single_head_expectation	375	325	25	5	False	X13	338	19	6	25	0.0	9.568016102100701	16.62060324040662	18.04533004431872
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	probability_mean	75	65	5	1	False	native	65	0	0	0	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	probability_mean	75	65	5	1	False	point_fusion	68	4	1	5	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	probability_mean	75	65	5	1	False	X13	68	4	1	5	0.0	1.8739812008733674	3.2372797276719054	3.336233484200109
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	logit_mean	75	65	5	1	False	native	65	0	0	0	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	logit_mean	75	65	5	1	False	point_fusion	68	4	1	5	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_frozen	logit_mean	75	65	5	1	False	X13	68	4	1	5	0.0	1.8703991765085095	3.231917888011537	3.3503304363778224
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	single_head_expectation	375	345	10	5	False	native	345	0	0	0	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	single_head_expectation	375	345	10	5	False	point_fusion	355	10	0	10	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	single_head_expectation	375	345	10	5	False	X13	355	10	0	10	0.0	0.05426425434624516	0.47693475455022605	9.161479415359379
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	probability_mean	75	69	2	1	False	native	69	0	0	0	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	probability_mean	75	69	2	1	False	point_fusion	71	2	0	2	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	probability_mean	75	69	2	1	False	X13	71	2	0	2	0.0	0.0042347708346229885	0.07062360425966219	1.8774113019684693
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	logit_mean	75	69	2	1	False	native	69	0	0	0	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	logit_mean	75	69	2	1	False	point_fusion	71	2	0	2	0.0			
+EuroSAT_ep10	EuroSAT RGB	10	target_joint	logit_mean	75	69	2	1	False	X13	71	2	0	2	0.0	0.003834439020988517	0.06609327261803326	1.885996257337597
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	single_head_expectation	375	330	23	5	False	native	330	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	single_head_expectation	375	330	23	5	False	point_fusion	341	17	6	23	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	single_head_expectation	375	330	23	5	False	X13	341	17	6	23	0.0	6.122422283086258	9.307159241233723	16.386326628725403
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	probability_mean	75	66	4	1	False	native	66	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	probability_mean	75	66	4	1	False	point_fusion	68	3	1	4	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	probability_mean	75	66	4	1	False	X13	68	3	1	4	0.0	0.9963061033032182	1.5291772090683478	2.8749204539587314
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	logit_mean	75	66	4	1	False	native	66	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	logit_mean	75	66	4	1	False	point_fusion	68	3	1	4	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_frozen	logit_mean	75	66	4	1	False	X13	68	3	1	4	0.0	0.9937627825719572	1.5222574916600469	2.879447803861819
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	single_head_expectation	375	365	2	5	False	native	365	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	single_head_expectation	375	365	2	5	False	point_fusion	363	0	2	2	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	single_head_expectation	375	365	2	5	False	X13	363	0	2	2	0.0	2.6072822842785204	4.136373649479251	1.0390332251092331
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	probability_mean	75	73	0	1	False	native	73	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	probability_mean	75	73	0	1	False	point_fusion	73	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	probability_mean	75	73	0	1	False	X13	73	0	0	0	0.0	0.0	-0.0	0.0
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	logit_mean	75	73	0	1	False	native	73	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	logit_mean	75	73	0	1	False	point_fusion	73	0	0	0	0.0			
+EuroSAT_ep11	EuroSAT RGB	11	target_joint	logit_mean	75	73	0	1	False	X13	73	0	0	0	0.0	0.0	-0.0	0.0
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	single_head_expectation	375	340	30	5	False	native	340	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	single_head_expectation	375	340	30	5	False	point_fusion	347	18	11	30	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	single_head_expectation	375	340	30	5	False	X13	347	16	9	26	0.9333333333333336	16.99265673880058	28.076664998137563	13.075945572987004
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	probability_mean	75	68	5	1	False	native	68	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	probability_mean	75	68	5	1	False	point_fusion	71	4	1	5	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	probability_mean	75	68	5	1	False	X13	71	3	0	3	1.2000000000000002	1.9200997831082467	3.2372672288131987	1.2280652429163659
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	logit_mean	75	68	5	1	False	native	68	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	logit_mean	75	68	5	1	False	point_fusion	71	4	1	5	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_frozen	logit_mean	75	68	5	1	False	X13	71	3	0	3	1.2000000000000002	1.913299415347957	3.2211367732207634	1.2988520351879673
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	single_head_expectation	375	375	2	5	False	native	375	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	single_head_expectation	375	375	2	5	False	point_fusion	373	0	2	2	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	single_head_expectation	375	375	2	5	False	X13	374	0	1	1	0.0	1.6133899750256409	3.0643688136977367	0.11369533999689252
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	probability_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	probability_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	probability_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	logit_mean	75	75	0	1	False	native	75	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	logit_mean	75	75	0	1	False	point_fusion	75	0	0	0	0.0			
+EuroSAT_ep12	EuroSAT RGB	12	target_joint	logit_mean	75	75	0	1	False	X13	75	0	0	0	0.0	0.0	-0.0	0.0
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	single_head_expectation	375	330	48	5	False	native	330	0	0	0	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	single_head_expectation	375	330	48	5	False	point_fusion	330	24	24	48	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	single_head_expectation	375	330	48	5	False	X13	327	21	24	45	-3.0	30.154887277570488	46.584683486253844	24.197633055422045
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	probability_mean	75	66	8	1	False	native	66	0	0	0	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	probability_mean	75	66	8	1	False	point_fusion	66	4	4	8	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	probability_mean	75	66	8	1	False	X13	66	4	4	8	0.0	4.347060142512695	6.8680832059620975	3.9656046563443423
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	logit_mean	75	66	8	1	False	native	66	0	0	0	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	logit_mean	75	66	8	1	False	point_fusion	66	4	4	8	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_frozen	logit_mean	75	66	8	1	False	X13	66	4	4	8	0.0	4.377374582747245	6.918493463598947	3.9997192946714377
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	single_head_expectation	375	355	11	5	False	native	355	0	0	0	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	single_head_expectation	375	355	11	5	False	point_fusion	352	4	7	11	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	single_head_expectation	375	355	11	5	False	X13	352	4	7	11	0.0	9.901506323389784	17.655951382842435	4.852092085934409
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	probability_mean	75	71	2	1	False	native	71	0	0	0	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	probability_mean	75	71	2	1	False	point_fusion	71	1	1	2	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	probability_mean	75	71	2	1	False	X13	71	1	1	2	0.0	1.4894927052908542	2.44005604901582	0.6760061178978214
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	logit_mean	75	71	2	1	False	native	71	0	0	0	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	logit_mean	75	71	2	1	False	point_fusion	71	1	1	2	0.0			
+EuroSAT_ep13	EuroSAT RGB	13	target_joint	logit_mean	75	71	2	1	False	X13	71	1	1	2	0.0	1.5291497823040854	2.533136049177167	0.7098915073435054
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	single_head_expectation	375	325	28	5	False	native	325	0	0	0	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	single_head_expectation	375	325	28	5	False	point_fusion	335	19	9	28	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	single_head_expectation	375	325	28	5	False	X13	335	19	9	28	0.0	15.987109263299283	32.444958478316785	21.58393039700317
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	probability_mean	75	65	5	1	False	native	65	0	0	0	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	probability_mean	75	65	5	1	False	point_fusion	66	3	2	5	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	probability_mean	75	65	5	1	False	X13	66	3	2	5	0.0	3.2893529536948405	6.3117028280206044	4.174709952861974
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	logit_mean	75	65	5	1	False	native	65	0	0	0	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	logit_mean	75	65	5	1	False	point_fusion	66	3	2	5	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_frozen	logit_mean	75	65	5	1	False	X13	66	3	2	5	0.0	3.2892358268087274	6.332250936577032	4.192343998577229
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	single_head_expectation	375	350	13	5	False	native	350	0	0	0	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	single_head_expectation	375	350	13	5	False	point_fusion	357	10	3	13	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	single_head_expectation	375	350	13	5	False	X13	357	10	3	13	0.0	4.622587699719852	8.270669837439831	10.663908898850737
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	probability_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	probability_mean	75	70	3	1	False	point_fusion	71	2	1	3	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	probability_mean	75	70	3	1	False	X13	71	2	1	3	0.0	1.1539810432450395	1.894579814104869	2.234530856191262
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	logit_mean	75	70	3	1	False	native	70	0	0	0	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	logit_mean	75	70	3	1	False	point_fusion	71	2	1	3	0.0			
+EuroSAT_ep14	EuroSAT RGB	14	target_joint	logit_mean	75	70	3	1	False	X13	71	2	1	3	0.0	1.1393620866115608	1.8859554942558694	2.2199176540372356
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	single_head_expectation	375	320	40	5	False	native	320	0	0	0	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	single_head_expectation	375	320	40	5	False	point_fusion	321	18	17	40	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	single_head_expectation	375	320	40	5	False	X13	321	18	17	40	0.0	30.112343602666996	59.30478190934636	28.271267498500073
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	probability_mean	75	64	8	1	False	native	64	0	0	0	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	probability_mean	75	64	8	1	False	point_fusion	65	4	3	8	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	probability_mean	75	64	8	1	False	X13	65	4	3	8	0.0	5.70428577731982	10.947213647742679	5.484734897726562
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	logit_mean	75	64	8	1	False	native	64	0	0	0	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	logit_mean	75	64	8	1	False	point_fusion	65	4	3	8	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_frozen	logit_mean	75	64	8	1	False	X13	65	4	3	8	0.0	5.851796665340785	11.24104194643585	5.599630320052307
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	single_head_expectation	375	345	16	5	False	native	345	0	0	0	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	single_head_expectation	375	345	16	5	False	point_fusion	349	10	6	16	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	single_head_expectation	375	345	16	5	False	X13	349	10	6	16	0.0	7.265640452998904	13.400098690432024	11.925024072778065
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	probability_mean	75	69	3	1	False	native	69	0	0	0	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	probability_mean	75	69	3	1	False	point_fusion	70	2	1	3	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	probability_mean	75	69	3	1	False	X13	70	2	1	3	0.0	0.887875147432063	1.3905767269303093	2.163010575824294
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	logit_mean	75	69	3	1	False	native	69	0	0	0	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	logit_mean	75	69	3	1	False	point_fusion	70	2	1	3	0.0			
+EuroSAT_ep15	EuroSAT RGB	15	target_joint	logit_mean	75	69	3	1	False	X13	70	2	1	3	0.0	0.928979526409257	1.4517215476534626	2.2015134568869086
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	single_head_expectation	375	295	71	5	False	native	295	0	0	0	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	single_head_expectation	375	295	71	5	False	point_fusion	341	57	11	71	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	single_head_expectation	375	295	71	5	False	X13	341	57	11	71	0.0	21.40657890231557	42.20828265153841	51.61621977160023
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	probability_mean	75	59	14	1	False	native	59	0	0	0	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	probability_mean	75	59	14	1	False	point_fusion	70	12	1	14	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	probability_mean	75	59	14	1	False	X13	70	12	1	14	0.0	2.711461024978324	5.1945920468002384	9.405350866909208
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	logit_mean	75	59	13	1	False	native	59	0	0	0	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	logit_mean	75	59	13	1	False	point_fusion	70	12	1	13	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_frozen	logit_mean	75	59	13	1	False	X13	70	12	1	13	0.0	2.168875078655549	4.3435360087312445	9.293911471926146
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	single_head_expectation	375	370	8	5	False	native	370	0	0	0	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	single_head_expectation	375	370	8	5	False	point_fusion	366	2	6	8	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	single_head_expectation	375	370	8	5	False	X13	366	2	6	8	0.0	9.106509006115516	15.175755166782022	4.621177464824713
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	probability_mean	75	74	1	1	False	native	74	0	0	0	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	probability_mean	75	74	1	1	False	point_fusion	73	0	1	1	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	probability_mean	75	74	1	1	False	X13	73	0	1	1	0.0	0.7697567421173875	1.052712939796968	0.23539294644939968
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	logit_mean	75	74	1	1	False	native	74	0	0	0	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	logit_mean	75	74	1	1	False	point_fusion	73	0	1	1	0.0			
+EuroSAT_ep16	EuroSAT RGB	16	target_joint	logit_mean	75	74	1	1	False	X13	73	0	1	1	0.0	0.8184611987256927	1.1162041292695788	0.2734060954567765
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	single_head_expectation	375	285	45	5	False	native	285	0	0	0	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	single_head_expectation	375	285	45	5	False	point_fusion	296	23	12	45	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	single_head_expectation	375	285	45	5	False	X13	295	22	12	44	-0.7555555555555546	36.6099668505682	68.40649399490339	27.626981965136892
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	probability_mean	75	57	9	1	False	native	57	0	0	0	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	probability_mean	75	57	9	1	False	point_fusion	59	4	2	9	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	probability_mean	75	57	9	1	False	X13	59	4	2	9	0.0	7.831162624431214	14.662141580124864	5.485439945799312
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	logit_mean	75	57	10	1	False	native	57	0	0	0	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	logit_mean	75	57	10	1	False	point_fusion	60	5	2	10	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_frozen	logit_mean	75	57	10	1	False	X13	59	4	2	9	-0.7000000000000002	8.335877995578931	15.383877737503315	5.497410403391227
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	single_head_expectation	375	335	29	5	False	native	335	0	0	0	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	single_head_expectation	375	335	29	5	False	point_fusion	336	10	9	29	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	single_head_expectation	375	335	29	5	False	X13	336	10	9	29	0.0	31.928083300791034	60.55485878459245	20.995614166794354
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	probability_mean	75	67	5	1	False	native	67	0	0	0	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	probability_mean	75	67	5	1	False	point_fusion	68	2	1	5	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	probability_mean	75	67	5	1	False	X13	68	2	1	5	0.0	5.042908720021521	9.132458179687479	3.6802781556224904
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	logit_mean	75	67	5	1	False	native	67	0	0	0	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	logit_mean	75	67	5	1	False	point_fusion	68	2	1	5	0.0			
+EuroSAT_ep17	EuroSAT RGB	17	target_joint	logit_mean	75	67	5	1	False	X13	68	2	1	5	0.0	5.039381182311268	9.146412473171749	3.7005509678680863
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	single_head_expectation	375	280	41	5	False	native	280	0	0	0	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	single_head_expectation	375	280	41	5	False	point_fusion	305	29	4	41	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	single_head_expectation	375	280	41	5	False	X13	306	29	3	40	1.6097560975609753	17.811143524276343	30.741646244418263	26.714934195393816
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	probability_mean	75	56	9	1	False	native	56	0	0	0	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	probability_mean	75	56	9	1	False	point_fusion	61	6	1	9	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	probability_mean	75	56	9	1	False	X13	61	6	1	9	0.0	3.9634253897919116	6.6588280467782255	5.674579965624966
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	logit_mean	75	56	9	1	False	native	56	0	0	0	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	logit_mean	75	56	9	1	False	point_fusion	62	7	1	9	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_frozen	logit_mean	75	56	9	1	False	X13	62	7	1	9	0.0	3.8145311996529787	6.378262409279017	5.7160572877831255
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	single_head_expectation	375	315	26	5	False	native	315	0	0	0	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	single_head_expectation	375	315	26	5	False	point_fusion	330	17	2	26	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	single_head_expectation	375	315	26	5	False	X13	326	13	2	20	-0.5384615384615383	13.433394211458534	20.865716045239058	10.256810040322065
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	probability_mean	75	63	6	1	False	native	63	0	0	0	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	probability_mean	75	63	6	1	False	point_fusion	66	4	1	6	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	probability_mean	75	63	6	1	False	X13	66	3	0	4	1.0	2.6374531538811676	4.1743425531555705	2.0575338624237336
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	logit_mean	75	63	6	1	False	native	63	0	0	0	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	logit_mean	75	63	6	1	False	point_fusion	66	4	1	6	0.0			
+EuroSAT_ep18	EuroSAT RGB	18	target_joint	logit_mean	75	63	6	1	False	X13	65	3	1	5	-0.5	2.677138615086542	4.216263338326724	2.096115866905905
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	single_head_expectation	375	305	41	5	False	native	305	0	0	0	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	single_head_expectation	375	305	41	5	False	point_fusion	330	33	8	41	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	single_head_expectation	375	305	41	5	False	X13	330	33	8	41	0.0	13.932556528275724	24.818138313930465	26.87472674283652
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	probability_mean	75	61	8	1	False	native	61	0	0	0	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	probability_mean	75	61	8	1	False	point_fusion	65	6	2	8	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	probability_mean	75	61	8	1	False	X13	65	6	2	8	0.0	2.9622024817534953	4.859347077246962	5.208171955264078
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	logit_mean	75	61	8	1	False	native	61	0	0	0	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	logit_mean	75	61	8	1	False	point_fusion	65	6	2	8	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_frozen	logit_mean	75	61	8	1	False	X13	65	6	2	8	0.0	2.993062646742524	4.900768910890234	5.245423290241833
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	single_head_expectation	375	365	9	5	False	native	365	0	0	0	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	single_head_expectation	375	365	9	5	False	point_fusion	356	0	9	9	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	single_head_expectation	375	365	9	5	False	X13	356	0	9	9	0.0	13.753279870607955	23.44050674675557	6.550771271480442
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	probability_mean	75	73	2	1	False	native	73	0	0	0	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	probability_mean	75	73	2	1	False	point_fusion	71	0	2	2	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	probability_mean	75	73	2	1	False	X13	71	0	2	2	0.0	2.9940704185732767	4.906222871239926	1.4408564928623857
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	logit_mean	75	73	2	1	False	native	73	0	0	0	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	logit_mean	75	73	2	1	False	point_fusion	71	0	2	2	0.0			
+EuroSAT_ep19	EuroSAT RGB	19	target_joint	logit_mean	75	73	2	1	False	X13	71	0	2	2	0.0	3.002715894614225	4.924587949996858	1.4462420577305772
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	single_head_expectation	375	205	93	5	True	native	205	0	0	0	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	single_head_expectation	375	205	93	5	True	point_fusion	236	47	16	93	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	single_head_expectation	375	205	93	5	True	X13	238	46	13	85	4.666666666666668	61.65801716303783	121.85187516376423	43.58076120005108
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	single_head_expectation	375	205	93	5	True	X14	236	47	16	93	0.0	62.182960594856056	125.13473538691142	55.32263169761368
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	probability_mean	75	41	19	1	True	native	41	0	0	0	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	probability_mean	75	41	19	1	True	point_fusion	47	9	3	19	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	probability_mean	75	41	19	1	True	X13	45	7	3	16	-1.0526315789473681	13.759660839128758	25.342382234327683	7.396092263241556
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	probability_mean	75	41	19	1	True	X14	47	9	3	19	0.0	13.945234231735151	25.466356329445983	9.988460457140457
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	logit_mean	75	41	18	1	True	native	41	0	0	0	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	logit_mean	75	41	18	1	True	point_fusion	45	7	3	18	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	logit_mean	75	41	18	1	True	X13	44	6	3	16	-0.5555555555555554	13.709625573188829	25.6491887988696	7.631015932894961
+ISIC_ep00	ISIC 2018 Task 3	0	target_frozen	logit_mean	75	41	18	1	True	X14	45	7	3	18	0.0	13.48756845820044	25.55072054963482	9.920882713513464
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	single_head_expectation	375	245	56	5	True	native	245	0	0	0	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	single_head_expectation	375	245	56	5	True	point_fusion	260	24	9	56	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	single_head_expectation	375	245	56	5	True	X13	259	20	6	49	0.875	41.7556537702358	66.75359506720352	22.270306857857502
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	single_head_expectation	375	245	56	5	True	X14	260	24	9	56	0.0	41.38651980709038	65.78394658653369	29.81491708312442
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	probability_mean	75	49	10	1	True	native	49	0	0	0	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	probability_mean	75	49	10	1	True	point_fusion	52	4	1	10	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	probability_mean	75	49	10	1	True	X13	52	4	1	10	0.0	7.067031302162359	11.15782300131902	3.4493401824646392
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	probability_mean	75	49	10	1	True	X14	52	4	1	10	0.0	6.855675843194096	10.321949852259944	4.933225977990221
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	logit_mean	75	49	11	1	True	native	49	0	0	0	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	logit_mean	75	49	11	1	True	point_fusion	53	5	1	11	0.0			
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	logit_mean	75	49	11	1	True	X13	53	5	1	11	0.0	7.413002935739186	11.882669369262358	4.076330014598091
+ISIC_ep00	ISIC 2018 Task 3	0	target_joint	logit_mean	75	49	11	1	True	X14	53	5	1	11	0.0	7.136189262711566	10.968750216634744	5.705365943651828
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	single_head_expectation	375	215	96	5	True	native	215	0	0	0	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	single_head_expectation	375	215	96	5	True	point_fusion	258	61	18	96	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	single_head_expectation	375	215	96	5	True	X13	254	55	16	83	1.8229166666666643	53.91816516434686	89.44082699132366	34.168623182519156
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	single_head_expectation	375	215	96	5	True	X14	258	61	18	96	0.0	56.729859228651634	93.41037354774853	47.69986015247093
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	probability_mean	75	43	19	1	True	native	43	0	0	0	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	probability_mean	75	43	19	1	True	point_fusion	54	13	2	19	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	probability_mean	75	43	19	1	True	X13	50	9	2	12	0.05263157894736903	11.328388378036594	19.38904593217319	4.312110308351507
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	probability_mean	75	43	19	1	True	X14	54	13	2	19	0.0	11.397370109028705	18.401576143990482	7.51614613802413
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	logit_mean	75	43	19	1	True	native	43	0	0	0	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	logit_mean	75	43	19	1	True	point_fusion	54	13	2	19	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	logit_mean	75	43	19	1	True	X13	50	9	2	12	0.05263157894736903	11.362533952229178	19.417105438661988	4.4325703773603315
+ISIC_ep01	ISIC 2018 Task 3	1	target_frozen	logit_mean	75	43	19	1	True	X14	54	13	2	19	0.0	11.456568478514741	18.450860085057723	7.587820200429936
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	single_head_expectation	375	210	42	5	True	native	210	0	0	0	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	single_head_expectation	375	210	42	5	True	point_fusion	230	23	3	42	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	single_head_expectation	375	210	42	5	True	X13	226	18	2	33	0.2857142857142865	22.691139033289915	37.58984856505587	9.33106597758553
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	single_head_expectation	375	210	42	5	True	X14	218	8	0	16	0.3809523809523814	30.01011096167018	48.348625222319505	-0.7484258873729555
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	probability_mean	75	42	6	1	True	native	42	0	0	0	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	probability_mean	75	42	6	1	True	point_fusion	45	3	0	6	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	probability_mean	75	42	6	1	True	X13	44	2	0	4	0.0	3.5512874480922285	5.915217136652582	0.5734583940879336
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	probability_mean	75	42	6	1	True	X14	42	0	0	1	-0.5	4.991697248388716	7.926727190667622	-0.8047056195099338
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	logit_mean	75	42	6	1	True	native	42	0	0	0	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	logit_mean	75	42	6	1	True	point_fusion	45	3	0	6	0.0			
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	logit_mean	75	42	6	1	True	X13	44	2	0	4	0.0	3.4392359650286735	5.788190112682002	0.675646879443146
+ISIC_ep01	ISIC 2018 Task 3	1	target_joint	logit_mean	75	42	6	1	True	X14	43	1	0	2	0.0	4.833972344115001	7.753569781287994	-0.6969043875685494
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	single_head_expectation	375	190	84	5	False	native	190	0	0	0	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	single_head_expectation	375	190	84	5	False	point_fusion	191	24	23	84	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	single_head_expectation	375	190	84	5	False	X13	195	21	16	64	4.238095238095238	59.321426630139385	97.30550063997308	24.762473060418735
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	probability_mean	75	38	14	1	False	native	38	0	0	0	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	probability_mean	75	38	14	1	False	point_fusion	39	4	3	14	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	probability_mean	75	38	14	1	False	X13	39	4	3	13	0.0714285714285714	9.419800349265392	15.293530878307568	4.312774872056825
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	logit_mean	75	38	14	1	False	native	38	0	0	0	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	logit_mean	75	38	14	1	False	point_fusion	39	4	3	14	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_frozen	logit_mean	75	38	14	1	False	X13	39	4	3	13	0.0714285714285714	9.459155030297973	15.34275492058796	4.4419130237263165
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	single_head_expectation	375	160	50	5	False	native	160	0	0	0	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	single_head_expectation	375	160	50	5	False	point_fusion	180	25	5	50	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	single_head_expectation	375	160	50	5	False	X13	173	18	5	38	-2.1999999999999993	36.156233462654626	58.38242866591404	9.737007955596612
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	probability_mean	75	32	8	1	False	native	32	0	0	0	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	probability_mean	75	32	8	1	False	point_fusion	35	4	1	8	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	probability_mean	75	32	8	1	False	X13	34	3	1	7	-0.625	5.679467814019585	8.917723922287614	1.9892220323007284
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	logit_mean	75	32	8	1	False	native	32	0	0	0	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	logit_mean	75	32	8	1	False	point_fusion	35	4	1	8	0.0			
+ISIC_ep02	ISIC 2018 Task 3	2	target_joint	logit_mean	75	32	8	1	False	X13	34	3	1	7	-0.625	5.719706792096675	8.980956789564445	2.0272398978530193
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	single_head_expectation	375	200	84	5	False	native	200	0	0	0	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	single_head_expectation	375	200	84	5	False	point_fusion	219	41	22	84	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	single_head_expectation	375	200	84	5	False	X13	218	38	20	74	1.2619047619047628	52.397341826063474	90.68550782568619	27.68899363114375
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	probability_mean	75	40	17	1	False	native	40	0	0	0	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	probability_mean	75	40	17	1	False	point_fusion	46	10	4	17	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	probability_mean	75	40	17	1	False	X13	44	8	4	14	-0.9411764705882355	10.264753379448468	17.342209419890143	3.6147660453418835
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	logit_mean	75	40	18	1	False	native	40	0	0	0	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	logit_mean	75	40	18	1	False	point_fusion	45	10	5	18	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_frozen	logit_mean	75	40	18	1	False	X13	43	8	5	15	-1.166666666666667	10.801015734284078	18.1833109229353	3.763029639831537
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	single_head_expectation	375	240	57	5	False	native	240	0	0	0	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	single_head_expectation	375	240	57	5	False	point_fusion	238	18	20	57	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	single_head_expectation	375	240	57	5	False	X13	238	14	16	47	-0.3508771929824561	43.71405691632301	70.61457458452566	19.135740216715213
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	probability_mean	75	48	12	1	False	native	48	0	0	0	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	probability_mean	75	48	12	1	False	point_fusion	50	5	3	12	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	probability_mean	75	48	12	1	False	X13	48	3	3	8	-1.3333333333333333	8.615227826444574	13.992552541876329	2.645344649771884
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	logit_mean	75	48	12	1	False	native	48	0	0	0	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	logit_mean	75	48	12	1	False	point_fusion	50	5	3	12	0.0			
+ISIC_ep03	ISIC 2018 Task 3	3	target_joint	logit_mean	75	48	12	1	False	X13	48	3	3	8	-1.3333333333333333	8.626596939329191	13.986665121249876	2.7010975427138333
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	single_head_expectation	375	195	120	5	False	native	195	0	0	0	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	single_head_expectation	375	195	120	5	False	point_fusion	221	52	26	120	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	single_head_expectation	375	195	120	5	False	X13	223	51	23	114	3.3000000000000007	76.0499633645665	129.08896530856424	46.5682120598382
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	probability_mean	75	39	24	1	False	native	39	0	0	0	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	probability_mean	75	39	24	1	False	point_fusion	46	11	4	24	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	probability_mean	75	39	24	1	False	X13	46	11	4	24	0.0	13.78489102939303	23.879600520968395	8.733841821767337
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	logit_mean	75	39	24	1	False	native	39	0	0	0	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	logit_mean	75	39	24	1	False	point_fusion	47	12	4	24	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_frozen	logit_mean	75	39	24	1	False	X13	47	12	4	24	0.0	13.550115268753872	23.609581234932357	9.27050457392094
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	single_head_expectation	375	215	85	5	False	native	215	0	0	0	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	single_head_expectation	375	215	85	5	False	point_fusion	231	34	18	85	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	single_head_expectation	375	215	85	5	False	X13	230	30	15	74	1.0705882352941174	63.6769053562569	109.92815034157994	32.06082059672498
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	probability_mean	75	43	15	1	False	native	43	0	0	0	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	probability_mean	75	43	15	1	False	point_fusion	46	6	3	15	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	probability_mean	75	43	15	1	False	X13	47	6	2	14	1.2000000000000002	11.727311888559335	19.998907721096334	5.526291574555369
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	logit_mean	75	43	15	1	False	native	43	0	0	0	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	logit_mean	75	43	15	1	False	point_fusion	46	6	3	15	0.0			
+ISIC_ep04	ISIC 2018 Task 3	4	target_joint	logit_mean	75	43	15	1	False	X13	47	6	2	14	1.2000000000000002	11.828794934460664	20.2150754000725	5.661234067244946
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	single_head_expectation	375	180	93	5	False	native	180	0	0	0	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	single_head_expectation	375	180	93	5	False	point_fusion	185	30	25	93	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	single_head_expectation	375	180	93	5	False	X13	184	28	24	87	-0.6774193548387091	81.60326228835876	139.7420084860212	39.650995470143556
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	probability_mean	75	36	16	1	False	native	36	0	0	0	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	probability_mean	75	36	16	1	False	point_fusion	37	5	4	16	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	probability_mean	75	36	16	1	False	X13	36	4	4	13	-0.8125	13.165410060651727	23.307125281619214	4.8279584803958375
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	logit_mean	75	36	18	1	False	native	36	0	0	0	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	logit_mean	75	36	18	1	False	point_fusion	37	5	4	18	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_frozen	logit_mean	75	36	18	1	False	X13	37	4	3	14	0.2222222222222222	15.363944001678549	27.024856033574952	5.16795358922261
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	single_head_expectation	375	185	63	5	False	native	185	0	0	0	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	single_head_expectation	375	185	63	5	False	point_fusion	180	20	25	63	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	single_head_expectation	375	185	63	5	False	X13	182	20	23	58	1.6031746031746028	54.192059937536015	94.80664179240463	25.45156891739566
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	probability_mean	75	37	12	1	False	native	37	0	0	0	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	probability_mean	75	37	12	1	False	point_fusion	37	4	4	12	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	probability_mean	75	37	12	1	False	X13	37	4	4	11	0.0	10.466786916137467	18.319720441929505	4.084738819878968
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	logit_mean	75	37	12	1	False	native	37	0	0	0	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	logit_mean	75	37	12	1	False	point_fusion	37	4	4	12	0.0			
+ISIC_ep05	ISIC 2018 Task 3	5	target_joint	logit_mean	75	37	12	1	False	X13	37	4	4	11	0.0	10.474353646442362	18.389823845755707	4.102219644614069
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	single_head_expectation	375	185	79	5	False	native	185	0	0	0	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	single_head_expectation	375	185	79	5	False	point_fusion	230	54	9	79	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	single_head_expectation	375	185	79	5	False	X13	223	45	7	65	0.9746835443037938	37.83323514301731	64.2718765387818	30.974157272823152
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	probability_mean	75	37	14	1	False	native	37	0	0	0	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	probability_mean	75	37	14	1	False	point_fusion	46	10	1	14	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	probability_mean	75	37	14	1	False	X13	45	9	1	12	0.2857142857142865	4.676078324160513	8.33418815304569	5.845517646924032
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	logit_mean	75	37	15	1	False	native	37	0	0	0	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	logit_mean	75	37	15	1	False	point_fusion	47	11	1	15	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_frozen	logit_mean	75	37	15	1	False	X13	45	9	1	12	0.0	5.4623533896112155	9.45089888634762	5.710634242502976
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	single_head_expectation	375	250	69	5	False	native	250	0	0	0	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	single_head_expectation	375	250	69	5	False	point_fusion	259	30	21	69	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	single_head_expectation	375	250	69	5	False	X13	262	29	17	63	3.782608695652174	46.31673811460014	72.23024861584989	28.20380856487705
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	probability_mean	75	50	11	1	False	native	50	0	0	0	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	probability_mean	75	50	11	1	False	point_fusion	52	5	3	11	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	probability_mean	75	50	11	1	False	X13	52	4	2	9	0.36363636363636354	6.942709443753171	10.690690964008803	4.357347476284824
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	logit_mean	75	50	10	1	False	native	50	0	0	0	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	logit_mean	75	50	10	1	False	point_fusion	53	5	2	10	0.0			
+ISIC_ep06	ISIC 2018 Task 3	6	target_joint	logit_mean	75	50	10	1	False	X13	52	4	2	9	-0.7000000000000002	6.40559042593664	9.796457843763857	4.453184018844682
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	single_head_expectation	375	155	129	5	False	native	155	0	0	0	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	single_head_expectation	375	155	129	5	False	point_fusion	183	49	21	129	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	single_head_expectation	375	155	129	5	False	X13	184	46	17	118	3.387596899224807	101.98122954848479	178.74422652379383	57.190362445977
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	probability_mean	75	31	26	1	False	native	31	0	0	0	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	probability_mean	75	31	26	1	False	point_fusion	37	10	4	26	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	probability_mean	75	31	26	1	False	X13	37	9	3	23	0.6923076923076925	19.590749205069145	34.567220223734324	9.33564463919125
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	logit_mean	75	31	26	1	False	native	31	0	0	0	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	logit_mean	75	31	26	1	False	point_fusion	38	11	4	26	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_frozen	logit_mean	75	31	26	1	False	X13	38	10	3	23	0.8076923076923084	18.710890654558366	33.26824194227727	10.232829054042824
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	single_head_expectation	375	180	116	5	False	native	180	0	0	0	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	single_head_expectation	375	180	116	5	False	point_fusion	203	44	21	116	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	single_head_expectation	375	180	116	5	False	X13	198	37	19	101	-2.025862068965516	97.8006945129721	173.3647301970939	42.69837721561734
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	probability_mean	75	36	23	1	False	native	36	0	0	0	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	probability_mean	75	36	23	1	False	point_fusion	43	11	4	23	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	probability_mean	75	36	23	1	False	X13	40	8	4	20	-2.08695652173913	18.646411472415572	31.790424208097537	7.591603746465477
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	logit_mean	75	36	24	1	False	native	36	0	0	0	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	logit_mean	75	36	24	1	False	point_fusion	42	11	5	24	0.0			
+ISIC_ep07	ISIC 2018 Task 3	7	target_joint	logit_mean	75	36	24	1	False	X13	40	9	5	22	-1.5	19.2557620395854	32.69048046542569	7.900476391374821
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	single_head_expectation	375	190	90	5	False	native	190	0	0	0	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	single_head_expectation	375	190	90	5	False	point_fusion	212	39	17	90	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	single_head_expectation	375	190	90	5	False	X13	215	39	14	82	4.955555555555556	52.8604372168553	90.73480498685315	40.13481166754123
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	probability_mean	75	38	16	1	False	native	38	0	0	0	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	probability_mean	75	38	16	1	False	point_fusion	44	8	2	16	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	probability_mean	75	38	16	1	False	X13	44	8	2	15	0.375	8.445630670517147	14.681823255437527	7.443237826349968
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	logit_mean	75	38	16	1	False	native	38	0	0	0	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	logit_mean	75	38	16	1	False	point_fusion	44	8	2	16	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_frozen	logit_mean	75	38	16	1	False	X13	44	8	2	15	0.375	8.400409541947589	14.620212695119159	7.4972900510490605
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	single_head_expectation	375	210	55	5	False	native	210	0	0	0	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	single_head_expectation	375	210	55	5	False	point_fusion	218	24	16	55	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	single_head_expectation	375	210	55	5	False	X13	221	22	11	48	4.0181818181818185	40.9164237078553	66.04354704412988	20.007502445297927
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	probability_mean	75	42	11	1	False	native	42	0	0	0	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	probability_mean	75	42	11	1	False	point_fusion	43	5	4	11	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	probability_mean	75	42	11	1	False	X13	44	5	3	10	1.0909090909090908	7.6460630488770125	11.87860722454262	3.230366888902867
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	logit_mean	75	42	11	1	False	native	42	0	0	0	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	logit_mean	75	42	11	1	False	point_fusion	43	5	4	11	0.0			
+ISIC_ep08	ISIC 2018 Task 3	8	target_joint	logit_mean	75	42	11	1	False	X13	44	5	3	10	1.0909090909090908	7.681441316643755	11.92827623748189	3.3028114841958214
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	single_head_expectation	375	190	85	5	False	native	190	0	0	0	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	single_head_expectation	375	190	85	5	False	point_fusion	202	35	23	85	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	single_head_expectation	375	190	85	5	False	X13	202	31	19	74	1.552941176470588	50.41871882110625	79.99615366608577	32.11301336206176
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	probability_mean	75	38	14	1	False	native	38	0	0	0	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	probability_mean	75	38	14	1	False	point_fusion	41	6	3	14	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	probability_mean	75	38	14	1	False	X13	42	6	2	12	1.4285714285714288	7.289448464738839	11.568969764604617	5.150116935790268
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	logit_mean	75	38	14	1	False	native	38	0	0	0	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	logit_mean	75	38	14	1	False	point_fusion	41	6	3	14	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_frozen	logit_mean	75	38	14	1	False	X13	42	6	2	12	1.4285714285714288	7.3544879839006825	11.678189365948068	5.1602103866808475
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	single_head_expectation	375	210	67	5	False	native	210	0	0	0	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	single_head_expectation	375	210	67	5	False	point_fusion	212	20	18	67	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	single_head_expectation	375	210	67	5	False	X13	216	20	14	52	4.447761194029851	48.55112778382357	79.33241863178365	22.81290592284576
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	probability_mean	75	42	12	1	False	native	42	0	0	0	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	probability_mean	75	42	12	1	False	point_fusion	43	4	3	12	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	probability_mean	75	42	12	1	False	X13	44	4	2	11	1.0833333333333335	8.486882739266063	13.342170753972152	4.317366787121491
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	logit_mean	75	42	12	1	False	native	42	0	0	0	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	logit_mean	75	42	12	1	False	point_fusion	43	4	3	12	0.0			
+ISIC_ep09	ISIC 2018 Task 3	9	target_joint	logit_mean	75	42	12	1	False	X13	44	4	2	11	1.0833333333333335	8.570906416649148	13.476054995139647	4.437079514248982
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	single_head_expectation	375	185	68	5	False	native	185	0	0	0	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	single_head_expectation	375	185	68	5	False	point_fusion	191	24	18	68	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	single_head_expectation	375	185	68	5	False	X13	190	12	7	32	2.1764705882352944	44.25099840137558	74.03995815043258	1.6750044085701168
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	probability_mean	75	37	10	1	False	native	37	0	0	0	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	probability_mean	75	37	10	1	False	point_fusion	40	5	2	10	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	probability_mean	75	37	10	1	False	X13	37	1	1	4	-1.2000000000000002	5.953463230909335	10.216107705181113	-0.5422478056365626
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	logit_mean	75	37	10	1	False	native	37	0	0	0	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	logit_mean	75	37	10	1	False	point_fusion	40	5	2	10	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_frozen	logit_mean	75	37	10	1	False	X13	37	1	1	4	-1.2000000000000002	5.845781984035865	10.098274463629167	-0.45211022437698695
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	single_head_expectation	375	170	85	5	False	native	170	0	0	0	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	single_head_expectation	375	170	85	5	False	point_fusion	180	32	22	85	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	single_head_expectation	375	170	85	5	False	X13	180	16	6	33	6.117647058823529	59.29268970127673	98.8379045689822	-0.4721552218268872
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	probability_mean	75	34	16	1	False	native	34	0	0	0	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	probability_mean	75	34	16	1	False	point_fusion	34	5	5	16	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	probability_mean	75	34	16	1	False	X13	36	2	0	3	2.0	8.526550917092777	14.25301187928319	-2.852031257282147
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	logit_mean	75	34	16	1	False	native	34	0	0	0	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	logit_mean	75	34	16	1	False	point_fusion	35	6	5	16	0.0			
+ISIC_ep10	ISIC 2018 Task 3	10	target_joint	logit_mean	75	34	16	1	False	X13	36	2	0	3	1.8125	9.022956454974686	15.105074385702242	-2.4877149872623834
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	single_head_expectation	375	130	84	5	False	native	130	0	0	0	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	single_head_expectation	375	130	84	5	False	point_fusion	147	24	7	84	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	single_head_expectation	375	130	84	5	False	X13	141	16	5	61	-1.345238095238095	72.30433214770679	125.30851655181203	16.30722886587956
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	probability_mean	75	26	16	1	False	native	26	0	0	0	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	probability_mean	75	26	16	1	False	point_fusion	30	5	1	16	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	probability_mean	75	26	16	1	False	X13	29	3	0	7	1.25	11.92245580921282	20.35812642968492	0.6076413632333464
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	logit_mean	75	26	15	1	False	native	26	0	0	0	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	logit_mean	75	26	15	1	False	point_fusion	29	4	1	15	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_frozen	logit_mean	75	26	15	1	False	X13	29	3	0	8	1.4	11.084369040766829	19.101848012549976	0.8291205374774022
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	single_head_expectation	375	150	93	5	False	native	150	0	0	0	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	single_head_expectation	375	150	93	5	False	point_fusion	144	23	29	93	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	single_head_expectation	375	150	93	5	False	X13	150	16	16	61	3.935483870967742	73.06829123253897	125.5921778160937	21.08007424263245
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	probability_mean	75	30	19	1	False	native	30	0	0	0	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	probability_mean	75	30	19	1	False	point_fusion	30	5	5	19	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	probability_mean	75	30	19	1	False	X13	29	3	4	13	-1.0	16.05712376656282	27.409830221480895	2.4859042638853777
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	logit_mean	75	30	19	1	False	native	30	0	0	0	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	logit_mean	75	30	19	1	False	point_fusion	30	5	5	19	0.0			
+ISIC_ep11	ISIC 2018 Task 3	11	target_joint	logit_mean	75	30	19	1	False	X13	29	3	4	13	-1.0	15.87553604778565	27.081887352229703	2.6012151331595907
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	single_head_expectation	375	220	76	5	False	native	220	0	0	0	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	single_head_expectation	375	220	76	5	False	point_fusion	244	44	20	76	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	single_head_expectation	375	220	76	5	False	X13	241	39	18	69	-0.7894736842105274	45.24862860879124	76.3721476775479	30.593147678951514
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	probability_mean	75	44	14	1	False	native	44	0	0	0	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	probability_mean	75	44	14	1	False	point_fusion	50	9	3	14	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	probability_mean	75	44	14	1	False	X13	50	9	3	14	0.0	7.048864858370155	11.332796118953821	5.223467462479597
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	logit_mean	75	44	14	1	False	native	44	0	0	0	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	logit_mean	75	44	14	1	False	point_fusion	50	9	3	14	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_frozen	logit_mean	75	44	14	1	False	X13	50	9	3	14	0.0	7.032835724963451	11.286828529456253	5.3603138999236455
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	single_head_expectation	375	235	49	5	False	native	235	0	0	0	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	single_head_expectation	375	235	49	5	False	point_fusion	250	23	8	49	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	single_head_expectation	375	235	49	5	False	X13	247	20	8	44	-1.4693877551020407	32.889397249153134	56.48396335913056	21.78087129261407
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	probability_mean	75	47	8	1	False	native	47	0	0	0	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	probability_mean	75	47	8	1	False	point_fusion	50	4	1	8	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	probability_mean	75	47	8	1	False	X13	50	4	1	6	0.75	4.312655697695139	7.3931324637355225	3.513310784610832
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	logit_mean	75	47	9	1	False	native	47	0	0	0	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	logit_mean	75	47	9	1	False	point_fusion	49	4	2	9	0.0			
+ISIC_ep12	ISIC 2018 Task 3	12	target_joint	logit_mean	75	47	9	1	False	X13	49	4	2	7	0.4444444444444444	5.264153172732818	8.677724962713823	3.906680276562132
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	single_head_expectation	375	170	120	5	False	native	170	0	0	0	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	single_head_expectation	375	170	120	5	False	point_fusion	190	43	23	120	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	single_head_expectation	375	170	120	5	False	X13	192	40	18	104	4.666666666666664	88.32513349769624	150.81240299098116	47.26268938928045
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	probability_mean	75	34	24	1	False	native	34	0	0	0	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	probability_mean	75	34	24	1	False	point_fusion	38	8	4	24	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	probability_mean	75	34	24	1	False	X13	38	8	4	21	0.5	16.004273204516274	26.599394821037592	8.599061917149408
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	logit_mean	75	34	24	1	False	native	34	0	0	0	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	logit_mean	75	34	24	1	False	point_fusion	38	8	4	24	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_frozen	logit_mean	75	34	24	1	False	X13	38	8	4	21	0.5	16.070333021629626	26.677429740956295	8.962344062809922
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	single_head_expectation	375	185	92	5	False	native	185	0	0	0	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	single_head_expectation	375	185	92	5	False	point_fusion	198	37	24	92	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	single_head_expectation	375	185	92	5	False	X13	201	33	17	76	5.260869565217391	65.98195546871757	111.3851312342658	31.121445473059286
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	probability_mean	75	37	18	1	False	native	37	0	0	0	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	probability_mean	75	37	18	1	False	point_fusion	40	7	4	18	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	probability_mean	75	37	18	1	False	X13	41	7	3	14	1.6666666666666665	12.120158645694156	19.99280330617624	4.239581006067813
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	logit_mean	75	37	18	1	False	native	37	0	0	0	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	logit_mean	75	37	18	1	False	point_fusion	41	8	4	18	0.0			
+ISIC_ep13	ISIC 2018 Task 3	13	target_joint	logit_mean	75	37	18	1	False	X13	41	7	3	14	0.8888888888888888	12.595510334684413	20.91140865054367	4.654262950306967
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	single_head_expectation	375	115	110	5	False	native	115	0	0	0	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	single_head_expectation	375	115	110	5	False	point_fusion	131	41	25	110	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	single_head_expectation	375	115	110	5	False	X13	126	29	18	80	-0.6363636363636367	81.53609156189594	133.89299949323748	28.826975300378017
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	probability_mean	75	23	20	1	False	native	23	0	0	0	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	probability_mean	75	23	20	1	False	point_fusion	27	8	4	20	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	probability_mean	75	23	20	1	False	X13	29	8	2	15	3.0	14.147641100663204	22.826000893039204	4.386168294321157
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	logit_mean	75	23	21	1	False	native	23	0	0	0	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	logit_mean	75	23	21	1	False	point_fusion	27	8	4	21	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_frozen	logit_mean	75	23	21	1	False	X13	29	8	2	16	2.9523809523809526	14.05017514534289	22.97220177504349	4.368805746191071
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	single_head_expectation	375	170	89	5	False	native	170	0	0	0	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	single_head_expectation	375	170	89	5	False	point_fusion	161	17	26	89	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	single_head_expectation	375	170	89	5	False	X13	161	10	19	69	-2.022471910112359	87.37219267119222	149.0104417526146	25.504295387545778
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	probability_mean	75	34	15	1	False	native	34	0	0	0	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	probability_mean	75	34	15	1	False	point_fusion	32	2	4	15	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	probability_mean	75	34	15	1	False	X13	34	1	1	10	1.3333333333333333	13.513863144403425	23.2202663751942	3.2361249206492486
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	logit_mean	75	34	15	1	False	native	34	0	0	0	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	logit_mean	75	34	15	1	False	point_fusion	32	2	4	15	0.0			
+ISIC_ep14	ISIC 2018 Task 3	14	target_joint	logit_mean	75	34	15	1	False	X13	33	1	2	11	0.46666666666666656	13.901712816350598	23.80923771687423	3.5621493309071752
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	single_head_expectation	375	170	122	5	False	native	170	0	0	0	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	single_head_expectation	375	170	122	5	False	point_fusion	210	56	16	122	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	single_head_expectation	375	170	122	5	False	X13	207	48	11	101	3.885245901639344	71.08749077337713	115.10383496952308	40.500455716898934
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	probability_mean	75	34	21	1	False	native	34	0	0	0	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	probability_mean	75	34	21	1	False	point_fusion	42	10	2	21	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	probability_mean	75	34	21	1	False	X13	40	8	2	17	-0.4761904761904763	13.694695402634782	21.843323319753065	6.159698857429428
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	logit_mean	75	34	21	1	False	native	34	0	0	0	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	logit_mean	75	34	21	1	False	point_fusion	43	11	2	21	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_frozen	logit_mean	75	34	21	1	False	X13	39	7	2	15	-1.4285714285714288	13.682047090241197	20.996297135848188	5.660029079406614
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	single_head_expectation	375	220	73	5	False	native	220	0	0	0	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	single_head_expectation	375	220	73	5	False	point_fusion	246	36	10	73	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	single_head_expectation	375	220	73	5	False	X13	240	29	9	61	-1.7260273972602747	52.179265096712264	88.25959528941662	21.861843517836647
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	probability_mean	75	44	13	1	False	native	44	0	0	0	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	probability_mean	75	44	13	1	False	point_fusion	48	6	2	13	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	probability_mean	75	44	13	1	False	X13	46	4	2	10	-1.076923076923077	9.162746133141885	15.10471326553019	2.9317312970479685
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	logit_mean	75	44	13	1	False	native	44	0	0	0	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	logit_mean	75	44	13	1	False	point_fusion	48	6	2	13	0.0			
+ISIC_ep15	ISIC 2018 Task 3	15	target_joint	logit_mean	75	44	13	1	False	X13	46	4	2	10	-1.076923076923077	9.25000835520561	15.259515629251101	3.071065355749863
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	single_head_expectation	375	80	91	5	False	native	80	0	0	0	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	single_head_expectation	375	80	91	5	False	point_fusion	106	36	10	91	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	single_head_expectation	375	80	91	5	False	X13	103	28	5	64	4.714285714285712	68.18620261245205	112.58848404125482	21.988438041093005
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	probability_mean	75	16	15	1	False	native	16	0	0	0	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	probability_mean	75	16	15	1	False	point_fusion	20	6	2	15	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	probability_mean	75	16	15	1	False	X13	20	4	0	10	1.3333333333333335	11.226664892507378	18.48037749163756	3.137107662771885
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	logit_mean	75	16	15	1	False	native	16	0	0	0	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	logit_mean	75	16	15	1	False	point_fusion	20	6	2	15	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_frozen	logit_mean	75	16	15	1	False	X13	21	5	0	10	2.3333333333333335	11.177343608998335	18.448790241532596	3.1436477354265966
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	single_head_expectation	375	110	95	5	False	native	110	0	0	0	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	single_head_expectation	375	110	95	5	False	point_fusion	109	16	17	95	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	single_head_expectation	375	110	95	5	False	X13	104	8	14	60	-5.368421052631579	75.85476939367636	128.87931398980788	17.999570993304257
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	probability_mean	75	22	16	1	False	native	22	0	0	0	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	probability_mean	75	22	16	1	False	point_fusion	21	2	3	16	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	probability_mean	75	22	16	1	False	X13	22	2	2	11	0.6875	10.2722683200674	18.170513394447138	3.0705481050413983
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	logit_mean	75	22	17	1	False	native	22	0	0	0	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	logit_mean	75	22	17	1	False	point_fusion	21	2	3	17	0.0			
+ISIC_ep16	ISIC 2018 Task 3	16	target_joint	logit_mean	75	22	17	1	False	X13	22	2	2	11	0.6470588235294118	11.216149232444575	19.55836291656887	2.702814826452538
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	single_head_expectation	375	185	77	5	False	native	185	0	0	0	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	single_head_expectation	375	185	77	5	False	point_fusion	198	27	14	77	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	single_head_expectation	375	185	77	5	False	X13	200	22	7	60	4.870129870129869	61.16798606078969	106.1599009803314	23.087245999614698
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	probability_mean	75	37	15	1	False	native	37	0	0	0	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	probability_mean	75	37	15	1	False	point_fusion	42	7	2	15	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	probability_mean	75	37	15	1	False	X13	42	6	1	12	1.0	11.4148743262207	19.70321649996362	4.388078252046916
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	logit_mean	75	37	15	1	False	native	37	0	0	0	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	logit_mean	75	37	15	1	False	point_fusion	42	7	2	15	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_frozen	logit_mean	75	37	15	1	False	X13	42	6	1	12	1.0	11.471825523175665	19.857672578027795	4.541238621761097
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	single_head_expectation	375	160	99	5	False	native	160	0	0	0	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	single_head_expectation	375	160	99	5	False	point_fusion	198	58	20	99	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	single_head_expectation	375	160	99	5	False	X13	194	51	17	82	2.525252525252526	62.12182326021369	108.6191597525574	38.87154089916199
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	probability_mean	75	32	20	1	False	native	32	0	0	0	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	probability_mean	75	32	20	1	False	point_fusion	42	13	3	20	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	probability_mean	75	32	20	1	False	X13	39	10	3	16	-1.0	12.046598198830365	21.154385696917103	6.034003371970687
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	logit_mean	75	32	20	1	False	native	32	0	0	0	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	logit_mean	75	32	20	1	False	point_fusion	42	13	3	20	0.0			
+ISIC_ep17	ISIC 2018 Task 3	17	target_joint	logit_mean	75	32	20	1	False	X13	39	10	3	16	-1.0	11.982012920921301	20.9979593629664	6.393932184991568
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	single_head_expectation	375	180	117	5	False	native	180	0	0	0	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	single_head_expectation	375	180	117	5	False	point_fusion	189	45	36	117	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	single_head_expectation	375	180	117	5	False	X13	188	33	25	79	1.9230769230769225	76.75464231175516	131.15322649960274	25.55981907885668
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	probability_mean	75	36	22	1	False	native	36	0	0	0	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	probability_mean	75	36	22	1	False	point_fusion	36	8	8	22	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	probability_mean	75	36	22	1	False	X13	38	6	4	13	2.0	13.13299810379992	22.341302135129858	2.7882990275502846
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	logit_mean	75	36	22	1	False	native	36	0	0	0	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	logit_mean	75	36	22	1	False	point_fusion	36	8	8	22	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_frozen	logit_mean	75	36	22	1	False	X13	37	5	4	12	1.0	13.260275548589847	22.503463948200775	3.007681717016089
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	single_head_expectation	375	160	99	5	False	native	160	0	0	0	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	single_head_expectation	375	160	99	5	False	point_fusion	185	47	22	99	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	single_head_expectation	375	160	99	5	False	X13	185	34	9	60	9.848484848484848	56.83212916514355	94.5209882406705	20.098522147353908
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	probability_mean	75	32	20	1	False	native	32	0	0	0	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	probability_mean	75	32	20	1	False	point_fusion	39	10	3	20	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	probability_mean	75	32	20	1	False	X13	38	7	1	10	2.5	10.282787925984204	17.77614653992853	1.67450875270092
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	logit_mean	75	32	21	1	False	native	32	0	0	0	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	logit_mean	75	32	21	1	False	point_fusion	40	11	3	21	0.0			
+ISIC_ep18	ISIC 2018 Task 3	18	target_joint	logit_mean	75	32	21	1	False	X13	39	8	1	12	2.428571428571429	10.506755176966704	18.23021675637827	2.6844166993928353
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	single_head_expectation	375	160	80	5	False	native	160	0	0	0	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	single_head_expectation	375	160	80	5	False	point_fusion	181	35	14	80	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	single_head_expectation	375	160	80	5	False	X13	178	29	11	66	0.6750000000000007	61.02050706771645	102.52647667667273	26.7736970383773
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	probability_mean	75	32	14	1	False	native	32	0	0	0	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	probability_mean	75	32	14	1	False	point_fusion	37	7	2	14	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	probability_mean	75	32	14	1	False	X13	36	6	2	12	-0.2857142857142856	8.063195916860238	13.007448529680005	3.162776717799707
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	logit_mean	75	32	15	1	False	native	32	0	0	0	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	logit_mean	75	32	15	1	False	point_fusion	36	7	3	15	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_frozen	logit_mean	75	32	15	1	False	X13	36	6	2	12	0.7999999999999998	8.782338710515495	14.139601870231377	3.133960429520864
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	single_head_expectation	375	185	82	5	False	native	185	0	0	0	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	single_head_expectation	375	185	82	5	False	point_fusion	200	38	23	82	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	single_head_expectation	375	185	82	5	False	X13	198	33	20	71	0.012195121951219079	62.528421378221154	115.73629469190844	34.533017858203365
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	probability_mean	75	37	15	1	False	native	37	0	0	0	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	probability_mean	75	37	15	1	False	point_fusion	44	10	3	15	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	probability_mean	75	37	15	1	False	X13	41	7	3	11	-1.1333333333333329	10.232991215830259	18.431735432984162	5.5296765883943095
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	logit_mean	75	37	16	1	False	native	37	0	0	0	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	logit_mean	75	37	16	1	False	point_fusion	43	10	4	16	0.0			
+ISIC_ep19	ISIC 2018 Task 3	19	target_joint	logit_mean	75	37	16	1	False	X13	42	8	3	12	0.5	10.917654860078272	19.603725664424793	5.549217448894712

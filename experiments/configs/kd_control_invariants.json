@@ -1,0 +1,28 @@
+{
+  "study": "Support-target control invariants and within-class output-gradient coherence",
+  "date": "2026-10-20",
+  "target_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "RAW_run": "experiments/runs/20261020T044707_323698Z_kd_normalization_intervention",
+  "state_run": "experiments/runs/20261020T075310_328379Z_kd_seed_ensemble_control",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "transforms": ["NORM", "RAW"],
+  "data_role": "Same72developmenttasks,first25supporttargets and archivednative-seedtraininglogitsatsteps0,49,99. Noqueryvalues,predictionsorlabelsprocessed. Noencoder,newstudenttrainingornewteacherfit.",
+  "four_part_question": {
+    "specific_issue": "Existingper-image9wayderangement preservesper-rowGTprobability,sortedvalues,entropyandnorm,butitsmeanrelationalcontrastisnegativeone-thirdoforiginalanditmayalterwithin-classsupervisioncoherence. Full-versus-corruptedclassificationcannotbeinterpretedasapureconstructiveknowledgeeffect.",
+    "competing_explanations": "Correctcategoryidentityversuschangedmeanrelationaldirectionandwithin-classcoherence/optimizationnoise. Establishcontrolpropertiesbeforechoosinganewlearner.",
+    "targeted_diagnostic": "AuditactualarchivedNORMfull/flat/derangedtargets;applyexactlythesamearchivedper-rowpermutations toRAWtargetsforuntrainedcounterfactualanalysis. Enumerate9/24 permutations for mean/loss/gradientidentities. Also useonefixedlexicographicderangement[1,0,3,2]sharedwithineachGTclass toprovewithin-classGram preservation. No class-shared target is trained.",
+    "falsifiers": "Failureoftheexactidentitiesrequiresatechnical/provenanceinvestigation,notanidearejection. Ifactualwithin-classcoherencechangeispreciselysmallbelow.05,do not promoteitasa majorconfound. A decreaseabove.1onlyestablishestargetgeometrychange,notparameterinterferenceorclassificationharm. A futurefinitecoherence-preservingcontrolneedseparatejustification;noautomaticGPUrun."
+  },
+  "measurement": {
+    "contrast":"delta=q-q_flat,GTcoordinate0. The mixedsoftCEfull-minus-flatlogitgradient is-.5delta/25. No fullparametergradientortraining-updateclaim.",
+    "coherence":"For5supportrows ofoneGTclass,C=(||sum_i delta_i||^2-sum_i||delta_i||^2)/(4sum_i||delta_i||^2),range[-.25,1]. Reportabsoluteenergy;rejectzero-energygroupsratherthansubstituting. Independentrowderangements have E[C_perm]=C_full/9 exactly;class-sharedpermutationspreserveC andwithinclassGram.",
+    "primary":"NORM full minus actualarchivedper-imagepermutedC,averaged5classes/episode thenequal4domainmacro;95%episodebootstrapdescriptive. RAWcounterfactualsamepermutationsisasecondaryanalyticcomparison,not a trainedRAWpermutationresult.",
+    "secondary":"Absoluteenergies,withinclassGramrelativeFrobeniusdifference,shared-per-classinvariance,all9expectedanti-contrast/all24zero-contrast andfixed-stateCE/logitgradientidentities. Noqueryaccuracyorutilitycorrelation."
+  },
+  "statistics": {"bootstrap_samples": 8000, "seed": 84101, "interval_level": 0.95, "method": "Descriptivepaired18episodes/domainbootstrap,equalmacro. Noautomaticgateorindependentconfirmationclaim."},
+  "budget": {"GPU_seconds": 0, "CPU_threads": 2, "CPU_analysis_seconds": 90, "CPU_audit_seconds": 120, "CPU_total_seconds": 210, "new_training": 0, "encoder_forwards": 0, "query_rows_used": 0, "raw_image_reads": 0, "downloads": 0},
+  "audit": "Exhaustive9and24permutationmeans,81independentpaircrossproducts,syntheticzero-coherencenullcase andclass-sharedGram. Independentscalarpermutation/Gram/CE/gradientreplayonall72tasks,bothtransformsand3fixedsupporttrainingstates;archiveparityandbootstrapreplayed.",
+  "query_label_tuning": false,
+  "target_unlabeled_adaptation": false,
+  "new_method_claim": false
+}

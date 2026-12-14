@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-19",
+  "scope": "Focused primary PDF reading; no full proof/supplement claim. Capability diagnosis of extra pretrainedmultiimage model, not a novel CLIP classifier or a replacement publication baseline.",
+  "papers": [
+    {
+      "title": "Medical thinking with multiple images",
+      "venue": "ICLR2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a7060588538c3ca1ef2fb071db9e5630-Paper-Conference.pdf",
+      "pdf_sha256": "61f6d7e6fa3e431d81986497f7c6e15c0f6ca5450f5b6539570a1d632f3f70c8",
+      "reading": "Sections3.1–3.2,4.1–4.3; intro/setup skim; no65page full-reading claim.",
+      "finding": "Expert imaging evidence and integrated summaries help; model-generated hints/summaries can hurt. Image reading/integration remains a bottleneck, so more reasoning does not supply reliable evidence by itself.",
+      "transfer_limit": "Different task: cross-view/longitudinal clinical cases with clinical history, expert annotations and judge-based intermediate evaluation, rather than image-level5wayCDFSL. Do not equate summary-quality results with our classifier accuracy."
+    },
+    {
+      "title": "Meta-Adaptive Prompt Distillation for Few-Shot Visual Question Answering",
+      "venue": "ICLR2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/c473b9c8897f50203fa23570687c6b30-Paper-Conference.pdf",
+      "pdf_sha256": "9b3cf6209dbad2348cdd317d182d501633b6b55078c0bfa375f2476ccd2104e7",
+      "reading": "Sections3.1–3.4.2, earlyfailure discussion; no full appendix reading.",
+      "finding": "Meta-learns a24M attention mapper/soft prompts over frozenCLIP ViTL14 andQwen2.5-7B. Uses large paired-image/text pretraining plus firstorderMAML task supervision. Ordinary small-model multiimageICL can fail even at concept binding.",
+      "transfer_limit": "FewshotVLM/metaattentionsummary already studied, not a new idea. Additional558K alignment/largeVQA meta-training cannot be assumed learned by our miniImageNet comparator or copied with only25target images. We test a publicnativepretrainedmodel only; not MAPDreproduction."
+    },
+    {
+      "title": "Enhancing Multi-Image Understanding through Delimiter Token Scaling",
+      "venue": "ICLR2026",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/file/aebf6284fe85a8f44b4785d41bc8249a-Paper-Conference.pdf",
+      "pdf_sha256": "1a51c716d30d5e7faeaeb0e4694cb4e424d741ef2eb3e1160945cfad2ef5630b",
+      "reading": "Sections3–5.1, Eq1–2; no full experiments/proof claim.",
+      "finding": "Examines image delimiters as image-specific attention tags; scales their hiddenstates to strengthen separation.",
+      "transfer_limit": "Crossimage information leakage and boundary scaling already studied. No novelty claim for image identifiers or delimiter scaling. No scaling intervention, layerfactor search or paperreproduction in current probe."
+    },
+    {
+      "title": "Fine-Grained Multi Image Object Hallucination Benchmark",
+      "venue": "CVPR2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Min_Fine-Grained_Multi_Image_Object_Hallucination_Benchmark_CVPR_2026_paper.pdf",
+      "pdf_sha256": "1c1b8bca528d43eb020a741948d6c2567533d34d354838ad23ae4ac47e6ecd8c",
+      "reading": "Sections3.1–3.4, task/pressure design; selected result discussion only.",
+      "finding": "Separates comprehensive, comparative,selective reasoning and tests existence/count/attribute/position under inputimage count2/4/8/10,perceptiondifficulty,andcontextualbias.",
+      "transfer": "Test whether observations remain associated with the correct support andlabel before using a model as a rulegenerator.",
+      "transfer_limit": "ObjectannotationsinCOCO/PACO/SVG are extra supervision and not available as clinicalrole groundtruth. Increasingimagescanbeharder; our21imagecontext is outside manytestedcounts. A failed2B/NF4probe doesnot establish failure ofallMLLMs."
+    }
+  ],
+  "prior_relevant_reading": "docs/literature/relation_losses_20261019.json includesCVPR2026RelationalVisualSimilarity; group-derivedanonymouscaption supervisionisnotavailable automatically.",
+  "new_candidate": "PinnedQwen3VL2B, no addedmoduletraining; anonymous labelbinding andsupportheldout viability only.",
+  "protocol_limit": "Extra pretraining/model capacity must be declared; no claim of a fairpureCLIPmethod gain. No targetquerylabels for model/promptselection."
+}

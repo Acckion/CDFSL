@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Primary-source follow-up to the CDFSL teacher-method landscape: narrow the scope of student-relative learnability without adopting a new method or launching an experiment.",
+  "source": {
+    "title": "Toward Understanding Adversarial Distillation: Why Robust Teachers Fail",
+    "venue": "ICML 2026; official PMLR 306 publication verified",
+    "official": "https://proceedings.mlr.press/v306/lee26g.html",
+    "author_version": "https://arxiv.org/html/2605.21999v1",
+    "read_scope": "Main empirical motivation 3.1-3.3, theoretical setup 4.1, opening 4.2 and selected 4.3 learning-dynamics lemmas, empirical validation 5.1-5.3, Appendix A.2-A.3 and A.6, and B.1 random-label experiment. Not the full proofs, implementation or a reproduction.",
+    "mechanism": "A teacher may be correct and robust using a signal the student cannot represent. Confident targets on such inputs can induce sample-specific noise memorization rather than transferable signal learning. Teacher compatibility is relative to the student, not standalone teacher accuracy.",
+    "theory_assumptions": "Binary patch model, two orthogonal robust signals, a two-layer cubic-activation student explicitly constrained orthogonal to one signal, Gaussian noise patches and restricted adversarial perturbations. Theoretical test distribution is the learnable-signal distribution. These assumptions are not established for our CLIP adaptation.",
+    "empirical_identification": "The full robustly-unlearnable set uses incorrect predictions common to 60 trained models for CIFAR (six paradigms, ten seeds) at their peak robust-test-accuracy checkpoints. This is an operational finite-model definition, not a universal impossibility theorem.",
+    "practical_selection": "Section5.3 instead approximates the unlearnable set with one PGD-AT reference model at peak robust accuracy and ranks candidate teachers by entropy on student-generated adversarial examples in this set.",
+    "protocol_limit": "Both identification and the proxy depend on labeled training correctness, adversarial training and checkpoint selection involving robust-test accuracy. They do not provide a label-free criterion available on our U40/E35, and the test-based checkpoint procedure must not be imported into target query selection."
+  },
+  "relation_to_existing_coverage": {
+    "already_covered": "Teacher standalone quality versus student learnability is explicit prior art. Existing ProLAD covers support-derived task trust, FMA task-specific expert transfer, ME-D2N incompatible domain expertise, CoMuCo complementary views/prior preservation, and PromptKD shared CLIP classification coordinates.",
+    "functional_KD_prior": "A Functional Perspective on Knowledge Distillation in Neural Networks (arXiv2510.12615v2) was already read and recorded in functional_transfer_interpretation_20261022.json. Agreement-versus-accuracy and negative transfer are not new discoveries here. Venue acceptance remains unverified.",
+    "new_scoping_result": "Do not treat high teacher confidence as uniformly desirable, or teacher/student disagreement and training difficulty as sufficient reasons to discard supervision. The same discrepancy can be useful missing signal, unavailable signal, a teacher error or a readout effect; these explanations need different evidence.",
+    "CDFSL_not_established": "No evidence yet identifies a stable student-relative unlearnable subset in our four domains, demonstrates noise memorization, or validates its estimation from scarce support."
+  },
+  "current_evidence_chain": {
+    "result": "experiments/results/standardized_decision_intervention_20261022.json",
+    "scope": "Four reused development tasks, shared S25 teacher supervision, separately declared U40 adaptation and E35 evaluation. No independent confirmation.",
+    "observation": "True U class assignments give5vs2correct on11ideal-fusion correction opportunities under both raw and standardized objectives; offsetting losses erase the net advantage. Useful transfer is partial, not absent.",
+    "interpretation": "Near-complete U argmax agreement together with incomplete E utility cannot distinguish limited training coverage, sample-specific interpolation, teacher errors or fixed-readout effects by itself. The robust-distillation paper does not establish which mechanism explains our observations.",
+    "single_question_preserved": "Which real U-teacher class changes yield useful new-image corrections beyond the matched student under shared support supervision,and which teacher errors or fixed-readout effects offset those benefits?",
+    "targeted_method_selected": false,
+    "falsification_boundary": "A representation-limit explanation would need evidence beyond endpoint gradients or one short fit: realizability, finite optimization and independent-image transfer are distinct. Failure of one small control does not reject teacher methods as a whole."
+  },
+  "new_training": false,
+  "new_model_forward": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

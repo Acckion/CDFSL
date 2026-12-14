@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-24",
+  "paper": {
+    "title": "What Do Students Learn? A Feature-Level Analysis of Dark Knowledge",
+    "authors": ["Seungu Kang", "Songkuk Kim"],
+    "version": "arXiv2606.03052v2,1September2026",
+    "primary": "https://arxiv.org/html/2606.03052v2",
+    "pdf_sha256": "4c9f941647ca445fc35cac08225b783835bed37be33c9f91bf03e991316f1bc0",
+    "venue": "ICPR2026,oralO10-C.T1,paper854",
+    "official_venue_verification": "https://icpr2026.org/acceptedPapersTrack.html",
+    "read_scope": "Complete main sections1-5/pages1-14,equations1-9,Figures1-3,Tables1-2. Official program verified title/authors/session. Code and original InteractionTensor implementation not audited."
+  },
+  "actual_evidence": [
+    "CIFAR100 analysis uses top50PCA components,correlation clustering and thresholded activation across20models per group. Students share more measured feature clusters with teachers.",
+    "ConfusionDistillation uses EMA true-class-conditioned prediction counts as soft targets,combined with CE and alternating hard/soft phases. Teacher-free class statistics can help at the tested settings.",
+    "Table2 is heterogeneous:300epochCD loses toPSKD onResNet18/DenseNet121,and200epochCD is below the200epochDenseNet baseline. The selected300epoch schedule also has a longer budget than the reported200epochbaseline."
+  ],
+  "interpretation_limits": [
+    "Thresholded PCA activation and confidence correlation do not establish causal feature use,semantic correctness,or harmless suppression of rare cues.",
+    "Dataset-level confusion similarity is descriptive;its test-label computation insection4.1 is not a deployable support-only estimator. Training counts insection4.2 use known training labels.",
+    "No CDFSL transfer or subsequent CoOp+LoRA survival is shown. Generic class-pattern gains need not imply image-specific teacher corrections."
+  ],
+  "current_evidence_chain_implication": "Preserve the registered common-label real-versus-classwise-shuffle comparison. Better alignment or teacher-like activation alone cannot replace its new-image correction/damage accounting. No new intervention or rare-feature-pruning mechanism is selected.",
+  "new_GPU_experiment": false,
+  "partial_target_query_outcomes_opened": false,
+  "goal_complete": false
+}

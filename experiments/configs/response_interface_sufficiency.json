@@ -1,0 +1,41 @@
+{
+  "study": "Restricted support-only predictability of teacher responses from the native CLIP output interface",
+  "date": "2026-10-21",
+  "parent_run": "experiments/runs/20261020T235315_646862Z_evidence_response_replication",
+  "pure_run": "experiments/runs/20261021T090520_839328Z_response_target_recovery",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "data_role": "All64tasks are repeatedly inspected development data; the16pure-target tasks overlap them. No independent confirmation.",
+  "four_part_card": {
+    "specific_failure": "Pure-target student fits its support response but fails to improve query response over matched control. Useful teacher evidence exists within the declared development scope; it is not established that the finite support constraints determine a transferable response function.",
+    "competing_mechanisms": "Hinterface: native original/changed logits contain a relationship from which the same support targets can predict new-image teacher responses. Hrestricted_failure: that relationship is not learnable by this fixed affine/ridge family. Neither result identifies full neural attainability, universal information absence, teacher reliability or original-image classification utility.",
+    "targeted_diagnostic": "Fit one fixed residual ridge predictor from native original logits and native changed-minus-original logits to teacher centered log-score changes, using support only. Preserve native response as its prior. Compare with zero, teacher support view means, native plus constant residual, and identical within-class whole-image target reassignments. No neural intervention registered.",
+    "falsification_scope": "If the real predictor does not beat the teacher view-mean and paired-reassignment controls, do not claim image-specific support identification. A precise bound may constrain this exact map; broad uncertainty or a negative result does not reject comparison learning. A positive result establishes restricted behavioral predictability only, not the cause of the neural failure or a classification improvement."
+  },
+  "predictor": {
+    "inputs": "Only native model centered5class original logits and centered5class changed-minus-original logits; no teacher query outputs, pair identities, direction metadata, labels or image IDs enter the predictor.",
+    "fit": "For each high/low view remove the support mean of each input coordinate and of teacher-minus-native response. Normalize each of the two5coordinate input blocks by its support-only global RMS. Fit a shared10by5matrix W with objective mean_squared_row_L2(residual-XW)+lambda*Frobenius(W)^2;lambda1, unpenalized per-view residual intercepts. Predict native response+intercept+XW.",
+    "ridge_lambda": 1.0,
+    "input_scale_floor": 1e-8,
+    "target": "Teacher_zv-teacher_z0, centered across classes. Each support image uses its registered image-excluded4shot teacher. Query error is expectation over the same five actual teacher functions, without fitting query data.",
+    "controls": ["zero","teacher_support_view_mean","native","native_constant_residual","archived_response","real_ridge","within_class_reassignment_expected_risk"],
+    "reassignments": "16draws from a fixed task-ID-seeded generator; independently select a nonzero cyclic shift1..4 in each support class. Move both teacher high/low response rows together. Refit with the same native prior and inputs; average errors over the16functions, not their predictions. Marginal targets and class/view means are preserved, image binding is removed.",
+    "seed": 84503,
+    "inference_scope": "A diagnostic on teacher-constructed query probe views already cached for all compared models. Those probes require external query evidence; this is not a deployable original-image-only CLIP classifier, an equal-cost classifier, or a proof of accessibility without those probes."
+  },
+  "evaluation": {
+    "primary_metric": "Query centered teacher log-score response MSE normalized by the corresponding own support target energy, floored1e-4; same definition as the completed pure-target study.",
+    "primary_contrasts": ["teacher_support_view_mean_MSE-minus-real_ridge_MSE","reassignment_expected_MSE-minus-real_ridge_MSE"],
+    "secondary": "Support fit, zero/native/constant-residual/archived-response comparisons, pure-common-coordinate response MSE, and same16pure-target comparison. No classification accuracy or query-label stratum is computed.",
+    "practical_reference_normalized_MSE": 0.05,
+    "interpretation": "Positive paired bounds versus both primary controls support restricted image-specific predictability. Bounds crossing zero are inconclusive; an upper bound below0.05 constrains this fixed predictor's effect in this reused cohort, not broad information availability. No automatic new loss, module, sweep or expansion follows."
+  },
+  "statistics": {"seed":84510,"bootstrap_samples":8000,"primary_interval":0.975,"secondary_interval":0.95,"unit":"Paired episode bootstrap within each of four domains;equal domain macro;50support views andfive teacher functions are not independent samples."},
+  "budget": {"GPU_seconds":0,"new_model_downloads":0,"CPU_total_seconds":180,"CPU_threads":2,"host_memory_GiB":1,"prepare_seconds":30,"analysis_seconds":100,"audit_seconds":50},
+  "checks": ["Native identity target gives exactly the native predictor","Consistent class permutation equivariance","Whole-image paired reassignment preserves within-class high/low target marginals","Independent dual-kernel reconstruction of primal ridge fits and all predictions","All source/cache hashes and per-episode statistics verified"],
+  "literature": "docs/literature/response_extension_20261021.json",
+  "no_query_label_use": true,
+  "no_query_adaptation": true,
+  "no_neural_training": true,
+  "new_method_claim": false
+}

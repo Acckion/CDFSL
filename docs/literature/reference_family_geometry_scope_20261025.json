@@ -1,0 +1,121 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Deepen the same support-conditioned teacher evidence chain while its three frozen source fits run; qualify geometry and marginal/association analogies before proposing another intervention.",
+  "primary_reading": [
+    {
+      "title": "CoDMD: Copula-aware Distribution Matching Distillation for Fast Video Generation",
+      "primary": "https://arxiv.org/html/2606.21982v1",
+      "initial_preprint": "2026-06-20",
+      "venue_status": "Preprint; conference acceptance not verified. Do not label it CVPR or peer-reviewed.",
+      "read_scope": "Full introduction, related work, method3.1-3.3/Eqs1-11/Algorithm1; AppendixF.1-F.4 propositions and proofs, F.5 exact gradient and first-order expansion/Eqs12-22, AppendixG limitations. Main experiment setup and tables not fully audited; author code not read.",
+      "method": "Adds batch/frame cosine relation matrices to video distribution-matching distillation using existing teacher/fake denoiser predictions. A detached score-residual target supplies an auxiliary row-softmax KL.",
+      "transferable_question": "Could useful context-dependent class responses be obscured by optimizing average output quality? This is a question about finite learning and inductive bias, not proof of missing information in ordinary KL.",
+      "critical_limits": [
+        "The paper itself acknowledges DMD implicitly targets a JOINT score. A coordinatewise gradient representation does not make a loss depend only on marginal distributions. Its identical-marginals counterexample does not establish that exact joint DMD cannot identify dependence.",
+        "The appendix proves a restricted single-component reverse-KL calculation and a pairwise-distance gap under explicit mode separation. Neither proves the proposed pooled cosine surrogate identifies a full copula or guarantees classification utility.",
+        "The relational KL gradient is a softmax-Jacobian-preconditioned residual at first order, not exactly the unweighted residual. Bounded expansion arguments do not make the first-order approximation accurate at every temperature.",
+        "Our forward KL to all matched support-conditioned outputs already supervises their joint reference/class law. We cannot claim standard KD inherently omits these relations.",
+        "Discrete reference/class variables do not have a unique continuous copula. Use precise joint marginals or log cross-odds, not a copula novelty claim."
+      ]
+    },
+    {
+      "title": "The Distributional View of Knowledge Distillation",
+      "primary": "https://arxiv.org/html/2608.15215v1",
+      "initial_preprint": "2026-08-15",
+      "venue_status": "Preprint; acceptance not verified.",
+      "read_scope": "Full sections1-9, including Eqs1-11, geometric-pooling proposition/proof, Tables1-2, experimental setup and limitations. Code and experiment reproduction not audited.",
+      "method": "Treats multiple temperatures of one language teacher as views; compares arithmetic mixtures, entropic barycenters and Sinkhorn-divergence hub/path objectives. Separates teacher strength from loss ranking and fidelity from held-out perplexity.",
+      "transferable_question": "Check actual task-level teacher advantage and deployed student utility separately. More view diversity or a geometric target does not by itself establish new knowledge or better classification.",
+      "critical_limits": [
+        "The KL logit gradient p-q is class-coordinate aware. The paper's blindness wording refers to absence of an embedding-derived semantic ground cost, not inability to distinguish which token changed.",
+        "Its geometric-pooling collapse is exact for temperature views of the SAME logits. Our different support inventories generate different heads and need not lie on one temperature curve.",
+        "Its multi-marginal Schroedinger-bridge reading is explicitly motivating, not a literal theorem about the implemented objective.",
+        "The real-ceiling comparison uses one model pair, one dataset and five seeds; several larger-pair ablations are missing. The two-regime crossover is a hypothesis, not a universal impossibility threshold.",
+        "Geometric methods use top-k conditional distributions, four sampled positions and different temperature scaling from full-vocabulary KL controls. Shared data, alpha and seeds do not make every loss interface identical.",
+        "The paper concerns aggregation of temperature views and transport over token classes. It does not, in the read text, specify the fixed-reference-marginal and prescribed-class-marginal projection considered here. This is a limited coverage statement, not an exhaustive novelty search."
+      ]
+    },
+    {
+      "title": "Iterative Bregman Projections for Regularized Transportation Problems",
+      "primary": "https://arxiv.org/pdf/1412.5154",
+      "publication": "SIAM Journal on Scientific Computing37(2),2015,doi:10.1137/141000439; initial preprint2014",
+      "read_scope": "Sections1.3-1.4,2.1-2.2 and3.1, through Proposition1 and diagonal-scaling implementation; rest not read.",
+      "method": "KL projection onto intersecting affine marginal constraints is computed by alternating closed-form row/column scalings. With positive base and compatible marginals the strictly convex problem has a unique solution.",
+      "boundary": "This is established mathematics. Neither the projection, matrix scaling nor their application to a teacher probability table is claimed a novel algorithm. It supplies a coherent construction only, not evidence that inherited associations are useful or representable by the shared CLIP encoder."
+    }
+  ],
+  "search_limits": "Narrow searches for knowledge distillation with odds ratios or iterative proportional fitting did not establish direct coverage; empty or irrelevant search results are not evidence of novelty. Known relational KD, DKD, task-specific meta-distillation and reference-family controls remain direct prior art.",
+  "current_experiment_unchanged": {
+    "run": "experiments/runs/20261025T004714_366436Z_source_support_target_binding",
+    "conditions": 3,
+    "updates_per_condition": 1024,
+    "new_neural_fits": 0,
+    "new_target_adaptation": 0,
+    "primary_tests_changed": false,
+    "GPU_cap_seconds": 4500
+  },
+  "conditional_research_card": {
+    "status": "Theory candidate only; not an established failure mechanism or qualified method intervention",
+    "specific_possible_failure": "A stronger source teacher built from many references supplies the same class distribution to different student support inventories. This may improve its average judgment while replacing a useful class-by-reference interaction with invariance. Such invariance may equally be beneficial denoising; it is not an inherent flaw.",
+    "competing_mechanisms": [
+      "Useful support-dependent class associations are worth retaining while upgrading the teacher mean.",
+      "Most context variation is sampling noise; an invariant stronger teacher is preferable.",
+      "Apparent response benefits reflect confidence or loss scaling, not comparative class information.",
+      "Crossed targets are harmful, while matched targets offer no benefit over a trained probability-mean target.",
+      "The target family is mathematically coherent but unavailable to the finite shared encoder, or its acquisition does not improve unseen-image decisions."
+    ],
+    "targeted_construction_if_justified": "For fixed source query and class set, Q0(f,c)=q_f(c)/F. Find Q*=argmin KL(Q||Q0) subject to each reference row mass1/F and class marginal r(c) from a richer query-disjoint teacher. Output q*_f(c)=F Q*(f,c). Positive inputs give a diagonal scaling Q*=diag(u)Q0diag(v). All two-reference/two-class log cross-odds are retained, while the arithmetic class mean becomes exactly r.",
+    "what_is_not_preserved": "Fixed-marginal projection preserves cross-odds/association ratios, not every teacher conditional P(reference|class), not response amplitude, and not the full conditional KL used by previous probes. It can preserve harmful teacher associations too.",
+    "semantic_scope_of_the_live_manipulation": "The two support inventories contain the SAME five true classes and the same local class order. Their difference changes exemplar evidence, not the query's correct class or a semantic definition. An ideal classifier with complete class knowledge may appropriately be invariant. Response transfer must therefore earn its value through finite-training generalization, and any benefit may be regularization or uncertainty modeling rather than new semantic comparative knowledge. These experiments do not test changing the candidate class set or discovering an annotated attribute rule.",
+    "why_naive_combination_fails": "Replacing the class marginal while fixing the entire old P(reference|class) generally changes the reference prior away from1/F; row normalization then destroys the prescribed class marginal. Those desired conditionals can be incompatible.",
+    "ordinary_KL_scope": "Averaged matched forward KL is already KL between joint laws Q(f,c)=q_f(c)/F and P(f,c)=p_f(c)/F. By the KL chain rule it supervises both class mean and class-conditioned reference response. Any proposed advantage is about choosing a useful target and finite learning, not adding logically absent relations.",
+    "exact_chain_rule": "E_f KL(q_f||p_f)=KL(qbar||pbar)+sum_c qbar(c) KL(Q(f|c)||P(f|c));Q(f|c)=q_f(c)/(F*qbar(c)),P(f|c)=p_f(c)/(F*pbar(c)). Matching every conditional already matches their reference/class joint law.",
+    "fixed_mean_variation_cost": "For a fixed source query with truth y and mean_f q*_f=r, Jensen gives mean_f[-log q*_f(y)] >= -log r(y). Equality requires every q*_f(y) to be equal. Thus preserving an association does not improve the teacher's mean per-context true-label log loss at fixed class mean. Any downstream student benefit must arise from finite learning/generalization or a different specified utility, and needs actual training/classification evidence; this does not prove response distillation cannot help.",
+    "counterfactual_prior_art_revisit": "CofFeQA2610.12837v1 was ALREADY read in docs/literature/student_proposed_comparison_20261022.json; the current primary recheck confirms Sections2.1-2.3 change both contextual evidence and the intended answer. Our fixed-class support resampling holds query truth constant and is not that kind of answer-changing counterfactual. No newly discovered paper or image-editing route is claimed. Its exact-answer and two-boundary coverage assumptions must not be imported as established here.",
+    "falsifiers_and_required_controls": [
+      "Useful support association is unsupported if only response fidelity changes without new-image correction gains, or if gains are offset by copying more teacher errors.",
+      "A fair trained probability-mean teacher control is needed before attributing gain over crossed targets to positive utility of support conditioning. The rich27 condition is not that control.",
+      "Any future projected-family comparison needs equal-update plain mean, original matched-family and association-broken controls with the same prescribed class marginals. This is not authorization to add arms to the live run.",
+      "A probability-construction advantage does not establish shared-encoder acquisition. It must be checked in actual finite training, then in declared new-image classification; weak conditional intervals mean evidence insufficiency, not broad falsification.",
+      "Repeatedly exposed source-validation results remain development evidence. Four-target joint CoOp+LoRA gains and independent confirmation have not been shown."
+    ]
+  },
+  "new_method_claim": false,
+  "goal_complete": false,
+  "dated_reconciliation_after_registered_outcomes": {
+    "UTC": "2026-10-25T02:00:32.822436+00:00",
+    "evidence": "experiments/results/source_support_target_binding_20261025.json",
+    "matched_minus_crossed_accuracy_pp": {
+      "mean_pp": -0.2813430059523938,
+      "conditional_image_CI97_5": [
+        -0.4557291666666714,
+        -0.10928199404763443
+      ]
+    },
+    "new_image_response_coupling": {
+      "mean": 0.0029888568363375338,
+      "conditional_image_CI95": [
+        0.0026789572494277454,
+        0.0033147140844485405
+      ]
+    },
+    "narrow_observation": "Correct attachment increased source and new-image correspondence with teacher support changes,while reducing new-image accuracy under this fixedprogram. More faithful support response is not sufficient for useful classification.",
+    "teacher_error_costs": {
+      "old_teacher_wrong_net_correct_M_minus_X": -68,
+      "old_teacher_correct_net_correct_M_minus_X": -53,
+      "overall_net": -121,
+      "units": "repeated image-context allocations,not independent images or causal mediated fractions"
+    },
+    "theory_candidate_status": "Do not prioritize preserving old reference/class associations by projection from this result. Its coherence is separate from its usefulness. No projected-family neural condition is added.",
+    "what_remains_unidentified": [
+      "Whether crossing helps beyond a trained probability-mean target or merely reduces matching-related costs.",
+      "Whether any advantage survives a matched1024update label-only baseline.",
+      "Which confidence,non-target relationship or weight effects explain the difference.",
+      "Whether this single-source development effect transfers to joint CoOp+LoRA on the four target datasets."
+    ],
+    "broad_idea_not_rejected": true,
+    "new_fits": 0,
+    "new_method_claim": false,
+    "goal_complete": false
+  }
+}

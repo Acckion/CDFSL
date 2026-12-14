@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-25",
+  "purpose": "Resolve previously abstract-only HDLD coverage while the fixed seven-arm source experiment runs; no new intervention selected.",
+  "paper": {
+    "title": "Head-Decoupled Logit Distillation Framework for Boosting Logit Transfer Across Tasks",
+    "venue": "IEEE TIP2026, vol35, pp9833-9848; official Society listing September2026",
+    "DOI": "10.1109/TIP.2026.3731939",
+    "official": "https://signalprocessingsociety.org/index.php/publications-resources/ieee-transactions-image-processing/2026/09/head-decoupled-logit-distillation-framework-boosting-logit-transfer-across-tasks",
+    "publisher": "https://ieeexplore.ieee.org/document/11692457/",
+    "full_paper_read": false,
+    "access_limit": "Publisher full-text route returned a JavaScript verification page. Author abstract verified; no unread paper-method, theorem or experimental claims added."
+  },
+  "actual_primary_implementation_read": {
+    "repository": "https://github.com/Hans-KnowledgeDistillation/HDLD",
+    "read_method": "Connected GitHub read-only fetch; no remote code executed or installed.",
+    "README": "https://github.com/Hans-KnowledgeDistillation/HDLD/blob/main/HDLD/README.md",
+    "README_blob": "9891f012464a7f13499cfb9b2d46106d6d5a4203",
+    "method": "https://github.com/Hans-KnowledgeDistillation/HDLD/blob/main/HDLD/mdistiller/distillers/HDLD.py",
+    "method_blob": "01ff97df734bf2f026788a44c5fd6e497b66db86",
+    "scope": "Complete selected HDLD.py: normalize, teacher-top-k masks, cat_mask, hc_loss, HDLD.forward_train; complete CIFAR100 resnet32x4_resnet8x4 YAML. Other variants, full trainer stack and published results not reproduced.",
+    "observed_behavior": [
+      "Teacher top-five indices vary by image; the count in this implementation is fixed at five. The five probabilities remain individual categories and the remaining probabilities form one aggregate bucket.",
+      "A KL on these six buckets is combined with a separately normalized KL within the non-head classes. Weights alpha/beta and warm-up are configurable. Ground-truth CE uses raw student logits; optional standardization occurs inside KD only.",
+      "The inspected KD function uses target for batch size, not a teacher-correctness mask or label-based probability repair. The CIFAR YAML specifies alpha0.5/beta1.0 and240epochs. This describes the selected implementation, not every code path or an unverified paper-wide statement."
+    ],
+    "previous_access_correction": "A root README404 did not imply missing code: README and implementation are nested under HDLD/. Earlier abstract-only scope remains historically accurate; this record extends it."
+  },
+  "our_algebraic_interpretation_not_a_paper_claim": {
+    "notation": "q=teacher,p=student,H=selected head classes,N=complement,Q_N=sum(q_i for i in N). qN and pN denote distributions conditioned on N.",
+    "identity": "KL(q||p)=KL((q_H,Q_N)||(p_H,P_N))+Q_N*KL(qN||pN).",
+    "implication": "Independent weighting of coarse and conditional relations is established prior art. It does not by itself preserve a fixed repaired confidence or fix an infeasible student output family.",
+    "five_way_boundary": "For top-five inside a five-class episode, N is empty. Mathematically there is no conditional-tail objective and the coarse KL reduces to full KL. The inspected implementation has no special empty-tail guard. This is a portability boundary of that path, not evidence of a defect on its documented CIFAR100 setting. No code execution or five-way failure result claimed."
+  },
+  "what_it_changes_for_our_research": [
+    "Do not present teacher-selected candidate groups, decoupled conditional KL or optional logit standardization as new merely by using them in CLIP.",
+    "Teacher high-scoring categories are not an additional trainable classifier head. Avoid conflating semantic partitioning with the readout-parameter compatibility question.",
+    "The active experiment retains full existing targets and their matched label/binding controls. No top-k, grouping, reweighting or temperature arm is added from this reading."
+  ],
+  "registered_experiment_unchanged": "experiments/configs/source_raw_score_repair_control.json",
+  "new_full_paper_reading_count": 0,
+  "new_training_or_target_inference": false,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

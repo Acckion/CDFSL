@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-20",
+  "question": "Does nonuniformwrongclassstructure modify theclassification effectofmatching softtargets toindividualsupport images, beyond matchedGTprobability movement?",
+  "papers": [
+    {
+      "title": "Decoupled Knowledge Distillation",
+      "venue": "CVPR2022 olderdirectprecedent,not a new2026reading",
+      "primary": "https://arxiv.org/html/2203.08679v2",
+      "official": "https://openaccess.thecvf.com/content/CVPR2022/html/Zhao_Decoupled_Knowledge_Distillation_CVPR_2022_paper.html",
+      "previous_read": "docs/literature/support_negative_class_distillation_overlap_20261020.json",
+      "scope_this_turn": "Rereadprimary3.1Eq1-6 andselected3.2difficulty/couplingdiscussion. No newfullpaperorcodeauditclaim.",
+      "finding": "KL decomposes into binaryGT/rest matching plus teacherwrongmass timesconditionalnontargetKL. Theirdifficulty interpretationandseparatelyweighting thesechannels are priorart.",
+      "boundary": "UniformwrongtailsoftCE isnot removingthewholeNCKDterm:it imposes auniformconditionaltail. Ouroriginal/shuffledfourcellcomparison isnot standardDKDtraining,anditsfiniteaccuracyinteraction isnot an exactsemanticknowledgemediator."
+    },
+    {
+      "title": "Uncertainty-Aware Knowledge Distillation for Multimodal Large Language Models",
+      "venue": "CVPR2026 mainconference,Beta-KD",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026/papers/Sun_Uncertainty-Aware_Knowledge_Distillation_for_Multimodal_Large_Language_Models_CVPR_2026_paper.pdf",
+      "read_reference": "docs/literature/kd_binding_uncertainty_scope_20261020.json",
+      "code_reference": "docs/literature/kd_binding_uncertainty_code_scope_20261020.json",
+      "boundary": "Learnedpositivechannelweighting isalreadyestablished. Beta-KD precisionweight isnot ourq_GT smoothingstrength. We donot importitsnetwork or reinterpretamortizedprecisionas knownteacherreliability."
+    }
+  ],
+  "own_elementary_identity": "LetC flattenF'swrongcoordinates andpi preservetheGTclass. ThenSC=C[pi]=flatten(F[pi]);D=F-C-F[pi]+SC hasGT0 andeachclasssum0. Atfixedstudentstate softCEfactorialcontrast islinear inD. Neither theseidentities norcomponentnorms adjudicate finiteclassificationutility.",
+  "decision_before_training": "CompleteonlythemissingSCcell tocompare mechanisms,not tosearch a bettercomponent. Threecells/outcomes arealreadydevelopment data. Keep uncertainty iftheinteractioninterval remainswide. No independentconfirmation orpublicationnoveltyclaim."
+}

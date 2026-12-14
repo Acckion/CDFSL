@@ -1,0 +1,41 @@
+{
+  "study": "native_error_cohorts_and_fixed_frozen_witnesses",
+  "date": "2026-10-20",
+  "role": "Retrospective problem characterization on eight repeatedly inspected development tasks; not independent confirmation or a new method",
+  "source_run": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "witness_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "witness_result": "experiments/results/frozen_visual_replication_20261019.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "ways": 5,
+  "shots": 5,
+  "query_per_class": 15,
+  "reference": ["A", 0],
+  "support_alternatives": [["B", 0], ["C", 0]],
+  "seed_alternatives": [["A", 1], ["A", 2]],
+  "seed_scope": "Changing training seed changes both initialization and optimizer randomness. B0/C0 keep initialization and optimizer seeds matched to A0. A0 is shared; this is five unique fits, not a full factorial.",
+  "cohorts_on_reference_errors": ["corrected_by_support_only", "corrected_by_seed_only", "corrected_by_both", "corrected_by_neither"],
+  "neither_split": ["all_five_same_wrong_label", "different_wrong_labels"],
+  "reverse_control": "For reference-correct queries count any errors under the support alternatives and seed alternatives, with their overlap.",
+  "fixed_witnesses": ["F0_ridge", "V_ridge"],
+  "witness_scope": "F0 uses frozen initial CLIP image features and support-A fixed ridge lambda1; V uses frozen Qwen visual features and the same support/readout, with extra pretraining and encoder cost. No new fit, head search or encoder forward.",
+  "fusion_diagnostic": "For each fixed witness recompute the equal average of row-centered, row-L2-normalized A0 logits and witness scores. Do not substitute another cached native model or cached fusion.",
+  "identity_checks": ["class IDs", "support-A ordered image IDs", "ordered query image IDs", "image record SHA256", "source cache SHA256", "source completion and independent audits"],
+  "class_skill_control": "Within each true class retain every alternative's observed number correct, independently permuting correctness across its 15 query positions. Report the exact expected four-cohort counts on A0 errors, and expected witness correctness in each cohort. This is a descriptive conditional-independence reference, not a significance test or a causal model.",
+  "output": "Per-task/domain exact counts, per-query identities/predictions, fixed-readout gains and breakages, same-wrong/different-wrong split, and exact class-skill reference expectations. No population intervals with two tasks/domain.",
+  "scientific_boundaries": {
+    "failure_to_establish": "Some actual queries remain wrong across five native fits while a fixed frozen readout using exactly support A can classify them correctly.",
+    "competing_explanations": ["Native learner/readout does not exploit already accessible information", "Changing support changes evidence coverage or fitted boundary", "Training randomness changes decisions without identifying better evidence", "Shared ambiguity, class difficulty or label issues"],
+    "targeted_modification_requirement": "No module is promoted from these counts. If a reproducible frozen-readout witness exists, an intervention must separate representation, classifier and adaptation effects while preserving support and compute; merely adding that witness or an oracle selector is not a new mechanism.",
+    "falsifiers_at_this_scope": ["No all-five-wrong query is corrected by the fixed F0 readout: this fixed witness provides no example of the proposed CLIP-accessible failure", "Only an external encoder corrects cases: do not attribute those corrections to information already accessible in frozen CLIP", "Any-correct counts track the class-skill permutation reference and reverse breakages: variability is not evidence for a useful support-selection rule"],
+    "no_broad_rejection": "Absent or imprecise evidence does not establish irreducibility, lack of image information, semantic support coverage, or rejection of all support-dependent comparison methods."
+  },
+  "forbidden_interpretations": ["Oracle any-correct rate is achievable 5-shot accuracy", "B/C together are a legal 5-shot ensemble", "All-five errors are aleatoric uncertainty", "Different fitted runs are posterior samples", "A witness's single correct decision proves a unique semantic causal mechanism", "Old development episodes are fresh validation"],
+  "query_labels": "Reporting and fixed retrospective cohorts only; never used for fitting, checkpoint selection, deployed routing or hyperparameter selection",
+  "unlabeled_query_adaptation": false,
+  "resources": {"CPU_wall_seconds_per_stage": 60, "threads": 2, "GPU_seconds": 0, "new_neural_fits": 0, "model_downloads": 0},
+  "literature_basis": [
+    {"title": "CLEAR: Calibrated Learning for Epistemic and Aleatoric Risk", "url": "https://arxiv.org/html/2507.08150v2", "reading": "Sections 2.1-2.4, regression setting and held-out calibration; no classification uncertainty guarantee transferred"},
+    {"title": "What Do Tabular Foundation Models Compute In Context? In-Situ Representation Refinement through Attention-Gated Updates", "url": "https://arxiv.org/html/2609.27679v1", "status": "September 2026 preprint; reviewed venue not verified", "reading": "Sections 3.1-3.2 and selected internal-intervention appendices; separate support-objective decrease from query utility; no new contextual head proposed"}
+  ]
+}

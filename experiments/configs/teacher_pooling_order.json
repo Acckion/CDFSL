@@ -1,0 +1,17 @@
+{
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "origin_run": "experiments/runs/20261023T002923_731939Z_teacher_correction_origin_transport",
+  "source_native_run": "experiments/runs/20261022T235058_627754Z_source_native_receiver_state",
+  "source_factorial_run": "experiments/runs/20261022T205619_412722Z_source_shot_factorial",
+  "target_feature_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "target_profile_run": "experiments/runs/20261022T195436_687513Z_support_value_observability",
+  "literature": "docs/literature/teacher_pooling_order_20261023.json",
+  "pools": ["arithmetic", "geometric", "pairwise_hodge"],
+  "reference_heads": 5,
+  "pair_selection": "Current joint student's top two classes, stable class-index tie order; no query truth or teacher used for pair selection.",
+  "pair_counterfactual": "Keep A/B logits bitexact in every head. Shift only the other three logits equally within each head until p(A)+p(B)=0.5. The conditioned arithmetic aggregate must equal the unweighted binary-head average.",
+  "hodge_scope": "Complete-graph unweighted least-squares projection of pooled binary log-odds. It can change a direct pair comparison and is not a pure isolation of the normalizer mechanism.",
+  "statistics": {"bootstrap_draws": 4000, "seed": 20261023, "family_comparisons": 3, "two_sided_family_alpha": 0.05},
+  "budget": {"CPU_prepare_seconds": 180, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 180, "host_memory_MiB": 2048, "GPU_seconds": 0, "new_fits": 0, "new_visual_forwards": 0},
+  "decision": "First count the actual noncommuting pair decisions and their correction value. A bounded/rare effect deprioritizes this specific aggregation explanation on these caches, not teacher methods. Geometric and Hodge are established mathematical controls, not new ideas. No target-selected pool, weights, prompt, temperature, loss or checkpoint. All tasks are old development; any inference benefit retains the external teacher."
+}

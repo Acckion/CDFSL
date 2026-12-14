@@ -1,0 +1,39 @@
+{
+  "study": "Neutral probability-mean and matched-budget label controls for teacher support attachment",
+  "date": "2026-10-25",
+  "parent_run": "experiments/runs/20261025T004714_366436Z_source_support_target_binding",
+  "cost_run": "experiments/runs/20261025T020819_959486Z_source_support_response_cost",
+  "literature": "docs/literature/source_support_mean_control_scope_20261025.json",
+  "conditions": ["raw_ce_kd_support_mean", "raw_ce_support_labels"],
+  "four_part_card": {
+    "specific_failure": "Correct reference/teacher attachment acquires stronger source and novel support-response correspondence but loses0.281343pp against crossed attachment with per-query target multisets and means exactly unchanged. Costs include teacher-error copying and othererrors. This does not identify whether crossing is beneficial or matching is costly relative to neutral mean supervision.",
+    "competing_mechanisms": [
+      "Removing support-specific target variation while retaining its arithmetic probability mean improves finite generalization;crossing mainly reduces the costs of matching.",
+      "Crossing provides an additional regularization effect beyond a neutral mean target;simple response averaging is insufficient.",
+      "No teacher supervision improves the equal1024update label-only student;previous gains over old512update rawCE are not an adequate method comparison.",
+      "Changes in response correspondence or source fitting fail to order new-image classification. A finite outcome need not identify one unique internal gradient mechanism."
+    ],
+    "targeted_control": "Replay the exact1024paired input contexts,querylabels,source order and seeds from parent_run. Mean: both contexts get the arithmetic mean of their two teacher probabilities. Labels: identical raw8CE without KD. Reuse completed matched/crossed/rich27models as equal-budget controls;do not retrain them.",
+    "falsifiers_and_boundaries": [
+      "Primary uniformfocal accuracy contrasts:mean-matched,mean-crossed,mean-labels,crossed-labels. Four98.75percent conditional paired-image intervals with fixed4000draws. Allpointestimates,wins/losses and both task modes are reported.",
+      "A positive mean-matched contrast supports a benefit of removing the matched response term in this program. A positive crossed-mean contrast would limit a simple denoising explanation. An interval crossingzero leaves the ordering unresolved.",
+      "Teacher benefit requires a comparison against the new equal-budget label-only student. A practical0.2pp reference and the full intervals inform resource priority only;no broad rejection or automatic expansion.",
+      "Practical conditional similarity to crossed requires the mean-crossed interval to lie within[-0.2,+0.2]pp;crossingzero alone is not equivalence. This still conditions on seed,classes,contexts and repeated development images.",
+      "Report source and novel paired response coupling,cosine and amplitude,teacher-error groups and old correction retention. These are separate from classification and do not establish causal mediation.",
+      "All1024update controls are fair for this fixed program. Old512update models,including stronger normalizedCE,are descriptive anchors. No checkpoint,temperature,coefficient,horizon,seed,reference or query-label selection.",
+      "This is a missing control,not a new ensemble/KDmethod. Source test20classes remain untouched. No new target adaptation or four-domain/independent-confirmation claim."
+    ]
+  },
+  "target_construction": {
+    "mean": "Compute CPU FP32softmax(4*dA),softmax(4*dB) from the exact archived directions,then their arithmetic probability mean. Encode it as centered log(qmean)/4 for the unchanged raw-score fitter,without rowL2normalization. Audit the actual CPU/GPUsoftmax probability deviation<=5e-7 and unchanged argmax for all12800source queries.",
+    "context_invariance": "The two rows of each input-context pair receive bitidentical encoded targets. No averaging logits,teacherimage forward,newimage or newlabel. All teacher evidence was already available to matched/crossed across their paired updates.",
+    "label_control": "The unchanged fitter alias raw_ce_labels omits KD. Teacher directions are API placeholders,with applied teacher loss recorded as exactlyzero.",
+    "numeric_boundary": "Probability-mean encoding is checked against actual FP32probabilities;do not claim bitexact real-arithmetic probability means across CPU/GPU. Both contexts are exactly invariant to the stored target and numerical deviation is explicitly recorded."
+  },
+  "budget": {"GPU_count": 1,"GPU_physical_index": 6,"GPU_total_seconds": 3000,"GPU_process_cap_GiB": 2.75,"GPU_allocator_GiB": 2.25,"minimum_free_GiB": 3.125,"host_RSS_GiB": 6,"CPU_threads": 2,"CPU_prepare_seconds": 180,"CPU_analysis_seconds": 360,"CPU_audit_seconds": 180,"source_fits": 2,"source_updates_per_fit": 1024,"source_smoke_steps_per_arm": 2,"new_target_fits": 0,"downloads": 0},
+  "status": "planned_requires_target_contract_and_smoke_before_formal_fits",
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

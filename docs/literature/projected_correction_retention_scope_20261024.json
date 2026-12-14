@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-24",
+  "UTC": "2026-10-24T11:22:49.235614+00:00",
+  "paper": {
+    "title": "Projected Distillation: On Learning to Solve Hard Problems from Close, Correct Targets",
+    "primary": "https://arxiv.org/html/2610.27467v1",
+    "metadata": "https://arxiv.org/abs/2610.27467",
+    "version": "v1,20October2026. Preprint;manuscriptreports2NeurIPSworkshopacceptances,notmainconferenceacceptance.",
+    "pdf_sha256": "952ec89e4aa8ca20f80cb12e0cbfe140d72efc472910a3ab59bd7911fbdf04e4",
+    "read_scope": "Main1-6;AppendixC.5,E.1-E.3,H,J.2.3-J.2.9. Remainingappendices/proofs,projectorimplementationandbenchmarkreproductionnotaudited.",
+    "summary": "Black-box projectors edit failed student answers; a verifier checks correctness. Changed-token preference learning plus supervision on student successes is refreshed online. Larger rewrites and static pools worsen their specialization-retention tradeoff. Projection is approximated, not solved exactly. Their self-projector receives privileged answers. Main comparisons use three training seeds; some cross-benchmark tables use one seed and outcome-selected checkpoints. The regret theorem concerns dense-token rewards and an idealized projector with prefix sensitivity. Appendix J explicitly excludes the deployed preference objective from that guarantee. Edit magnitude also changes insertion/deletion composition. These are conditional empirical results, not a general theorem that smaller model updates improve classification."
+  },
+  "own_inference_not_paper_claim": {
+    "CLIP_transfer_limit": "Five-way deterministic classification has no generated prefix,edit occupancy or cheap unknown-query verifier. SettingH1doesnotvalidateaCLIPdistillationrule. Sourcehardlabelscanverify sourceclassification,but cannot be usedas targetqueryoracles.",
+    "projection_degeneracy": "For a single-label classification sample,the accepted hard-label answer set contains only that label;nearestacceptedhardanswerisjustsupervisedclassification. A distribution/featureprojectionwouldneedanextra constraint,observable justification andmatchedlabels/selfteachercontrols to establishnewteacherinformation.",
+    "retention_limit": "Smaller outputchange alone doesnotimply smaller sharednetworkdamageonotherimages. Exactargmaxpreservationoneveryevaluationimageprecludes anyaccuracygainonthoseimages. Must reportuseful correctionsandcollateralbreaks separately.",
+    "current_chain_action": "No newloss,projectionmodule,targetrunorcurriculumselected. Finish alreadyregistered originalCLIPselfteachercontrol;distinguishpriorretentionfromexternalteacher-specificusefulcorrections.",
+    "novelty_boundary": "Minimalcorrections,diff-localizedlearning,selfteachercontrolsandacquisition-retentiontradeoffallhavepriorart. No genericnewclaim."
+  },
+  "new_GPU_work_for_reading": false,
+  "goal_complete": false
+}

@@ -1,0 +1,51 @@
+{
+  "study": "Matched source teacher-context control before any new CDFSL method claim",
+  "date": "2026-10-25",
+  "status": "planned_not_launched_requires_target_contract_and_smoke",
+  "diagnostic_run": "experiments/runs/20261024T225757_372588Z_source_teacher_reference_error",
+  "parent_run": "experiments/runs/20261024T184400_788166Z_source_raw_score_repair_control",
+  "evaluation_run": "experiments/runs/20261024T125943_476491Z_source_new_image_recovery",
+  "literature": "docs/literature/source_teacher_reference_error_scope_20261025.json",
+  "four_part_card": {
+    "failure_condition": "The current5reference teacher supplies some incorrect class comparisons which persist in actual students on other images. Point-output source repairs suppress source error copying but have not established retained extra new-class corrections. At the same frozen teacher encoder,using27query-disjoint source references corrects216/382original source errors under fixed-mean ridge,while28reference validation corrections overlap only17of68net error-transfer losses. Thus reference correction is plausible but cannot be assumed to solve most losses.",
+    "competing_mechanisms": [
+      "Supervising the student with a reference-estimation-corrected source teacher transfers more useful and less harmful comparisons than the current5reference teacher.",
+      "Standalone teacher correction does not improve the student's new-image decisions because finite student acquisition/context generalization remains limiting or critical teacher errors persist.",
+      "Any benefit is supplied by extra source-label reference context available equally to original CLIP,or by changed soft-target regularization,rather than image-bound Qwen information."
+    ],
+    "targeted_control": "Keep the entire actual raw-score student training program fixed and replace only the source teacher probability targets. Three arms:Qwen27-real,Qwen27-within-class-shuffle,originalCLIP27-real. Each teacher uses exactly the query-disjoint27/class pool already fixed by the diagnostic and the same local class order. Match per-sample mean-loss ridge strength with lambda27/5=5.4. This choice follows regularization comparability,not selecting the better fixed-sum query accuracy. Preserve existing5reference original/shuffle,PS/Keep,andrawCE endpoints as controls.",
+    "falsifiers_and_boundaries": [
+      "Before a GPU fit,replay original5reference target construction,verify all27reference arrays against the independently audited fixed-mean outputs,and verify the exact FP32teacher-direction conversion used by the old training code. Freeze targets,donors,code,analysis and model records.",
+      "Teacher standalone accuracy,fidelity and source-label fit do not count as student success. Primary comparisons must use completed new-image student classification and exact rescues/damage.",
+      "If Qwen27does not improve original5reference KD at adequate precision,the finite source-context correction is not sufficient in this pipeline. Do not infer that all reference modeling,teacher information or longer finite learning is invalid.",
+      "If Qwen27gains are matched by its shuffle or byCLIP27,the experiment does not establish an extra image-bound Qwen contribution. It can still improve an existing source baseline and should be reported as such.",
+      "If useful source-label-independent corrections rise while teacher-error costs remain or new losses offset them,retain those separate mechanisms;do not choose a new gate,weight or horizon from these outcomes.",
+      "This is an established LastShot-style resource/control principle applied to the verified pipeline,not a novel proposed method. Teacher has more source reference labels,but every arm uses the same total source image/label bank. No extra target labels or teacher at student query inference.",
+      "No target neural adaptation is part of this plan. Any later four-target jointCoOp+LoRA comparison needs a separate registration and must use the unchanged imported baseline architecture with SDR status explicit."
+    ]
+  },
+  "source_protocol": {
+    "conditions": ["raw_ce_kd_Qwen27", "raw_ce_kd_Qwen27_shuffle", "raw_ce_kd_CLIP27"],
+    "reference_program": "rich_fixed_mean in diagnostic_run:27/class,ridge5.4,unitfeatures,support-only mean/RMS,prior.2;exclude all5queries/class;original5student support unchanged",
+    "teacher_probability": "Same old training interface:gain4times centered,row-unit teacher raw-ridge direction,with the original FP32direction archive conversion. No temperature tuning or learned teacher.",
+    "student_loss": "Exactly1000*(CE(8*center(raw_student_ridge_scores),source_query_truth)+KL(q_teacher||softmax(8*center(raw_student_ridge_scores))));no output row L2 normalization. All other implementation details inherited from actual raw-score parent and verified before launch.",
+    "updates": "Finalstep512only,same512uniqueepisodes once,same25support+25query,all64source classes/2048images,identical source pixels,classorder,seeds,AdamWlr.0002wd.01,72visualqkvLoRAtensors;CoOp/text/base frozen;same dropout and deployment precision",
+    "donors": "Exact existing source_schedule.npz within-class derangements;shuffle whole Qwen27probability vector while keeping source hard labels fixed",
+    "new_source_image_or_label_bank": false,
+    "new_target_images_or_labels": false,
+    "new_teacher_visual_forward": false
+  },
+  "assessment": {
+    "primary": ["Qwen27-real minus oldQwen5-real uniform focal accuracy", "Qwen27-real minus Qwen27-shuffle uniform focal accuracy", "Qwen27-real minus CLIP27-real uniform focal accuracy"],
+    "statistics": "Existing4000paired within-class unique-query-image draws retaining12uniform contexts. Three98.3333percent conditional descriptive intervals,all3reported. One source seed and repeatedly used development images;no independent-confirmation claim.",
+    "required_controls": "Report allold/new students against originalCLIP,matchedrawCE and stronger oldnormalizedCE;do not count recovery of weak rawCE as a new semantic contribution. Report source acquisition separately from novel-image classification.",
+    "critical_cohorts": "Keep old teacher correctness and the original teacher-exclusive B0_rawCE0_T1 cohort fixed. Also report the previously fixed28reference-corrected and still-wrong old-teacher-error groups under BOTHdiagnostic regularization policies;these groups define analysis only,not targets or a deployable gate.",
+    "secondary": "All uniform/similar and full/focal scores,all8originalbaseline/matchedrawCE/teacher cells,real/shuffle transitions,newteacher-error copying,source error suppression,andexact old useful-correction retention. Freeze every model and feature bank before correctness accounting.",
+    "priority_reference": "A point gain of0.2pp overoldrealKD,plus a positive real-vs-shuffle andQwen-vs-CLIP reference contrast,would make this existing-teacher-context control worth deeper independent testing. This is a practical reference,not an automatic broad stopping rule. Crossing-zero intervals remain inconclusive."
+  },
+  "budget_if_launched_after_registration": {"GPU_count": 1, "GPU_physical_index": 6, "GPU_total_seconds": 2700, "GPU_process_cap_GiB": 2.75, "minimum_free_GiB": 3.125, "host_RSS_GiB": 6, "CPU_threads": 2, "CPU_prepare_seconds": 180, "CPU_analysis_seconds": 300, "CPU_audit_seconds": 180, "source_fits": 3, "smoke_steps_per_arm": 2, "new_target_fits": 0, "downloads": 0, "scope": "New separate cap,not remaining time from prior studies. No automatic retry,extension,extra seed/horizon/teacher or target run. Current status is not launched;pin technical registration/smoke before starting any neural fit."},
+  "independent_confirmation": false,
+  "new_method_claim": false,
+  "major_progress_claim": false,
+  "goal_complete": false
+}

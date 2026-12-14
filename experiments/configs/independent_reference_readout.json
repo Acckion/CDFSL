@@ -1,0 +1,47 @@
+{
+  "study": "independent_reference_readout_on_fixed_native_encoders",
+  "date": "2026-10-20",
+  "role": "Mechanism diagnostic with extra labeled reference images on eight repeatedly used development tasks; not a legal5shot improvement or independent confirmation",
+  "source_run": "experiments/runs/20261016T100800_195733Z_layer_information_diagnostic/full_80_analysis",
+  "support_seed_run": "experiments/runs/20261015T114211_297438Z_support_seed_diagnostic",
+  "cohort_run": "experiments/runs/20261020T143559_297745Z_native_error_cohorts",
+  "operator_run": "experiments/runs/20261020T145111_934993Z_native_error_operator",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "encoder_training_pool": "A only, original fixed100step joint CoOp+both-encoder LoRA, SDRoff; restore archived initial and trained states, no new training",
+  "reference_pools": ["A", "B", "C"],
+  "assignments": "Existing disjoint A25/B25/C25/query75 from support_seed_diagnostic, same class order. No new sampling or image substitution.",
+  "extra_label_accounting": "Each B/C readout has25 extra labeled images in addition to25A images that trained the encoder:50 distinct supervised images for that diagnostic condition. Across the inventory all75support images are labeled. Never pool heads, use a best-pool oracle, or report this as5shot accuracy.",
+  "representations": ["initial frozen F512", "same archived A-trained adapted F512"],
+  "feature_extraction": "Only B/C final global features are missing. Extract these under both restored states using unchanged original224px preprocessing, FP16 imported model, float32 unit feature normalization and archived batch10. Original A/query features are reused.",
+  "preflight": "Verify20 exact archived rows0:10 and20:30 at the original batch10 under both states; compare native logits and unit features before any new reference-head outcomes. Restore initial state and replay bitexact.",
+  "readout": {
+    "ridge": 1,
+    "prior": "Fixed uniform.2; class-balanced25reference labels only",
+    "centering": "Each head centers features on its own25 reference images; no query statistics",
+    "primary_scale": "Use RMS measured on A within each encoder state for every A/B/C head, keeping its effective ridge penalty fixed while changing reference pool",
+    "secondary_scale": "Each reference pool's own support RMS, fixed normalization control rather than a selected winner"
+  },
+  "main_question": "Does the same adapted encoder support correct independent-query classification when its fixed readout is built from unseen reference images rather than encoder-training images?",
+  "main_groups": ["All75queries/task, allfourdomains", "Exactly14 prior frozen-correct/all-five-native-wrong medical assignments"],
+  "main_metrics": ["Individual B and C head correct counts, rescues and breakages; report mean individual accuracy, never any-correct oracle", "Mean B/C-minus-A query accuracy within each encoder state and adapted-minus-frozen difference of those differences", "Fixed14 witness counts under each head and both RMS conventions", "Within-class residual energy/total energy on each25-image reference pool, before and after adaptation; descriptive membership geometry only"],
+  "idea_card": {
+    "failure": "Fourteen fixed cases remain wrong with adapted-feature ridge trained on encoder-training support A, although frozen-feature ridge on the same A is correct.",
+    "hypothesis": "Training images may become atypical reference points after adaptation, while independently encoded same-class images retain query-useful structure.",
+    "alternatives": ["Independent B/C pools differ in ordinary class coverage or difficulty", "Reference normalization changes effective regularization", "No tested linear readout can recover these cases from adapted features", "Apparent few-case recovery is chance or selection"],
+    "targeted_intervention": "Hold every encoder parameter and every query fixed; replace only the25-image labeled reference pool, using frozen-encoder and fixed-A-RMS controls. No new neural method.",
+    "supportive_outcome": "Individually fixed independent-reference heads recover some cases in the same adapted encoder and improve average query readout beyond the corresponding frozen pool effect, retained under fixed-A-RMS. This establishes a conditional witness, not a unique membership mechanism.",
+    "falsifiers": ["No fixed independent-reference head recovers a case: no witness for this particular reference remedy", "Reference gains are no larger than frozen gains: no evidence of adaptation-specific reference degradation", "Gain disappears with fixed-A-RMS: normalization remains a sufficient competing explanation", "Gains on selected14 coexist with larger breakage on allqueries: no useful general intervention established"],
+    "scope": "Two tasks/domain and posthoc fixed cases do not justify broad stopping, a population/equivalence conclusion, or a deployable selector. Same class balance does not fix unobserved subgroup composition. Independent split retraining has prior art."
+  },
+  "weights": "experiments/weights/ViT-B-16.pt",
+  "weights_sha256": "5806e77cd80f8b59890b7e101eabd078d9fb84e6937f9e85e4ecb61988df416f",
+  "budget": {"GPU_count": 1, "GPU_total_wall_seconds_including_smoke": 300, "GPU_memory_GiB": 2, "minimum_free_GiB_after_context": 3, "batch_size": 10, "CPU_threads": 2, "prepare_wall_seconds": 120, "analysis_wall_seconds": 60, "audit_wall_seconds": 120, "new_neural_fits": 0, "model_downloads": 0},
+  "GPU": "5, selected before outcomes based on available memory; do not switch devices or relax checks automatically",
+  "query_label_fitting": false,
+  "target_unlabeled_adaptation": false,
+  "literature": [
+    {"title": "On the Unreasonable Effectiveness of Last-layer Retraining", "venue": "TMLR May2026, official journal index verified", "url": "https://arxiv.org/html/2512.01766v2", "reading": "Sections2-4.2 and selected4.3; experimental alternatives to collapse/margin account, group-ratio and class-balancing controls", "transfer": "Do not attribute independent-readout gains to training membership without checking composition and normalization. Our latent subgroups are unannotated; no group robustness theorem transferred."},
+    {"title": "Improved Group Robustness via Classifier Retraining on Independent Splits", "venue": "TMLR2023 primary abstract and indexedAlgorithm1 only this turn", "url": "https://arxiv.org/abs/2204.09583", "transfer": "Independent encoder/classifier splitting is prior art, not our innovation; their group labels, large data and validation selection differ from our5shot protocol."}
+  ]
+}

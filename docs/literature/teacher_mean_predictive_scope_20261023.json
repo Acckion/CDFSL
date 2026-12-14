@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-23",
+  "previous_goal_turn_classification": "progress: exact mean sampling-scale check showed descriptive reference-shift magnitude agreement but weak scalar risk ranking,and backfilled all pending Page records at sequence254.",
+  "papers": [
+    {
+      "title": "Adaptive Conformal Guidance for Learning under Uncertainty",
+      "venue": "ICLR2026,officialacceptedpaper",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/0b08d733a5d45a547344c4e9d88bb8bc-Paper-Conference.pdf",
+      "read_scope": "Introduction,completeSection3including supervised calibration split andexchangeability,SSL andRL distinctions;Section4KDsetup and selectedcomparison discussion. Appendixproofs/fullcode notread.",
+      "coverage": "Instance-dependent uncertainty weighting,hardrejection and guidanceunder domainshift are directpriorart. SupervisedKD uses a labeledrepresentativecalibration split;RLset self-consistency is expresslynot actioncorrectness.",
+      "boundary": "Our25supportimages are not an additional independentcalibrationdataset. No conformalcoverage,90percentcorrectness guarantee or novelconformalgate isclaimed."
+    },
+    {
+      "title": "How Is Uncertainty Propagated in Knowledge Distillation?",
+      "status": "2026JanuaryarXivpreprint;acceptedvenueunverified",
+      "primary": "https://arxiv.org/html/2601.18909",
+      "read_scope": "Introduction and Sections2.1-2.3 including the explicitadditive teacher-outputnoise model. Laterproposedcorrections,theorems,experiments andcode notread.",
+      "coverage": "Randomteacheroutputs,studentinitialization andstudentprediction define different sources of uncertainty;theirinteraction isalready anexplicitKDtopic.",
+      "boundary": "Here uncertainty is over a teacher's support-estimated classmeans with a fixedencoder andnativecontext. It isnot token sampling or freshly injected additiveoutputnoise. No student-uncertainty transfer result isborrowed."
+    }
+  ],
+  "reused_prior_reading": [
+    "teacher_uncertainty_transfer_scope_20261023:Beta-KD andDLFalreadycover instanceweights and distilling functiondistributions/covariance.",
+    "teacher_reference_sampling_scope_20261023:meanresamplingestimands andmodelcombinationcovariances differ fromobservedfoldspread.",
+    "teacher_reference_moment_interpretation_20261023:classmeanblockaffectscrossmoment,betweenscatter andRMS;fullfiniteeffectsare evaluated ratherthan assumed from a localgradient."
+  ],
+  "working_model_not_guarantee": "Use an empiricalGaussian posteriorpredictive forclassmeans:populationmean posterior N(mhat,Shat/5),andfivefuture referencevectors perclass conditionally iidN(mu,Shat). Their four-of-five means retain the exactshared-reference covariance. Shat isestimated from5oldunitfeatures andhas rankatmost4;posterioris a plug-in model,not an exactknowncovariance posterior or a correctnesstruthmodel.",
+  "critical_limits": [
+    "Withinclassresidual directions are data-adaptive andlowrank. Matching the totaltrace doesnot guarantee correct directionaluncertainty;newreferenceerror outside theirspan canbemissed.",
+    "Onlyclassmeanblock is resampled. Oldfold origin andwithinclassresiduals remainfixed;this forecasttargets the existingmean-onlyfactor,not full reference retraining.",
+    "Native adaptation is conditionedonandheldfixed. Its jointsupportsampingcovariance is not estimated from frozenreadouts.",
+    "A0.9MonteCarlosupport-stability threshold is a frozen heuristic,nothing like a0.9correctnesscoverage certificate.",
+    "Prediction-timeQwen evidence andmultiplevirtualheadsolvesare extra inference work. This is not a singleCLIPstudent result or a traineduncertaintyKDmethod."
+  ],
+  "new_method_claim": false,
+  "goal_complete": false
+}

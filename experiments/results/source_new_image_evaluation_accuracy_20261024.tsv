@@ -1,0 +1,25 @@
+dataset	split	competitors	query_scope	method	accuracy_percent	correct	query_allocations	unique_query_images	conditional_image_CI95_low	conditional_image_CI95_high	rescued_native_errors	damaged_native_successes
+miniImageNet	validation_new_images_same_classes	uniform	focal	baseline	96.85639880952381	41656	43008	3584	96.49600074404762	97.2074962797619	0	0
+miniImageNet	validation_new_images_same_classes	uniform	focal	Qwen	97.00288318452381	41719	43008	3584	96.66102818080356	97.35863095238095	734	671
+miniImageNet	validation_new_images_same_classes	uniform	focal	ce_labels	97.74925595238095	42040	43008	3584	97.4400111607143	98.04693312872024	814	430
+miniImageNet	validation_new_images_same_classes	uniform	focal	ce_kd_real	97.8422619047619	42080	43008	3584	97.54464285714288	98.13058035714286	680	256
+miniImageNet	validation_new_images_same_classes	uniform	focal	ce_kd_shuffle	97.83296130952381	42076	43008	3584	97.53534226190477	98.12366303943453	792	372
+miniImageNet	validation_new_images_same_classes	uniform	focal	ce_kd_self	97.6957775297619	42017	43008	3584	97.39345005580356	97.98874627976191	502	141
+miniImageNet	validation_new_images_same_classes	uniform	full	baseline	96.93173363095238	208442	215040	3584			0	0
+miniImageNet	validation_new_images_same_classes	uniform	full	Qwen	97.18982514880952	208997	215040	3584			3768	3213
+miniImageNet	validation_new_images_same_classes	uniform	full	ce_labels	98.00223214285714	210744	215040	3584			4119	1817
+miniImageNet	validation_new_images_same_classes	uniform	full	ce_kd_real	97.96223958333333	210658	215040	3584			3331	1115
+miniImageNet	validation_new_images_same_classes	uniform	full	ce_kd_shuffle	98.05803571428571	210864	215040	3584			3988	1566
+miniImageNet	validation_new_images_same_classes	uniform	full	ce_kd_self	97.78599330357143	210279	215040	3584			2434	597
+miniImageNet	validation_new_images_same_classes	similar	focal	baseline	93.24776785714286	40104	43008	3584	92.67345610119048	93.83376348586312	0	0
+miniImageNet	validation_new_images_same_classes	similar	focal	Qwen	93.72674851190476	40310	43008	3584	93.18033854166667	94.3080357142857	1558	1352
+miniImageNet	validation_new_images_same_classes	similar	focal	ce_labels	95.11021205357143	40905	43008	3584	94.56380208333333	95.631103515625	1667	866
+miniImageNet	validation_new_images_same_classes	similar	focal	ce_kd_real	95.08928571428571	40896	43008	3584	94.56141880580356	95.59849330357144	1355	563
+miniImageNet	validation_new_images_same_classes	similar	focal	ce_kd_shuffle	95.16834077380952	40930	43008	3584	94.64053199404763	95.6869070870536	1592	766
+miniImageNet	validation_new_images_same_classes	similar	focal	ce_kd_self	94.76376488095238	40756	43008	3584	94.24519856770833	95.28924851190476	986	334
+miniImageNet	validation_new_images_same_classes	similar	full	baseline	95.06975446428571	204438	215040	3584			0	0
+miniImageNet	validation_new_images_same_classes	similar	full	Qwen	95.38457961309524	205115	215040	3584			5786	5109
+miniImageNet	validation_new_images_same_classes	similar	full	ce_labels	96.25232514880952	206981	215040	3584			5967	3424
+miniImageNet	validation_new_images_same_classes	similar	full	ce_kd_real	96.39787946428571	207294	215040	3584			4962	2106
+miniImageNet	validation_new_images_same_classes	similar	full	ce_kd_shuffle	96.25697544642857	206991	215040	3584			5601	3048
+miniImageNet	validation_new_images_same_classes	similar	full	ce_kd_self	96.15234375	206766	215040	3584			3621	1293

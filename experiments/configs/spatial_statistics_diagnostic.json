@@ -1,0 +1,20 @@
+{
+ "study":"intraimage_spatial_statistics_after_joint_adaptation",
+ "date":"2026-10-19",
+ "source_run":"experiments/runs/20261018T200822_697121Z_tangent_information",
+ "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+ "episode_ids":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+ "tokens":"Final block12 residual patch tokens only. Apply existing visual ln_post and projection, normalize each512D patch in float32; retain196tokens in original14x14 order. No newsource training, layerselection orpartsegmentation.",
+ "states":"Restore originalinitial and100stepjointCoOp+LoRA adapters for eachtask, SDRoff. No further neural training. Initial andtrained logits/globalF mustexactly replay originalcache withbatch10.",
+ "spatial_statistic":"C=T-mean_patch(T); S=C C^T. UnitFrobenius spatialdescriptor, innerproductkernel. Thisspatial centering differsfrom Cov2Pose's channel centering; notareproduction.",
+ "primary":"Fixedkernel:0.5 support-balanced adaptedglobalF +0.25 support-balanced frozenS +0.25 support-balanced adaptedS. No winnerselection betweenstates.",
+ "support_balance":"Each perimageunitdescriptor kernel independently scaled by25/(trace(Kss)-sum(Kss)/25), usingonly25support rows. Centeredridge lambda1 with freeclassintercept; noquery statistics forfitting.",
+ "controls":["nativejoint","originaladaptedF ridge","balancedadaptedF ridge","originalmultilayermeanfusion B ridge","balancedB ridge","originalF RBF supportmedianbandwidth","Fpluspatchmeans","Fplusperpositioncontrastenergy diagS","Fpluschannelcovariance C^T C","Fplusfullcenteredpatchflattening","Fplusquadraticfullpatchkernel","meanpredictionsoverthreeindependently spatiallyshuffled S controls"],
+ "spatial_shuffle":"For eachimage, SHA256(seed:imagekey) generatesone spatialpermutation, sharedbetweeninitial/trainedstates; conjugate S bythispermutation. Preservespatchmultiset,channelcovariance,spatialnorm andspectrum, destroysa sharedspatialframe. Seeds2101,2102,2103, nochoiceamongthem.",
+ "secondary":["FplusonlyfrozenS","FplusonlyadaptedS"],
+ "gates":{"primary_minus_native_originalF_balancedF_min_pp":1.0,"primary_minus_all_other_controls_min_pp":0.5,"all_paired_lower_positive":true,"minimum_positive_domains_vs_native":2,"worst_domain_vs_native_min_pp":-1.0},
+ "statistics":{"bootstrap_draws":4000,"seed":2090,"unit":"paired episode resampling within domain, equal-domain macro","gate_derived_rounding_decimals":12,"independent_replay_tie_policy":"Scores must agree within1e-9. Prediction differences allowed only whenbothstoredandreplayed top2 gaps<=1e-10; reportallcases andkeepstoredargmax authoritative."},
+ "budget":{"GPU_count":1,"GPU_total_seconds_including_smoke":900,"GPU_memory_limit_GiB":5,"minimum_free_GiB":5.5,"CPU_threads":2,"CPU_preparation_max_seconds":120,"CPU_summary_audit_max_seconds":900,"evaluation_batch_size":10,"smoke_images_per_domain":30,"new_neural_fits":0,"data_model_package_downloads":0},
+ "query_label_tuning":false,"target_unlabeled_adaptation":false,
+ "limits":["Existing80developmenttasks;notindependentconfirmation","Secondorderpooling,selfsimilarityandspatialcovarianceareexistingmethods;thisisadiagnostic","ContextualCLIPpatchesarenotcertifiedsemanticparts;aspatialgramdoesnotprovecommonrolealignment","Shuffleddescriptorsarestatisticalablations,notrealimagecounterfactuals","DoesnotestablishaninformationtheoreticBayeserrorgap","No winningcontrol/secondarypromotion,layer/normalizer/mix/degree/lambda sweep ifgatefails","No proofthatseparateimagepatchesareindependentlabelledsamples"]
+}

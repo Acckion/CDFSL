@@ -1,0 +1,30 @@
+{
+  "study": "native_decision_preservation_under_actual_teacher_family_consensus",
+  "date_local": "2026-10-21",
+  "teacher_run": "experiments/runs/20261020T120915_327273Z_teacher_function_consistency",
+  "student_run": "experiments/runs/20261020T060243_283739Z_kd_error_overlap",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19],
+  "data_role": "72alreadyinspecteddevelopmenttasks. Oldfull5teacher-overlapcounts and allmethodaccuracies known; all5actual4shotteacherconsensus counts notcomputed. Retrospective interpretationaudit, notindependentconfirmation.",
+  "four_part_question": {
+    "specific_failure": "FixedsupportKD damages nativecorrectquerydecisions; the older both-correct characterization used a full5shotteacher, while trainingtargets camefrom5distinct4shotteacherfunctions. That mismatch must be resolved before attributing damage tobehavioralextrapolation instead ofteachererror.",
+    "distinguishable_explanations": ["Direct inheritance ofincorrect teacher top1decisions", "Actualteacherfamily retains thecorrectwinner but thestudent's learnedfunction changesit onquery", "Genericsoftening/changedregularization ratherthanteacher-specific nonwinnerstructure", "Some consensus decisions arewrong and thestudent legitimatelycorrectsthem"],
+    "targeted_diagnostic": "Reuse exactarchivedquerylogits. Compare thenative prediction withALLfiveactual4shot/ridge.8teacher functions, not a substitute5shothead. Countstudent departures onrightandwrongconsensus, includingflat/permutedcontrols and teacher-specificwrongclassmatches. No new training ormethod.",
+    "falsifiers": "Ifall apparentboth-correctbreaks disappear undertheactualteacherfamily, withdraw thestrongcollateral-break claim forit. Nonzerobreaks whennativeandall5teachersarecorrect contradictan unconditionalteacher-top1-errorinheritanceaccount, but donot identify optimizationcause. Studentcorrections ofwrongconsensus defeat an unconditionalconsensus-preservation prescription. Similarflat/permutedcounts limit teacher-specificclaims."
+  },
+  "teacher_definition": "Use sealedfolds4 arrays:5frozenQwen2048ridgefunctions,eachtrainedon20supportimageswithfold-onlymean/RMS,lambda.8,uniformprior.2. Theseare actualsupporttargetgenerators extendedtoqueryfordiagnosis; therewas no teacherquerypolicyusedintraining. Allfunctionsagreeingisaconservativefamilyproperty, not a uniquequeryteacher assignment.",
+  "native_and_student": "Exactarchived100stepjointCoOp+both-encoderLoRAreferenceandalternative100stepKDtrajectories,SDRoff. JointisnottheKDinitialcheckpoint; negativeflips arecounterfactualdifferences, notsequentialforgetting.",
+  "methods": ["NORM_full","NORM_flat","NORM_permuted","CLIP_KD","RAW_full","RAW_flat"],
+  "groups": {
+    "sixway_partition": "Nativecorrect/wrong crossedwithteacherfamilyallcorrect/mixed/allwrong. Correctness usesquerylabels onlyforreporting.",
+    "label_free_consensus": "Allfive teacherargmaxpredictions equalnativeargmax. Splitthisobservablepropertyafterprediction bywhetherthatsharedclassiscorrect. Studentdeparturesarecounted inbothdirections.",
+    "winner_match": "For nativecorrectqueryassignments withatleastonewrongteacherwinner, countstudenterrorswhosepredictedclassmatchesANYwrongteacherwinner. Matchingisobservationalandnotcausalerrorinheritance.",
+    "old_definition_bridge": "For oldnativecorrect/full5teachercorrect/studentwrong cases, count howmany remaincorrectforall5actualteachers, mixed orallwrong. Preserveoldfull5referencecountsunchanged."
+  },
+  "agreement_algebra": "Anypositiveweighted sum ofvectorssharingthe sameargmax preservesit, includingcenteringandpositiveRAW/NORMscalings. Counttiesexplicitly; do notdropnear-ties. Verifyonefixedequalweightsum asan algebraiccontrol, not a new fusionmethod.",
+  "measurements": "Exactper-task/domain groupsizes andcorrect/broken/rescuedcounts,all6methods,possiblewrongteacherwinnermatches,old-to-actualfamilybridge. Onrightconsensusdepartures report minnative/teachermargin towardthestudentwrongclass andstudentmargin signs. Thisisactualfinalfunctiondiscrepancy, notgradient/probealignment.",
+  "statistics": "Descriptivefinitecounts only;no bestmethod, threshold,confidencegate,bootstrapselection,practicalequivalenceorpopulationcausalclaim. Fivefoldfunctionsareshared-dataandarenot5independentepisodes.",
+  "smoke": "Synthetic shared-winnerclosure,ties,partitionandnegative-flipidentities before reading newconsensuscounts; validateparenthashes andidenticalassignments.",
+  "budget": {"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_seconds":90,"CPU_analysis_seconds":90,"CPU_audit_seconds":120,"new_neural_fits":0,"new_encoder_forwards":0,"model_downloads":0},
+  "scope_guard": "Agreementviolations locateanactualnative-reference failure ofthislearnedKDfunction. Theydonotprove semanticinformationerasure, aunique lossmechanism or thebenefitofanyprojection,mask,gateorregularizer. Globalconsensuspreservationcouldblockcorrectivestudentdecisions. Genericdistillationandconvexensemblingarepriorart."
+}

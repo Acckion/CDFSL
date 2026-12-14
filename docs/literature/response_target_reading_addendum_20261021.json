@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-21",
+  "paper_id": "DJIP",
+  "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f7d3cef7ff579f2f903c8f458e730cae-Paper-Conference.pdf",
+  "download_manifest": "experiments/runtime/literature_response_target_20261021/manifest.json",
+  "PDF_SHA256": "9c11c5c344c7759c0a5500e4f0f5211e9184ac3c9a66fcf283fc8b083f30b883",
+  "additional_read_scope": "Complete4.3,Eq9-10;5.1 setup;A.3 Algorithm1/Eq16-17;A.4 convergence qualification. Full experimental tables,proof andofficial implementation not audited.",
+  "interpretation_boundary": "The conditional variable is the true class,not the student. Ideal alternating convergence ignores stochastic minibatching andSGD;no finite AdamW or25support guarantee follows. NoJPEG layer or conditional-information objective added to the registered intervention.",
+  "registration_unchanged": true
+}

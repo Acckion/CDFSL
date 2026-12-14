@@ -1,0 +1,19 @@
+{
+  "study": "Check confidence distortion at the actual frozen support-teacher interface",
+  "date": "2026-10-20",
+  "source_run": "experiments/runs/20261020T020854_732472Z_negative_class_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "banks": ["Qwen", "CLIP"],
+  "data_role": "72 previously studied development tasks, episode2-19/domain. Only support labels enter the computation. Original manifests are copied for provenance; their query assignments are not processed and no query predictions enter this check. It is not an independent confirmation set.",
+  "four_part_question": {
+    "specific_candidate_failure": "In our added KD interface, row-centering/L2-normalizing every frozen ridge score vector before scale4/softmax may turn weak absolute scores into overly confident supervision. This is a possible design limitation of the added candidate, not an established intrinsic failure of imported CoOp+LoRA.",
+    "competing_mechanisms": "Confidence distortion introduced by normalization versus teacher discrimination errors that remain regardless of confidence transformation. Student optimization and representation/readout interactions remain separate unresolved causes.",
+    "targeted_counterfactual": "Same frozen features, labels, balanced4shot folds, ridge.8 heads and class ranking; compare softmax(4*centered_raw_scores/norm) with softmax(4*centered_raw_scores). No temperature search, refit on query labels, student updates, gate or new method.",
+    "falsification_and_limits": "If normalization does not worsen proper scores, or a distortion pattern is absent in domains with large student losses, a general confidence-distortion explanation is weakened. If both NLL and Brier worsen with informative precision, the distortion is established only at this supervision interface, not as the cause of KD accuracy loss or a guarantee that RAW4 improves a student. Raw ridge scores are not assumed to be calibrated probabilities. Low score strength does not by itself prove instability."
+  },
+  "teacher": "Exact original5balanced folds: hold one/class, fit20 frozen support features, training-fold-only mean/RMS,lambda.8,prior.2; reconstruct25 held-out raw score vectors. Reproduce the archived NORM4 targets exactly. All feature adaptation remains frozen.",
+  "descriptive_groups": "All25 support assignments and lowest/highest6 raw centered-score norms per task, stable index tie-break. Groups use scores only. Confidence threshold.8 fixed. No group-based selection or weighting follows.",
+  "statistics": {"seed": 83991, "bootstrap_samples": 8000, "primary": ["Qwen_NLL_NORM4_minus_RAW4", "Qwen_Brier_NORM4_minus_RAW4"], "interval": "Two97.5% paired episode bootstrap intervals, nominal family95;18episodes/domain independently resampled, equal4-domain macro. Descriptive95 intervals and bank/domain/group metrics reported. Development reuse not corrected.", "practical_references": {"NLL": 0.05, "Brier": 0.02}, "selection": "No automatic keep/kill gate, no winning transformation/teacher/temperature promotion, no new training authorized by a calibration change alone."},
+  "budget": {"GPU_seconds": 0, "CPU_threads": 2, "CPU_total_seconds": 480, "CPU_prepare_seconds": 60, "CPU_analysis_seconds": 120, "CPU_audit_seconds": 240, "teacher_fold_fits": 720, "new_neural_fits": 0, "new_encoder_forwards": 0, "raw_image_reads": 0, "query_labels_used": 0},
+  "audit": "Synthetic rank/scale/proper-score checks before real analysis; hash-pinned parent feature/target/data provenance; independent primal-SVD reconstruction of all720folds and all metrics, archived-target parity, ranking and bootstrap replay. No complete second neural rerun."
+}

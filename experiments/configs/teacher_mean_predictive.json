@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-23",
+  "study": "Original-support mean predictive uncertainty in image-specific teacher/native decisions",
+  "parent_result": "experiments/results/teacher_reference_replacement_20261023.json",
+  "moment_result": "experiments/results/teacher_reference_moments_20261023.json",
+  "sampling_result": "experiments/results/teacher_reference_sampling_20261023.json",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "failure_condition": "In the fixedteacher family,theclassmeanblockcontrols reference-dependent harmful comparisons;oldfoldconsensus andclasspairnoisefraction donot establish query-specific guidance usefulness.",
+    "distinguishable_mechanisms": "Correctdirectional classmeanuncertainty may expose harmfulper-image guidance missedby oldheadagreement. Alternativeexplanations are merelyrejectingmoreteacherchanges,deterministicrecenteringofthefoldclassmeans,or variancein a data-adaptive empiricalcovariance thatdoesnot describethe observedmeanblockchanges.",
+    "targeted_diagnostic_and_intervention": "Build one original25label empiricalGaussian predictive over the five correlated foldclassmeans;propagate it through the full nonlinear ridge/softmax/nativefusion function. Compare observedmean-onlyreplacement outputs against predictions. Apply one fixed0.9candidatewinner-stability rejection rule,withmatched rotated-covariance,oldhead and deterministiccenter controls. No newnetwork,sourceprior orthresholdfit.",
+    "falsifiers": "If predictiverangesmiss the actualmean-onlyreplacement or behave worse than matchedrotation,do notcallthe model a validdirectionalreferenceuncertainty estimator. If retainednetcorrections match merelyrandomrejection atthesameacceptancecount,do notattributebenefit toselectingunreliableteacherjudgments. If centralmeancontrol explains thesamebenefit,do notattribute it to covariance. Weakfinitecounts donot reject uncertainty learninggenerally."
+  },
+  "seed": 20261023,
+  "draws": 64,
+  "draw_scheme": "32iidstandardGaussian coefficientarrays plus theirantithetic negatives. IdenticalGaussian draws for empirical androtatedcontrols;no seedselection ordrawextension.",
+  "mean_predictive": "Forclassc oldfiveunitfeatures,fullmeanmc andresidualmatrixRc, draw uc=zc0 Rc/sqrt(20) and epsilon_cj=zcj Rc/2 forj1..5. Predictivefourreference mean forfoldf ismc+uc+mean_j!=f epsilon_cj. Centerthesefiveclassmeans toform Df. Oldfoldorigin andoldwithinclassresiduals arefixed. Virtualfeaturesarenotrenormalized.",
+  "covariance": "Shat=Rc'Rc/4. Thefourreference mean covariance isShat*(1/5+1/4)andcrossfoldcovarianceisShat*(1/5+3/16). Do not treatthefiveheads asindependent. Thisis a plug-in Gaussianmodel forreplicate referenceestimation,not a calibratedteacherposterior.",
+  "orientation_control": "One fixed globallysharedsignedcoordinatepermutation pertask transforms allnoisevectorsorthogonally. SameGaussian coefficients,norms,spectrum andcrossnoiseGrams. Keep pointmeans,oldorigins andoldwithinresiduals unchanged. No bestrotationselection.",
+  "prediction_rules": {
+    "native": "ArchivedjointCoOp+visual/textLoRAprediction,SDRoff,originalS25.",
+    "point_fusion": "Inheritedmean-of-five-softmaxteacherprobability,log/center/unitnormalize,plusnativeunitlogit.",
+    "old_fold_winner_gate": "Let B=pointfusionwinner,A=nativewinner. RetainBonlyif allfiveoldindividualteacher/nativeunitlogitfusionschooseB;otherwiseA.",
+    "central_mean_gate": "Replaceeachfoldclassmeanbytheoldfullclassmean,oldorigin/residualsheldfixed;retainBonlyifcentralnativefusionchoosesB;otherwiseA.",
+    "empirical_mean_gate": "RetainoriginalpointcandidateBonlyif at least0.9of64sampledfusionshaveBasthefullfivewaywinner;otherwiseA. Neveroutputasample-selectednewclass.",
+    "rotated_mean_gate": "Samecandidate,threshold,draws andfullwinnercriterionunderthematchedrotationcontrol."
+  },
+  "forecast": "OnallEimages,fixednativeA andoriginalpointcandidateBwhereA!=B,report actualmean-onlyreplacement logodds(B/A)andfusionmargin(B/A)versusMCmedians,SDand5/95percentileintervals. Also retain alltenclasspairresultsas descriptive checks,not independenttrials. Record64drawthreshold resolution andsamewinnercoverage,nouncertaintyguarantee.",
+  "utility": "SameE525assignments,per-task/dataset correctcount,rescues/breaksversusnative,retained/rejectedpointrescues/breaks,acceptancecount. Analyticrandomrejectioncontrol:withaacceptances amongnpointchanges,theexpectednetbenefitisa/n*(pointrescues-pointbreaks). Noquerylabelschooseacceptance,threshold,rotation orsampleparameters.",
+  "continuation_interpretation": "Supportforafurtherstudentinterventionrequires both appropriatepointwiseforecastbehavior andselectivitybeyond coverage-matchedrandomrejection/deterministicmeanshiftcontrols. Ifonlyoneholds,continueexplainingthatlink ratherthan launchingKDor claiming routefailure. Noformalconfirmatoryeffectsizegate ontheseold15tasks.",
+  "audit": "Reconstruct75oldhead endpoints andalloldpointpredictions;independentSVDchecksforonevirtualsample/domain;checkorthogonalnoiseGram/normpreservation;freezeallpredictionarraysbeforetruthjoin;verifyoriginalinputhashesunchanged. No newreference selection.",
+  "budget": {"CPU_wall_seconds": 120, "CPU_threads": 2, "host_memory_MiB": 512, "GPU_seconds": 0, "new_neural_fits": 0, "new_visual_forwards": 0, "new_reference_families": 0, "virtual_and_replayed_head_solutions": 9750},
+  "literature": "docs/literature/teacher_mean_predictive_scope_20261023.json",
+  "old_outcomes_exposed": true,
+  "query_label_tuning": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

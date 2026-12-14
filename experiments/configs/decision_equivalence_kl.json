@@ -1,0 +1,30 @@
+{
+  "study": "Teacher KL mismatch within an unchanged operating classifier",
+  "date": "2026-10-22",
+  "parent": "experiments/runs/20261022T130643_165257Z_candidate_partition_intervention",
+  "raw_training_parent": "experiments/runs/20261022T050341_634661Z_decision_reference_intervention",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_id": 4,
+  "specific_failure": "Actual raw teacherKL training fits U well but loses useful teacher/native-context decisions on E. The operating unit-logit classifier discards a positive common logit scale that raw teacherKL penalizes. Prior partial-target studies also reveal a separate introduced full-vector normalization effect;do not conflate it with actual finite-learning failure.",
+  "question": "How much raw teacherKL error can disappear under a per-image positive scalar change that leaves the standalone and fixed-native unit-logit classifiers unchanged?",
+  "competing_explanations": {
+    "irrelevant_scale": "A substantial portion of the KL gap lies along an operating-equivalent logit ray. This supports a known normalizedKD control as a diagnostic,not a claim that scale error caused finite training failure.",
+    "direction_mismatch": "The minimum KL over the same ray remains large on E compared with U. Scalar calibration then cannot explain or restore the missing decision directions.",
+    "generic_geometry": "The native-ranked confidence control exhibits comparable decomposition. A teacher-specific content-transfer account requires evidence beyond a generic change in objective geometry."
+  },
+  "states": ["TT", "native_rank_teacher_confidence", "native"],
+  "targets": "TT and native context use the same actual teacher probabilities. The native-ranked student uses its own actual target:sort the exact teacher probability multiset onto native's fixed class order. Reproduce U40rank targets from the raw training parent;E rank targets are fixed-rule retrospective measurement,not adaptation.",
+  "definition": "For each source p normalize its positive probability row,let u=center(logp)/L2norm(center(logp)). Compute inf over t>0 KL(q||softmax(tu)). Raw KL splits exactly into the ray-invariant infimum plus the removable scale penalty. KL is convex in t with derivative E_softmax(tu)[u]-E_q[u]. Bisection finds the nonnegative-closure optimum;boundaryt=0 is an infimum over positive scales,not an actual uniform deployed classifier.",
+  "evaluation": "Only existing U40andE35 rows;no support,querylabels,accuracycalculationornewneuralforward. Report all4tasks,all3states,U/E meanrawKL,ray-invariantKL,removablescalepenalty,ratioofmeanpenaltytomeanrawKL,boundarycounts,optimalandrawscale,and EminusU decomposition. No state selection or equivalence threshold.",
+  "controls": ["Known positive scaled directions recover their exact optimum and zeroKL", "Each actual teacher probability ray recovers itself", "Positive scales0.5and2preserve normalizedlogitvectors and fixednativefusion within1e-12;report any numericalties without exclusions", "Derivative optimality or boundary condition", "KL decomposition nonnegative and exact within tolerance", "Independent scalar implementation,all source hashes and Utargets replayed"],
+  "interpretation": [
+    "This is a retrospective teacher-access fidelity diagnostic. Its per-image optimum uses E teacher outputs and is never a deployed prediction,calibration rule or query-label fit.",
+    "The decomposition is not a causal decomposition of neural gradients or proof that normalizedKD improves finite training. Positive scalar changes cannot repair wrong standalone ordering or change the unit-logit fused operating function.",
+    "Do not decide a broad route from four tasks or a threshold on this decomposition. It only qualifies which mismatch a subsequent finite intervention would target.",
+    "Known standardizedlogitKD and CSD are priorart. No new loss,checkpoint,gate or method is selected here."
+  ],
+  "budget": {"CPU_seconds":45,"CPU_audit_seconds":30,"threads":2,"host_memory_GiB":2,"GPU_seconds":0,"new_forwards":0,"new_fits":0,"new_labels":0},
+  "confirmation": false,
+  "new_method_claim": false,
+  "goal_complete": false
+}

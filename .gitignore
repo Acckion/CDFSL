@@ -4,7 +4,8 @@ __pycache__/
 *.swo
 *.py[cod]
 .pytest_cache/
-.venv/
+.venv*/
+.conda/
 .env
 .env.*
 !.env.example
@@ -21,3 +22,5 @@ clip_baseline/output/
 *.log
 experiments/runs/
 !experiments/runs/.gitkeep
+experiments/weights/
+experiments/vendor/

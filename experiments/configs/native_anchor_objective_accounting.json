@@ -1,0 +1,35 @@
+{
+  "study": "Training-objective accounting supplement to the completed native-anchor factorial",
+  "date": "2026-10-22",
+  "parent_run": "experiments/runs/20261021T163846_476024Z_response_native_anchor_factorial",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "conditions": ["real_response", "shuffled_response", "anchor_only", "real_response_anchor", "shuffled_response_anchor"],
+  "scope": "Post-outcome explanation of existing S/U training traces. Classification results already known; schema keys of two traces inspected. No fresh validation, E outcome analysis, model forward, optimizer update or hyperparameter selection.",
+  "question": "Does the saved finite trajectory exchange response fit for lower native-anchor loss under the actual weights? What do the end-of-training loss records establish, and what remains unidentified about optimization or capacity?",
+  "competing_explanations": {
+    "finite_weighted_tradeoff": "The anchor-on trajectory has lower common weighted objective than the anchor-off trajectory, despite worse response fit. This is consistent with the fixed objective prioritizing retention; it does not establish gradient dominance or an optimum.",
+    "unfinished_optimization": "Late training-window losses may still change. Changing sample schedules and loss values cannot certify convergence or predict the benefit of extending training.",
+    "intrinsic_conflict": "Neither finite loss accounting nor poor fit proves that no shared-network parameters can satisfy both constraints. No claim of a Pareto frontier, capacity limit or impossible supervision follows."
+  },
+  "analysis": {
+    "windows": [[0,10],[40,50],[70,80],[90,100]],
+    "response_weight": 0.05,
+    "anchor_weight": 1.0,
+    "common_objective": "Stored point_loss +0.05*independently reconstructed own-response loss +1.0*reconstructed U native KL, evaluated for each saved state/batch. Response target is real for the real pair and shuffled for the shuffled pair.",
+    "contrasts": ["real_response_anchor minus real_response", "shuffled_response_anchor minus shuffled_response"],
+    "late_change": "Window90:100 minus70:80, reported descriptively for each condition. Both include5high/5lowviews, but sampled image identities differ. Not a fixed-batch convergence test.",
+    "reports": "Per-fit and per-window point, response, weighted response, anchor and common objective; equal-domain macros and all four domain means. No new confidence intervals or significance/continuation gates.",
+    "audit": "Verify80trace hashes,8000steps and identical per-task schedules across5conditions;reconstruct response and anchor from logged logits/targets. Independently recalculate final-window scalar-row sums and verify objective decomposition. Preserve the parent study's scientific comparisons."
+  },
+  "limits": [
+    "Loss magnitudes are not parameter-gradient norms or alignment.",
+    "Recorded gradients/optimizer states do not exist at every step;do not infer them from logits.",
+    "Paired models share schedules within a window;windows sample different images andstates.",
+    "Soft cross-entropy contains target-entropy constants. An additive constant leaves gradients unchanged but changes relative-loss normalization. No new loss normalization is applied.",
+    "A lower scalar objective does not imply better E classification, semantic acquisition or global optimality.",
+    "The original point-only condition lacks comparable auxiliary logs for all16tasks,so it is not silently replaced by another model. The prior full factorial and its classification controls remain intact."
+  ],
+  "budget": {"GPU_seconds":0,"new_fits":0,"CPU_total_seconds":120,"host_memory_GiB":2,"CPU_threads":2},
+  "new_method_claim": false,
+  "query_label_tuning": false
+}

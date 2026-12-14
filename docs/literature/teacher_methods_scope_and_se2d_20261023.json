@@ -1,0 +1,151 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Primary-source review answering which CDFSL teacher methods exist and what their scoped limitations leave unresolved. No experiment launched.",
+  "previous_scope_record": "docs/literature/teacher_methods_question_review_20261023.json",
+  "direct_or_nearby_CDFSL_methods_rechecked": [
+    {
+      "method": "STARTUP",
+      "venue": "ICLR 2021",
+      "primary": "https://arxiv.org/html/2010.07734",
+      "read_scope": "Problem setup and approach rechecked; previous detailed reading reused.",
+      "budget": "Additional unlabeled target pool; source-teacher-induced groupings."
+    },
+    {
+      "method": "Dynamic Distillation",
+      "venue": "NeurIPS 2021",
+      "primary": "https://arxiv.org/html/2106.07807",
+      "read_scope": "Abstract, methodology opening and dynamic-teacher passage rechecked; previous method reading reused.",
+      "budget": "Additional unlabeled target data, weak/strong augmentations and changing teacher."
+    },
+    {
+      "method": "ME-D2N",
+      "venue": "ACM Multimedia 2022",
+      "primary": "https://arxiv.org/html/2210.05280",
+      "read_scope": "Problem definition and teacher/domain-decomposition setup rechecked; previous sections 3.1-3.3 reading reused.",
+      "budget": "Labeled auxiliary target classes disjoint from evaluation classes; source and target experts teach a decomposed student."
+    },
+    {
+      "method": "CLD+FD",
+      "venue": "ICLR 2023",
+      "primary": "https://arxiv.org/html/2311.02392v1",
+      "read_scope": "Abstract and method entry rechecked; previous cross-level distillation and feature-denoising method reading reused.",
+      "budget": "Additional unlabeled target data; cross-level teacher guidance and teacher calibration are already studied."
+    },
+    {
+      "method": "ProLAD",
+      "venue": "AAAI 2024",
+      "primary": "https://arxiv.org/html/2312.11260",
+      "read_scope": "Complete sections 3.1-3.2 reread, Appendix D.2 passage rechecked.",
+      "budget": "Episode support-trained TA provides feature targets; task-level support similarity or loss/accuracy sets adaptive distillation.",
+      "author_reported_limit": "Loss-based coefficient may be overestimated for high-gap but easy MNIST and VGG Flower tasks. This does not establish failure of the similarity variant or the entire method."
+    },
+    {
+      "method": "FMA",
+      "venue": "ICCV 2025",
+      "primary": "https://openaccess.thecvf.com/content/ICCV2025/papers/Zhou_Towards_Effective_Foundation_Model_Adaptation_for_Extreme_Cross-Domain_Few-Shot_Learning_ICCV_2025_paper.pdf",
+      "read_scope": "Official indexed abstract, method MCR/DGA passage and supplementary 4.2-4.3 rechecked. Direct PDF fetch returned 403. Previous detailed method reading reused.",
+      "coverage": "Target-trained task expert guides a foundation model via masked reconstruction and token relation matching. Expert overfitting, unequal decision abilities and poor direct logit alignment are already explicit concerns.",
+      "budget": "Separate extreme all-way and traditional episodic protocols and their model-selection label budgets."
+    },
+    {
+      "method": "CoMuCo",
+      "venue": "AAAI 2026",
+      "primary": "https://arxiv.org/html/2508.12861",
+      "official_venue": "https://ojs.aaai.org/index.php/AAAI/article/view/39086",
+      "read_scope": "Complete Method through equations 3-9 and experimental settings reread.",
+      "coverage": "Conservative/adaptive experts, frozen-CLIP prior preservation and symmetric-KL consensus.",
+      "budget": "All-way per-class few-shot setting; inference retains both expert branches and frozen CLIP, so it is not evidence of a standalone distilled student's gain."
+    }
+  ],
+  "related_CLIP_and_2026_prior_art": [
+    {
+      "method": "PromptKD",
+      "venue": "CVPR 2024",
+      "primary": "https://arxiv.org/html/2403.02781",
+      "read_scope": "Abstract, explicit transductive setup and method overview rechecked; previous detailed method reading reused.",
+      "boundary": "Large CLIP teacher and shared cached class text vectors; student prompt training uses full unlabeled seen/unseen domain data, unlike support-only episodes."
+    },
+    {
+      "method": "GKD",
+      "venue": "CVPR 2026",
+      "primary": "https://arxiv.org/html/2603.02554v1",
+      "read_scope": "Introduction, motivation verification and methodology overview rechecked; previous detailed method reading reused.",
+      "boundary": "Domain-generalized semantic segmentation; already diagnoses cross-domain robustness loss in KD and separates representation distillation from frozen-encoder task learning."
+    },
+    {
+      "method": "CoDiRe",
+      "venue": "CVPR 2026 Findings",
+      "primary": "https://arxiv.org/html/2506.02671v3",
+      "official_venue": "https://openaccess.thecvf.com/content/CVPR2026F/html/Chen_Test-Time_Distillation_for_Continual_Model_Adaptation_CVPRF_2026_paper.html",
+      "read_scope": "Generalist-trap and entropy-bias motivation rechecked; previous distillation/rectification reading reused.",
+      "boundary": "Continual unlabeled test-stream adaptation. Teacher failure, heterogeneous confidence and relative teacher/student expertise are existing concerns. MSP is not thereby guaranteed correct in scarce-support CDFSL."
+    },
+    {
+      "method": "Masters",
+      "venue": "CVPR 2026",
+      "primary": "https://openaccess.thecvf.com/content/CVPR2026/papers/Lee_Masking_Teacher_and_Reinforcing_Student_for_Distilling_Vision-Language_Models_CVPR_2026_paper.pdf",
+      "read_scope": "Primary introduction and abstract rechecked; prior method reading reused.",
+      "boundary": "Generative VLM compression; already distinguishes teacher correctness from student learnability. Not five-shot image classification."
+    }
+  ],
+  "new_cross_field_reading": {
+    "title": "Continual Distillation of Teachers from Different Domains",
+    "method": "SE2D",
+    "venue": "CVPR 2026",
+    "primary": "https://arxiv.org/html/2605.04059",
+    "official": "https://openaccess.thecvf.com/content/CVPR2026/papers/Michel_Continual_Distillation_of_Teachers_from_Different_Domains_CVPR_2026_paper.pdf",
+    "read_scope": "Complete sections 3.1-3.4 and 5.1-5.3, including reported limitations; not full appendix or implementation audit.",
+    "mechanism": "A student sequentially learns from different teachers on fixed unlabeled data. External-data self-distillation preserves earlier teacher knowledge unavailable in student training domains.",
+    "author_reported_limits": "Benefits depend on external-data relatedness and teacher quality; identifying teacher-known versus unknown domains is required and can be difficult. SE2D falls behind self-distillation on the reported DomainNet setting.",
+    "transferable_research_principle": "Measure acquisition and subsequent preservation separately, and check which data expose transferable teacher behavior.",
+    "scope_guard": "Different teacher sequence and data budget; does not identify our source-KD mechanism or validate a new CDFSL remedy. Generic forgetting and preservation are not new claims."
+  },
+  "current_problem_card": {
+    "condition": "Same five-shot support, an already adapted CoOp+LoRA receiver with SDR off, severe target shift, and final inference without the external teacher.",
+    "question": "Which teacher-derived comparisons produce extra new-image corrections beyond the adapted student, and which teacher errors or changes to existing student competence offset them?",
+    "competing_mechanisms": [
+      "Scarce-support teacher rule estimation can be wrong despite confidence or agreement.",
+      "Teacher structure can be acquired without adding decisions beyond current student competence.",
+      "Task optimization can alter acquired capability; final tested readouts and movement magnitude remain separate explanations."
+    ],
+    "targeted_modification": "Not yet selected. Source-validated guidance of useful class comparisons with matched preservation controls is a hypothesis family, not an established new algorithm.",
+    "falsifiers": [
+      "Standard adaptive KD, confidence weighting or preservation controls yield the same independently validated gain at matched information and resources.",
+      "Apparent gain is only fewer changes, teacher-at-query fusion, an altered readout or additional target data.",
+      "Controlled full training adds no extra new-image correction capability, with sufficient precision; a small uncertain estimate alone does not reject the whole teacher route."
+    ],
+    "novelty_boundary": "Scoped questions left unanswered for our protocol, not proof that all reviewed methods fail or that no prior work exists."
+  },
+  "evidence_report": "experiments/results/source_kd_transfer_vs_preservation_20261023.md",
+  "all_reused_target_tasks_are_development_data": true,
+  "new_GPU_seconds": 0,
+  "new_neural_fits": 0,
+  "qualified_new_method": false,
+  "goal_complete": false,
+  "latest_primary_recheck": {
+    "UTC": "2026-10-23T09:57:04.376028+00:00",
+    "rechecked": [
+      "STARTUP§4",
+      "DynamicDistillation weak/strong EMA mechanism",
+      "ME-D2N domainexpert setup",
+      "CLD+FD method/setup",
+      "ProLAD§3.1–3.2 and AppendixD.2",
+      "FMA official indexed primary abstract/supplement",
+      "CoMuCo complete Method including Eq7",
+      "PromptKD§3",
+      "GKD complete§3.2–3.3",
+      "Masters motivation/method opening",
+      "SE2D§3and§5.3"
+    ],
+    "concrete_author_reported_failure": "ProLAD-loss can overestimate coefficient on MNIST/VGGFlower:large domain discrepancy but easy classification. Not evidence that ProLAD-sim or all adaptiveKD fail.",
+    "new_nearby_paper_preview_only": {
+      "title": "Dual-path co-distillation for cross-domain few-shot remote sensing image classification",
+      "method": "OICD",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0031320326013749",
+      "metadata": "PatternRecognition volume180PartD,December2026 issue;online indexed by current search. Exact first-online date not verified.",
+      "read_scope": "Publisher indexed abstract/intro excerpt only;directfetch403. No claim fullmethodread.",
+      "coverage": "FrozenDINOv2 patch-guidance plus adaptive instance-reweighted prototypes and cross-multiview consistency. Generic externalpriors+supportstability/patchKD alreadystudied;RS-specificprotocolnot verified."
+    },
+    "novelty_boundary": "Protocol difference alone is not innovation. Teacher confidence,taskadaptation,complementarity,learnability and preservation alreadyhavepriorart. Our fixed3arm control is acquisition diagnosis,notnewalgorithm."
+  }
+}

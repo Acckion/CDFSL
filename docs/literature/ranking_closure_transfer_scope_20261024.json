@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-24",
+  "title": "Rejuvenating Cross-Entropy Loss in Knowledge Distillation for Recommender Systems",
+  "authors": [
+    "Zhangchi Zhu",
+    "Wei Zhang"
+  ],
+  "venue": "ICLR2026; official proceedings verified",
+  "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/a92de7efca19f26309a38b3e3fa3dd86-Abstract-Conference.html",
+  "PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/a92de7efca19f26309a38b3e3fa3dd86-Paper-Conference.pdf",
+  "PDF_sha256": "f842acb802ed3b14c2ef86cd4c0b5ef0d45a9006bc3e0133cb580a35b1c7cf9f",
+  "read_scope": "Complete mainSections1-7, definitions4.2/assumption4.3/theorems4.1and4.4, equations1-11, Tables1-3/Figures1-3; AppendixB.1-B.2proofs. Other appendices and officialcode notfullyread.",
+  "paper_mechanism": "CE on a sampled item subset need not control its positions in the student's full ranking. A closure condition includes every student-ranked-higher competitor. RCE-KD splits teacher-top items by student overlap, uses student-top and collaborative sampling, and combines the losses adaptively.",
+  "theorem_scope": "The proved lower bounds concern relevance transformed from teacher scores. They are not guarantees of ground-truth classification accuracy. The closure theorem is used as a sufficient condition here; no converse necessity claim is imported.",
+  "own_transfer_audit": {
+    "actual_function": "Our source task_torch returns25by5scores;MSE and newCE/KL both use allfive candidates,withpredictionargmaxoverthesamefive. Queryclasses lie within thosefive bytheepisode contract.",
+    "closure": "Relative to the actual five-class decision universe,the full set is trivially closed. We have not found the paper's omitted-candidate failure in this implementation.",
+    "old_rival_diagnostic": "The two-class projection in critical-comparison accounting is only a diagnostic. It did not replace the full five-class training objective. A different wrong winner after passing the old rival is not itself evidence of candidate omission by training.",
+    "useful_research_habit": "Check whether the surrogate and the evaluated decision operate over the same competitors before borrowing a sampling remedy.",
+    "current_action": "Keep the already fixed CE/KL objective-form source comparison unchanged. No RCE sampling,subset loss,new teacher or extra run selected."
+  },
+  "new_method_claim": false,
+  "goal_complete": false
+}

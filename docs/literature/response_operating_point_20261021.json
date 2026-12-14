@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-21",
+  "purpose": "Interpret the completed finite-gain audit; literature read after its outcomes, without changing the diagnostic.",
+  "inventory_correction": "Continual Distillation was already read in observer_transfer_followup_20261019.json and external_task_responses_20261020.json. The later reading revisited it and added PDFAlgorithms1-2; do not count it as a newpaper discovery.",
+  "papers": [
+    {
+      "title": "Distill What the Student Can See: Fisher-Projected On-Policy Distillation for Vision-Language Models",
+      "primary": "https://arxiv.org/html/2608.01263v1",
+      "status": "August2026preprint;acceptedvenue notverified",
+      "read_scope": "PrimaryHTML3.1-3.5,Eq1-22,4.1settings,selectedTables1-3. No code orcompleteproof/appendixaudit.",
+      "method": "Student-visited prefixes; centered log-probability correction; finite visual probes; student-Fisher projection; detached student-anchored target and reverseKL.",
+      "transfer": "A correction should be specified relative to the student's predictive geometry.",
+      "boundary": "Local visual-input reachability is not parameter-update reachability or finite-training attainability. Our simplex bound doesnot test its neural tangent premise. No projection method imported; nofew-shot accuracy guarantee."
+    },
+    {
+      "title": "Fisher-Informed Recalibration for Feedback-Based On-Policy Self-Distillation of LLMs",
+      "primary": "https://arxiv.org/html/2609.34009v1",
+      "status": "September2026preprint;acceptedvenue notverified",
+      "read_scope": "PrimaryHTML3.1-3.2Eq1-15and4setup. AppendixFproofs,fullresults andcode notread.",
+      "method": "Verified outputs select SFT orfeedbackdistillation. Student Fishertrace andlearningrate set anoutput-gradient radius;feedback-field ablations,geometrictarget mixing andradialcontraction bound reverseKL logitgradients.",
+      "transfer": "Student uncertainty changes how a target becomes an update. Direction andmagnitude control alreadyhave precedent.",
+      "boundary": "Requires verifiable trajectories/feedback. Output-logit gradient bounds do notbound ourjointparameterupdates orprove queryaccuracy. NoFIRErouting orradius imported."
+    }
+  ],
+  "direct_prior_art": "Previously read CVPR2024LogitStandardization andCVPR2026SKD already address logitgeometry,normalization andoutputrelations. Referencecoordinate changes alone are not a novelty claim.",
+  "same_chain_inference": "The measured support-to-query finiteconversion-gain shift motivates a common-reference comparison hypothesis. Itdoesnot establish confidencealone,the causeofclassificationfailures,ortheefficacyofanewloss.",
+  "method_status": "Research hypothesis only;no newneuraltraining registered orlaunched."
+}

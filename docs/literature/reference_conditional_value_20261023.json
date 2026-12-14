@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-23",
+  "purpose": "Replace variation-as-value intuition with explicit decision-risk estimands before a fixed source-trained cached control. These are established methods,not a novelty claim.",
+  "papers": [
+    {
+      "title": "Identity-Free Deferral For Unseen Experts",
+      "venue": "ICLR2026",
+      "primary": "https://proceedings.iclr.cc/paper_files/paper/2026/file/4cddc8fc57039f8fe44e23aba1e4df40-Paper-Conference.pdf",
+      "read_scope": "Full4.1-4.4,experimentalsetup/metrics,3.3closing scope,andAppendixD.3 derivation through optimal probabilities. Not complete experiments,remaining proofs or code.",
+      "method": "Beta-Binomial per-true-class expert competence;role-indexed6dimstate;context-only peak-class weighted deferral loss. Expert-top role means the context-estimated strongest class,not the expert's query top1.",
+      "transfer_limits": "Our expert is fitted on the same support that would profile it. In-sample joint-adapted support predictions are not honest expert validation. Its class-profile and permutation concepts are prior art;no evidence that current equivariant ridge family suffers its absolute-index shortcut.",
+      "loss_scope": "DisplayedEq11/D.3 compares max_y p_y with p_kbest*theta_kbest. Since theta<=1,the latter cannot strictly exceed maxp under the stated ideal population model. Paper evaluates budget-threshold sweeps,so this algebra does not refute its reported ranking results;do not transplant Eq10 as an automatically Bayes-optimal zero-threshold utility loss."
+    },
+    {
+      "title": "Learning to Defer to a Population:A Meta-Learning Approach",
+      "venue": "AISTATS2024",
+      "primary": "https://arxiv.org/html/2403.02683",
+      "read_scope": "3.3marginal expert risk and4context/metaoptimization/DeepSets/crossattention. Not fullproofs or experimentalreproduction.",
+      "coverage": "Few-context expert profiling and query/context attention already exist;newexpert transfer is not itself a gap. Context is representative demonstrations of expert behavior,not necessarily a dataset used to fit that expert."
+    },
+    {
+      "title": "Calibrating Conditional Risk",
+      "venue_status": "April2026arXivv1,acceptedvenueunverified",
+      "primary": "https://arxiv.org/html/2604.20409",
+      "read_scope": "Full2formulation,2.1.1regressiontargets and2.1.2calibrationconnection/bounds;notproofs orexperiments.",
+      "coverage": "Conditional expected loss can be learned by outcome regression;probability calibration and reference-variation coverage are different estimands. General risk regression is priorart,no theorem imported for25support."
+    },
+    {
+      "title": "Consistent Learning-to-Defer with Expert-Conditional Advice",
+      "venue_status": "arXiv2603.14324v6,October5,2026;acceptedvenueunverified",
+      "primary": "https://arxiv.org/html/2603.14324",
+      "read_scope": "Full3and4.1-4.3.4,including product-surrogate counterexample,RCC targets/objective/decoder/consistency and acquisition variance;not4.4,completeproofs orexperiments.",
+      "coverage": "Reference-conditional correctness/error channels already explicitly model an action relative to an existing expert. Distinct error channels do not require independent expert errors. Joint conditional-risk learning is an established control,not our proposed novel method.",
+      "transfer_limits": "Their policy selects before advice acquisition;our diagnostic observes teacher query scores and pays teacher compute. Complete cached outcomes do not have their missing-advice variance benefit. Source-fit consistency does not guarantee transfer to novel target domains or adaptedCLIP."
+    }
+  ],
+  "own_elementary_identity": "For fixed distinct labels A,B, E[1(B=Y)-1(A=Y)|observables]=r*c-(1-r),r=P(A!=Y),c=P(B=Y|A!=Y). This is a specialization of total probability,not a new theorem.",
+  "same_chain": "Estimate baseline-relative value of a concrete teacher-guided action,then separately test actual student acquisition. Teacher atquery selection does not prove student knowledge transfer.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

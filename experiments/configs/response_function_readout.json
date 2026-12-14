@@ -1,0 +1,23 @@
+{
+  "study": "Fixed cached readout of the response-trained function with native retained",
+  "date": "2026-10-21",
+  "source_run": "experiments/runs/20261020T203300_386901Z_evidence_response_intervention",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [2,3],
+  "members": ["response", "response_shuffled", "invariance", "RAW_full", "RAW_flat", "RAW_rowshuffle", "native_seed"],
+  "four_part_card": {
+    "failure": "Response training improves support andquery directional agreement inall4domain means,while its standalone queryaccuracy66.0doesnot exceednative66.333orRAW66.167. Nativecorrect queries broken41,rescued39. Itremains unclear whether acquired behavior supplies complementary classification information ormerely changes sensitivity.",
+    "competing_mechanisms": ["Useful complementary decisions exist but are offset by loss ofnative function;retaining native through a fixed readout can reveal utility.","Any benefit is ordinary two-function diversity or generic same-view regularization;ordinaryseed,invariance orshuffled-response fusions canaccountfor it.","Matching the probe improves behavior without sufficient additionaldecision utility underthisfixedreadout. This wouldnot refute allrules orallreadouts."],
+    "targeted_diagnostic": "Use only archived original querylogits. For each member retainnative and average their individually centered,L2-normalized five-class scores withfixedweight0.5,exactly the historicalfusionrule. Compareallseven two-CLIPreadouts onthe same8tasks;no weight,selector,checkpoint orcandidateclass search.",
+    "falsifiers_and_limits": "A response-fusion advantage over native alone doesnot identify evidence-specific benefit. Compare identical-view response-shuffled/invariance,ordinaryseed,andoldRAW fusions. Ifmatchedcontrols orseedaccountforthegain,do notclaim teacher-specific utility. Ifresponse fusion beats controls but standalone doesnot,that narrows function interference/readout,ratherthan certify acompressed method. Wide reused8taskintervals remain inconclusive. No automatic newGPUintervention orfreshconfirmation claim."
+  },
+  "readout": "u(z)=(z-rowmean(z))/L2(z-rowmean(z));scores=.5u(native)+.5u(member). No teacherqueryaccess. Thispreservesbothmodel argmaxwhentheyagree. Theidentity native+native isasmokecontrol,notamethod.",
+  "primary_contrasts": ["native_plus_response minus native_plus_invariance", "native_plus_response minus native_plus_response_shuffled", "native_plus_response minus native_plus_native_seed", "native_plus_response minus native_plus_RAW_full"],
+  "secondary": "Allstandaloneandfusedaccuracies;responsefusion-minus-native;RAWflatandwhole-targetrowshuffle references;nativebreaks/rescues;oracle either-member-correctcoverage asnondeployablebookkeeping only.",
+  "statistics": {"seed":84341,"bootstrap_samples":8000,"interval_level":0.95,"practical_reference_pp":0.5,"method":"Pairedtwoepisodes/domain,equalfour-domainmacro,descriptive95bootstrap underadaptive reuse. Theseare notconfirmatory multiplicity-controlledtests."},
+  "budget": {"GPU_seconds":0,"CPU_threads":2,"CPU_prepare_seconds":30,"CPU_analysis_seconds":30,"CPU_audit_seconds":60,"host_memory_GiB":1,"new_training":0,"downloads":0},
+  "data_role":"Same8reuseddevelopmenttasks. Theirstandaloneprimaryoutcomesinformedthisdiagnostic;fusionoutcomesnotyetopenedatregistration. TwoCLIPfunctions retainedatinference,not asinglemodel methodoranequal-inference-costgainovernative.",
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "new_method_claim":false
+}

@@ -1,0 +1,25 @@
+{
+  "study": "Positive-control competence and invertible response-coordinate diagnosis",
+  "date": "2026-10-22",
+  "status": "fixed_before_new_readout_outcomes",
+  "prior_failed_attempts": [{"run": "experiments/runs/20261022T024230_957434Z_response_readout_competence", "CPU_stage_seconds": 0.7284752251580358, "tool_wall_seconds": 0.790523787, "synthetic_ridge_fits": 2, "actual_data_fits": 0, "E_metrics_computed": false, "reason": "Cache identity check caught mean(probability)-0.2 versus historical mean(probability-0.2),max roundoff8.33e-17. Preserve historical arithmetic order without relaxing exact cache checks. Scientific definitions and all hyperparameters unchanged."}],
+  "parent_run": "experiments/runs/20261022T014313_674225Z_response_rule_replication16",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [4, 8, 12, 16],
+  "four_part_card": {
+    "failure": "The selected teacher response under a fixed support ridge and half fusion scores below native despite useful original teacher fusion. This has not distinguished missing response evidence from an inadequate probe.",
+    "mechanisms": "Hgeometry: the fixed linear readout accesses class evidence differently in probability and log-ratio coordinates despite invertible information. Hprobe: even known-useful original teacher evidence loses its benefit through this support-trained readout. Htarget: this response may be unhelpful within the tested readouts even when original-score controls work.",
+    "targeted_intervention": "Change only feature coordinates by an invertible centered-log transform,using the same25support ridge,normalization,lambda0.8 and half fusion. Pass original teacher probabilities and centered log probabilities through the identical readout as positive controls;compare their direct native fusion under the same aggregation.",
+    "falsifiers": "If matched original-score probes lose known direct utility,negative response probes cannot adjudicate target utility. If log coordinates recover response utility,withdraw information-loss attribution to that invertible transform. If both response coordinates fail while original controls work,the claim remains limited to two fixed readouts,not information absence. No broad rejection from a wide development interval."
+  },
+  "feature_families": ["response_probability", "response_logratio", "original_probability", "original_logratio"],
+  "feature_definition": "Response_probability is the exact cached softmax(changed-original)-0.2,flattened2x5. Logratio=per-view centered log(response_probability+0.2),no clipping. Original probabilities use softmax(original teacher logits);original_logratio is centered log thereof. All S use their own held-out teacher i%5;primary E averages probabilities over all5functions before optional log transform. Secondary E evaluates each function with the same S head and averages accuracies,never chooses a function.",
+  "readout": "SameS-onlymean/RMSradius normalization,centeredonehot targets,lambda0.8,no intercept. Head alone and0.5unit(native)+0.5unit(head),unit=class-center and L2normalize. All64heads saved before computing E labels/metrics. No hyperparameter selection.",
+  "positive_controls": "Direct original_probability and original_logratio fusion use exactly the same mean-probability or per-function aggregation as their corresponding learned readout. Per-function original_logratio direct fusion must reproduce the existing full-teacher reference;response_probability must reproduce existing teacher-response heads and outcomes.",
+  "statistics": {"bootstrap": "8000domain-stratified paired episode resamples,seed20261022;descriptive only", "primary_contrasts": ["response_log_minus_probability", "original_log_probe_minus_direct", "original_probability_probe_minus_direct", "original_log_probe_minus_response_log"], "scope": "All16olddevelopmenttasks;no new confirmation or image/patient independence. Same episode manifests/S25/U40/E35. No result-based feature or task selection."},
+  "verification": "Strict finite positive probabilities;per-view inverse roundtrip;all64SVD ridge reconstructions;per-row scalar readout/fusion checks;all16oldresponse heads and fusion outcomes;all16native accuracies;all16full-teacher function references. These are computation audits,not independent scientific replications.",
+  "budget": {"CPU_stage_wall_seconds": 180, "CPU_threads": 2, "host_memory_GiB": 2, "GPU_seconds": 0, "new_model_forwards": 0, "new_neural_fits": 0, "primary_ridge_fits": 64, "SVD_reconstructions": 64, "synthetic_ridge_smoke_fits": 2, "automatic_extension": false},
+  "literature": "docs/literature/response_readout_competence_20261022.json",
+  "new_method_claim": false,
+  "goal_complete": false
+}

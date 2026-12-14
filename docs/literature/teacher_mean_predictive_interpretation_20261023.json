@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-23",
+  "completed_run": "experiments/runs/20261022T190218_542154Z_teacher_mean_predictive",
+  "specific_findings": {
+    "forecast": "Empiricalwithincovariancepredictstheactualmean-onlyreplacementbetterthanmatchedrotation:changed-pair90percentMCintervalcoverage49/80versus21/80,andintervalscore4.763versus8.482(lowerbetter). Coverage61.25percentremainsfarfromthenominal90;notcalibrated.",
+    "risk": "HelpfulversusharmfulpointchangesriskAUROCis.580empiricaland.589rotated;descriptiveonly,notanequivalenceorimpossibilityresult.",
+    "intervention": "Native333correct;pointfusion346(30rescues/17breaks). Fixedempirical0.9winnerstabilitygate337(5rescues/1break),rejecting25rescueswhileavoiding16breaks. Rotatedcontrol344(19/8),butaccepts47changesversusempirical11;theirrawaccuraciesalonecannotidentifyorientationquality.",
+    "coverage_matched_random": "Empiricalnet4correctversus2.419expectedunderepisodicuniformrandomacceptanceatthesamecounts. Rotatednet11versus7.880expected. Thesearefiniteexpectations,notstatisticalsignificanceorproofoflearnedvalue.",
+    "domain": "ChestXpointfusiongains10net(15rescues/5breaks),empiricalstabilitygateonly1net(1/0). Suppressinguncertainteacherchangescanremoveusefulcomplementaryevidencewherebaselineisweak. Thisdoesnotproveadomain-specificcausalmechanismfromfourtasks.",
+    "deterministic_center": "Centralmeancontrol345versuspoint346;deterministicfoldmeanrecenteringalonedoesnotaccountfortheempiricalgate'sstrongrejectionpattern."
+  },
+  "posthoc_scope_analysis": {
+    "role": "Frozen-arrayinterpretationonly,notapreregisteredmethodarmoramodelselectionrule.",
+    "reference_event_vs_correctness": "MCstabilityrankswhetheroriginalcandidateiskeptbytheobservedmean-onlyreplacementwithAUROC.700(empirical)versus.658(rotated);thisisadifferenteventfromwhetherguidancecorrectsnative(AUROC.580/.589). Betterreference-eventpredictiondoesnotcertifyincrementalclassificationvalue.",
+    "privileged_observed_consistency": "Usingsingleactualmean-onlyreplacementwinnerasaconsistencygatewouldaccept30changesandgive343correct,13rescues/3breaks. Itusesbothinventories,50labels,andstilllosesthreecorrectversuspointfusion. Itisnotaperfectposteriororacleorapopulationbound.",
+    "unresolved_alternatives": "DirectionalGaussianmisspecification/lowrankcovariance,finiteMCresolutionandmismatchbetweenstabilityandrelativecorrectnessallremain. Neitheronecanbetreatedasthesoleidentifiedcauseofgatingfailure."
+  },
+  "novelty_boundaries": "Instanceuncertaintyweights,AdaConGhardrejection,DLFfunctiondistributiondistillationandGaussianBayesianmeansareknown. Nocovariancesampler,0.9gateoruncertaintyKDnoveltyclaimed.",
+  "research_adjustment": "Keep reference-estimationuncertaintyasonepartoftheevidencechain,butdonotmakeinvarianceorreferencestabilitythelearningtargetforusefulness. Needanexplicitbaseline-relativedecision-valuetarget,andhonestsource/supportassessmentofit. Selectingahigh-confidenceorlow-varianceheadisnotaconcreteremedybyitself.",
+  "falsifier_scope": "Thisrejectsthetestedfixedstabilitygateasacurrentimprovementcandidateonoldtasks,notallteacheruncertainty,allthresholds,orfullstudenttraining. Improvingforecastcoveragealonewouldnotestablishvalue;actualstudentacquisitionmustremainseparate.",
+  "information_scope": "AllpredictiveparametersandgatesuseoriginalS25only;independentreferenceSprime25isusedonlyasdiagnosticforecasttargetandposthocprivilegedcontrol. Teachersareavailableatqueryprediction;nostudenttrainingorlightweightdeploymentgain.",
+  "new_method_claim": false,
+  "goal_complete": false
+}

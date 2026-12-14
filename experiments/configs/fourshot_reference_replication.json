@@ -1,0 +1,36 @@
+{
+  "study": "same_archived4shot_states_independent_reference_replication",
+  "date_local": "2026-10-21",
+  "status_at_registration": "Prior held-versus-seen4shot outcomes and relatedfull5shot reference-family outcomes known; no B/C features or readouts under these40specific4shot states extracted or inspected.",
+  "pairing_run": "experiments/runs/20261020T154855_661461Z_within5shot_reference_pairing",
+  "image_run": "experiments/runs/20261020T152226_742622Z_crossed_reference_roles",
+  "related5shot_run": "experiments/runs/20261020T161704_049483Z_reference_rule_variation",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "episode_ids": [0, 1],
+  "folds": [0, 1, 2, 3, 4],
+  "idea_card": {
+    "specific_failure": "Original25label held-reference pairing on5archived4shot encoders has399/600correct versus416/600seenmatched, with ISIC held76/150versusseen96/150. Equal5head controls retained the ISIC loss. Related5shot states show a reference-family averaging gain, but that cannot explain a different training state.",
+    "mechanism_question": "In the exactoriginal4shot states, how much do predictions change across independently supplied references and across fixed couplings between the sameencoders and references? Does averaging observed couplings correct some decisions without changing representation?",
+    "competing_explanations": ["Finite reference-choice/coupling instability", "Errors persistent across observed independent references", "Additional labeled class coverage rather than noise cancellation", "Dependence among shared-support foldmodels and reference-by-encoder interactions", "Fixed readout/nonlinear aggregation effects"],
+    "targeted_diagnostic": "Freeze all40originalstates and reuse exactoldqueryfeatures. Extract only B/C referencefeatures. Compare every prespecifiedcyclic5head pairing with its fixed probabilitymean; each pairing uses the same5encoders and all25referenceimages with identical marginals. This isfinite loss accounting and accessibility evidence, not a newmethod.",
+    "falsification": "If the same-state independent referencefamilies remain inaccurate and averaging cannotrepair the observederrors, the related5shot result doesnotexplain the originalfailure. If only changing referencepool helps but within-poolcoupling dispersion isnegligible, do not attribute thegain to couplingnoise. Extra-labelgains cannot establish an original5shotremedy. No broadroute rejection fromthissmall diagnosis."
+  },
+  "neural_states": "Exact40original100step4shotfits, preserving n_shot option5 andlogit_scale4. Initial andtrained145tensorhashesverified. Newfits0; no query images orlabels usedin extraction, fitting oradaptation.",
+  "images": "OriginalA25 plusB25/C25 fromsealedsourceassignments. EveryB/C image disjoint fromAandquery. Use immutableparentpreprocessed224RGBpixels afterrawhash andorder checks. Never filterorresample.",
+  "batching": "Forwardeach1/class referencegroup inbatch5, as inthe originalpairing. NativeheldA5logits andfeatures mustmatchoriginalarchivedbatch5 arrays bitexact for everyfold. Queryfeatures/nativelogits reused, notforwardedagain.",
+  "readout": {"type":"Centeredridge","lambda":1,"targets":"onehot-minusuniform.2,adduniform.2intercept","center":"Each5imagereferencegroupmean","scale":"OriginalinitialfrozenA25RMS, fixedacrossallmodels/references","temperature":1,"query_statistics":false},
+  "reference_families": {
+    "cells": "Forpoolg=B,C, encoderk andreferenceordinall, p[g,k,l]=softmax(ridge(queryfeaturesofencoderk, one/classreferencegroupg,l)). 5x5cells/pool.",
+    "cyclic_pairings": "Foroffsetd=0..4, P[g,d]=mean_k p[g,k,(k+d)mod5]. Eachconditionuses5heads,theidentical5encodersand25referenceimages, eachwithmarginalweight1/5. Reportallfive; neverselectanoffset.",
+    "pooled": "P[g,mean]=mean_dP[g,d]=mean_k,l p[g,k,l]. Aggregates25linearheads butidentical5queryencoders andidenticalreferenceinventory. PoolB andpoolC stayseparate; report theirmeanindividualaccuracy, nevera bestpoolorlabel-tunedmixture.",
+    "original_controls": "Originalheld5,seens20,full5shotnative,samefive4shotnativeensemble probabilities reproducedfromsealedreadouts unchanged.",
+    "frozen_control": "UsearchivedinitialB/Cfeatures, repeat theidenticalmapacross5pseudoencoderrows. Allcyclicpredictionsmustagree; no reference-by-modelcouplingeffectcanremain. FrozenB/Cfeatureswerebatch10, adaptednewfeaturesbatch5; thefrozencontrolisan algebraicidentity, not a batchmatchedcausal contrast."
+  },
+  "measurements": "Per-task/domain correctcounts, rescues/breaks versusoriginalheld andnativeensemble; everyoffset andpool. ExactfiniteBrieridentity over5cyclicpredictions: averageindividualpairingloss=lossofmeanprediction+couplingdispersion. Meanpredictionlossisnot Bayesbias. Dispersionisnot a0/1accuracydecomposition orpopulationvariance.",
+  "supervision_scope": "EveryindependentB/Ccondition uses25encodertraininglabels plus25differentreference labels, total50supervisedimages. Theseextra labels arediagnostic andneverusedtoretrain theencoder. ComparisonsbetweenB/Candoriginalheldchange availablelabelcontent; onlywithin-poolcoupling comparisonskeeptheentire50labelinventoryfixed. No fair5shotimprovement orpuresemanticcausalclaim.",
+  "data_role": "Eightreuseddevelopmenttasks,600queryassignments; related5shot findings guidedthisdesign. No independentconfirmation, populationequivalence, patient/lesiongeneralization or best-poolselection.",
+  "smoke": "Firsttaskfold0, exactsourceheldnative/feature parity plusB/Cgroup extraction andfullstate restoration. Reuse successfulsmokeoutput inthefull40model inventory.",
+  "budget": {"GPU_count":1,"GPU_total_seconds_including_smoke_and_failures":240,"GPU_memory_GiB":2,"minimum_free_GiB_after_context":3,"CPU_threads":2,"CPU_prepare_seconds":120,"CPU_analysis_seconds":120,"CPU_audit_seconds":120,"new_neural_fits":0,"model_downloads":0},
+  "GPU": "5; recheckfree memorybeforelaunch, do notrelaxlimits orswitchautomatically",
+  "no_method_promotion": "Cross-fitting, reference averaging anddependentensembling arepriorart. No loss,module,lambda,temperature,foldsearchornewtraining followsautomaticallyfromthisdiagnosis."
+}

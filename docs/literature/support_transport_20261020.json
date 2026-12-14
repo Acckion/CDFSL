@@ -1,0 +1,63 @@
+{
+  "date": "2026-10-20",
+  "previous_goal_turn": "progress: audited finite orientation intervention and exact repair-capacity certificates; explicit development-task scope; Page112 recorded",
+  "single_chain": "Why do support-compatible comparison rules fail on unseen images? The orientation-only family cannot repair most observed errors. Inspect the supported score component's cross-image transport while fixing fitted support responses.",
+  "papers": [
+    {
+      "title": "Comparing the learning dynamics of in-context learning and fine-tuning in language models",
+      "venue": "ICLR2026, official proceedings verified",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/ff6f1a8c167f5f17a32981ecae4f3539-Abstract-Conference.html",
+      "PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ff6f1a8c167f5f17a32981ecae4f3539-Paper-Conference.pdf",
+      "PDF_sha256": "aab62b7d6540c434bf539acbf4702e10fdaa22e2b78d55d2a2d8cd20900ad61c",
+      "read_scope": "Main sections1-5, especially3.4/3.6,4.1-4.5, discussion and limitations. Separate supplementary not read.",
+      "actual_finding": "Matched geometry-controlled2D tasks can yield similar heldout accuracy with different rules. ICL has number-comparison/seen-value/order priors; SFT compresses representation by labels; LoRA attenuates compression. Compression is not demonstrated to necessarily reduce accuracy in these matched tasks.",
+      "transfer": "Hold support fitting fixed and test how the inferred rule extends to new inputs. Measure task-specific errors instead of labeling any compression/drift as harmful.",
+      "limit": "Synthetic2D numeric/adjective tasks in language models do not establish a CLIP medical-image mechanism. Not evidence that ICL or frozen representations universally outperform adaptation."
+    },
+    {
+      "title": "Transfer Learning in Infinite Width Feature Learning Networks",
+      "venue": "ICLR2026, official proceedings verified",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2026/hash/58ab5d6ea13c87550a2eb51c4aa1420f-Abstract-Conference.html",
+      "PDF": "https://proceedings.iclr.cc/paper_files/paper/2026/file/58ab5d6ea13c87550a2eb51c4aa1420f-Paper-Conference.pdf",
+      "PDF_sha256": "c8de7bb5d1e5e541af74acd087adebb00d780b73a51451ca6fe61f7ddbf239ae",
+      "read_scope": "Main section2 framework,Results1-4,3.1-3.3 and4 limitations. Not47page proof/appendix audit.",
+      "actual_content": "An infinite-width muP/gradient-flow theory with data-rich versus finite-sample source feature learning, signal/noise/crosstalk kernels, and rich downstream feature learning. Target feature learning can HELP when target data is scarce; isotropic linear toy limits are explicitly restrictive.",
+      "transfer": "Distinguish fitting support from the adaptive kernel's action on new inputs. A small support set is not sufficient reason to suppress feature learning.",
+      "limit": "No theorem imported to nonlinear finite CLIP, factorized LoRA, mixed SGD/AdamW or100-step AMP adaptation. We use a finite linear-algebra identity, not this paper's asymptotic dynamics or quantitative risk bound."
+    },
+    {
+      "title": "Causal Fine-Tuning under Latent Confounded Shift",
+      "venue": "ICML2026, PMLR306:151776-151797 verified",
+      "url": "https://proceedings.mlr.press/v306/yu26bx.html",
+      "PDF": "https://raw.githubusercontent.com/mlresearch/v306/main/assets/yu26bx/yu26bx.pdf",
+      "PDF_sha256": "5dfca96d3bd21ccb55df0f68efea941c5ccd4e620975b6b3cf050ab284170177",
+      "read_scope": "Sections1-5,Assumptions4.1-4.4,Theorems4.5-4.6 statements,Eq1-4 andwithin-batch shuffling; section6 injection protocol/main ablation passages. Not full proofs/results audit.",
+      "actual_method": "Assumed stable/unstable two-view decomposition, invariance plus entropy objective, local feature estimator and MonteCarlo marginalization over shuffled local representations. Tests injected spurious train/test correlations in sentiment tasks. Explicitly treats its SCM as an identification scaffold and admits uninformative/misaligned-view failure.",
+      "transfer": "State which additional assumptions identify useful rules. Correlated features, frozen/tuned disagreement or a tiny support set do not automatically identify causal evidence.",
+      "do_not_transfer": "Our support/query are sampled within each target-domain benchmark pool. Source-to-target shift is different from a systematic support-to-query conditional shift; the latter has not been established. Do not claim causal spurious-correlation reversal or apply the front-door formula here."
+    },
+    {
+      "title": "Weightless Fine-Tuning: Personalizing LLMs via Logit-Space Transport",
+      "venue": "COLM2026 printed on primary arXiv PDF and listed on author ParamveerDhillon website; official conference proceedings not independently retrieved",
+      "url": "https://arxiv.org/html/2608.11342v1",
+      "PDF": "https://arxiv.org/pdf/2608.11342v1",
+      "author_record": "https://pdhillon.com/",
+      "read_scope": "Primary v1 sections3.1-3.2,4,5.3,6.2,AppendixA Proposition1/proof,AppendixB andC.2. Not a code reproduction or full experiment audit.",
+      "actual_method": "Transport supervised source-prefix residuals to query-prefix logits with a dropout cross-covariance/self-covariance operator. Matched stochastic realizations across prefixes are required. Theory assumes local linearity and isotropic effective parameter perturbations; practical cross-prefix interaction is vocabulary-coordinate-wise. One-step minimum-norm propagation and repeated fixed-operator approximation are not exact100-step AdamW emulation.",
+      "transfer": "Separate which training-side correction was fitted from how it affects another input. Here fix attained support logits and compare finite cross-image transport operators.",
+      "limits": "SFT emulation does not imply improved generalization. Imported LoRA starts with B=0; adapter-input dropout then has zero output variation even though the B Jacobian can be nonzero. Neither isotropic parameter covariance nor a valid100-step approximation follows from enabling imported dropout. No WFT dropout estimator is transplanted or run.",
+      "PDF_sha256": "63fc9545b091432bf4b7399e2b91cc1049378a51b55f4003490b2e30661ad8cb"
+    },
+    {
+      "title": "ProKeR: A Kernel Perspective on Few-Shot Adaptation of Large Vision-Language Models",
+      "venue": "CVPR2025; older direct-overlap reference",
+      "url": "https://openaccess.thecvf.com/content/CVPR2025/papers/Bendou_ProKeR_A_Kernel_Perspective_on_Few-Shot_Adaptation_of_Large_Vision-Language_CVPR_2025_paper.pdf",
+      "read_scope": "Focused primaryPDF sections3.1-3.5, especiallyEq11-14 and matrix-valued separable kernel discussion. No full experiment/code reproduction.",
+      "overlap": "CLIP support caching, proximal kernel regression around the pretrained predictor, vector-valued kernels and output correlation matrices are already established. Paper presents K(x,x')=k(x,x')B and chooses B=I. Neither residual kernel correction nor using a class-output matrix alone is a new idea.",
+      "effect_on_scope": "The proposed transport swap is a mechanism probe at the actual trained endpoint, not a claimed novel kernel adaptation method. Similarly, changing our old tangent trace kernel to a full output operator is not sufficient to diagnose a baseline failure: baseline gradient training already couples class outputs. No parallel full-operator-kernel experiment is launched.",
+      "PDF_sha256": "0a448e02835e99fba40a5b7b1425ca03b5f80f12fcc96ee250afc1a81aa76bf6"
+    }
+  ],
+  "finite_identity": "For fixed adapted unit visual support S and query feature q, P=S^T(SS^T)^-1 S. With fixed unit trained text T, ZS=4 S T^T, z(q)=H_t(q)ZS+r_t(q), H_t=q S^T(SS^T)^-1, r_t=4q(I-P)T^T. This is exact at the finite endpoint, independent of optimizer/local linearization. For frozen visual support S0/queryq0, H0=q0 S0^T(S0S0^T)^-1. Replace Ht byH0 while keeping ZS andrt. BothH(S)=I, so fitted support visual vectors, support logits and the text Gram remain unchanged. A virtual visual feature is qcf=H0 S+q(I-P); row renormalization preserves its argmax but raw-score magnitudes are not native AMP logits.",
+  "inference_boundary": "A better H0 counterfactual would show a useful alternate propagation at that finite endpoint; it would not prove that AdamW learned a shortcut, that all learned geometry is harmful, or that the virtual feature map is representable by the original encoder. Failure would specifically constrain the frozen-global-neighborhood reference, not every support-conditioned rule."
+}

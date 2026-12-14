@@ -1,0 +1,47 @@
+{
+  "datasets": [
+    "CropDiseases",
+    "EuroSAT RGB",
+    "ISIC 2018 Task 3",
+    "ChestX"
+  ],
+  "episodes_per_dataset": 10,
+  "shot": 5,
+  "way": 5,
+  "manifest_seed": 0,
+  "query_per_class": 15,
+  "backbone": "official pretrained CLIP ViT-B/16, frozen; separate mechanistic diagnostic",
+  "imported_baseline": "preserved CoOp/LoRA/SDR code; no baseline adaptation in this run",
+  "intervention_layer": "after visual block 8; replay blocks 9-12",
+  "precision": "float32; original official TorchScript visual forward equivalence checked",
+  "dictionary": "12 spherical k-means units, 12 iterations; training support only",
+  "folds": "5 image-level folds; leave one image per class out of dictionary, selection, donors and prototypes",
+  "selection": "top 3 units by between-class mean squared difference / within-class image dispersion; >=3 images/class with >=4 patches/unit",
+  "exchange": "choose real same/cross donor pair with minimum normalized geometry mismatch; four same recipient slots; no feature scaling",
+  "controls": "same/cross real donors geometry matched; random nonselected units additionally matched by average geometry",
+  "classifier": "cosine to frozen image prototypes computed from training support only",
+  "primary": "selected-minus-random contrast on same fold/pair/recipient with between-unit geometry overlap",
+  "queries": "reference classification only; no query adaptation or query-label selection",
+  "gpu_index": 3,
+  "memory_cap_gib": 3,
+  "timeout_seconds": 2700,
+  "batch_size": 16,
+  "seed": 1729,
+  "execution": "CPU dictionary, selection and donor search; GPU dense visual forward only",
+  "interpretation": "contextual latent-unit interventions, not verified semantic or causal differences",
+  "purpose": "outcome-blind real donor geometry matching",
+  "reference_run": "experiments/runs/20261006T121014_730056Z_content_exchange",
+  "matched": true,
+  "same_cross_calipers": {
+    "relative_rms_displacement": 0.1,
+    "absolute_mean_cosine": 0.02,
+    "max_per_patch_relative_displacement": 0.2
+  },
+  "between_unit_calipers": {
+    "relative_average_rms_displacement": 0.1,
+    "absolute_average_cosine": 0.02
+  },
+  "secondary": "selected cross-minus-same contrast and original nearest-donor contrast on retained same strata",
+  "coverage": "all attempts, donor options and no-match skips; no threshold relaxation",
+  "query_label_tuning": false
+}

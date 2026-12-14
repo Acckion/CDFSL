@@ -1,0 +1,31 @@
+{
+  "study": "task_conditioned_kernel_and_support_rule_factorization_of_actual_source_KD",
+  "date": "2026-10-23",
+  "parent_run": "experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "source_teacher_run": "experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "target_teacher_run": "experiments/runs/20261019T131000_870729Z_frozen_visual_replication",
+  "datasets": ["CropDiseases", "EuroSAT RGB", "ISIC 2018 Task 3", "ChestX"],
+  "four_part_card": {
+    "specific_failure": "Real source relation KD improves source centered geometry and target frozen ridge, but adds almost no frozen net corrections on original joint errors and lowers final joint accuracy. Neither class-block alignment nor total geometry identifies the failed decision operation.",
+    "competing_mechanisms": ["Student query-support relationships still fail to express useful teacher distinctions.", "The support-support geometry changes the fitted label coefficients and can offset improved query-support relationships.", "Source-KD or later joint adaptation can change both blocks together; their interaction may dominate rather than either single block."],
+    "targeted_diagnostic": "Fix lambda1, balanced support prior, support-only unit/mean/RMS processing and all304existing tasks. Cross teacher/student query-support kernels with teacher/student support ridge coefficients. This exact algebra separates operations; it does not establish a unique neural optimization cause.",
+    "conditional_modification_not_selected": "If teacher support coefficients consistently restore decision-relevant behavior using student query relations, investigate support-rule compatibility or source task-conditioned functional distillation with standard classifier-reuse controls. If only teacher query relations help, extra student perceptual acquisition remains necessary. No neural change follows merely from lower score MSE.",
+    "falsifiers": ["No reproducible pattern across source validation and target domains localizes either block; do not promote a block-specific mechanism.", "A seeming repair lowers teacher score error without increasing useful new-image corrections, or requires teacher query features; it is not evidence of single-student gain.", "Global geometry or support coefficients differ but all benefit is baseline-redundant or an established readout control; no novel CDFSL mechanism/remedy is established."]
+  },
+  "protocol": {
+    "source": "All128train and96validation original uniform miniImageNet tasks,25support/25query; source training features are not unseen-image evidence.",
+    "target": "All80old exposed development tasks,25support/75query, six banks: original/real/shuffle each frozen and joint. Current joint baseline has CoOp plus visual/text LoRA with SDR off.",
+    "grid": "00=teacherQS/teacherSS;10=studentQS/teacherSS;01=teacherQS/studentSS;11=studentQS/studentSS. Z_ab=K_a,QS(K_b,SS+I)^-1(Y-.2)+.2.",
+    "teacher": "Identical raw Qwen full5shot ridge, not five4shot probability mean.",
+    "decomposition": "Z11-Z00=(Z10-Z00)+(Z11-Z10); report both main effects and interaction, and verify resolvent identity. Norm cross-term retained; no causal explained percentages.",
+    "grid10_information": "Teacher support features only, plus student support/query features. A valid support-only cross-kernel classifier control, not claimed novel.",
+    "grid01_information": "Teacher query features required; diagnostic only, not a teacher-free student endpoint.",
+    "query_labels": "Only final counts and fixed baseline/teacher correctness cohorts. No fitting, selection, calibration, filtering or hyperparameter search.",
+    "conditional_interpretation": "Support-block follow-up needs consistent source-validation reduction of teacher-function discrepancy and a compatible target pattern, including additional corrections beyond native joint. Mixed signs or imprecise contrasts leave mechanism unlocalized, not a broad KD rejection.",
+    "statistics": "All per-task cells and metrics. Two prespecified target contrasts grid10-grid11 on real_frozen and real_joint:4000paired stratified bootstrap draws,seed20261028,97.5% descriptive intervals. No equivalence inference from intervals crossing zero."
+  },
+  "budget": {"GPU_seconds":0,"CPU_threads":2,"registration_seconds":180,"analysis_seconds":180,"audit_seconds":180,"host_RSS_GiB":2,"downloads":0,"neural_fits":0,"fixed_readout_solutions":1456,"auxiliary_identity_solves":1152},
+  "independent_confirmation":false,
+  "new_method_claim":false,
+  "goal_complete":false
+}

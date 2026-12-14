@@ -1,0 +1,59 @@
+{
+  "date": "2026-10-20",
+  "question": "Can extra clinically pretrained visual evidence improve the fixed joint baseline beyond same-capacity ImageNet features and existing generic observers? Capability diagnosis, not a novel fusion method.",
+  "papers": [
+    {
+      "title": "Understanding Task Transfer in Vision-Language Models",
+      "venue": "CVPR 2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Sachdeva_Understanding_Task_Transfer_in_Vision-Language_Models_CVPR_2026_paper.pdf",
+      "pdf_sha256": "02111ac96774c8552f5951bce5c4c672606e82d2786d28c7dd4d50c459ac6072",
+      "read_scope": "Abstract, introduction, related work, section 3 PGF/transferability definitions, experimental setup and section 4.1 category transfer. Not a full supplementary review.",
+      "finding": "Single-task LoRA finetuning of Qwen2.5-VL across 13 perception tasks induces task-dependent positive and negative transfer; low-level and image-level source tasks have favorable average transfer in the studied setting.",
+      "limits": "Neither a medical few-shot result nor proof that a more capable specialist improves CLIP CDFSL. PGF depends on chosen task ceilings; this study will retain ordinary paired accuracy differences."
+    },
+    {
+      "title": "TIPSv2: Advancing Vision-Language Pretraining with Enhanced Patch-Text Alignment",
+      "venue": "CVPR 2026",
+      "url": "https://openaccess.thecvf.com/content/CVPR2026/papers/Cao_TIPSv2_Advancing_Vision-Language_Pretraining_with_Enhanced_Patch-Text_Alignment_CVPR_2026_paper.pdf",
+      "pdf_sha256": "86a15940912e26f07b6d3564ab32256a02b6f610c47da7cc918f9f13d39aedb8",
+      "read_scope": "Abstract, introduction, related work, methods 3.1-3.4, initialization/masking ablation Table 2. Not a complete downstream evaluation review.",
+      "finding": "A distilled student can exceed its teacher in patch-text alignment. Removing masking and random student visual initialization matter; iBOT++ supervises both visible and masked patch tokens. Head-only EMA reduces training overhead.",
+      "limits": "Dense alignment quality is task-specific, not implied by model size. Does not establish clinical discrimination or support-conditioned rule discovery. No TIPSv2 weights tested here."
+    },
+    {
+      "title": "Frozen Foundation-Model Embeddings Discard Small-Lesion Signal in Chest Radiography: Implications for Pre-Deployment Evaluation",
+      "venue": "June 2026 preprint; accepted venue not verified",
+      "url": "https://arxiv.org/html/2606.11606v1",
+      "read_scope": "Introduction, relevant related work, methods 2.5.5-2.5.6, selected results 3.1-3.3, beginning of limitations 4.8.",
+      "finding": "In studied chest radiograph tasks, global linear probes miss signals recovered by ROI pooling. Real-image comparisons use ground-truth lesion boxes and random negative regions from class-negative images.",
+      "limits": "Oracle localization is privileged information; binary lesion-vs-negative evaluation differs from our five-way all-pathology tasks. Linear probe failure does not prove absent information. Own ISIC frozen CLIP oracle-region pooling and fixed DINO patch FRN already failed their gates; do not relabel them as untested."
+    },
+    {
+      "title": "Learning to Exploit Temporal Structure for Biomedical Vision-Language Processing",
+      "venue": "CVPR 2023; historical ready encoder, not a 2026 paper",
+      "url": "https://arxiv.org/html/2301.04558v2",
+      "read_scope": "Introduction and related work; image temporal/static mechanism; section 4 dataset/pretraining and comparison descriptions; appendix E.1-E.2 and selected F fine-tuning details.",
+      "finding": "BioViL-T aligns current/prior MIMIC-CXR images with reports using a ResNet50 plus temporal module. Pretraining uses 174.1k training and 4.9k validation image-report pairs, selecting by validation loss.",
+      "limits": "Extracting only its ResNet50 global backbone is a representation diagnostic, not reproduction of its complete temporal or grounding system. Clinical/report pretraining is additional supervision beyond miniImageNet-only CDFSL. Training objective, duration and data all differ from ImageNet, so results cannot isolate a pure causal effect of medical knowledge."
+    }
+  ],
+  "provenance": {
+    "RAD_DINO": "Excluded as clean unseen-image ChestX observer: official public training includes NIH-CXR. This was already established in referenced_attributes_20261013.json.",
+    "BioViL_T": {
+      "model_card": "https://huggingface.co/microsoft/BiomedVLP-BioViL-T/blob/v1.0/README.md",
+      "card_sha256": "24fd9534b62368919f5cdc144e473d1611fad4347994ac634a9e8dc1acfc4965",
+      "revision": "301f526e823b805d3fe712d0cf06a66f042789c5",
+      "image_file": "biovil_t_image_model_proj_size_128.pt",
+      "size_bytes": 109745561,
+      "weights_sha256": "b2399d73dc2a68b9f3a1950e864ae0ecd24093fb07aa459d7e65807ebdc0fb77",
+      "official_md5": "a83080e2f23aa584a4f2b24c39b1bb64",
+      "source_review": "Official paper section 4 and appendix E identify MIMIC-CXR pretraining and validation-loss checkpoint selection. Public card lists PubMed/MIMIC-III/MIMIC-CXR and the official loading code points to this pretraining image checkpoint. No NIH image pretraining or NIH downstream finetuning is documented for this file; this is a documented-source audit, not exhaustive per-image deduplication.",
+      "source_package": "hi-ml-multimodal 0.2.2",
+      "wheel_sha256": "f9a0f4f897e6ae4f4f0574c4fe037d1b3902e834ebc761c01a153e6e09dc2745",
+      "implementation_review": "Read pretrained.py, encoder.py, resnet.py, and data/transforms.py. ResNetHIML subclasses torchvision ResNet and returns layer4 spatial states; ImageEncoder averages these. Single-image BioViL-T also adds a learned projection and missing-image embedding, excluded from this same-architecture backbone diagnostic. Official inference uses unnormalized [0,1] grayscale replicated channels, resize512/crop448. Here keep native RGB crop224 pixels and no upsampling, declare resolution mismatch, and factorially control ImageNet normalization."
+    },
+    "MedSigLIP": "Exact image-source overlap unresolved; not selected or downloaded.",
+    "DermFM_MedSAM": "Existing ledgers flag ISIC source overlap or unresolved eligibility; not selected or downloaded."
+  },
+  "decision": "Bounded preregistered eight-task capability screen using two ResNet50 checkpoints and two fixed normalizations. Not a new four-domain method claim."
+}

@@ -1,0 +1,41 @@
+{
+  "study":"source_episodic_task_direction_acquisition_before_unchanged_joint_adaptation",
+  "date":"2026-10-23",
+  "parent_run":"experiments/runs/20261023T045809_125768Z_source_visual_relation_kd",
+  "source_teacher_run":"experiments/runs/20261019T181311_691496Z_qwen_source_comparison",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "four_part_card":{
+    "specific_failure":"Source global-relation KD improves source teacher/task-score fidelity and target frozen ridge but fails to add final CoOp+LoRA accuracy. Existing cross-kernel controls do not repair this with teacher support coefficients;teacher query comparisons still contain useful cases. Global fidelity alone doesnot establish acquisition of image-specific new-class comparisons.",
+    "competing_mechanisms":["Task-conditioned visual training may learn transferable query-support comparisons that a global descriptor relation objective doesnot directly optimize.","Any improvement may be ordinary source label/episodic training rather than teacher knowledge.","Teacher classwise score statistics or regularization may explain improvement without correctly binding teacher comparisons to each source query.","Source image-specific acquisition can succeed yet fail to add target decisions or survive unchanged target adaptation."],
+    "targeted_modification":"One ordinary source visual-LoRA episodic direction-regression control with three predeclared targets:unit centered one-hot labels,real Qwen task-score directions,or same-class deranged teacher directions. Differentiable support-only ridge gives the student task scores;all three arms use identical source episodes,initialization,dropout,optimizer,updates and target adaptation.",
+    "falsifiers":["Real teacher fitting decreases without acquisition on disjoint source validation classes;training fit alone is insufficient.","Real teacher final target performance is explained by labels-only or same-class shuffled-teacher controls;image-specific teacher transfer is unestablished.","Gain appears only in frozen/readout diagnostics or source tasks and not original final joint text classification.","A small imprecise contrast alone doesnot reject the broader teacher route. This fixed three-arm control is not a proposed novel CDFSL algorithm."]
+  },
+  "source":{
+    "train_images":2048,"train_classes":64,"validation_images":256,"validation_classes":16,
+    "steps":512,"way":5,"support_per_class":5,"query_per_class":5,"images_per_step":50,
+    "schedule_seed":20261029,"derangement_seed":20261030,"model_seed":20261023,"dropout_seed":20261024,
+    "conditions":["labels","teacher","within_class_shuffle"],
+    "representation":"Original CLIP visual output;only existing visual qkv LoRA all12blocks r16 alpha8 scaling2 dropout.25. Original visual/text weights,text LoRA and CoOp frozen.",
+    "student_task":"Unit descriptors,support mean centering and support RMS;lambda1 differentiable ridge on25support with centered one-hot targets and fixed uniform prior. All50source feature rows receive gradients through this task function.",
+    "teacher_task":"Archived Qwen raw visual merger-mean features;identical support-only processed()/ridge(),full5shot teacher. Precompute query score directions on fixed source episodes;no new Qwen forward.",
+    "targets":"Center each five-class score row and L2 normalize. Labels arm uses same operation on query one-hot vectors. Teacher arm uses teacher directions. Shuffle arm uses fixed nonidentity cyclic permutation within each query true class;preserves teacher classwise vector multiset,mean,covariance and mistake frequency but changes image-target binding.",
+    "loss":"1000 times mean squared student/target class-score direction difference,all arms. This established direction comparison removes row offsets and positive scale;not a new loss or TPKD reproduction.",
+    "optimizer":"AdamW","lr":0.0002,"weight_decay":0.01,"AMP":"FP16 encoder,FP32 task solve/loss,GradScaler init256 growth2000",
+    "memory":"Whole-encoder nonreentrant activation checkpointing in chunks of5 images,preserve RNG. Exact chunked-forward/backward parity smoke before formal fits. Same chunking in all arms.",
+    "pixels":"Byte-identical parent normalized FP32 pixels;immutable source84pxRGB,PIL resize257square bilinear/center224/CLIP normalization;no augmentation.",
+    "checkpoint":"Final step512 only. No target or source validation checkpoint/hyperparameter selection.",
+    "scope":"Three matched source fits,not convergence proof. Historical global SPKD used different presentation/step budget and is descriptive only,not a matched objective-isolation arm."
+  },
+  "target":{
+    "episodes":"All80old5way5shot development tasks,episodes0-19 per dataset,same manifests/image assignments/original seeds. Three arms interleaved within task.",
+    "adaptation":"Merge source visual delta into canonical FP16 base;fresh identically seeded target CoOp plus visual/text LoRA;unchanged original train_support joint100steps,SDR off. Reset model and optimizers each task.",
+    "teacher_at_query":false,"extra_target_training_images":0,"query_label_training_or_tuning":false,
+    "primary":"Final joint text classification:teacher minus archived native,teacher minus labels,and teacher minus within_class_shuffle. All240target fits prespecified;no outcome-based early gate.",
+    "secondary":"Frozen ridge,initial text,joint visual ridge;native correction/damage,source-validation teacher score-direction fidelity and fixed native/teacher disagreement cohorts.",
+    "statistics":"4000paired bootstrap draws,seed20261031,stratified20tasks/domain;98.333333%descriptive intervals for three primary comparisons,95%secondary intervals. Report every domain. Old tasks are development data,not independent confirmation."
+  },
+  "budget":{"GPU_count":1,"GPU_physical_index":5,"GPU_total_seconds":9000,"GPU_memory_GiB":3.75,"user_GPU_upper_bound_GiB":5,"minimum_free_GiB":4.25,"CPU_threads":2,"host_RSS_GiB":6,"CPU_prepare_seconds":180,"CPU_analysis_seconds":180,"CPU_audit_seconds":180,"source_fits":3,"target_fits":240,"baseline_replay_fits":4,"source_smoke_steps_per_arm":2,"downloads":0},
+  "resource_note":"GPU5 currently has about4.6GiB free;3.75GiB allocator cap stays within the existing5GiB upper bound. Full50image task retained through checkpoint recomputation;no episode/model/step reduction to fit memory.",
+  "interpretation":"A gain beyond both matched controls and native,with new-image correction evidence,motivates mechanism-specific work and later fresh confirmation. Do not automatically turn episodic KD into a novelty claim or tune another loss on these target outcomes.",
+  "new_method_claim":false,"independent_confirmation":false,"goal_complete":false
+}

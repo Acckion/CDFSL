@@ -1,0 +1,22 @@
+{
+  "study":"whether_raw_relation_gradients_are_less_coupled_to_current_class_decisions_than_score_relations",
+  "date":"2026-10-20",
+  "previous_goal_turn":"Progress: support_relation_interface completed/audited, candidate stopped, Page96 saved. Rawgeometry69.0 doesnotbeat scoregeometry69.833. Geometry/optimizationutility remain unresolved.",
+  "feature_and_head_run":"experiments/runs/20261019T191457_477095Z_support_kd_branch_diagnostic",
+  "teacher_kernel_run":"experiments/runs/20261019T194945_104362Z_support_relation_interface",
+  "datasets":["CropDiseases","EuroSAT RGB","ISIC 2018 Task 3","ChestX"],
+  "episode_ids":[0,1],
+  "conditions":["Qwen_raw","Qwen_scores","Qwen_within_class_shuffle","CLIP_raw"],
+  "state":"Original final100step jointCoOp+both-encoderLoRA16 nativevisualF512 anditsOWNnativeT512 classifier. NotteacherKDmodel states,notafternewtraining. ImportedbaselineincludesCoOp,LoRA,SDR;SDRoffhere. Allcachedfeatures/heads previously auditedagainstexactnativeoutputs.",
+  "data_scope":"Supportrows0..24 only. Noqueryfeature/statistics/labels inspected. Classscoreteacher kernelsoriginallyusebalanced4shotheldoutsupport. No newteacherforward,data/modeldownload,rawimageprocessing ortrainablemodules.",
+  "numeric":"Float64 analytic surrogate: unitnormalizecachedFP32visualF, usecachednativeFP16normalizedTcastfloat64, scale4. RecorddifferenceandpredictionparityagainstnativeFP16cachedsupportlogits; donotclaimfloat64isbitexactFP16native. Kernelsfromregisteredteacher64cache.",
+  "gradient":"Atunitx25x512 computegradientg of .5||K(x)-Kteacher||F^2 throughrownormalization,Ucenter,unitFrobeniusnormalization. Thisgradientistangenttox. Center5textrowsTc. Forimagei, useSVDofTc-(Tc*x_i)*x_i tospanJacobianofcenteredclassscoresontangentplane; g_visibleorthogonalprojectiontothisrank4span, g_null=g-g_visible. Ignoreallclasscommonoffset; softmaxandargmaxignoreit.",
+  "perturbation":"Fixedfeature-spaceRMS.01: x'=rownormalize(x-.01*sqrt(25)*direction/norm(direction)). Applyfull,visible,nullseparately. Noadaptednetworkupdateorqueryinference. A tangentnullperturbationhaszeroTcprojection,soonlypositiveper-imagescorescalingafterrenorm; normalizedcenteredscoredirectionandargmaxmustremainunchanged,whiletemperatureandCEmaychange.",
+  "dimension_control":"Haar-randomrank4subspaceintangentdimension511capturesexpected4/511gradientenergy. Reportactualvisibleenergyandenrichmentoverthisreference. Highnullmassaloneisnotmechanism/noveltyevidence. Nochosenrandomseed/head.",
+  "mechanism_gate":{"scores_minus_raw_visible_energy_min":0.10,"paired_CI95_lower_positive":true,"minimum_positive_domains":3,"minimum_raw_null_retained_loss_reduction_fraction":0.5,"minimum_episodes_meeting_loss_fraction":6,"null_scoredirection_max_error":1e-10,"decision":"Onlyallgatesjustifyaseparatelyregisteredparameter-Jacobiandiagnostic;notnewmethodtraining,promotion,oraccuracyclaim. Failurestopsthisfixedhead-invisibilityexplanation,nohead/layer/step/epsilon/seedsearch. Oldcandidategatesremainfailed. Algebraicnullinvariancebyitselfisnotnewresearch."},
+  "statistics":{"bootstrap_samples":4000,"seed":83740,"unit":"Paired2oldtasks/domain,equal4domainmacro;energyfractionunitsare0..1,notclassificationpp. Descriptiveepisodeuncertainty,nopatientgeneralization."},
+  "budget":{"CPU_threads":2,"CPU_total_wall_seconds":180,"CPU_prepare_max_seconds":45,"CPU_compute_max_seconds":60,"CPU_audit_max_seconds":75,"GPU_seconds":0,"new_fits":0,"new_downloaded_data_or_models":0},
+  "query_label_tuning":false,
+  "target_unlabeled_adaptation":false,
+  "limits":["CurrentheadvisibilityisnotGTrelevance;label-nulldirectionscouldhelpnewhead/otherqueries/laterupdates. No claimthatnullspaceisnuisance.","Featuregradientprojectiondoesnotimplysameparametergradientprojection: sharedencoderJacobiancouplesimages/directions. ThisdiagnosticcannotbyitselfexplainactualpreviousAdamWtraining.","Usesnativeendpoint,notexactper-stepKDhead. Doesnotexcludefailedoptimizationorotherteacherutility.","Knownlinearalgebra andtaskselectivedistillationalreadycoveredbyFlexKD,SiNGER,TASSO;no newgeneralprincipleclaimed."]
+}

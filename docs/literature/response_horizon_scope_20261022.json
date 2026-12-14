@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-22",
+  "role": "Finite-dose adequacy in the existing response-acquisition chain;no new curriculum method.",
+  "local_evidence": "Four known-reference andfour original external/native trajectories,ep04/domain. Matching image/view identities betweensteps60-79and80-99 leaves lower Sresponse,Uresponse,Uretention andpointloss inall8cases. This doesnot establish convergence or extrapolate200step outcomes. Source:experiments/results/response_late_pairs_20261022.json.",
+  "paper": {
+    "title": "Understanding, Accelerating, and Improving MeanFlow Training",
+    "venue": "CVPR 2026,pp37992-38003",
+    "official": "https://openaccess.thecvf.com/content/CVPR2026/html/Kim_Understanding_Accelerating_and_Improving_MeanFlow_Training_CVPR_2026_paper.html",
+    "primary": "https://arxiv.org/html/2511.19065v2",
+    "version": "First preprint24Nov2025;v2May25,2026. OfficialconferencePDFfetch403;readprimaryarXivHTMLv2,notcompleteofficialPDF.",
+    "read_scope": "Introduction,MeanFlowlossdecomposition,sections4.1-4.3and5,selected6.1-6.3andAppendixC.1. Notallcode,figuresorproofs.",
+    "actual_study": "Separates instantaneous/average velocity learning,compares pretraining allocations atfixedtotalbudget,andcorrupts the instantaneous-velocity supervision while retaining the average-velocity objective. Develops accelerated base learning plus progressive gap weighting.",
+    "analogy": "Compatible endpoint requirements neednot be equally easy tolearn together. Establishing one skill may be useful before learning a coupled skill. It motivates a prospective learning-dependency question,not an automatic curriculum implementation.",
+    "critical_difference": "MeanFlow averagevelocity has an integral relation toinstantaneousvelocity. CLIP response softmax(z_changed-z_original) canmatch evenwhen originalclassificationiswrong;there isno mathematical proof that correctpointclassificationis anecessary prerequisite. Thatdependency must be tested,not borrowed as a theorem.",
+    "nontrivial_control_for_future": "Warm-starting fromthe exact known witness trivially supplies the desired function anddoesnot prove a prerequisite. A future dependency test would need anon-answer-leaking point-fit control,matched total updates/exposure,andcontrolsforrecencyandforgetting. Noneislaunchedhere.",
+    "novelty_boundary": "Curriculum,lossweighting,taskaffinity and progressive learning are established. Current200step horizoncheckchangesnoobjective,phaseorcomponent andisnotanewmethod."
+  },
+  "other_read_records": ["docs/literature/reachable_stochastic_objective_20261022.json", "docs/literature/mdpd_transfer_scope_20261022.json"],
+  "current_decision": "Test theunchanged learner atonefixed200stependpoint,including the original external/native target family andthe known-feasible control,withbyte-exact100stepprefix checks. Noqueryclassificationorfreshconfirmation."
+}
